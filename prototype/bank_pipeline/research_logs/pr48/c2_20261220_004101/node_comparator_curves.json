@@ -1,0 +1,795 @@
+{
+  "attempt": 1,
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b",
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+      "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+      "shared/features/fitting.py": "64849f7c5cedb20f90f4d414313b0e537b6b60076fa4922c356adcd434b72d5d",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "1f5cb42055df7b2647654cca727bb1184be73c7f",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+  "contract_sha256": "236c5a9df0fa4e7402cfd229a6f53082bfc01b3545d76d8075495966eea1b666",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "node": "comparator_curves",
+  "outputs": {
+    "streams": {
+      "bytes": 1579457,
+      "file": "streams.npz",
+      "sha256": "1e7c92ab090fc7ce4c8cf83a2c79cc792ad7271f9c46ce070223f0de188d9b3e"
+    }
+  },
+  "record": {
+    "checks": [
+      {
+        "check": "common rows: registered count, positives and fold sizes, unique",
+        "detail": [
+          32033,
+          3697
+        ],
+        "passed": true
+      },
+      {
+        "check": "common rows are population rows",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "common rows are exactly the eligible population rows",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "labels agree with the population archive",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "folds agree with the population archive",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "ebm_engineered fold 0: rows are the eligible rows of block 0",
+        "detail": 6406,
+        "passed": true
+      },
+      {
+        "check": "ebm_engineered fold 1: rows are the eligible rows of block 1",
+        "detail": 6413,
+        "passed": true
+      },
+      {
+        "check": "ebm_engineered fold 2: rows are the eligible rows of block 2",
+        "detail": 6399,
+        "passed": true
+      },
+      {
+        "check": "ebm_engineered fold 3: rows are the eligible rows of block 3",
+        "detail": 6410,
+        "passed": true
+      },
+      {
+        "check": "ebm_engineered fold 4: rows are the eligible rows of block 4",
+        "detail": 6405,
+        "passed": true
+      },
+      {
+        "check": "xgb_engineered fold 0: rows are the eligible rows of block 0",
+        "detail": 6406,
+        "passed": true
+      },
+      {
+        "check": "xgb_engineered fold 1: rows are the eligible rows of block 1",
+        "detail": 6413,
+        "passed": true
+      },
+      {
+        "check": "xgb_engineered fold 2: rows are the eligible rows of block 2",
+        "detail": 6399,
+        "passed": true
+      },
+      {
+        "check": "xgb_engineered fold 3: rows are the eligible rows of block 3",
+        "detail": 6410,
+        "passed": true
+      },
+      {
+        "check": "xgb_engineered fold 4: rows are the eligible rows of block 4",
+        "detail": 6405,
+        "passed": true
+      },
+      {
+        "check": "glass: native calls 0/1",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "glass.reliability: rebuilt curve equals the archived Step 5B curve (cuts, pooled counts)",
+        "detail": 8033,
+        "passed": true
+      },
+      {
+        "check": "glass.margin: rebuilt curve equals the archived Step 5B curve (cuts, pooled counts)",
+        "detail": 8033,
+        "passed": true
+      },
+      {
+        "check": "opaque: native calls 0/1",
+        "detail": null,
+        "passed": true
+      },
+      {
+        "check": "opaque.reliability: rebuilt curve equals the archived Step 5B curve (cuts, pooled counts)",
+        "detail": 3712,
+        "passed": true
+      },
+      {
+        "check": "opaque.margin: rebuilt curve equals the archived Step 5B curve (cuts, pooled counts)",
+        "detail": 3712,
+        "passed": true
+      }
+    ],
+    "curves": {
+      "glass": {
+        "margin": {
+          "family": "corrected_selective",
+          "full_coverage": {
+            "effective_recall": 0.7289694346767649,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          },
+          "per_fold_full": {
+            "0": [
+              522,
+              1546,
+              215,
+              4123
+            ],
+            "1": [
+              546,
+              1666,
+              194,
+              4007
+            ],
+            "2": [
+              543,
+              1749,
+              197,
+              3910
+            ],
+            "3": [
+              549,
+              1836,
+              193,
+              3832
+            ],
+            "4": [
+              535,
+              1715,
+              203,
+              3952
+            ]
+          },
+          "pooled_full": [
+            2695,
+            8512,
+            1002,
+            19824
+          ],
+          "sets": 8033
+        },
+        "reliability": {
+          "family": "corrected_selective",
+          "full_coverage": {
+            "effective_recall": 0.7289694346767649,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          },
+          "per_fold_full": {
+            "0": [
+              522,
+              1546,
+              215,
+              4123
+            ],
+            "1": [
+              546,
+              1666,
+              194,
+              4007
+            ],
+            "2": [
+              543,
+              1749,
+              197,
+              3910
+            ],
+            "3": [
+              549,
+              1836,
+              193,
+              3832
+            ],
+            "4": [
+              535,
+              1715,
+              203,
+              3952
+            ]
+          },
+          "pooled_full": [
+            2695,
+            8512,
+            1002,
+            19824
+          ],
+          "sets": 8033
+        },
+        "standalone": {
+          "cell": "ebm_engineered",
+          "family": "standalone",
+          "full_coverage": {
+            "effective_recall": 0.6161752772518259,
+            "npv": 0.9460845776815229,
+            "precision": 0.39866993349667484,
+            "selective_risk": 0.19586051883994632
+          },
+          "per_fold_full": {
+            "0": [
+              457,
+              703,
+              280,
+              4966
+            ],
+            "1": [
+              458,
+              704,
+              282,
+              4969
+            ],
+            "2": [
+              459,
+              715,
+              281,
+              4944
+            ],
+            "3": [
+              464,
+              687,
+              278,
+              4981
+            ],
+            "4": [
+              440,
+              627,
+              298,
+              5040
+            ]
+          },
+          "pooled_full": [
+            2278,
+            3436,
+            1419,
+            24900
+          ],
+          "sets": 27844
+        }
+      },
+      "opaque": {
+        "margin": {
+          "family": "corrected_selective",
+          "full_coverage": {
+            "effective_recall": 0.6137408709764675,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          },
+          "per_fold_full": {
+            "0": [
+              448,
+              615,
+              289,
+              5054
+            ],
+            "1": [
+              459,
+              711,
+              281,
+              4962
+            ],
+            "2": [
+              454,
+              637,
+              286,
+              5022
+            ],
+            "3": [
+              468,
+              644,
+              274,
+              5024
+            ],
+            "4": [
+              440,
+              626,
+              298,
+              5041
+            ]
+          },
+          "pooled_full": [
+            2269,
+            3233,
+            1428,
+            25103
+          ],
+          "sets": 3712
+        },
+        "reliability": {
+          "family": "corrected_selective",
+          "full_coverage": {
+            "effective_recall": 0.6137408709764675,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          },
+          "per_fold_full": {
+            "0": [
+              448,
+              615,
+              289,
+              5054
+            ],
+            "1": [
+              459,
+              711,
+              281,
+              4962
+            ],
+            "2": [
+              454,
+              637,
+              286,
+              5022
+            ],
+            "3": [
+              468,
+              644,
+              274,
+              5024
+            ],
+            "4": [
+              440,
+              626,
+              298,
+              5041
+            ]
+          },
+          "pooled_full": [
+            2269,
+            3233,
+            1428,
+            25103
+          ],
+          "sets": 3712
+        },
+        "standalone": {
+          "cell": "xgb_engineered",
+          "family": "standalone",
+          "full_coverage": {
+            "effective_recall": 0.6164457668379767,
+            "npv": 0.9463894139886578,
+            "precision": 0.40820347483431846,
+            "selective_risk": 0.19167733275060095
+          },
+          "per_fold_full": {
+            "0": [
+              451,
+              651,
+              286,
+              5018
+            ],
+            "1": [
+              459,
+              706,
+              281,
+              4967
+            ],
+            "2": [
+              462,
+              700,
+              278,
+              4959
+            ],
+            "3": [
+              465,
+              627,
+              277,
+              5041
+            ],
+            "4": [
+              442,
+              620,
+              296,
+              5047
+            ]
+          },
+          "pooled_full": [
+            2279,
+            3304,
+            1418,
+            25032
+          ],
+          "sets": 27833
+        }
+      }
+    },
+    "fits": 0,
+    "gate": "Before any PR 48 prototype outer row is scored (the first step of Commit 2 on Windows, zero fits): the corrected_selective curves (step5b_arrays <arm>.curve.{reliability,margin}.{counts,cuts}) and the standalone curves (from the step5a archives of the designated cells, aligned to the common rows by row id) are read after checking every array against its registered digest, and sealed with their per-fold counts in one record. Every later R1/R2 evaluation binds that record's digest and refuses to run without it.",
+    "implementation": {
+      "files_sha256_lf": {
+        "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+        "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+        "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+        "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+        "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+        "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+        "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84"
+      },
+      "step2a": {
+        "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319",
+        "id": "pr48-step2a-glass-a0",
+        "version": "1.1.1"
+      }
+    },
+    "inputs": {
+      "step5a": {
+        "cells": {
+          "ebm_engineered": {
+            "0": {
+              "file": "step5a_f0_ebm_engineered.npz",
+              "sha256": "23074ad8603c14f358012841c562127852231849df28115eca907ac67d57daf0"
+            },
+            "1": {
+              "file": "step5a_f1_ebm_engineered.npz",
+              "sha256": "a4c0e5c64b9474a6e596373546f12c69faf372a15061f51b4b5c7587eefbd5f7"
+            },
+            "2": {
+              "file": "step5a_f2_ebm_engineered.npz",
+              "sha256": "6cde83c3d18f00f0b917a249f37f2bfa3d6a57ce1ef54bd61d38e62e88267ae5"
+            },
+            "3": {
+              "file": "step5a_f3_ebm_engineered.npz",
+              "sha256": "18c7295663b715ec01ac0c61795468baa66bbf6a71724f33f7fa9e45c5e91f51"
+            },
+            "4": {
+              "file": "step5a_f4_ebm_engineered.npz",
+              "sha256": "e1b955358190a6ea393b52731ffe1ccc5308ca89f77bc40173b8f7c4a22ec1da"
+            }
+          },
+          "xgb_engineered": {
+            "0": {
+              "file": "step5a_f0_xgb_engineered.npz",
+              "sha256": "2a964b3528d485aeefb9a55f611ed4f732f356bfb43b5cd1e3cdfb0b1eccf554"
+            },
+            "1": {
+              "file": "step5a_f1_xgb_engineered.npz",
+              "sha256": "16da9d3d7cd74dc796e752d026c1ea3ca7a5d20a35e546c9dfca237b0a7d8aec"
+            },
+            "2": {
+              "file": "step5a_f2_xgb_engineered.npz",
+              "sha256": "bea52010db5f5b1cefb623ba6b38f0004d4a6171bb086572d6ac68411b05347e"
+            },
+            "3": {
+              "file": "step5a_f3_xgb_engineered.npz",
+              "sha256": "6a80572ed881a4af24c59c3ac17c451662eb12db6ad7919e412d9e6dafc6970a"
+            },
+            "4": {
+              "file": "step5a_f4_xgb_engineered.npz",
+              "sha256": "563b10d74420f2e39e8c0f72870a1fa8e902896fdce36aa74a6b50b41e5957e1"
+            }
+          }
+        },
+        "folder": "research_logs/pr47/c5_20261214_130252",
+        "population": {
+          "file": "step5a_population.npz",
+          "sha256": "987abe9f701a20d8a51d5a0f9c30ad60edf6ebbe4dc97c9985881c94ecebc6b7"
+        }
+      },
+      "step5b": {
+        "file": "step5b_arrays.npz",
+        "record": "research_logs/pr47/c5_20261214_164848/step5b_evaluation.json",
+        "record_content_sha256": "1c99a51575f932d5189bd8be081f15003338490bdac697f2b3bf739c16f47c8f",
+        "sha256": "0fefac5ed96785901fe3546dc756c9e0f77ccb22c84c7862a8be1d22dfd115ca"
+      }
+    },
+    "labels": "outer labels of PR 47 archives (already-evaluated reference rows); no PR 48 action",
+    "matching": {
+      "infeasible": "no attainable neighbour (a tie group or a curve end spans the window): infeasible match, the contrast is unavailable and the criterion is inconclusive; never widened, interpolated or relaxed",
+      "pairing": "the chosen comparator set and the candidate's actions are fixed on the same 32,033 rows; fold values are read from those fixed actions and the shared paired bootstrap resamples both together",
+      "report": "both neighbours of every ordering, the chosen set, its discrepancy and side",
+      "rule": "selective_cascade.contract.match: for each registered comparator ordering, the two neighbouring attainable whole-tie retained sets of the candidate's pooled outer coverage (largest coverage <= it and smallest >= it); a neighbour is attainable when its coverage differs from the candidate's by at most 0.005 (about 160 of 32,033 rows); the comparator is the lowest-risk attainable neighbour over orderings and sides, so the comparison stays conservative whether risk rises or falls with coverage; never interpolated and never a split tie",
+      "window": 0.005
+    },
+    "orderings": {
+      "R1": [
+        "corrected_selective.reliability",
+        "corrected_selective.margin"
+      ],
+      "R2": [
+        "standalone"
+      ]
+    },
+    "population": {
+      "per_fold": {
+        "0": {
+          "positives": 737,
+          "rows": 6406
+        },
+        "1": {
+          "positives": 740,
+          "rows": 6413
+        },
+        "2": {
+          "positives": 740,
+          "rows": 6399
+        },
+        "3": {
+          "positives": 742,
+          "rows": 6410
+        },
+        "4": {
+          "positives": 738,
+          "rows": 6405
+        }
+      },
+      "positives": 3697,
+      "rows": 32033
+    },
+    "registration": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+    "stage_format": "pr48.comparator_curves/1"
+  },
+  "run": {
+    "commit": 2,
+    "finished_utc": "2026-12-20T08:41:02+00:00",
+    "notebook": "selective_cascade.a0 (PR 48 Commit 2)",
+    "run_id": "c2_20261220_004101",
+    "started_utc": "2026-12-20T08:41:01+00:00"
+  },
+  "seeds": {},
+  "streams": {
+    "fold": {
+      "dtype": "|i1",
+      "sha256": "fef99f3a17af6e8d3e74b53a3cadd7c7b044757e15d93bf590e34f750034eaf3",
+      "shape": [
+        32033
+      ]
+    },
+    "glass.conf.margin": {
+      "dtype": "<f8",
+      "sha256": "9b4be5115783050b17d93005ae800a5425bad6428315d180695543626bf13684",
+      "shape": [
+        32033
+      ]
+    },
+    "glass.conf.reliability": {
+      "dtype": "<f8",
+      "sha256": "0f55b890a7025f9accdbd927ea270aa80bf908ed90d5d7ab07607bdf1b3c7b13",
+      "shape": [
+        32033
+      ]
+    },
+    "glass.margin.counts": {
+      "dtype": "<i8",
+      "sha256": "d7cda47301c5a66336ba8fa3fdf76d983ae22a70ef48532b0434b6f409338bc4",
+      "shape": [
+        8033,
+        5,
+        4
+      ]
+    },
+    "glass.margin.cuts": {
+      "dtype": "<f8",
+      "sha256": "0101c5609bb6551e6e6b2f3a3d27364f308cdac3415bdf7745700fe0103b076b",
+      "shape": [
+        8033
+      ]
+    },
+    "glass.native": {
+      "dtype": "|i1",
+      "sha256": "bc12719b57375fbc0baaf57c1d67b6671694c302644e30bb3ba38028aa9d5c5d",
+      "shape": [
+        32033
+      ]
+    },
+    "glass.reliability.counts": {
+      "dtype": "<i8",
+      "sha256": "f19572eab6edc3fc87532345770b7cccdf0e19ef23f372b1b6acb557af9384f8",
+      "shape": [
+        8033,
+        5,
+        4
+      ]
+    },
+    "glass.reliability.cuts": {
+      "dtype": "<f8",
+      "sha256": "6ee59f3077fe9f35feaa2f0c4398113dda14bc8c151d299ef6ed31f51844e617",
+      "shape": [
+        8033
+      ]
+    },
+    "glass.standalone.confidence": {
+      "dtype": "<f8",
+      "sha256": "b135569dda0efda348d9ff0e84ab12d03ad1cabd2c0b724e4589fe437a4c586f",
+      "shape": [
+        32033
+      ]
+    },
+    "glass.standalone.counts": {
+      "dtype": "<i8",
+      "sha256": "b777db7b6041da49a590f363c2039b598376f455955dc682d13101da19858bb8",
+      "shape": [
+        27844,
+        5,
+        4
+      ]
+    },
+    "glass.standalone.cuts": {
+      "dtype": "<f8",
+      "sha256": "21e24479bb53f815ba461813e200093c29d2cf562fc65791b7a1a9eb3509a4e9",
+      "shape": [
+        27844
+      ]
+    },
+    "glass.standalone.full": {
+      "dtype": "|i1",
+      "sha256": "8d8d8d2d6e11bd2afda630464dc98b8a313536b30a358b46797d40cd227c281c",
+      "shape": [
+        32033
+      ]
+    },
+    "opaque.conf.margin": {
+      "dtype": "<f8",
+      "sha256": "75159353e16137cf2b1e82e7c6ab911184cc691a3a7013ef78f704e1639a55c6",
+      "shape": [
+        32033
+      ]
+    },
+    "opaque.conf.reliability": {
+      "dtype": "<f8",
+      "sha256": "5770e34106cf381c9f5cb107348baa9649b6ae7ef0f99edeadfd0299428a52b9",
+      "shape": [
+        32033
+      ]
+    },
+    "opaque.margin.counts": {
+      "dtype": "<i8",
+      "sha256": "5c650faa3cccb6577282a0596a772367908c2097864e57dfba15180a13d98eb9",
+      "shape": [
+        3712,
+        5,
+        4
+      ]
+    },
+    "opaque.margin.cuts": {
+      "dtype": "<f8",
+      "sha256": "d3bf1bb517615aaf5551d56afb137326713fe0a0ca44b10b618a4ef471eb5962",
+      "shape": [
+        3712
+      ]
+    },
+    "opaque.native": {
+      "dtype": "|i1",
+      "sha256": "37b4d8c7f4511029e672d8d5cbd2d4d053fbade26c440c0f58329d05e6dc4db3",
+      "shape": [
+        32033
+      ]
+    },
+    "opaque.reliability.counts": {
+      "dtype": "<i8",
+      "sha256": "62b0fa659b02105c19e687f863ad81c7794df6751f09ba5bfdde388be45e0b03",
+      "shape": [
+        3712,
+        5,
+        4
+      ]
+    },
+    "opaque.reliability.cuts": {
+      "dtype": "<f8",
+      "sha256": "dd859a0a21ab02be8783baca7114a437f432016dcf47bbe28628329d64768fa3",
+      "shape": [
+        3712
+      ]
+    },
+    "opaque.standalone.confidence": {
+      "dtype": "<f8",
+      "sha256": "9f55f86670bba80e065a46b5008510531b48da8e0f4ef81fa992604703cc95bb",
+      "shape": [
+        32033
+      ]
+    },
+    "opaque.standalone.counts": {
+      "dtype": "<i8",
+      "sha256": "d6714dbdde2a2bd2a500e958bd81a650ab476e07467383bcef103408e4bb406f",
+      "shape": [
+        27833,
+        5,
+        4
+      ]
+    },
+    "opaque.standalone.cuts": {
+      "dtype": "<f8",
+      "sha256": "17420b6e502486cc1b21a4bc54a3667b72f27d81512eecb13c2a64674c1d9e4f",
+      "shape": [
+        27833
+      ]
+    },
+    "opaque.standalone.full": {
+      "dtype": "|i1",
+      "sha256": "94830fa907dc40463aa099ce5c82d6c46234f14ff75d712475b8a3a45cb985a6",
+      "shape": [
+        32033
+      ]
+    },
+    "rows": {
+      "dtype": "<i8",
+      "sha256": "7e7030ce599c90a48e4b7a632709b2ec7eca61b7a27fc511b837aeedf5e41a92",
+      "shape": [
+        32033
+      ]
+    },
+    "y": {
+      "dtype": "|i1",
+      "sha256": "6a656c6f420f50bc1672987b6dfa6873ff3c43c92b701aa41bff1a2b510f77a5",
+      "shape": [
+        32033
+      ]
+    }
+  }
+}

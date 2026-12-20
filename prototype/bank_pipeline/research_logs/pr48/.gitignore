@@ -1,0 +1,2 @@
+# Commit 2 (pr48-step2a-glass-a0): the node stores of the comparator-curve seal and of every A0 run (contracts, attempts, progress, failure records, outputs: curve arrays, serving copies, fitting decisions, outer traces) stay beside the tracked plan, node receipts and records that bind them by SHA-256.
+*/nodes/

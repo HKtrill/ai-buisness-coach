@@ -1,0 +1,186 @@
+{
+  "id": "pr48-step2a-glass-a0",
+  "version": "1.1.1",
+  "status": "registered in Step 2A before any GLASS-A0 fit, lock or outer score; executed by Step 2B on the accepted Windows machine",
+  "roadmap": "documentation/research_roadmap.md, PR 48 Commit 2 (Step 2A implementation; Step 2B authoritative first evaluation)",
+  "decision_contract": {
+    "path": "research_logs/pr48/decision_contract_v1.json",
+    "canonical_sha256": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "reference_record": {
+    "run_id": "c1_20261219_171459",
+    "content_sha256": "899affb6981a3d82e7122d9d2ad4751144edf81bccbe536a423f5a90108933f7"
+  },
+  "prototype": "GLASS-A0 (decision contract prototypes.GLASS-A0): LR -> EBM certainty filter -> symbolic three-action arbiter (1 issue positive, 0 issue negative, -1 abstain). The PR 47 four-stage GLASS cascade is untouched and stays the executable reference.",
+  "inputs": {
+    "streams": "the accepted PR 47 stream seal (corrected_stage4.step4a.SEAL, run c3_20261211_013655), sites glass.fold0..fold4 through corrected_stage4.step4a.assemble: fitting rows = the fold's Stage 4 fitting rows (the four other blocks, each scored by its excluded-block pair producers), outer rows = block k's eligible rows (outer_k producers)",
+    "columns": {
+      "lr_probability": "stage1_proba",
+      "lr_vote": "stage1_flag",
+      "ebm_probability": "stage3_proba (the sealed stage3_calibrated stream)",
+      "ebm_vote": "stage3_flag",
+      "block": "block"
+    },
+    "labels": "fitting labels through the seal's authenticated accessor (step4a.assemble); outer labels only through Step 4A's guard, released against the sealed a0_locks, a0_outer and comparator-curve records",
+    "pools": "the outer_k FittingPool of the excluded-block design (corrected_cascade.graph contexts); its reference digest must equal the PR 47 Step 2A record (c2_20261209_191247 availability.contexts.outer_k.reference.sha256); router bins of fitting and outer rows from the pool's as-of engineer (context H u E), the serving state of the PR 47 router of that fold",
+    "authentication": "selective_cascade.contract.authenticate (Commit 1 boundaries) first; then the stream seal (record and archive digests, equal to the Commit 1 parent step3b_streams), the population identity and every Step 4A input check; zero routine upstream refits"
+  },
+  "filter": {
+    "score": "the Stage 3 calibrated EBM probability p of the sealed stream (comparable across producer bundles; isotonic steps give whole ties)",
+    "positive_side": "the largest whole-tie prefix {p >= t+} of the fitting rows whose precision reaches the certainty level q+",
+    "negative_side": "the largest whole-tie suffix {p <= t-} whose NPV reaches the certainty level q-",
+    "levels": "q+ in {0.330, 0.331, ..., 1.000}, q- in {0.957, ..., 1.000} (thousandths from the registered floor); exact integer comparison good * 1000 >= q * issued",
+    "honest_decisions": "nested: fitting block j is decided by the whole level-and-cut procedure run on the other three fitting blocks (each of them decided by cuts fitted on the remaining two at every level, the level chosen on their pooled decisions, then that level's cut on all three), so block j's labels reach neither the level nor the cut that decide it; this holds for any labels of block j, conditional on the fixed upstream streams",
+    "level_selection": "per side and per pool, the level whose leave-one-block-out decisions issue the most rows while their pooled precision (positive side) or NPV (negative side) meets the floor exactly; ties to the lower level; no level meets the floor: that side issues nothing for that pool (cut None)",
+    "outer_cuts": "the deployment level and cut from the same procedure run on the whole fitting pool (all four blocks), applied to the outer block as p >= t+ / p <= t- on observed values (whole ties never split)",
+    "conflict": "a row claimed by both sides (p >= t+ and p <= t-) is unresolved by the filter (code -2) and goes to the arbiter; never resolved by a score or a default class",
+    "fits": 0,
+    "honest_metrics": "the pooled precision and NPV of the honest decisions are recorded and are not forced to meet the floors: each block's level was chosen without its labels; the lock checks the integrated system exactly",
+    "evidence": "filter_record: per side the deployment level, cut and selection counts, each fitting block's nested level and cut, and the honest decisions' issued and correct counts",
+    "remainder": "the fitting rows whose honest (nested) decision is unresolved (codes -1 and -2): the arbiter's population. Cuts fitted on the pool and applied back to the same rows never define it"
+  },
+  "predicates": {
+    "router_bins": "the 29 ordered PR 47 router bins (shared.stage2.binning.RF_FEATURES_BINARY) from the outer_k pool engineer",
+    "score_predicates": {
+      "lrprob_low | lrprob_mid | lrprob_high": "LR probability terciles, edges e1 <= e2 the ceil(n/3)-th and ceil(2n/3)-th smallest remainder values (label-free; low p <= e1 < mid <= e2 < high)",
+      "ebmprob_low | ebmprob_mid | ebmprob_high": "EBM probability terciles, the same rule",
+      "lr_vote": "the LR native vote (stage1_flag)",
+      "disagree": "LR vote != EBM vote (level 0 is agreement)"
+    },
+    "families": "FeatureValidator maps each tercile set to one base feature (lrprob, ebmprob) by its suffix, so a rule never combines two terciles of one score; lr_vote and disagree are their own families",
+    "conditional_evidence": "conjunctions of score predicates with router bins (depth <= 3) under the profile's support, precision and leakage gates; a Pass 2 rule of depth >= 2 must hold a router bin (PR 47 has_rule_feature)",
+    "not_feature_abstention": "these predicates only issue calls inside the two-pass order. The Commit 4 feature-conditioned abstention (decision contract feature_abstention; reason feature_region) is not implemented and never fires"
+  },
+  "arbiter": {
+    "machinery": "glass_pipeline GlassRouterPipeline unchanged (rule generation, evaluation, two-pass ILP with CBC 300 s per phase and gapRel 0, the OOF Pass 1 remainder over 5 inner folds, deployment order): selective_cascade.glass_a0.ArbiterPipeline, fitted on the filter remainder only",
+    "profile": "corrected_cascade.stage2.settings().glass_config (PR 38 primary with the Step 2B amendment min_pass1_rules 1), ranker fold_rf with nested inner rankers, as stage2.fit_glass",
+    "overrides": {
+      "min_union_npv_pass1": 0.957,
+      "min_union_precision_pass2": 0.33,
+      "contract_provenance": null
+    },
+    "override_basis": "the two set-level union obligations take the registered GLASS floors; nothing else changes (contract_provenance None: the frozen PR 37 shared-contract claim no longer applies)",
+    "segment_features": "29 router bins + 8 score predicates (A0SegmentBuilder)",
+    "inner_features": "RemainderInnerBins: the pool's AsOfFoldLabelExcludedBins over every pool fitting row; for the arbiter's inner fold j, bins from H u (pool fitting rows outside fold j); every non-remainder pool row keeps its label in the history (plan -1); score predicates appended unchanged",
+    "order": "Pass 1 negative rules (union NPV >= 0.957 on the remainder), then Pass 2 positive rules on the rows Pass 1 leaves (union precision >= 0.33 on the OOF Pass 1 remainder), then abstention (reason filter_uncertain_no_rule)",
+    "proven_infeasible_pass": "a pass whose selection the ILP or the candidate structure proves infeasible (SelectorInfeasibleError proven=True) selects no rules (ProvenInfeasibleAsEmpty); an unproven infeasibility stops the fit",
+    "pass2_population_refusal": "when the profile's own check refuses the OOF Pass 1 remainder (fewer than remainder_min_size 500 rows, or one class; PR 38 outcome 'insufficient'), Pass 2 selects no rules; recounted from the fit's own inner rules and bins, never relaxed",
+    "settings_sha256": "bfc73c7d5b3c321b3c6df31bb68de8fd3a63eb2e2c39289e648337aa04e37241"
+  },
+  "integration": {
+    "fitting_actions": "honest filter decisions on every fitting row, then the arbiter's own first-issued decisions (GlassRouterPipeline.predict) on the remainder",
+    "decomposition": "with filter issued counts (TP_f, FP_f, FN_f, TN_f) and arbiter issued counts (TP_a, ...): precision = (TP_f + TP_a) / (TP_f + FP_f + TP_a + FP_a) >= q whenever both parts reach q (mediant inequality); NPV likewise; effective recall = (TP_f + TP_a) / P over all P fitting positives; coverage = issued / all fitting rows. The honest filter part is an honest estimate and need not reach q, so the decomposition is sufficient, not guaranteed; the lock checks the integrated metrics exactly",
+    "residual": "the arbiter's floors are the full floors (sufficient, not necessary): a slack-aware residual floor would need Σ (good_i - q) z_i >= -(slack of the filter) inside the selector's set-level obligation, a change to fingerprinted PR 47 code; it is not used",
+    "pass2_population": "the Pass 2 union obligation holds on its selection population (the OOF Pass 1 remainder); deployed Pass 2 decisions apply to the rows the full Pass 1 leaves, so the lock checks the integrated precision exactly instead of relying on the decomposition",
+    "recall": "the arbiter carries no recall floor (its per-rule recall bounds use its own population); integrated effective recall >= 0.63 over all fitting positives is enforced by the lock"
+  },
+  "lock": {
+    "candidates": "per fold, nested in order of simplicity: filter; filter + Pass 1; filter + Pass 1 + Pass 2 (one configuration, no alternative orderings)",
+    "rule": "decision contract constraints.fitting_lock: the largest fitting coverage whose precision, NPV and effective recall meet 0.33 / 0.957 / 0.63 exactly, with coverage >= 0.50 and >= 20 retained rows of each class; ties to fewer FP + 2 FN, then more TP, then the simpler candidate",
+    "pooled": "every fold locked: locked; any fold unresolved: unresolved (never scored); otherwise any fold without a feasible candidate: infeasible (outer values descriptive only, no matched comparison)",
+    "full_coverage": "eligible"
+  },
+  "selection_outcomes": {
+    "determinate": [
+      "proven: CBC proved the lexicographic optimum (source ilp, guarantee proven)",
+      "unproven_documented: a time-limited incumbent with CBC's gap recorded whose M3 repeat selected identical rules and union (glass_router.contract._REPRODUCED_KEYS)",
+      "proven_infeasible: the proxy caught SelectorInfeasibleError(proven=True) for that selection AND the selector's report supports it: require_min_rules (stage, candidates < min_rules), require_nonempty_union (stage, union_support_floor) or CBC's proof (Phase 1 state infeasible); the pass selects no rules",
+      "population_refused: Pass 2 only, the recounted refusal (rows < remainder_min_size or a single class) agreeing with the fit's own OOF remainder evidence (rows, positives) and the profile minimum; Pass 2 selects no rules"
+    ],
+    "empty": "the PR 47 selector reports 'empty (min_rules = 0)' only when min_rules is 0 and the pass has no set-level obligation (ilp_rule_selector.select_rules: require_min_rules and require_nonempty_union run first); the A0 profile has min_pass1_rules 1, min_pass2_rules 2 and a union obligation on both passes (inner Pass 1 selections included), so an empty report cannot be a determinate selection and is classified 'unexpected' (incomplete)",
+    "incomplete": "an undocumented incumbent, an infeasibility or refusal without supporting evidence, a greedy fallback, an unproven infeasibility (the fit stops), a missing report, an unexpected report, a stop or an exception: the fold is unresolved and the configuration is not scored",
+    "fold": "complete only when all 7 selections (Pass 1, 5 inner Pass 1, Pass 2) are determinate"
+  },
+  "outer": {
+    "gate": "a0_locks sealed and the comparator curves bound (comparisons.curves_gate) before any outer row is decided; outer labels read only after a0_outer is sealed",
+    "decision": "filter cuts -> remainder -> score predicates with the fold's remainder edges -> Pass 1 rules in deployment order -> Pass 2 rules -> abstain",
+    "candidates": "all three nested candidates are decided; only the locked one is the operating policy, the others are descriptive"
+  },
+  "traces": {
+    "fields": "row id, fold, LR and EBM probabilities and votes, filter code (1 / 0 / -1 / -2 conflict), remainder membership, router-bin and score-predicate bitmasks, Pass 1 and Pass 2 rule-hit bitmasks, first issuing rule of each pass, issue path (abstain, filter_positive, filter_negative, pass1, pass2), action, reason",
+    "lock_side": "deployment levels and cuts, each fitting block's nested level and cut, the honest decisions' counts, tercile edges, rules (conditions, class, precision, fitting support) in deployment order",
+    "reconstruction": "every outer action is rebuilt from its trace fields and the lock alone (filter-issued, rule-issued and abstained rows) before a0_outer is written"
+  },
+  "evaluation": {
+    "points": "pooled and per fold on the 32,033 common rows: coverage, precision, NPV, effective recall (all 3,697 subscribers), selective risk, support flag, counts",
+    "constraints": "contract.achievement and constraint_disposition (met exactly; near-feasible descriptive)",
+    "references": "error enrichment and changed calls against the PR 47 corrected GLASS native calls; recall concession; per-path support, recovered subscribers and new errors; the filter alone on identical rows",
+    "comparisons": "R1 (corrected_selective reliability and margin curves) and R2 (designated standalone ebm_engineered) via contract.match on the sealed curves; paired stratified bootstrap (stage_value.Replicates, 12,000 draws, seed 4506); two-sided Bonferroni intervals at 1 - 0.05/4 and 95%; positive folds",
+    "criteria": "decision contract continuation.qualifies except A_model (pending: required ablations run only once every other criterion is met)",
+    "disposition": "preliminary: unresolved / infeasible / failed (named criteria) / inconclusive / pending required ablations"
+  },
+  "fit_graph": {
+    "zero_fit": [
+      "comparator-curve seal",
+      "authentication and input assembly",
+      "per fold: the filter (per side the level procedure on the whole pool and, nested, on the pool without each fitting block: 16 leave-one-block-out cut scans), the remainder, predicates and edges, the pool engineer and the inner-bins provider",
+      "locks, outer decisions, traces and evaluation"
+    ],
+    "per_fit": {
+      "unit": "glass_two_pass_fit",
+      "selections": 7,
+      "cbc_phases": 14,
+      "ranker_forests": 6,
+      "population": "the fold's honest filter remainder"
+    },
+    "base": "one two-pass fit per fold with a non-empty remainder (at most 5)",
+    "conditional": "one M3 repeat per fold whose base fit ended with an unproven ILP selection (at most 5), after every base fit",
+    "maximum": 10
+  },
+  "budget": {
+    "configurations": 1,
+    "two_pass_fits": 10,
+    "seconds": 16200,
+    "unit_seconds": 1510,
+    "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and repeated fits count",
+    "admission": "a fit starts only if fewer than 10 fits were charged and charged seconds + max(1,510, longest ended fit) <= 16,200 (an estimate)",
+    "interrupted": "an attempt that never ended is charged its last durable progress (written before the attempt file and every 30 s) plus 30 s, and counts as a fit",
+    "stop": "a refused or stopped fit stops the configuration: unresolved, never scored (budgets.stop)",
+    "enforcement": "the actual ceiling binds throughout: an admitted fit may use only the seconds the ledger leaves, checked after every metered estimator call and CBC phase (the registered 300 s per-phase limit is never shortened, so no solve's semantics change); reaching them stops the fit (failure cause 'ceiling'); after every fit, and again before the locks, the outer actions and the evaluation, charged fits > 10 or charged seconds > 16,200 make the configuration unresolved; every charge and completed receipt is kept"
+  },
+  "recovery": {
+    "store": "every run is PR 47's node store (corrected_cascade.store.NodeStore, commit 2): write-once contract and attempt files; outputs (serving copy, fitting decisions, outer arrays, curve arrays) written to a temporary folder, fsynced, renamed into place, then the node's receipt written exclusively; every read verifies the receipt (sidecar, content digest), its contract, each output file's SHA-256 and size and each array's digest (StateError otherwise)",
+    "ledger": "derived only from write-once evidence and one atomically replaced progress file per fit attempt. Each fit node's receipt and failure records are reconciled before the node can count as unused: each must name an attempt that left its attempt file and its progress (a progress file alone never authenticates one), a receipt must match the node's stored contract and close its last attempt, and a failure record must name its node and attempt. Attempt numbers must run 1..n and every attempt must have progress. Otherwise the consumption cannot be established and every command fails closed (StateError). A node with no receipt, failure, attempt or progress is unused. No separate journal exists to lose or reset",
+    "reuse": "a completed node is verified and reused, never refitted; a failed node (exception, ceiling) is never rerun; rebuilt zero-fit inputs must reproduce the node's contract (otherwise StateError: stale)",
+    "retry": "an interrupted fit may start once more (one infrastructure retry), inside the ceilings, under the next attempt number; the earlier attempt's outputs are set aside as partial and never read",
+    "outer": "the outer node is zero-fit: an interruption before its receipt is recomputed from the sealed locks; nothing expensive repeats",
+    "run_id": "printed and flushed with its resume command before any expensive step",
+    "after_failure": "never delete, move or edit anything in a run folder; on StateError report it: the run is unresolved"
+  },
+  "environment": {
+    "PYTHONHASHSEED": "0",
+    "threads": "corrected_cascade.execution.worker_environment (THREAD_CAPS, threadpool_limits(1)), serial folds",
+    "machine": "the accepted Windows machine and PR 47 environment (code and environment identity recorded in every record; a resumed session must match both: NodeStore.reopen)"
+  },
+  "records": {
+    "tracked": [
+      "comparator-curve run: plan, node_comparator_curves (the seal)",
+      "A0 run: plan, node_fit_f<k>, node_repeat_f<k>, node_outer, a0_locks, a0_evaluation (each with its .sha256)"
+    ],
+    "git_ignored": [
+      "*/nodes/ (contracts, attempts, progress, failure records, outputs: curve arrays, serving copies, fitting decisions, outer traces)"
+    ],
+    "scope": "tracked receipts and records preserve the research evidence; accounting, recovery, --resume, --verify and artifact replay need the run's local node store (nodes/), and without it they fail closed"
+  },
+  "limitations": [
+    "Within-pool stacking dependence (PR 47 excluded-block design) is inherited: fitting rows are scored by pair producers that share training blocks.",
+    "Each fitting block's level is chosen on the other blocks' leave-one-block-out decisions, so the honest filter metrics are honest but noisier than a pooled selection; the outer evaluation is the arbiter of record.",
+    "Remainder membership of a row depends on other blocks' labels through the nested procedure (never on its own block's labels); the arbiter's inner folds inherit that second-order dependence.",
+    "Arbiter fitting metrics are in-sample on the remainder (the PR 47 router obligations are), unlike the honest filter.",
+    "The arbiter's per-component floors are sufficient, not necessary: a slack-aware residual is not available without changing fingerprinted selector code.",
+    "The remainder is smaller than PR 47's router pool and 37 predicates replace 29: fit times are unknown until Step 2B; the admission rule keeps every ceiling and an exhausted budget is an unresolved disposition."
+  ],
+  "code": {
+    "files_sha256_lf": {
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+      "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84"
+    }
+  },
+  "supersedes": "1.0.0 (canonical 7e866994…, never executed). The independent review found that its certainty levels were selected on pooled decisions of every fitting block, so a block's labels could move the level that decided that block, and that an admitted fit could overrun the seconds ceiling without stopping the configuration. 1.1.0 nests the level selection, enforces the actual ceilings, moves every run onto PR 47's node store, authenticates the curve seal's implementation and requires selector evidence for every determinate empty outcome. 1.1.1 supersedes 1.1.0 (canonical 16c81983…, never executed): its ledger skipped a fit node whose attempt and progress evidence were absent before reading the node's receipt, so a completed receipt could go uncharged; receipts and failure records are now reconciled first and must name a recorded attempt",
+  "curves_seal": "zero fits, after the Step 2A registration and every registered file authenticate; the seal is the comparator_curves node of its own run, whose contract binds the Commit 1 registration, the implementation identity (Step 2A pin and registered file digests) and the authenticated input archives. An A0 plan binds a seal made by its own implementation; curves.bind returns the implementation so an OPAQUE evaluation can bind the same seal under its own registration"
+}
