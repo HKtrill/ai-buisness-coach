@@ -1,0 +1,12 @@
+{
+ "content_sha256": "8e396804b8bc7356d4761b7bb453bc3273035db6bb2f214b62ebbd59d641a60e",
+ "kind": "pr48_opaque_first_evaluation_reservation",
+ "pid": 30472,
+ "registration": {
+  "canonical_sha256": "ef2903c29cc5b7a7ae3222cd766dbdd46db70884ca8a7eba7f662ab80cf92109",
+  "id": "pr48-step3a-opaque",
+  "version": "1.2.0"
+ },
+ "reserved_utc": "2026-12-20T21:20:28+00:00",
+ "run_id": "c3_20261220_132028"
+}

@@ -1,0 +1,179 @@
+{
+  "attempt": 1,
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "blackbox_pipeline/models/rf_router/config.py": "cb050b9b56ad2442aebe2860d61c1dd3b396de818c8ce53b1f778d1ba297d5ab",
+      "blackbox_pipeline/models/rf_router/constraints.py": "c6dd510503b20523417381e3b53f70a16969900930f3badd45d90d331679a193",
+      "blackbox_pipeline/models/rf_router/forest.py": "f08a8076553d316544d9e1d6604498a56dc5b0d20ca665ee315683af2328984b",
+      "blackbox_pipeline/models/rf_router/oof/eligibility.py": "4bd7a47119734c41dbf72742596e2f36f13fefb71b10e19e8bbf143014c723ab",
+      "blackbox_pipeline/models/rf_router/oof/scorer.py": "b2afe3f164be5707c2b35be3e02048a1b1b4e7e34828bf0a1c8ab44c43cd3145",
+      "blackbox_pipeline/models/rf_router/router/base.py": "0817d35620f2bdb729d67c5cdf69b5f6788e125a8b2a86909514862e14cb2a18",
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "blackbox_pipeline/models/rf_router/thresholds/bandscan.py": "c97307bcd535891a6b69184c45c4c33a5a6be27835bd04104c002a955a32ff09",
+      "blackbox_pipeline/models/rf_router/thresholds/solver.py": "0ba40c096e252e09c0c98d9d2f619aedd451cf0b70669e44ba05781c415e667b",
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b",
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+      "selective_cascade/opaque.py": "f48094193dc76a4a505d3a147fcd80c631159a3c4188dc03c37f9de21d3c1c8b",
+      "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f",
+      "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+      "shared/features/fitting.py": "64849f7c5cedb20f90f4d414313b0e537b6b60076fa4922c356adcd434b72d5d",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/inner_features.py": "e546940bfd3e4ba7d41680b83f9e28d75e2fbef206307aa319cb091a07c88180",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "773e36f8022ed2e2a748444ec83cd3b1f1ae909a",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "6abbb4ddf5dfe8e1f6adcefcd37e8a2a8fb5b58b3d1aa9948287d1f07a1e2cf5",
+  "contract_sha256": "4a90f6181b8149303edcf914e67c0bc940d1d615cf8b92d3d84256c41770e9da",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "node": "b0_fit_f0",
+  "outputs": {
+    "negative": {
+      "bytes": 11638,
+      "file": "negative.joblib",
+      "sha256": "332b706f85c5ea275f6c8591600f3a769ad19c6bffa0bc02a1deec77776b7e80"
+    },
+    "positive": {
+      "bytes": 11788,
+      "file": "positive.joblib",
+      "sha256": "60b7b997c71f968806d1724989fd3891c60e9bef51ff99ab7ffa65c4f76654c8"
+    },
+    "streams": {
+      "bytes": 186217,
+      "file": "streams.npz",
+      "sha256": "a6490a358120897b407db83efdd6bdd01d4dcb81650753cdb62e683acb635470"
+    }
+  },
+  "record": {
+    "estimators": 8,
+    "fold": 0,
+    "heads": {
+      "negative": {
+        "inner_rows": [
+          8407,
+          8406,
+          8406
+        ],
+        "target": "1 - y",
+        "weights": {
+          "other_class": 6.1848343771703655,
+          "target_class": 0.3118403887648927
+        }
+      },
+      "positive": {
+        "inner_rows": [
+          8407,
+          8406,
+          8406
+        ],
+        "target": "y",
+        "weights": {
+          "other_class": 0.9746222319553763,
+          "target_class": 1.1912049501676822
+        }
+      }
+    },
+    "meter": {
+      "calls": {
+        "xgb_fits": 8
+      },
+      "cbc": [],
+      "seconds": {
+        "xgb_fits": 0.8938263000163715
+      }
+    },
+    "params": {
+      "learning_rate": 0.15242391728466367,
+      "max_depth": 2,
+      "min_child_weight": 13.353819088790582,
+      "n_estimators": 50,
+      "reg_alpha": 0.105260377776104,
+      "reg_lambda": 1.572867419497858,
+      "subsample": 0.7246844304357644
+    },
+    "prepare": {
+      "fitting_positives": 2955,
+      "fitting_rows": 25219,
+      "inner_sha256": "3a5138c58b93794415a490d1c9303c257cca75d3647891c2765b2757fced3475",
+      "inputs": "1f65cefbc367ff51",
+      "rows_sha256": "6a27bc5500d56348e351aaf4a337789b836956f11f17367e921a639236722731"
+    },
+    "seconds": 1.0057884999841917,
+    "winner": 6
+  },
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-20T21:20:30+00:00",
+    "notebook": "selective_cascade.opaque_run (PR 48 Commit 3)",
+    "run_id": "c3_20261220_132028",
+    "started_utc": "2026-12-20T21:20:28+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_seed": 42,
+    "random_state": 42
+  },
+  "streams": {
+    "oof.negative": {
+      "dtype": "<f8",
+      "sha256": "d982ee0e5bbf44df3400a14213243a1df20d19951521a38085f80a58456bc5c8",
+      "shape": [
+        25219
+      ]
+    },
+    "oof.positive": {
+      "dtype": "<f8",
+      "sha256": "12177cffee6cca13c7687c6c5f05ea60cc513d6d201d809701b4abadf69af839",
+      "shape": [
+        25219
+      ]
+    },
+    "rows": {
+      "dtype": "<i8",
+      "sha256": "9e169e70f035a2f8fb035fdf2df347c8cf7375570446f6cfba9084fd3d50b08f",
+      "shape": [
+        25219
+      ]
+    }
+  }
+}

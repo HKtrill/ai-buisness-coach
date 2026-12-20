@@ -1,0 +1,357 @@
+{
+ "id": "pr48-step3a-opaque",
+ "version": "1.2.0",
+ "supersedes": "1.1.0 (canonical 6b2607d3…, never executed), which superseded 1.0.0 (canonical 9e1f6131…, never executed). 1.1.0 reserved every estimator before it starts, reconciled estimator evidence, authenticated run plans, serialized sessions with an OS lock and an exclusive reservation, took K literally, separated the scoring phases and conditioned the leakage claims. The final review found two recovery gaps, both closed in 1.2.0. (1) A nonzero estimator count whose attempt file was lost, beside a surviving progress file, was accepted, and the fit path then reused the attempt number and overwrote it (20 forests and 120 s fell to 0 and 30 s); a genuine pre-attempt stop likewise lost its progress charge. Estimators start only after their attempt file exists, so a nonzero count without one now fails closed before anything is written, attempt files must be contiguous, and a zero-count pre-attempt stop keeps its charge in the attempt that reuses its number. (2) A valid reservation without a run folder was always republished, even when the run had been published and fitted and its folder later lost. A tracked, write-once publication record outside the run folder, written after the run is in place and before any fit, now distinguishes the two: published with the folder missing fails closed. Architectures, floors, estimator configurations, features, fitting graphs, ceilings, K, timing, leakage disclosures and the seal are unchanged.",
+ "status": "registered in Step 3A before any OPAQUE-B0 or OPAQUE-A0 fit, lock or outer score (both prototypes together, before either has an outcome); executed once by Step 3B on the accepted Windows machine",
+ "roadmap": "documentation/research_roadmap.md, PR 48 Commit 3 (Step 3A implementation; Step 3B authoritative first evaluations)",
+ "decision_contract": {
+  "path": "research_logs/pr48/decision_contract_v1.json",
+  "canonical_sha256": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+ },
+ "reference_record": {
+  "run_id": "c1_20261219_171459",
+  "content_sha256": "899affb6981a3d82e7122d9d2ad4751144edf81bccbe536a423f5a90108933f7"
+ },
+ "curves": {
+  "run_id": "c2_20261220_004101",
+  "content_sha256": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+  "contract_sha256": "236c5a9df0fa4e7402cfd229a6f53082bfc01b3545d76d8075495966eea1b666",
+  "implementation": {
+   "files_sha256_lf": {
+    "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+    "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+    "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+    "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+    "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+    "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+    "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84"
+   },
+   "step2a": {
+    "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319",
+    "id": "pr48-step2a-glass-a0",
+    "version": "1.1.1"
+   }
+  },
+  "rule": "the accepted Commit 2 comparator-curve seal, bound through curves.bind at this content digest and node contract; it already holds the OPAQUE reliability and margin curves and the xgb_engineered standalone. It is not regenerated: its implementation is the Step 2A one, recorded here and required at binding. Binding and verification need its local node store (nodes/)."
+ },
+ "parents": {
+  "step2a": {
+   "id": "pr48-step2a-glass-a0",
+   "version": "1.1.1",
+   "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319",
+   "role": "the seal's implementation; its store, attempt, ledger reconciliation, evaluation helpers and RemainderInnerBins are reused unchanged"
+  },
+  "records": "decision contract parents.records: step3b_streams (the PR 47 stream seal), step4a_locks (the PR 47 Step 4A OPAQUE Meta-XGBoost winner of each fold), all authenticated through contract.read_parent / corrected_stage4.step4a"
+ },
+ "prototypes": {
+  "order": [
+   "OPAQUE-B0",
+   "OPAQUE-A0"
+  ],
+  "OPAQUE-B0": "primary (decision contract prototypes.OPAQUE-B0): MLP -> XGBoost -> dual one-sided Meta-XGBoost; the unique eligible action is issued; both or neither eligible abstain (eligibility_both / eligibility_neither)",
+  "OPAQUE-A0": "secondary (decision contract prototypes.OPAQUE-A0): MLP -> XGBoost -> two-pass RF three-action arbiter; Pass 1 negative band under the NPV floor, honest nested remainder, Pass 2 positive band under the precision floor, abstain between (band_uncertain)",
+  "reference": "the PR 47 corrected OPAQUE four-stage cascade (MLP -> RF router -> XGBoost -> Meta-XGBoost) is untouched and stays the executable reference and fallback",
+  "independence": "both configurations are fixed here before either prototype has a fit; outer actions are computed only after both prototypes' lock records exist and outer labels are released only after both outer receipts, so no outer outcome of one can shape the other"
+ },
+ "inputs": {
+  "streams": "the accepted PR 47 stream seal (corrected_stage4.step4a.SEAL, run c3_20261211_013655), sites opaque.fold0..fold4 through corrected_stage4.step4a.assemble: fitting rows = the fold's Stage 4 fitting rows (the four other blocks, each scored by its excluded-block pair producers), outer rows = block k's eligible rows (outer_k producers)",
+  "columns": {
+   "mlp_probability": "stage1_proba (Stage 1 MLP, sigmoid-calibrated)",
+   "mlp_vote": "stage1_flag (its F2 cut)",
+   "xgb_probability": "stage3_proba (the sealed stage3_calibrated stream: isotonic or identity)",
+   "xgb_vote": "stage3_flag (raw F2 cut)",
+   "block": "block"
+  },
+  "router": "never read: route, router confidence, router score and base rate are routing evidence (OPAQUE-C contrasts only)",
+  "labels": "fitting labels through the seal's authenticated accessor; outer labels only after the release (Step 4A Labels guard bound to both lock records, the outer receipts and the seal)",
+  "inner_plan": "corrected_stage4.step4a.inner_folds: the PR 47 Step 4A plan of each fold's fitting rows (3 stratified folds, seed 42), shared with PR 47's Meta lock",
+  "pools": "the five outer_k FittingPools with their PR 47 Step 2A references (A0 bins only)"
+ },
+ "b0": {
+  "heads": {
+   "positive": {
+    "target": "y",
+    "weights": "(1 - 0.45, 0.45) for (subscriber, non-subscriber), normalized to mean 1",
+    "boundary": "the weighted posterior crosses 1/2 where P(y = 1 | inputs) = 0.45 (the precision floor)",
+    "eligibility": "score >= the locked positive cut"
+   },
+   "negative": {
+    "target": "1 - y",
+    "weights": "(1 - 0.952, 0.952) for (non-subscriber, subscriber), normalized to mean 1 (a subscriber weighs about 19.8 non-subscribers)",
+    "boundary": "crosses 1/2 where P(y = 0 | inputs) = 0.952 (the NPV floor; equivalently at most 0.048 subscribers per issued negative)",
+    "eligibility": "score >= the locked negative cut"
+   },
+   "differentiation": "different targets and asymmetric weights move each head's fitted surface toward its own decision boundary; identical weights would make the negative head the exact mirror of the positive one. In the population limit both are monotone in P(y = 1 | inputs), so the joint policy can collapse to two cuts on one ranking: measured per fold (Spearman of the positive score with the negated negative score; Jaccard of each eligible set with the equal-size whole-tie set of the other head's ranking), descriptive only, never a selection"
+  },
+  "inputs": [
+   "stage1_proba",
+   "stage3_proba"
+  ],
+  "input_basis": "the PR 45/47 Meta-XGBoost feature contract (meta_xgb.config.STAGE4_FEATURES) without its router channels: no raw or engineered feature, no upstream threshold, margin, vote or router state (no direct feature evidence)",
+  "estimator": "blackbox_pipeline MetaXGBEstimator (XGBClassifier binary:logistic, hist, n_jobs 1, random_state 42, colsample_bytree 1, missing NaN), sample weights as above",
+  "params": "per fold: the PR 47 Step 4A OPAQUE Meta-XGBoost winner of that fold (step4a_locks sites.opaque.<k>.reference.params, selected on that fold's fitting rows only by the PR 45 procedure); both heads use it; no search",
+  "winners": {
+   "0": 6,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 1
+  },
+  "fits": "per head: three inner fits (inner-OOF scores of every fitting row) and one deployment fit on all fitting rows: 8 boosters per fold",
+  "candidates": "per head, per certainty level q in {floor, ..., 1.000} (thousandths; 0.450 / 0.952 up): the largest whole-tie top set {inner-OOF score >= cut} whose share of its target class reaches q (exact integers); each head's candidate sets meet its own floor individually",
+  "joint": "every pair of candidate sets (2D histogram counts): issued positives = positive-only rows, issued negatives = negative-only rows, both or neither abstain; no score comparison, priority or default class",
+  "lock": "decision contract constraints.fitting_lock on the JOINT actions after conflicts: the largest fitting coverage meeting precision >= 0.45, NPV >= 0.952 and effective recall >= 0.52 (over every fitting positive) exactly, coverage >= 1/2 and >= 20 retained rows of each class; ties to fewer FP + 2 FN, more TP, then the higher positive cut, then the higher negative cut",
+  "infeasible": "no pair meets every requirement (or a head reaches no floor level): the fold is infeasible; it is traced descriptively with both heads at their floor level",
+  "deployment": "the locked cuts (selected on inner-OOF scores) applied to the deployment heads' outer scores (the PR 47 Meta convention)",
+  "diagnostics": "per fold: individual head eligibility (each head alone), the joint policy, rows and subscribers in each joint state, how many candidate pairs fail each requirement and the largest-coverage pair missing only one, the differentiation measures",
+  "score_semantics": "weighted posteriors (ranking only, no calibration claim); class weighting supplies no formal Neyman-Pearson guarantee: constraint attainment is empirical, on fitting rows (in-sample cut selection) and on outer rows"
+ },
+ "a0": {
+  "machinery": "blackbox_pipeline RFRouter unchanged (two_pass, eligibility nested_t1, 5 OOF folds, 5 eligibility folds, stratified, remainder_min_size 500, the whole-tie ThresholdSolver, ForestTrainer), fitted as the final stage on the fold's Stage 4 fitting rows with the corrected inner-features provider (each inner fold's bins without its labels; glass_a0.RemainderInnerBins over the outer_k pool); selective_cascade.opaque.ArbiterRF records the remainder check and RecordingSolver every solve (global t1, five nested t1_j, t2) with its rejected-band counts",
+  "profile": "corrected_cascade.stage2.settings().rf_config_factory() (the PR 37 frozen rf_router_primary_v1 forest profile: 650 trees, depth 6, min leaf 12, max_features 0.39989815740885837, minority weight 1.3001084911026792, balanced)",
+  "overrides": {
+   "min_precision_not_subscribe": 0.952,
+   "min_precision_subscribe": 0.45
+  },
+  "kept": "every other inherited constraint: subscriber leakage rate <= 0.15 of the arbiter's subscribers, band supports >= 125 (Pass 1) and >= 75 (Pass 2), no Pass 2 recall floor (global denominator), remainder >= 500 rows with both classes",
+  "inputs": {
+   "router_bins": "the 29 ordered PR 47 router bins (shared.stage2.binning.RF_FEATURES_BINARY) from the outer_k pool engineer (context H u E): direct feature evidence, the RF router's own family",
+   "score_predicates": [
+    "mlp_gt_b1",
+    "mlp_gt_b2",
+    "mlp_gt_b3",
+    "mlp_gt_b4",
+    "mlp_gt_b5",
+    "mlp_gt_b6",
+    "mlp_gt_b7",
+    "mlp_gt_b8",
+    "mlp_gt_b9",
+    "xgb_gt_b1",
+    "xgb_gt_b2",
+    "xgb_gt_b3",
+    "xgb_gt_b4",
+    "xgb_gt_b5",
+    "xgb_gt_b6",
+    "xgb_gt_b7",
+    "xgb_gt_b8",
+    "xgb_gt_b9",
+    "mlp_vote",
+    "xgb_vote",
+    "disagree"
+   ],
+   "score_predicate_rule": "per upstream probability: nine cumulative indicators score > e_i of ten equal-count tie-preserving bands, e_i the ceil(i n / 10)-th smallest fitting-row value (label-free, fold-local, applied unchanged to outer rows; the decision contract's D6 band convention); mlp_vote, xgb_vote and disagree (votes differ)",
+   "binary": "the RF machinery accepts binary inputs only (its PR 36 F36 guard is kept), as GLASS-A0's score predicates are binary"
+  },
+  "fits": "37 forests per fold: 5 Pass 1 OOF + 25 nested eligibility (5 folds x 5) + 5 Pass 2 OOF within the nested remainder + 2 deployment refits; a fit that stops at a proven infeasible cut or a refused remainder uses fewer",
+  "decisions": "Pass 1 issues a negative where p1 < t1; among the rest Pass 2 issues a positive where p2 > t2 (both strict, whole-tie edges); every other row abstains (band_uncertain)",
+  "outcomes": {
+   "fitted": "both cuts feasible: the fold's candidate is the two-band policy",
+   "proven_infeasible": "the last recorded solve (an exhaustive whole-tie band scan) found no feasible band and the fit stopped there: determinate, the fold is infeasible",
+   "population_refused": "the recorded nested remainder is below 500 rows or single-class after feasible cuts: determinate, the fold is infeasible",
+   "failed": "any other raised fit: the fold is incomplete and the prototype unresolved"
+  },
+  "lock": "one candidate per fold (both bands): locked when its fitting actions (inner-OOF Pass 1 scores, nested-remainder Pass 2 scores, the deployed cuts) meet every floor exactly with coverage >= 1/2 and >= 20 retained rows of each class; otherwise the fold is infeasible (determinate). The fitting actions follow the inherited RFRouter.predict_train_oof convention (PR 37 F31, W3): a row with t1_j <= p1 < t1 counts as a Pass 1 negative although it was in the Pass 2 remainder, and a row with t1 <= p1 < t1_j has no Pass 2 score and abstains, whereas every outer row with p1 >= t1 is scored by Pass 2",
+  "differences_from_router": [
+   "final stage: its abstentions are final (no XGBoost or Meta stage re-decides them)",
+   "position: after XGBoost, consuming the MLP and XGBoost probabilities as binary score predicates",
+   "constraints: the OPAQUE floors (0.952 / 0.45) replace the PR 37 router floors (0.95 / 0.30)",
+   "population: the fold's Stage 4 fitting rows F (excluded-block streams), a subset of the pool's eligible rows E on which the PR 47 router was fitted; the other pool rows' labels stay permitted history in the inner-fold bins, as in GLASS-A0",
+   "scoring: single-threaded outer scoring so a replay reproduces every score exactly"
+  ],
+  "consumption": "per fold: impurity importances of both deployed forests with the share carried by the score predicates (and by each upstream model's family); descriptive, non-causal"
+ },
+ "settings_sha256": "d10e37f2fa285881f533dc10db54941623aba49716d26b2fd26ba1346057ca8f",
+ "leakage": {
+  "upstream": "inherited PR 47 excluded-block streams: a fitting row is scored by pair producers fitted without its block and without the outer block, but on other fitting blocks (within-pool dependence); never represented as more independent",
+  "lineage": {
+   "OPAQUE-B0": {
+    "fixed_historical_selections": [
+     "the PR 47 inner plan of each fold (3 folds stratified by the fitting labels, seed 42): a row's inner fold is a function of every fitting label, its own included",
+     "each fold's Meta-XGBoost hyperparameters: the PR 47 Step 4A OPAQUE winner, chosen among the 12 registered proposals by the mean inner F2 over all three inner folds of the same fitting rows (with router channels and balanced weights): that choice read every fitting label, including those of the rows each inner-OOF booster later excludes",
+     "the upstream MLP and XGBoost probabilities (the PR 47 streams)"
+    ],
+    "newly_fitted_out_of_fold": "each head's inner-OOF score of a row, from a booster fitted without the row's inner fold under those fixed selections: conditional on them, no booster that scores a row was fitted on its label; unconditionally, a row's label can reach its own score through the proposal choice (one of 12) and the stratified plan",
+    "in_sample_selection": "the certainty levels, the joint grid, the lock and every fitting-side metric (cuts chosen on every fitting label); the deployment heads, fitted on every fitting row",
+    "label_free": "the head targets and floor-anchored class weights; the differentiation measures",
+    "introduced_here": "the decision to reuse each fold's PR 47 winner for both heads (it carries that selection's label exposure into B0; no new selection reads a label beyond the in-sample lock)",
+    "outer": "no block-k label reaches any B0 quantity of fold k: the plan, the PR 47 winner selection, the heads and the cuts read only fold k's fitting rows"
+   },
+   "OPAQUE-A0": {
+    "fixed_historical_selections": [
+     "the PR 37 frozen forest profile (rf_router_primary_v1): tuned once by Optuna TPE on mean 5-fold ROC-AUC over all training rows with target-informed features, so its tuning saw labels of rows that are now outer rows (the disclosed PR 37 profile exposure, shared by the PR 47 OPAQUE router that the native comparator uses)",
+     "the RFRouter partitions: StratifiedKFold plans (seed 42) of the Pass 1 OOF, each nested eligibility and the Pass 2 OOF populations, so a row's fold assignment is a function of the labels, its own included (inherited design)",
+     "the label-dependent router bins of the outer_k pool (PR 37 F17 L1)",
+     "the upstream MLP and XGBoost probabilities (the PR 47 streams)"
+    ],
+    "newly_fitted_out_of_fold": "each row's Pass 1 OOF score, from forests fitted without its OOF fold on bins built without that fold's labels, and its nested remainder membership, from t1_j solved on forests fitted and scored without its eligibility fold: conditional on the realized partitions and on the other rows' label-dependent bins, no label of the row's fold reaches them; unconditionally, a row's label can reach them through the stratified partitions and the forest profile",
+    "in_sample_selection": "the deployed t1, Pass 2 (fitted on the remainder), t2, the refits, the lock and every fitting-side metric (the inherited predict_train_oof convention)",
+    "label_free": "the score-predicate edges, the votes and their disagreement",
+    "introduced_here": "fitting the router on the Stage 4 fitting rows with the reused GLASS-A0 inner-bin provider (eligible pool rows outside them keep their labels as permitted history), the label-free score predicates and the in-sample lock; no new selection reads a label",
+    "outer": "fold k's pool, bins, edges, forests and cuts read no block-k label; outer labels touched A0 only through the inherited forest-profile tuning, fixed before PR 38"
+   }
+  },
+  "outer": "outer labels are behind the Step 4A guard until both prototypes' locks and outer receipts are sealed; no outer outcome guides a fit, cut, configuration or lock",
+  "tests": "B0: flipping every label of one inner fold leaves its inner-OOF scores unchanged given the fixed plan and parameters. A0, registered (stratified) configuration: exchanging labels inside a decided fold re-draws the partitions and moves its scores; with the realized Pass 1 and eligibility partitions frozen, its Pass 1 scores, its t1_j and its remainder membership are unchanged. A0 unstratified diagnostic: the same invariance without freezing. Fold k's inputs and A0's pool hold no block-k row"
+ },
+ "outer": {
+  "gate": "both prototypes' lock records sealed and the seal bound before any outer row is decided; labels released after both outer receipts",
+  "b0": "deployment heads score the outer rows; the fold's cuts give eligibility, joint state and action",
+  "a0": "the pool engineer's bins and the fold's predicate edges build the outer frame; the serving copy (both forests, t1, t2, feature order) scores it single-threaded",
+  "components": "every component policy is decided on identical rows (B0: positive head alone, negative head alone, joint; A0: Pass 1 alone, Pass 2 alone, joint)",
+  "infeasible": "a prototype with an infeasible fold is traced descriptively (B0: floor-level heads; A0: its fitted bands, or every row abstains where no arbiter was fitted)"
+ },
+ "traces": {
+  "b0": "row id, fold, MLP and XGBoost probabilities, both head scores, eligibility flags, joint state (neither, positive, negative, both), action, reason; the cuts and levels sit in the lock record",
+  "a0": "row id, fold, MLP and XGBoost probabilities, p1, p2 (NaN outside Pass 2), path (abstain, pass1, pass2), action, reason; cuts, edges, solver log, nested remainder and importances in the lock and fit records",
+  "reconstruction": "every outer action is rebuilt from its trace fields and the fold's cuts before the outer receipt is written; --verify recomputes every outer array from the serving copies and compares exactly"
+ },
+ "evaluation": {
+  "rows": "the 32,033 common outer rows of the bound seal (3,697 subscribers); effective recall over all of them",
+  "per_prototype": "pooled and per fold: coverage, precision, NPV, effective recall, selective risk, F1/F2 (issued calls) and effective F1/F2 (every subscriber), class retention, support, counts and changed calls against the corrected native OPAQUE calls; error enrichment with counts and denominators; recall concession; starting NPV 0.963 attainment; joint-state or path support; every component policy",
+  "ranking": "AP and ROC-AUC of every traced ranking score against the class it ranks (B0: the positive head for subscribers, the negative head for non-subscribers; A0: p1 over every outer row and p2 over the rows Pass 2 scored, for subscribers), pooled and per fold, descriptive; no score is a calibrated probability, so no calibration is reported",
+  "comparisons": "R1 (corrected_selective reliability and margin curves) and R2 (designated standalone xgb_engineered) at matched coverage (contract.match, window 0.005, never widened), paired stratified bootstrap (12,000, seed 4506), Bonferroni at m = 4 (the candidate families are unchanged), fold consistency; K = the prototypes that reached outer scoring (decision contract comparisons.multiplicity.arm, literally: 2 when both are scored, 1 when one is, 0 when neither, then no selection-adjusted interval), infeasible prototypes scored descriptively included, unresolved ones never scored excluded; selection-adjusted intervals at 1 - 0.05/(m K) for every locked prototype, plus, when K < 2, a sensitivity interval at K = 2 labelled as such; the counts authorized, attempted, completed and scored are reported apart; no arm-wide familywise claim",
+  "criteria": "decision contract continuation.qualifies with A_model pending (required ablations only once every other criterion is met; Commit 4B); dispositions from selective_cascade.a0.disposition",
+  "context": "analytic random deferral and the D5 oracle at the candidate's coverage, the PR 47 selective reference point (F.grid.margin@0.80x0.70, Commit 1 reference record), whole-system loss under the nine registered reviewer scenarios (apart from autonomous values)",
+  "cost": "per prototype: fit nodes, estimators, charged fit seconds, and the outer receipt's timing: serving seconds (outer features + prediction + decision and trace) and microseconds per row, replay seconds (fitting-side reconstruction and action re-derivation), model-loading seconds, the outer total and rows; timing is recorded once and never recomputed or compared on --verify",
+  "infeasible": "a prototype without a feasible lock in every fold is descriptive only: no matched comparison"
+ },
+ "comparison": {
+  "rule": "OPAQUE-A0 against OPAQUE-B0, descriptive at 95% (contract comparisons.multiplicity.descriptive): both locked policies side by side; a paired selective-risk contrast only when their pooled outer coverages differ by at most the 0.005 matching window; otherwise 'unmatched' (no contrast, no interpolation); 'unavailable' unless both are locked",
+  "role": "exploratory; never a qualification contrast"
+ },
+ "fit_graph": {
+  "zero_fit": [
+   "registration, code, settings and seal authentication",
+   "input assembly (stream seal, site tables, inner plans, pools)",
+   "per fold: B0 inputs; A0 pool engineer (as-of feature states), inner-bins provider, predicate edges and frame",
+   "locks (levels, joint grid, bands), outer actions, traces, evaluation, verification"
+  ],
+  "per_fold": {
+   "OPAQUE-B0": {
+    "node": "b0_fit_f<k>",
+    "boosters": 8,
+    "detail": "2 heads x (3 inner + 1 deployment)",
+    "observed_unit": "about 3-4 s per PR 47 Meta booster"
+   },
+   "OPAQUE-A0": {
+    "node": "a0_fit_f<k>",
+    "forests": 37,
+    "detail": "5 + 25 + 5 + 2",
+    "observed_unit": "PR 47 router nodes 134-206 s; 50 binary columns instead of 29 (about 1.7x features per split): estimated up to 350 s"
+   }
+  },
+  "order": "b0_fit_f0..f4, B0 locks, a0_fit_f0..f4, A0 locks, b0_outer, a0_outer, evaluation",
+  "conditional": "one retry of an interrupted node (inside the ceilings); an A0 fit stopping at a proven infeasible cut or a refused remainder uses fewer forests",
+  "expected": "B0 about 40 boosters and 150-250 s; A0 185 forests and about 1,050-1,750 s; together about 1,200-2,000 of the shared 3,600 s"
+ },
+ "budget": {
+  "configurations": {
+   "OPAQUE-B0": 1,
+   "OPAQUE-A0": 1
+  },
+  "estimators": {
+   "OPAQUE-B0": {
+    "category": "xgb_fits",
+    "unit": "booster",
+    "per_fold": 8,
+    "ceiling": 60
+   },
+   "OPAQUE-A0": {
+    "category": "forests",
+    "unit": "forest",
+    "per_fold": 37,
+    "ceiling": 200
+   }
+  },
+  "seconds": 3600,
+  "unit_seconds": {
+   "OPAQUE-B0": 40,
+   "OPAQUE-A0": 210
+  },
+  "shared": "one run holds both prototypes' first-evaluation allocation (decision contract budgets.reserved.first_evaluation.opaque: 1 configuration each, B0 <= 60 boosters, A0 <= 200 forests, 3,600 charged seconds together, not per prototype); no GLASS, ablation, full-training or discretionary allocation is borrowed",
+  "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and retried fits count; outer scoring is recorded separately",
+  "estimator_accounting": "each attempt has one durable estimator file (node, attempt, category, allowance, count), written with count 0 before its progress and attempt files and raised to j before estimator j starts (temporary file, fsync, atomic replace); a failed write stops the attempt before that estimator (AccountingStop), so the count is never below the estimators that ran (an estimator reserved but never started is charged); every attempt is charged its count, which its receipt or failure record must equal where it states one; a missing, orphaned, foreign, impossible or conflicting count fails closed; a count above its allowance is a recorded overrun, charged as recorded, never clamped, and stops the prototype",
+  "admission": "a fit of prototype p starts only if p's charged estimators + its per-fold count <= p's ceiling and the shared charged seconds + max(p's unit, p's longest ended fit) <= 3,600; an interrupted node gets one retry",
+  "enforcement": "inside an attempt the shared seconds left bind after every metered call (the Commit 2 deadline listener, an overrun bounded by one call); an estimator beyond the attempt's allowance (min of the node's count and the ceiling left) is never started, so the estimators that run never exceed 200 forests or 60 boosters, interrupted attempts included; after every fit and before each prototype's locks, outer actions and evaluation, an exceeded ceiling or a recorded overrun makes that prototype unresolved; every charge is kept",
+  "order": "the ledger of a prototype covers the work through it in registered order (B0, then B0 and A0), so a ceiling A0 exceeds never moves B0's accounting or disposition",
+  "reconciliation": "B0 5 x 8 = 40 boosters (20 of headroom: two node retries); A0 5 x 37 = 185 forests (15 of headroom: an A0 retry fits only when the interrupted attempt's charge is <= 15 forests); seconds about 1,200-2,000 expected of 3,600",
+  "stop": "a refused or stopped fit stops that prototype: unresolved, never scored; the other prototype continues within the remaining shared ceilings"
+ },
+ "recovery": {
+  "store": "the Commit 2 node store (corrected_cascade.store.NodeStore through selective_cascade.a0.Store): write-once contracts and attempts, outputs renamed into place before the exclusive receipt, every read verified (sidecar, content digest, contract, output digests); plus per-attempt durable estimator files",
+  "ledger": "Commit 2 reconciliation per node (a receipt or failure record must name an attempt that left its attempt file and progress; gaps, unreadable or foreign files fail closed) plus the estimator reconciliation (exact fields; node, attempt and category; non-negative integers; allowance at most the registered count; one count per attempt with attempt or progress evidence; only the next attempt's zero reservation without such evidence; receipts and failure records equal to the count; no estimator file outside a fit node). No attempt file means no estimator ran (they start only inside an attempt, after its attempt file): attempt files must be 1..m; a count without its attempt file must be zero, belong to attempt m+1 and a node that can still start one (no receipt, last attempt not failed), with or without that attempt's progress; anything else fails closed before any evidence is written",
+  "resume": "--resume RUN reuses every completed node, retries an interrupted one once, refuses changed code, environment or inputs (NodeStore.reopen, the plan digest); the ledger is reconciled before any write; an attempt that reuses the number of a pre-attempt stop (zero reservation and progress, no attempt file) starts with that stop's charge (its progress plus a heartbeat), so no progress charge is lost; in-fit deadlines then count it once more (conservative)",
+  "duplicates": "every folder named as a run is classified: its plan must authenticate (sidecar, content digest), name its folder's run id and commit, and belong to this registration (Commit 3, complete identity, any version), the Step 2A GLASS-A0 registration or the comparator seal (Commit 2); a folder without a plan passes only as a Commit 1 record folder; anything else fails closed. --run and --resume hold an OS session lock (released by the operating system when the process ends) for the whole session; --run then refuses when a run of this registration, the reservation or the publication record exists, reserves the new run id, announces it, publishes the run by renaming its staged folder into place (the run appears with its authenticated plan or not at all), writes the publication record, and only then fits",
+  "publication": "two tracked write-once records outside the run folder, each with its content digest, published by an exclusive hard link: research_logs/pr48/opaque_reservation.json (the run id) and research_logs/pr48/opaque_publication.json (the run id, the reservation's digest, the plan's digest), written once the run folder is in place and before any fit. --resume accepts only the reserved run id. Reserved, not published, no run folder: no fit can have run, so the run is published now (an unpublished staging copy is set aside; one holding node evidence fails closed). Run folder present, not published: published now if the folder holds no node evidence (a stop between the rename and the record), otherwise fail closed. Published: the folder must be there with the recorded plan; a missing folder fails closed and nothing is recreated. A publication record that does not name the reservation, or does not authenticate (a torn write), fails closed",
+  "verify": "--verify RUN (zero fits): plan, code files, charges, every fold lock from its receipt and outputs, outer arrays recomputed from the serving copies, the evaluation; per prototype",
+  "independence": "a prototype that completed stays verifiable when the other ends unresolved; the evaluation covers both and is reproduced by --verify",
+  "local": "accounting, recovery, --resume, --verify and serving need the run's nodes/ store (Git-ignored); without it they fail closed"
+ },
+ "dispositions": {
+  "locked": "criteria evaluated: 'pending required ablations' when every non-ablation criterion is met, otherwise 'failed' (named criteria) or 'inconclusive'",
+  "infeasible": "a fold without a feasible lock: 'infeasible', descriptive only",
+  "unresolved": "an incomplete fold, a ceiling stop or an exceeded ceiling: 'unresolved: first evaluation incomplete', never scored"
+ },
+ "environment": {
+  "PYTHONHASHSEED": "0",
+  "threads": "corrected_cascade.execution.worker_environment, serial folds, XGBoost n_jobs 1, outer forest scoring single-threaded",
+  "machine": "the accepted Windows machine and PR 47 environment"
+ },
+ "records": {
+  "tracked": [
+   "plan",
+   "node_b0_fit_f<k>",
+   "node_a0_fit_f<k>",
+   "node_b0_outer",
+   "node_a0_outer",
+   "opaque_b0_locks",
+   "opaque_a0_locks",
+   "opaque_evaluation (each with its .sha256)",
+   "research_logs/pr48/opaque_reservation.json and research_logs/pr48/opaque_publication.json (their content digests inside)"
+  ],
+  "git_ignored": [
+   "*/nodes/ (contracts, attempts, progress, estimator files, failure records, B0 deployment heads, A0 serving copies, inner-OOF and nested arrays, outer traces)",
+   ".opaque_session.lock and .opaque_staging/ (local session state)"
+  ]
+ },
+ "decisions": [
+  "B0 heads read only the MLP and XGBoost calibrated probabilities (the Meta-XGBoost contract without router channels): B0 uses no direct feature evidence; A0 reads the 29 router bins (direct) and binary score predicates, so the two prototypes differ in direct feature evidence",
+  "B0 one-sidedness comes from targets and floor-anchored class weights; hyperparameters are each fold's PR 47 Meta winner (selected for the four-stage channel set), with no search",
+  "B0 candidate sets are certainty levels in thousandths per head (each head meets its own floor), the lock searches all pairs on joint actions, final tie-break the higher cuts",
+  "A0 keeps the inherited leakage-rate cap (0.15) and band supports; PR 47's router Pass 1 band (NPV 0.9594, 41.6% of rows) sat near that cap",
+  "A0 has one candidate per fold (both bands): changing a cut would need a new Pass 2 fit outside the budget",
+  "A0 encodes each probability as ten equal-count bands (nine cumulative indicators) plus votes and disagreement, because the RF machinery accepts binary inputs only",
+  "an interrupted attempt is charged its durable reserved count; with 15 forests of headroom all five A0 folds fit only when interrupted A0 attempts were charged 15 forests or fewer in total",
+  "A0 is compared with B0 only within the 0.005 coverage window; otherwise the pair is unmatched",
+  "A0's fitting-side lock reads the inherited predict_train_oof decisions (PR 37 F31, W3), not a rebuilt nested decision, so B0 and A0 both lock on inner out-of-fold scores cut in-sample",
+  "K is the number of prototypes that reached outer scoring (the contract's literal definition); a K = 2 sensitivity interval is reported, labelled, whenever K < 2",
+  "an estimator reserved but never started (an interruption between its reservation and its start) is charged: never below what ran, at most one above per attempt"
+ ],
+ "limitations": [
+  "B0's heads are complementary weighted estimates of one probability: their policy can approach two cuts on one ranking; the differentiation measures report it, nothing corrects it",
+  "fitting-side joint metrics of both prototypes select cuts on every fitting label (in-sample); outer rows are the evaluation of record",
+  "cuts chosen on inner-OOF or nested scores are applied to deployment models fitted on all fitting rows (score scale shift, as in PR 47)",
+  "class weighting and fitting-side attainment give no population-level Neyman-Pearson guarantee",
+  "A0's bins and Pass 2 read label-dependent pool features (PR 37 F17 L1); the RF hyperparameters are the historical anchor tuned on all training rows, outer rows included (PR 37 profile exposure)",
+  "both prototypes' honest out-of-fit quantities are honest only conditionally: B0's hyperparameters and inner plan, and A0's stratified partitions, were chosen with every fitting label (leakage.lineage); no search or refit removes this",
+  "the session lock is an OS lock on a local file: it serializes sessions on one machine and file system, not machines sharing a network folder; the tracked reservation and publication records still refuse a second run there",
+  "recovery cannot tell a lost attempt file from a tampered one, or a lost publication record beside node evidence from a deleted one: both fail closed and need a manual inspection; a lost run folder after publication cannot be resumed until it is restored, by design",
+  "where hard links are unavailable the reservation and publication records are created exclusively in place: a crash while writing one leaves a record that fails closed and must be inspected by hand",
+  "scoring times are wall-clock seconds on one machine and thread, single measurements without repetition: descriptive costs, not a benchmark",
+  "isotonic plateaus in the calibrated XGBoost probability create ties both prototypes cannot split; A0 sees each probability at ten-band resolution",
+  "every PR 47, Commit 1 and Commit 2 limitation carries forward"
+ ],
+ "code": {
+  "files_sha256_lf": {
+   "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+   "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+   "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+   "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+   "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+   "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+   "selective_cascade/opaque.py": "f48094193dc76a4a505d3a147fcd80c631159a3c4188dc03c37f9de21d3c1c8b",
+   "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f",
+   "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7"
+  }
+ }
+}
