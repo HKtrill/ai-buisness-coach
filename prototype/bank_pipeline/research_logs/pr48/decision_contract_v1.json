@@ -1,0 +1,533 @@
+{
+ "id": "pr48-decision-contract",
+ "version": "1.0.0",
+ "status": "prospective: registered before any PR 48 prototype is implemented, fitted, locked or scored; derived from sealed PR 47 training-side outcomes (development reuse disclosed); zero estimator fits",
+ "roadmap": "PR 48 Commit 1: Decision Contract and PR 47 Reference Comparisons",
+ "governing": {
+  "comparison_specification": {
+   "path": "research_logs/pr45/stage4_comparison_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75",
+   "convention": "content_digest({'supplement': file}) (feature_research.arbiter_refinement.canonical), read through feature_research.pr46_amendment.read()"
+  },
+  "amendment": {
+   "path": "research_logs/pr46/comparison_amendment_v1_1.json",
+   "version": "1.1.0",
+   "canonical_sha256": "4ec6df5e425ba42436aae4d6ce51415a37202632934a5118f4f6a726e9119ef2",
+   "convention": "as the specification; pr46_amendment.read() authenticates 1.1.0 and binds 1.0.0 and protocol 1.0.1"
+  },
+  "pr47_development_comparisons": {
+   "path": "research_logs/pr47/development_comparisons_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "3baef45d2a5ccbb6d9c1293a114ecd3d5e1d60f9d21322ad0c9351698af407fe",
+   "convention": "content_digest({'registration': file})"
+  },
+  "pr47_selective_registration": {
+   "path": "research_logs/pr47/step5b_execution_v1.json",
+   "canonical_sha256": "7bd3b9b7b13b732fb3fde3c18a7f66fd4ef2d9d64abfcc7e3af94538517de24d",
+   "convention": "content_digest({'registration': file})"
+  },
+  "pr47_standalone_registration": {
+   "path": "research_logs/pr47/step5a_execution_v1.json",
+   "canonical_sha256": "eaf2859a2650a424f1cad46066793555952a038e3ee54e2ab5bc6dc762faafad",
+   "convention": "content_digest({'registration': file})"
+  },
+  "pr47_asof_contract": {
+   "path": "research_logs/pr47/asof_feature_contract_v1.json",
+   "canonical_sha256": "c322ffd5e5c7727e96b1fbe4f1dfd4d54e10eda95ae3e0024c478aa4fe90d2ca",
+   "convention": "content_digest({'registration': file})"
+  },
+  "relation": "1.0.0, 1.1.0, the PR 47 development comparisons and every historical role and identity stay unchanged. This file registers PR 48 development decisions beside them and amends nothing. Any test-side use of a PR 48 architecture or a PR 46 reference requires comparison amendment 1.2.0 (Commit 6).",
+  "authentication": "selective_cascade.contract.authenticate runs first in every PR 48 command (Commit 1 included) and stops on any mismatch: every governing file, every parent record, the designated standalone cells' Step 5A records and the row-archive digests"
+ },
+ "parents": {
+  "rule": "read only through their .sha256 sidecar and their recorded content digest; a mismatch stops every PR 48 step",
+  "records": {
+   "step5b_evaluation": {
+    "path": "research_logs/pr47/c5_20261214_164848/step5b_evaluation.json",
+    "sidecar_sha256": "0e2f2101748b3b5013de1bc18844a2e2b28b609c38970016e8eeca571e97504b",
+    "content_sha256": "1c99a51575f932d5189bd8be081f15003338490bdac697f2b3bf739c16f47c8f"
+   },
+   "step5b_locks": {
+    "path": "research_logs/pr47/c5_20261214_164848/step5b_locks.json",
+    "sidecar_sha256": "b3277a24e963bc68017cfc3acf5ab53d25a953df585b57ade98c6d565cff5559",
+    "content_sha256": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82"
+   },
+   "step5b_handoff": {
+    "path": "research_logs/pr47/c5_20261214_164848/step5b_handoff.json",
+    "sidecar_sha256": "0dccd534b5e5b1df8e9344fdb361c8e1b7714a55f6674c95043a4a0a1c677fbc",
+    "content_sha256": "d06f927d092d0c29af1d67454b5e44c4a933a06b6af1c6bae879c790e8659a71"
+   },
+   "step5a_handoff": {
+    "path": "research_logs/pr47/c5_20261214_130252/step5a_handoff.json",
+    "sidecar_sha256": "5f533ae1e05bcc41da2ccd5a8a9953786e11ccbe8ee6aebc894f0ca2ab40f686",
+    "content_sha256": "0e4b899e051dc37516ee992ae9181531cd67da44953de524688ac7cb451fb73f"
+   },
+   "step4a_evaluation": {
+    "path": "research_logs/pr47/c4_20261213_152316/step4a_evaluation.json",
+    "sidecar_sha256": "4b68e807192b9418928ffe327dd35b4241c84f8a5c2ce53666013cbf63aadbc2",
+    "content_sha256": "d69c4377ef0ff6c7c9541bf13b5ab7db2f3d6f93d5ef2ba905c008594202bf1c"
+   },
+   "step4a_locks": {
+    "path": "research_logs/pr47/c4_20261213_152316/step4a_locks.json",
+    "sidecar_sha256": "1c93718ee748c2682a938d8b8d9ca59acf04af56c50bd2a1572305e5f60c98fb",
+    "content_sha256": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68"
+   },
+   "step3b_streams": {
+    "path": "research_logs/pr47/c3_20261211_013655/step3b_streams.json",
+    "sidecar_sha256": "b3a22920aff4ffcbad1b7ead22d94e5340c22dd7db228f95d541b10eaa3ead0d",
+    "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5"
+   },
+   "step4b_frozen": {
+    "path": "research_logs/pr47/c4_20261213_173854/step4b_frozen.json",
+    "sidecar_sha256": "b05237493399226d6e33591aaa75e87320c7532bced4665647d59f449e355e78",
+    "content_sha256": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10"
+   }
+  },
+  "row_archives": {
+   "rule": "Git-ignored arrays. Commit 1 cross-binds every digest here to the authenticated tracked manifests; the arrays themselves are checked against these digests on Windows before the comparator curves are sealed (comparisons.curves_gate) and before any later read; never altered",
+   "step5b_arrays": {
+    "sha256": "0fefac5ed96785901fe3546dc756c9e0f77ccb22c84c7862a8be1d22dfd115ca",
+    "rows": "ef9db3520170aff6a94801a9059deada7a39bd9c1e88441065f6b8619082c9c6",
+    "y": "c694eb5701523221cf3314dcc66d447e64702ef4669be1254b16ee7d72d3d697",
+    "fold": "c79abda75ddf8590cf623c859e51d7b998ee6debc3d4f4f0f889d5fd303d5f4a",
+    "glass.native": "6b2b0bbb5ed6d39e0de86d03d646af58dd1a2a57359a0915e444920ad90c60b5",
+    "opaque.native": "cd8996c93c22705313f030672bad299ad3815798e4630225e90f4d75392ca458",
+    "glass.curve.reliability.counts": "a446e556e48d862e938d351053c047bbffb8559ff62c1bc52dee4a614d0eaab7",
+    "glass.curve.reliability.cuts": "d4f56674afa8271df84b66dd934620c350f59187d97210319d3ab76641eb1d83",
+    "glass.curve.margin.counts": "d4a37e6d4db677cedf4b53799e7c7f283c67c99c13ca17efaf7103edcd93072d",
+    "glass.curve.margin.cuts": "bfaf364d68bb5aa3f8166df238fdc76f97dc1d5bced4a9f2f4131de31eedd777",
+    "opaque.curve.reliability.counts": "ee11e16162672ddfb96d828de6a48c21207acef4108a611249c83674c880a5fc",
+    "opaque.curve.reliability.cuts": "52e3b3c24fd5083b724060d6423c106402f542cd7120c41c0fb18bbc1bfe859d",
+    "opaque.curve.margin.counts": "3e0c570edde264863d2565a990c8c366f3abcad85de299595b73e80f6ac22552",
+    "opaque.curve.margin.cuts": "2fc302770d0dda192639c24e552f85f2ffa9c67547748fd39f54a21f61c09a0f"
+   },
+   "step3b_streams": "the per-array digests of step3b_streams.archive (fitting-side OOF, outer-scoring and full-training upstream streams by role, row id and parent)",
+   "step5a": "the per-cell and population archive digests in step5a_handoff.units and the per-fold step5a_f*_*.json records"
+  },
+  "standalone_cells": {
+   "rule": "the Step 5A per-fold records of the designated cells and the population record: sidecar equal to the bytes and content digest equal to step5a_handoff.body.units / .population (chained to the authenticated handoff); their archive digests (action, confidence, full, rows; population y, fold, rows) bind the local arrays the standalone curves are built from",
+   "folder": "research_logs/pr47/c5_20261214_130252",
+   "cells": [
+    "ebm_engineered",
+    "xgb_engineered"
+   ]
+  }
+ },
+ "scope": {
+  "objective": "Where PR 47 leaves a limitation, build a final stage that issues a positive call, issues a negative call or abstains after observing complementary model evidence, and decide per arm whether it improves selective risk and coverage while preserving subscriber recovery.",
+  "abstention": "predictive only: uncertainty, disagreement, conflicting eligibility or empirically unreliable feature-space regions",
+  "deferred_to_phase3": [
+   "economic eligibility",
+   "balance-dependent or customer-specific value",
+   "outreach and review costs beyond the PR 45/46 reviewer scenarios",
+   "utility-driven thresholds",
+   "economic non-contact actions"
+  ],
+  "rule": "A feature value alone never justifies abstention on economic grounds. A predictive abstention is never equated with a business decision not to contact a customer.",
+  "no_claims": [
+   "independent generalization",
+   "chronological generalization (PR 53)",
+   "deployment validity",
+   "transfer of an exact policy",
+   "causal attribution to individual components"
+  ]
+ },
+ "decision": {
+  "actions": {
+   "1": "issue positive",
+   "0": "issue negative",
+   "-1": "abstain: no call; never converted to a negative, a review or a full-coverage fallback inside the policy"
+  },
+  "denominators": "selective5b.selective.DENOMINATORS unchanged: precision = TP / issued positives; NPV = TN / issued negatives; automatic effective recall = issued TP / all 3,697 eligible subscribers (deferred subscribers count as not found); coverage = issued / all 32,033 eligible rows",
+  "reasons": {
+   "rule": "every abstention carries exactly one predictive reason code in its trace",
+   "codes": {
+    "filter_uncertain_no_rule": "GLASS-A0: the EBM filter abstained and no symbolic rule qualified",
+    "rule_conflict": "GLASS: rules of both classes share the first issue position that fires for the row (possible only in an ordering variant; the two-pass order issues sequentially)",
+    "eligibility_both": "OPAQUE-B0: both one-sided heads qualified",
+    "eligibility_neither": "OPAQUE-B0: neither head qualified",
+    "band_uncertain": "OPAQUE-A0: the row falls in neither the locked negative band nor the locked positive band",
+    "feature_region": "a registered feature-conditioned abstention predicate fired (Commit 4 only); recorded with its predicate id"
+   }
+  },
+  "conflicts": "A row eligible for both classes abstains (never resolved by a score or a default class). B0 reports eligibility_both and eligibility_neither separately. GLASS rule conflicts follow the issue order of the locked rules; if the first fired rules of both classes share the issue position, the row abstains.",
+  "ties": "Whole ties are never split (1.0.0 ties): every threshold is applied as s >= t or s <= t on observed values; a lock that would split a tie group moves to the nearest whole-group boundary that keeps the constraint.",
+  "cold_starts": "The 917 rows (15 subscribers) refused by the PR 47 as-of contract are outside the 32,033-row population: never scored, never counted as abstentions, reported by fold and class beside every table.",
+  "full_coverage": "Full coverage is an eligible result: a policy that issues every row and meets the constraints is a valid operating point."
+ },
+ "populations": {
+  "common_rows": {
+   "rows": 32033,
+   "positives": 3697,
+   "negatives": 28336,
+   "folds": [
+    6406,
+    6413,
+    6399,
+    6410,
+    6405
+   ],
+   "identity": "step5b_arrays rows, y and fold digests (parents.row_archives)"
+  },
+  "fitting": "fold k's PR 47 Stage 4 fitting rows (step3a_execution_v1 populations.stage4, the four blocks other than k) with their honest excluded-block upstream streams; every new predicate, rule, threshold, filter cut, head and remainder membership is fitted there",
+  "outer": "block k's eligible rows with the outer-scoring upstream streams; read only after the fold's locks are sealed",
+  "full_training": "all 32,033 eligible rows with the five outer upstream streams (as PR 47's final Stage 4), serving through the PR 47 full-training producers",
+  "inherited": "The excluded_block partition design actually executed in PR 47, its within-pool dependence, as-of feature state, eligibility, calibration and score semantics, and the training-size shift between fitting and full-training producers are carried forward unchanged. Historical F39 qualifications stay with the historical streams."
+ },
+ "references": {
+  "corrected_native": {
+   "glass": "PR 47 corrected GLASS (LR -> two-pass ILP -> EBM -> formula) native calls: formula margin m > 0, full coverage",
+   "opaque": "PR 47 corrected OPAQUE (MLP -> two-pass RF -> XGBoost -> Meta-XGBoost) native calls: ranking >= the fold's locked cut, full coverage",
+   "roles": [
+    "full-coverage comparator calls (archive <arm>.native)",
+    "denominator of the recall concession",
+    "the locked full-coverage comparator of error enrichment",
+    "the arm's fallback when no alternative qualifies"
+   ]
+  },
+  "corrected_selective": {
+   "curve": "the corrected native calls with abstention by the PR 47 registered orderings (reliability, primary; margin), one shared threshold, whole ties, on the outer rows (archive <arm>.curve.reliability and .margin; PR 47 outer_matching: descriptive)",
+   "risk_at_coverage": "comparisons.matching over the reliability and margin curves",
+   "operating_point": {
+    "rule": "the PR 47 locked policy (families C, F, J; step5b_evaluation.arms.<arm>.policies) with the largest pooled outer coverage that meets the arm's floors exactly; ties to lower selective risk, then registered family order",
+    "selection": "selected on the PR 47 outer rows it describes: optimistic for the reference and therefore conservative for PR 48 promotion",
+    "glass": "F.grid.margin@0.60x0.70",
+    "opaque": "F.grid.margin@0.80x0.70"
+   }
+  },
+  "standalone": {
+   "rule": "the PR 47 Commit 6 designation: the strongest Step 5A cell by descriptive full-coverage F2 among the cells eligible for the arm (GLASS: interpretable learners LR and EBM; OPAQUE: all eight cells)",
+   "glass": "ebm_engineered (F2 0.5556)",
+   "opaque": "xgb_engineered (F2 0.5594)",
+   "own_selective_policy": "the Step 5A registered selective policy (review-safeguarded; both designated cells stayed at full coverage)",
+   "curve": "the cell's locked full-coverage calls with abstention by its own Step 5A confidence (absolute distance to its native cut), one shared threshold, whole ties, outer rows; zero fits from the authenticated step5a_f*_<cell> archives aligned to the common rows by row id; sealed by comparisons.curves_gate",
+   "limitation": "The F2 margins between cells are small (0.5594 vs 0.5580 vs 0.5556) and AP was not recorded for the standalone cells. The designation is PR 47's and is not re-optimized on PR 48 outcomes."
+  },
+  "controls": "PR 47 fitting-local upstream controls (raw EBM, raw XGBoost), OPAQUE B, PR 45 and PR 39 four-stage controls, PR 46 raw EBM B and native Meta-XGBoost keep their 1.1.0 and PR 47 roles and reproduction paths; descriptive only",
+  "reference_curves": {
+   "random": "analytic random deferral of the native calls (PR 47 references)",
+   "oracle": "D5: defers native FN, then FP, first (PR 47 references)"
+  }
+ },
+ "constraints": {
+  "objective": "maximize automatic coverage subject to the three floors; coverage below 0.50 is diagnostic and never an operating point; 0.50-1.00 is eligible and 0.50-0.98 is the inspected range",
+  "floors": {
+   "glass": {
+    "precision": 0.33,
+    "npv": 0.957,
+    "effective_recall": 0.63
+   },
+   "opaque": {
+    "precision": 0.45,
+    "npv": 0.952,
+    "effective_recall": 0.52
+   }
+  },
+  "derivation": {
+   "precision": "Starting values kept: together with the recall floors, PR 47 locked policies already reach them at high coverage (GLASS 0.3334 at 0.873 coverage; OPAQUE 0.4565 at full coverage by a recut, and 0.4538 at 0.964 with independent thresholds), and they are large gains over the native calls (GLASS +0.090, OPAQUE +0.038).",
+   "effective_recall": "floor = max(starting value, native effective recall - 0.10, rounded up to 0.01). GLASS: the starting 0.59 would concede 13.88 points (513 subscribers), above the ten-point limit; Phase 2 supplies no business justification, so the floor is 0.63 (at most 9.87 points, 365 subscribers). OPAQUE: 0.52 kept (at most 9.36 points, 346 subscribers).",
+   "npv": "The starting values (GLASS 0.967, OPAQUE 0.963) are unattainable by every PR 47 locked policy inside the 0.50-0.98 range under the other two floors (GLASS reaches 0.967 only at 0.376 coverage; OPAQUE never reaches 0.963). Floor = native NPV + 0.005 (the protocol 1.0.1 practical margin), rounded up to 0.001: GLASS 0.951887 -> 0.957, OPAQUE 0.946176 -> 0.952. Equivalent leakage bound: subscribers per issued negative at most 1 - floor. The PR 47 reference meets these floors only at 0.656 (GLASS) and 0.734 (OPAQUE) coverage, so they demand better negative-class error ordering without being unattainable.",
+   "evidence": "research_logs/pr48 reference_comparisons record: constraints.<arm>"
+  },
+  "recall_concession": "reported against the corrected native calls in percentage points and subscribers for every executed policy; a concession above ten points needs explicit business justification and is unavailable in Phase 2, so the recall floors cap it below ten points",
+  "fitting_lock": "per outer fold, a prototype's candidate operating points are evaluated on the fold's fitting rows (honest out-of-fit streams); the lock takes the largest fitting coverage whose fitting precision, NPV and effective recall (over the pool's eligible positives) all meet the floors exactly and that keeps >= 20 retained rows of each class; ties to fewer fitting FP + 2 FN, then more fitting TP, then the simpler candidate (fewer rules, thresholds or heads)",
+  "infeasibility": "a fold with no feasible candidate makes the pooled locked result infeasible: no fold is dropped, imputed or replaced and no floor is relaxed (PR 47 locks); the infeasible system's descriptive frontier is still reported",
+  "outer_achievement": {
+   "levels": {
+    "met": "the pooled outer point estimate reaches the floor exactly: the only level that can support qualification",
+    "near-feasible": "precision or NPV short of its floor by no more than one binomial standard error at the floor (rounded up to 0.001): a descriptive classification of sampling-level shortfall, never exact achievement",
+    "not met": "any other shortfall"
+   },
+   "disposition": "all three floors met: constraints met; otherwise any near-feasible floor with none not met: 'inconclusive: near-feasible' (never qualified, never promoted); otherwise not met (selective_cascade.contract.constraint_disposition)",
+   "tolerance": {
+    "glass": {
+     "precision": 0.006,
+     "npv": 0.002
+    },
+    "opaque": {
+     "precision": 0.008,
+     "npv": 0.002
+    }
+   },
+   "tolerance_basis": "sqrt(f (1 - f) / n) with f the floor and n the issued-class count of the PR 47 reference operating point",
+   "recall": "no tolerance: the recall floor implements the ten-point concession limit",
+   "folds": "every fold's achieved values are reported; fold shortfalls are descriptive"
+  },
+  "support": "PR 47 support flag on pooled and every fold: coverage >= 0.50, each class retention >= 0.50, >= 20 retained rows of each class",
+  "role": "The floors are minimum feasibility safeguards, not performance ceilings: values above them are always reported, and attainment of the roadmap's starting NPV values (GLASS 0.967, OPAQUE 0.963) is reported descriptively for every executed policy."
+ },
+ "commit1_findings": {
+  "glass": {
+   "limitation": "Errors concentrate in Stage 1 / Stage 3 disagreement (Stage 4 errs on 87.65% of 3,442 disagreements vs 22.72% of agreements; 10.7% of rows hold 31.7% of errors). The formula issues every router Pass 2 row positive and overrides EBM rejections: Stage 3 -> 4 adds 5,079 false positives for 417 recovered subscribers. Router Pass 1 negatives have NPV 0.9447, below the native 0.9519, and router-state reliability regions were selected in only 2 of 5 folds.",
+   "referral_cost": "Positive-side deferral is a genuine predictive opportunity (F.shared.reliability@0.80: enrichment 5.92, whole-system loss below native in all nine reviewer scenarios), but auto-rejecting the same band (loss 0.190) beats review at cost 0.25 and 0.50, so it largely reflects over-calling. The negative-side deferral needed for the NPV floor is weakly ordered (reference operating point enrichment 1.54) and its review value disappears at cost 0.50.",
+   "closes_at_commit1": false
+  },
+  "opaque": {
+   "limitation": "Disagreement does not concentrate errors (16.15% vs 14.37%). 71.1% of Stage 4 errors fall in router Pass 2 (23.5% of rows). Meta corrects 139 Stage 3 errors and adds 78. Independent class thresholds reach the precision floor at 0.964 coverage, but negative-side abstention barely moves NPV (reference operating point enrichment 1.13). H3 (router state beyond score) was negative in all five folds.",
+   "referral_cost": "Positive-side deferral beats native whole-system loss in all nine reviewer scenarios (enrichment 6.04), but the negative-side deferral needed for NPV loses to the native calls at review cost 0.25 with a perfect reviewer: referral cost removes that part of the opportunity, the predictive question remains.",
+   "closes_at_commit1": false
+  }
+ },
+ "prototypes": {
+  "rule": "authorized prototypes run in Commits 2-3 on the corrected PR 47 inputs with zero routine upstream refits; a skipped branch is an unresolved disposition, never a success",
+  "GLASS-A0": {
+   "status": "authorized (the GLASS initial prototype)",
+   "design": "LR -> EBM -> symbolic three-action arbiter: class-specific certainty cuts on the authenticated EBM stream fitted on fitting rows; the remainder = fitting rows the filter does not issue (honest out-of-fit streams); the PR 47 two-pass ILP machinery (predicates, router bins, CBC 300 s, gap 0, Step 2B amendment profile) selects Pass 1 negative rules under the NPV floor and Pass 2 positive rules under the precision floor on that remainder, with LR and EBM scores, agreement, disagreement and supported conditional evidence as predicates",
+   "evidence": "strong disagreement concentration; the four-stage final stage discards EBM evidence and over-issues router Pass 2; the router's residual evidence beyond EBM is small (EBM-negative subscriber rate 6.9% in Pass 2 vs 5.1% Pass 1 and 5.3% uncertain) and inconsistent across folds"
+  },
+  "OPAQUE-B0": {
+   "status": "authorized (primary OPAQUE prototype)",
+   "design": "MLP -> XGBoost -> dual one-sided Meta-XGBoost: a positive head locked under the precision floor and a negative head under the NPV floor on fitting rows; the unique eligible action is issued, both or neither abstain (reported separately); achieved constraints validated empirically (class weighting gives no Neyman-Pearson guarantee)",
+   "evidence": "the remaining limitation is asymmetric: precision is reachable at high coverage with independent thresholds, the NPV floor is not under one shared ranking"
+  },
+  "OPAQUE-A0": {
+   "status": "authorized (secondary OPAQUE prototype, run on the same evidence and compared with B0 at matched operating points)",
+   "design": "MLP -> XGBoost -> RF three-action arbiter reusing the two-pass RF band thresholds, nested eligibility checks and inner OOF remainder construction: a negative band under the NPV floor, a positive band under the precision floor, abstain between",
+   "evidence": "weak disagreement concentration does not favour it, but component evidence alone does not veto an integrated prototype; the two-pass RF band machinery produced OPAQUE's largest stratum above the NPV floor (router Pass 1 calls, NPV 0.9594 on 41.6% of rows) and one configuration costs about 1,050 s"
+  },
+  "four_stage_alternatives": {
+   "GLASS-B": "opened in Commit 4 only if GLASS-A0 has run and fails a continuation criterion, and the D6/S9 band screen (E3_router_support item, PR 46 conventions) on A0's fitting-side out-of-fit calls is supported with the same sign in >= 4 of 5 folds: router state then carries error information beyond LR/EBM evidence that A0 discards",
+   "OPAQUE-C": "opened in Commit 4 only if the authorized OPAQUE prototypes have run and fail a continuation criterion, and the same screen on their fitting-side out-of-fit calls is supported in >= 4 of 5 folds (PR 47's H3 was negative in all five folds)",
+   "GLASS_orderings": "negative-first, positive-first or EBM-filter-plus-ILP ordering is warranted when A0 fails exactly one certainty floor on fitting or outer rows; the tried ordering issues the failing class from the later, already-filtered remainder",
+   "rule": "each opened branch needs a written hypothesis (failure, change, expected effect) before it runs and is charged to the correction cycle; changes informed by first outer results are development refinements"
+  }
+ },
+ "feature_abstention": {
+  "status": "eligible refinement (Commit 4 only), opened only through the hypothesis gate below",
+  "permitted": {
+   "families": [
+    "stage1-features 3.0.0 (3 as-of columns)",
+    "stage2-sources 2.0.0 and its 29 ordered stage2-router-bins 2.0.0 with their locked thresholds (the existing ILP predicates)",
+    "stage3-features 2.0.0 (13-column jed_alone)",
+    "the Step 5A original decision-time fields: age, job, marital, education, default, housing, loan, contact, month, day_of_week, campaign, previous, emp.var.rate, cons.price.idx, cons.conf.idx, euribor3m, nr.employed"
+   ],
+   "excluded": [
+    "duration",
+    "pdays",
+    "poutcome",
+    "y and any outcome-derived value outside the as-of contract",
+    "contact_day, row ids and fold ids",
+    "any value, balance, cost or utility construct (Phase 3)"
+   ],
+   "rule": "only values available before the decision under the PR 47 as-of and fitting-local contracts; no new feature engineering"
+  },
+  "evidence_types": {
+   "score_derived": "upstream probabilities or raw scores, their cuts, margins, agreement or disagreement flags, rank differences and reliability estimates",
+   "direct_feature": "any predicate or input computed from the permitted feature families rather than from a model output",
+   "routing": "router state is routing evidence (GLASS-B / OPAQUE-C contrasts), neither of the above"
+  },
+  "gate": "Before any feature-conditioned configuration: on fitting rows only, the PR 46 D6 band screen (ten equal-count tie-preserving bands of the fitting-side decision score) with S9 conventions, run separately for issued positives and issued negatives: a feature region shows elevated conditional error beyond score evidence when supported cells give non-overlapping Wilson intervals and a positive pooled weighted difference with the same sign in >= 4 of 5 folds. The written hypothesis names the region, the affected class, its support and the expected coverage and recall change.",
+  "construction": "GLASS: predicates from the existing router bins and the ILP predicate generator, selected by the two-pass ILP on fitting rows. OPAQUE: permitted features as inputs or eligibility conditions of the final selective stage. Cuts, predicates and membership are learned only in fitting pools and locked before outer scoring.",
+  "support": "a predicate can cause abstention only where, on every fold's fitting rows, its region holds >= 30 rows with >= 5 errors and >= 5 correct calls of the affected issued class (stage_value.supported_cell); unsupported predicates are ineligible and the row is decided without them",
+  "missing": "ineligible rows are never scored; non-finite values are refused by the as-of builders; unseen bins and cells use the registered as-of fallbacks; a refused or unsupported value never creates an abstention",
+  "action": "a feature-conditioned predicate only turns a would-be issued call into an abstention; it never flips or issues a call",
+  "trace": "GLASS records predicate id, bins, thresholds and fitting support separately from disagreement, conflict and failure to qualify; OPAQUE records the feature inputs that changed eligibility in its decision trace",
+  "score_based_comparator": {
+   "definition": "the same architecture, configuration, inputs (issuing feature predicates included), upstream streams, rows, fitting pools, constraints, lock rule and candidate grid of base lock parameters, jointly re-locked by the identical procedure with the feature-conditioned predicate set fixed empty",
+   "isolates": "the feature-conditioned abstention mechanism only: no issuing evidence, input or architectural capability is removed",
+   "matching": "identical fitting opportunities (same configuration and fit allowance, charged to the same correction-cycle iteration)",
+   "endpoint": "coverage gain at the constraint-locked operating points: delta = coverage(feature-conditioned) - coverage(comparator), both with every floor met exactly",
+   "margin": 0.01,
+   "requirements": [
+    "delta >= 0.01 pooled with the candidate-level Bonferroni lower bound > 0",
+    "positive delta in >= 4 of 5 folds",
+    "selective risk not worse by more than 0.005",
+    "each class retention not lower by more than 0.02 (protocol 1.0.1)",
+    "the abstaining predicates supported in >= 4 of 5 folds"
+   ],
+   "equal_coverage": "if both operating points sit at the same coverage (within 0.001), the endpoint becomes the selective risk difference with margin 0.005"
+  },
+  "promotion": "only when the arm-level continuation criteria and the score-based comparison are both satisfied; otherwise the score-based policy (or the corrected reference) is retained and the disposition recorded",
+  "distinction": {
+   "issuing_evidence": "Permitted features may serve as issuing evidence of an initial prototype from Commit 2: the GLASS-A0 ILP rules use the existing router-bin predicates (as the PR 47 two-pass router does), and any permitted features an OPAQUE configuration takes as inputs are fixed in its registered Commit 3 configuration and recorded in its trace. A row no rule, band or head qualifies for abstains with a failure-to-qualify reason (filter_uncertain_no_rule, band_uncertain, eligibility_neither); that is not feature-conditioned abstention.",
+   "mechanism": "Feature-conditioned abstention (Commit 4 only) is an explicit set of supported abstention predicates evaluated before a call is issued: a row inside an active predicate region abstains with reason feature_region:<predicate id>, whatever the base policy would have issued."
+  },
+  "optimization": "Against an identical frozen base policy such predicates can only lower coverage. A feature-conditioned candidate is therefore fitted by fitting-local joint re-locking: in each fold the base policy's lock parameters (GLASS filter cuts and ILP selection under the floors; OPAQUE band or head thresholds) and the predicate set are chosen together by constraints.fitting_lock, so that abstaining in supported high-error regions can let the base policy issue more calls elsewhere while every floor holds.",
+  "unopened": "If the gate's fitting-side evidence, or the joint re-lock with its comparator, cannot be authenticated and completed within the active iteration's ceilings, the refinement stays unopened (disposition 'unopened: evidence or budget'), never partially evaluated"
+ },
+ "comparisons": {
+  "endpoints": {
+   "R1": "selective risk at matched coverage, candidate vs the corrected_selective curves: relative reduction (R_ref - R_cand) / R_ref",
+   "R2": "the same against the designated standalone's curve",
+   "A_model": "coverage at the constraint-locked operating point, full candidate vs the candidate with one upstream model's evidence removed (including agreement or margin terms revealing it), refitted under matched partitions, opportunities and constraints; outcome classes in ablation_outcomes",
+   "R_route": "GLASS-B / OPAQUE-C only: the same A_model endpoint with the routing evidence removed (the four-stage alternative against its own architecture without router state)",
+   "F1": "feature_abstention.score_based_comparator"
+  },
+  "matching": {
+   "rule": "selective_cascade.contract.match: for each registered comparator ordering, the two neighbouring attainable whole-tie retained sets of the candidate's pooled outer coverage (largest coverage <= it and smallest >= it); a neighbour is attainable when its coverage differs from the candidate's by at most 0.005 (about 160 of 32,033 rows); the comparator is the lowest-risk attainable neighbour over orderings and sides, so the comparison stays conservative whether risk rises or falls with coverage; never interpolated and never a split tie",
+   "window": 0.005,
+   "infeasible": "no attainable neighbour (a tie group or a curve end spans the window): infeasible match, the contrast is unavailable and the criterion is inconclusive; never widened, interpolated or relaxed",
+   "report": "both neighbours of every ordering, the chosen set, its discrepancy and side",
+   "pairing": "the chosen comparator set and the candidate's actions are fixed on the same 32,033 rows; fold values are read from those fixed actions and the shared paired bootstrap resamples both together"
+  },
+  "margins": {
+   "R1": 0.1,
+   "R2": 0.1,
+   "A_model": 0.01,
+   "R_route": 0.01,
+   "F1": 0.01,
+   "risk_practical": 0.005
+  },
+  "zero_reference_risk": "R1 or R2 with zero comparator risk is undefined: not met, absolute risks reported",
+  "infeasible_match": "a candidate without a feasible lock has no matched comparison: reported as infeasible, never relaxed",
+  "multiplicity": {
+   "candidate": "Each evaluated candidate (each OPAQUE prototype, each four-stage alternative, each correction-cycle configuration that reaches outer scoring and each feature-conditioned variant) has its own family: {R1, R2} plus one A_model per upstream model, plus R_route for a four-stage alternative and F1 for a feature-conditioned variant (m = 4 for A0 and B0, 5 for GLASS-B and OPAQUE-C, +1 with F1). Its verdicts use two-sided Bonferroni intervals at 1 - 0.05/m.",
+   "arm": "No arm-wide familywise claim is made. K, the number of candidates of the arm that reached outer scoring (failed and unresolved ones included), is reported, and the selected candidate's endpoints are also reported at 1 - 0.05/(m K) as a descriptive selection-adjusted interval. An arm-level statement reads only 'qualified on development evidence after K candidates'.",
+   "adaptive_reuse": "Candidates opened after first outer results reuse the same outer rows and are development refinements: their intervals are conditional on that adaptive path and carry no confirmatory or generalization meaning.",
+   "descriptive": "OPAQUE-A0 against OPAQUE-B0 at matched operating points and every other comparison are descriptive at 95%"
+  },
+  "uncertainty": "paired bootstrap stratified by outer fold x true class on the common rows: 12,000 replicates, seed 4506 (stage_value.Replicates), identical draws for every system and contrast; conditional on the locks, the upstream producers and the fixed splits",
+  "orientation": "benefit: positive favours the candidate",
+  "curves_gate": "Before any PR 48 prototype outer row is scored (the first step of Commit 2 on Windows, zero fits): the corrected_selective curves (step5b_arrays <arm>.curve.{reliability,margin}.{counts,cuts}) and the standalone curves (from the step5a archives of the designated cells, aligned to the common rows by row id) are read after checking every array against its registered digest, and sealed with their per-fold counts in one record. Every later R1/R2 evaluation binds that record's digest and refuses to run without it.",
+  "ablation_outcomes": {
+   "feasible": "the ablated candidate locks in every fold: the coverage-loss endpoint applies",
+   "infeasible_proven": "in at least one fold every candidate operating point was completely evaluated and none meets the floors on fitting rows, with every solver phase ending in proven optimality or proven infeasibility (CBC infeasible status / SelectorInfeasibleError; complete enumeration for threshold stages): counts as degradation",
+   "incomplete": "feasibility unresolved in any fold: solver time limit without a floor-meeting solution or a proof (feasible_unproven or no_solution), resource or memory exhaustion, numerical or fit failure, missing or unauthenticated evidence, or an applicable budget ceiling reached: A_model is inconclusive and the candidate's disposition is 'inconclusive: ablation incomplete'; it never establishes complementarity. One retry only for an infrastructure failure, inside the ceilings",
+   "candidates": "the same three classes apply to a candidate's own lock: proven infeasibility is 'infeasible', anything unresolved is 'unresolved: incomplete'"
+  }
+ },
+ "continuation": {
+  "qualifies": [
+   "constraints: fitting locks feasible in every fold and every pooled outer floor met exactly (near-feasible is 'inconclusive: near-feasible', never qualified)",
+   "error enrichment >= 2.0: the corrected native calls' error rate on abstained rows / on issued rows, pooled (counts and denominators shown; undefined when nothing is abstained or no issued error exists: criterion not met unless the policy is full coverage, where enrichment is not applicable)",
+   "R1 and R2: a matched comparator (comparisons.matching), relative reduction >= 0.10 pooled, the candidate-level Bonferroni lower bound of the absolute risk benefit > 0, and positive in >= 4 of 5 folds",
+   "every A_model (and R_route for a four-stage alternative): coverage loss >= 0.01 pooled with candidate-level Bonferroni lower bound > 0 and positive in >= 4 of 5 folds, or the ablation infeasible_proven; an incomplete ablation is inconclusive; an ablated system as good as the candidate records insufficient complementarity",
+   "stability: fold coverage SD <= 0.05 at the operating point",
+   "support flag on pooled and every fold"
+  ],
+  "full_coverage_policy": "a qualifying full-coverage policy is judged on constraints, R1/R2 at coverage 1.0 and A_model with the equal-coverage risk endpoint",
+  "otherwise": "retain the simpler qualifying policy or the corrected reference and record the disposition: qualified; inconclusive (near-feasible, ablation incomplete, infeasible match or a named criterion); failed (named criterion); unresolved (incomplete or budget); unopened. Full coverage, inconclusive comparisons and failed branches stay in the final table",
+  "selection": "among qualifying policies of one arm: the larger pooled outer coverage at the floors; within 0.01 coverage, the simpler one (initial prototype before four-stage alternative, score-based before feature-conditioned, fewer fitted components), then lower selective risk",
+  "correction_cycle": "an arm enters Commit 4 only with a named failed or inconclusive criterion and a written hypothesis; at most two hypothesis iterations per arm across Commits 4-5; stop at qualification, the second iteration or the first applicable budget limit"
+ },
+ "budgets": {
+  "measurement": "summed elapsed seconds of PR 48 trainer nodes on the accepted Windows machine (PR 47 environment), independent of parallel workers; failed and repeated fits count; cut selections are recorded separately and are not fits; identical parents are reused by digest with zero routine upstream refits",
+  "units": {
+   "glass_two_pass_fit": "one two-pass ILP fit (7 selections, 14 CBC phases at 300 s); PR 47 router nodes observed 844-1,508 s per fit (median 1,145 s); budget unit 1,510 s; theoretical ceiling 4,200 s",
+   "rf_two_pass_fit": "37 forests; PR 47 observed 134-206 s per router node",
+   "booster": "one XGBoost fit (each Meta head and each inner fit counts); about 3-4 s in PR 47 locks",
+   "ebm_fit": "about 7-24 s in PR 47"
+  },
+  "reserved": {
+   "first_evaluation": {
+    "glass_a0": {
+     "configurations": 1,
+     "two_pass_fits": 10,
+     "seconds": 16200,
+     "basis": "5 outer fits plus up to 5 conditional repeats at the 1,510 s unit"
+    },
+    "opaque": {
+     "a0": {
+      "configurations": 1,
+      "forests": 200
+     },
+     "b0": {
+      "configurations": 1,
+      "boosters": 60
+     },
+     "seconds": 3600
+    }
+   },
+   "ablations": {
+    "glass": {
+     "configurations": 2,
+     "two_pass_fits": 20,
+     "seconds": 32400
+    },
+    "opaque": {
+     "forests": 400,
+     "boosters": 120,
+     "seconds": 3600
+    },
+    "covers": "the required model ablations of the initial prototypes: GLASS-A0 without LR and without EBM (2 configurations); OPAQUE-A0 without MLP and without XGBoost (2 x 185 forests); OPAQUE-B0 likewise (2 x 40 boosters)"
+   },
+   "full_training": {
+    "glass": {
+     "two_pass_fits": 2,
+     "seconds": 5400
+    },
+    "opaque": {
+     "forests": 40,
+     "boosters": 8,
+     "seconds": 900
+    },
+    "covers": "one GLASS architecture (fit and conditional repeat) and one RF-type plus one booster-type OPAQUE architecture"
+   }
+  },
+  "discretionary_per_iteration": {
+   "glass": {
+    "configurations": 2,
+    "two_pass_fits_per_configuration": 10,
+    "seconds": 16200
+   },
+   "opaque": {
+    "configurations": 4,
+    "forests_per_configuration": 200,
+    "boosters_per_configuration": 60,
+    "seconds": 3600
+   }
+  },
+  "changes_from_starting_limits": "GLASS: a five-fold configuration costs 5 x 1,145 = 5,725 s at the median and 5 x 1,510 = 7,550 s at the observed maximum, so 2 h per iteration cannot be relied on for one configuration and 30 fits per configuration has no use: 10 fits per configuration (5 + 5 conditional repeats), 2 configurations and 4.5 h. OPAQUE: counting constituent forests, one A0 configuration needs 185 forests, so RF-type configurations get 200 forests; booster configurations keep 60; 1 h kept.",
+  "optuna": "one trial is one configuration, so the configuration caps (GLASS 2, OPAQUE 4 per iteration) bind before the 50-trial cap",
+  "contribution_variant": "at most five fitting-local EBM refits, once, inside the GLASS caps (roadmap Commit 4B)",
+  "stop": "at the first applicable limit; a partial configuration is recorded as failed and never scored",
+  "required_ablations": "A candidate's ablations are required only once it meets every non-ablation criterion (constraints met exactly, enrichment, R1, R2, stability, support); before that they are optional and descriptive and run only from unspent reserve after every required item",
+  "conditional_alternatives": "GLASS-B, OPAQUE-C, feature-conditioned variants, their score-based comparators and their required ablations (R_route included) are charged first to the arm's unspent reserved ablation allowance and then to the discretionary iteration that opened them; they never raise an iteration ceiling",
+  "priority": [
+   "comparator curves seal (zero fits)",
+   "first evaluation of every authorized prototype",
+   "required ablations of initial prototypes",
+   "full training of the selected qualifying architecture",
+   "correction-cycle candidates with their comparators and required ablations",
+   "full training of further qualifying architectures",
+   "optional descriptive ablations"
+  ],
+  "unresolved": {
+   "rule": "when an applicable ceiling stops an item, it is not run partially or scored; the disposition names the item and the ceiling",
+   "codes": {
+    "unresolved: first evaluation incomplete": "an authorized prototype could not finish its first evaluation",
+    "inconclusive: ablation incomplete": "a required ablation did not finish (budget, solver or failure)",
+    "qualified, not frozen (budget)": "a qualifying architecture beyond the full-training reserve",
+    "unopened: budget": "a conditional alternative or refinement that the remaining ceilings cannot hold"
+   }
+  }
+ },
+ "full_training": {
+  "rule": "once per qualifying architecture: the identical procedure and configuration selected in development, fitted on the full-training population (populations.full_training), with the operating point re-locked by constraints.fitting_lock on those rows; serving binds the PR 47 full-training producers by digest",
+  "failure": "an infeasible full-training lock or a failed fit falls back to the corrected reference and is recorded; one retry only for an infrastructure failure, never for an outcome",
+  "no_outer": "the full-training artifact has no outer evaluation: development scoring is the five-block outer evaluation"
+ },
+ "evidence_roles": {
+  "development_evaluation": "five-block training-side outer scoring from original inputs through the corrected upstream producers and the new final stage",
+  "artifact_freeze": "full-training fit, manifest binding, reload and raw-input replay fidelity: no performance claim",
+  "independent_validation": "none in PR 48: requires amendment 1.2.0, new transfer evidence and an unexposed population; the exposed final test population and all spent transfer allocations stay closed"
+ },
+ "reporting": {
+  "every_policy": [
+   "precision at matched effective recall",
+   "effective recall at matched precision",
+   "selective risk at matched coverage",
+   "class retention",
+   "F1 and F2 (issued and effective)",
+   "the complete feasible frontier on 0.50-1.00",
+   "AP and ROC-AUC for defined ranking scores",
+   "calibration only for probability outputs",
+   "error enrichment with counts, denominators and undefined cases",
+   "random deferral and D5 oracle curves",
+   "autonomous selective risk and automatic loss apart from whole-system loss",
+   "recall concession in points and subscribers"
+  ],
+  "reviewer_scenarios": "PR 45/46 unchanged: review cost 0.10, 0.25 (primary), 0.50; reviewer perfect, 0.90/0.90, 0.80/0.95 (review_reliability.REVIEWERS); FP 1, FN 2. No new scenario.",
+  "starting_values": "attainment of the roadmap's starting NPV values is reported descriptively for every executed policy; the registered floors are minimum feasibility safeguards, not ceilings"
+ },
+ "boundaries": [
+  "zero estimator fits in Commit 1",
+  "no prototype implemented or fitted in Commit 1",
+  "the previously exposed final test population and all spent transfer allocations stay closed",
+  "PR 39, PR 45, PR 46 and PR 47 records, artifacts and reproduction paths read only",
+  "no economic valuation, customer-specific cost or utility-driven threshold",
+  "six-commit structure and refinement limits unchanged"
+ ],
+ "evidence": "research_logs/pr48/c1_*/reference_comparisons.json reproduces every PR 47 number this file cites (python -m selective_cascade --verify)"
+}
