@@ -1,0 +1,75 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "bbf209ede862de2cb3f656a401fc46fe86e50e2b1efc77dc2c68179f6a646217",
+    "unstaged_diff_sha256": "014757dca25208c51813a20a3958350b42b1a42e05f78a30d45337257e030892"
+  },
+  "body": {
+    "hypothesis": {
+      "content_sha256": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+      "id": "A0-L",
+      "seq": 7
+    },
+    "modifies": [],
+    "reason": "A0-L (hypothesis record 7) as sealed: OPAQUE-A0 with max_subscriber_leakage_rate non-binding (0.15 to 1.0) for t1 and every nested t1_j, full nested refit; band rejection reporting (R4)",
+    "runner": "selective_cascade.corrections.opaque_a0l:run"
+  },
+  "content_sha256": "a91c620856b2eac8eecd2219af37f419dbeba68c9a69ea6168c16f76cf0b5a87",
+  "created_utc": "2026-12-23T08:33:35.389766+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "6a32672b2c314cb7bbfa258fc6793653",
+  "inputs": {
+    "research_logs/pr48/step4a_opaque_a0l_v1.json": "bf6a861c0c1dfa5dfe3131bb543ff05376e10deb7daffe76b8568c8317d5ad5a",
+    "selective_cascade/corrections/__init__.py": "e9940d0d506ab2e9d4fc1a95e851942fc34bdff674b796851c3e49d60430d818",
+    "selective_cascade/corrections/opaque_a0l.py": "49b841af70f400428f6e9072f4fbc2603f13ce67504dd15ab36f63eeba7e66b8",
+    "selective_cascade/corrections/pins.py": "71367b306dbf26d5b68f884c49a78fd92d701fbd4f2602d966f3628e2014e9cd",
+    "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+    "selective_cascade/corrections/test_opaque_a0l.py": "6e16aaccb4c45f00c48226fbfef42e429a97af1cbc7f89c3dbda1aa4af68bc27",
+    "selective_cascade/corrections/test_repairs.py": "5c380394fcc6669f5ef2541e8f9e8a2091c89126ebe482ba4403161e0423c884",
+    "selective_cascade/corrections/test_runs.py": "56d6ac64fae16d520b1393ff4bfc5b5c3d646a4e620b4dc47a42be3eef1db31a"
+  },
+  "kind": "correction_implementation",
+  "previous": "df35339909dc8e2a488c3e1de3106cf748cd5b37ea4db2ceced2feb9d686eb42",
+  "requires": [
+    {
+      "content_sha256": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+      "kind": "hypothesis",
+      "scope": "opaque.iteration1",
+      "seq": 7
+    }
+  ],
+  "scope": "opaque.iteration1",
+  "seq": 14,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

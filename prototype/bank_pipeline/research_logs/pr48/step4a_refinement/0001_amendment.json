@@ -1,0 +1,160 @@
+{
+  "anchor": {
+    "content_sha256": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+    "kind": "iteration_outcome",
+    "scope": "glass.iteration2",
+    "seq": 21
+  },
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "96b8baa42379d7974b9ca703582ea2a19e856b8bd7eb9eb170eb5908a0630533",
+    "unstaged_diff_sha256": "1eaf9a10faed277393c6767bd871c3a2dce175f9d054c2a2a41af1ab62cfe03a"
+  },
+  "body": {
+    "amendment": {
+      "id": "pr48-decision-contract",
+      "path": "research_logs/pr48/decision_contract_amendment_v1_2.json",
+      "sha256_lf": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+      "version": "1.2.0"
+    },
+    "authorization": {
+      "arm": "glass",
+      "evaluations": 1,
+      "id": "R-1",
+      "no_further": "no further registered refinement, correction or configuration evaluation of either arm in PR 48 Step 4A; the loosened frontier stays fitting-side evidence, further fitting-side points are development evidence (the Stage 2 development notebook's ledgered experiments), and any tightened configuration chosen from them needs its own registration (PR 53 Stage 2 configuration study, Phase 3)",
+      "not_an_iteration": "R-1 is outside continuation.correction_cycle, which stays complete; it opens no third iteration, reopens neither arm's cycle and changes no earlier outcome or disposition",
+      "registration": {
+        "path": "research_logs/pr48/step4a_glass_r1_v1.json"
+      }
+    },
+    "changes": {
+      "search": {
+        "justification": "every admissible depth-3 rule becomes reachable; G-2's gate left the optimum unreachable in folds 1 and 4",
+        "name": "Pass 2 search breadth (candidate search; registered separately from the thresholds)",
+        "not_a_ranking_change": "the beam score (recall^3 x precision x coverage) is not changed",
+        "rule": "the Pass 2 generator keeps every structurally valid depth-2 SUBSCRIBE rule with support >= min_support_pass2 for depth-3 expansion, with no depth-2 beam pruning; the depth-3 constraints, the depth-3 beam (100), the beam score and the diversity weight are unchanged; the depth-2 rules reach the selector's per-rule gates as before"
+      },
+      "thresholds": {
+        "min_pass2_rules": {
+          "applies": "Pass 2 cardinality (selector)",
+          "r1": 1,
+          "registered": 2
+        },
+        "min_precision_subscribe": {
+          "applies": "Pass 2 per-rule precision (generation and gate)",
+          "r1": 0.15,
+          "registered": 0.2
+        },
+        "min_support_pass2": {
+          "applies": "Pass 2 per-rule support (generation; depth-2 search)",
+          "r1": 15,
+          "registered": 25
+        },
+        "min_union_npv_pass1": {
+          "applies": "Pass 1 union NPV (selector)",
+          "r1": 0.95,
+          "registered": 0.957
+        },
+        "min_union_precision_pass2": {
+          "applies": "Pass 2 union precision (selector)",
+          "r1": 0.2,
+          "registered": 0.33
+        },
+        "min_union_support_pass2": {
+          "applies": "Pass 2 union rows (selector)",
+          "r1": 50,
+          "registered": 75
+        },
+        "unchanged": "the Pass 2 recall bounds 0.01-0.35, coverage cap 0.99, novelty 0.25 and at most 8 rules; the Pass 1 per-rule precision 0.93, leakage 0.05 / 800 and support 120, union support 125 and union leakage 0.15, novelty 0.20 and 1-8 rules; the rows objective; CBC 300 s per phase with gapRel 0"
+      }
+    },
+    "completion": "Step 4A concludes when R-1's outcome is recorded and documented, whatever it is; Step 4B follows",
+    "cycle": {
+      "iteration_outcome:glass.iteration1": {
+        "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+        "seq": 15
+      },
+      "iteration_outcome:glass.iteration2": {
+        "content_sha256": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+        "seq": 21
+      },
+      "iteration_outcome:opaque.iteration1": {
+        "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+        "seq": 16
+      },
+      "second_iteration:glass": {
+        "content_sha256": "89473239b9a01aa57c674b0eb4a09ab389d17e1361261a5b602018cc8cea4b35",
+        "seq": 18
+      },
+      "second_iteration:opaque": {
+        "content_sha256": "34859e7f4f5bc4b2a0ce4474e14de153528c0985f8b718a4c9b1cb54af6728e5",
+        "seq": 19
+      }
+    },
+    "exposure": {
+      "seen_before_registration": [
+        "every outer result recorded before registry record 21 (Commit 2 GLASS-A0, Run B G-1 and A0-L, their dispositions)",
+        "G-2's outcome (no outer scoring)"
+      ],
+      "shaping": "none: R-1's changes follow from fitting-side diagnostics alone; the outer results above shaped neither the mechanism nor the thresholds"
+    },
+    "refinement": {
+      "arm": "glass",
+      "id": "R-1",
+      "iteration": null,
+      "role": "amendment 1.2.0's single registered configuration evaluation; not a correction iteration; a diagnostic of both passes' participation and the precision-coverage trade-off"
+    },
+    "registration": {
+      "canonical_sha256": "0fb0af08964ea0d33d461ee3ad7712f48711e8396e17d25ee233c56a72634f85",
+      "id": "pr48-step4a-glass-r1",
+      "version": "1.0.0"
+    },
+    "selection_basis": {
+      "evidence": [
+        "G-2's zero-fit extraction pr48_g2_extract_20261223_123731 (Commit 2 Pass 2 populations, fitting rows; SHA-256 of its SHA256SUMS.txt 29908908972590bd703e75bfc968235339915c8422ee287c2bf89cbace9f697a)",
+        "the exhaustive and loosened Pass 2 frontiers (selective_cascade.corrections.pass2_frontier) with the label-permutation null and the integrated fitting effects against the Commit 2 locks",
+        "the Pass 1 levels replayed with the real generator and selector, with the Pass 2 optimum on their remainders",
+        "zero-estimator-fit replays of the real generator and selector under GLASS-A0, G-2 and R-1"
+      ],
+      "rule": "fitting-side diagnostics and the person's direction only; no outer result was used to choose R-1"
+    },
+    "statement": "prospective: in force for R-1 alone from its refinement-ledger record 1 (research_logs/pr48/step4a_refinement/0001_amendment.json), written after registry record 21 and before any R-1 computation; every 1.1.0 rule, registration, record, outcome and disposition stands unchanged"
+  },
+  "content_sha256": "ae3b8dd84e4394c3367c849c3ba979023fc11db36b774b7421a980d11bbcfc9c",
+  "created_utc": "2026-12-24T05:34:38.390695+00:00",
+  "format": "pr48.refinement/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "amendment_1_2_0": {
+      "path": "research_logs/pr48/decision_contract_amendment_v1_2.json",
+      "sha256_lf": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c"
+    },
+    "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "0824be8a0c9d4ca885c65af470318196",
+  "inputs": {
+    "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+    "research_logs/pr48/step4a_glass_r1_v1.json": "9764c5810defd7e72a6aa0d66c534cfa3adb5411263b39ece1e6d1168f768121",
+    "selective_cascade/corrections/r1_pin.py": "6c949ee691599f9457c1d238bb2a3c881feaada327f8b6f7346defdd3dd4c3f1",
+    "selective_cascade/corrections/refinement.py": "7c7bd93d400957209198ad506819e1e14a51e8462896ab388e28b7c8c54c1feb"
+  },
+  "kind": "amendment",
+  "previous": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+  "seq": 1,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

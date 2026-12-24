@@ -1,0 +1,99 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "0343a12c8f68023f3ec93acf8262e706a514e0f6de48e51eec73363f8da02d4c",
+    "unstaged_diff_sha256": "f661f412c45279fcca300467034093c57d451ccd76faf48f3e4b287b51b8682e"
+  },
+  "body": {
+    "hypothesis": {
+      "content_sha256": "ab8d40e267445c29a14c3a63955a2ccc5603284a7d6e88b7dc917ae22212d794",
+      "id": "G-2",
+      "seq": 17
+    },
+    "iteration": 2,
+    "modifies": [],
+    "reason": "G-2 (GLASS iteration 2, Pass 2 gate calibration and instrumentation): the Pass 2 generator applies its existing per-rule Pass 2 constraints to depth-2 rules before beam pruning; registration research_logs/pr48/step4a_glass_g2_v1.json",
+    "runner": "selective_cascade.corrections.glass_g2:run",
+    "second_iteration": {
+      "content_sha256": "89473239b9a01aa57c674b0eb4a09ab389d17e1361261a5b602018cc8cea4b35",
+      "seq": 18
+    }
+  },
+  "content_sha256": "f6a7840cfe1de10f9331fb8d255423c1098289bdd482d1e3a0469572b721b038",
+  "created_utc": "2026-12-23T20:36:49.616615+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      },
+      {
+        "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+        "kind": "iteration_outcome",
+        "scope": "glass.iteration1",
+        "seq": 15,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible G-1 candidate"
+      },
+      {
+        "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+        "kind": "iteration_outcome",
+        "scope": "opaque.iteration1",
+        "seq": 16,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible A0-L candidate"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "00cb2123520f4e689574efd1f052c926",
+  "inputs": {
+    "research_logs/pr48/step4a_glass_g2_v1.json": "4bec2d9ae5a3454b6cf439a15d67d8968f68eeaf0c9f992b5a2f6c9d0301dbc1",
+    "research_logs/pr48/step4a_iteration2_hypotheses.json": "f3484c6de5047f1ff059f78e4314d3bbcae157e6e72595f1b0f81d7848e11a94",
+    "selective_cascade/corrections/__init__.py": "e9940d0d506ab2e9d4fc1a95e851942fc34bdff674b796851c3e49d60430d818",
+    "selective_cascade/corrections/g2_pin.py": "212f4109e812675eb3204cee81981b8119fcf3566d3f43c8c4e4bcdc9d9b391a",
+    "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+    "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+    "selective_cascade/corrections/iteration2.py": "6efe47e707c1fc18b9d98c27b4dc5913ac836146e33c1b27e804b4fa1a56f950",
+    "selective_cascade/corrections/pins.py": "71367b306dbf26d5b68f884c49a78fd92d701fbd4f2602d966f3628e2014e9cd",
+    "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+    "selective_cascade/corrections/test_glass_g2.py": "1f604faa8480fdf9a05cfb3172b0a42f0836c4cd0f5fa8627d43d759cbbf7981",
+    "selective_cascade/corrections/test_iteration2.py": "23e381abd172ed1c2eacf36471723c408baadedb5910b026d7b9b8671189c843",
+    "selective_cascade/corrections/test_repairs.py": "5c380394fcc6669f5ef2541e8f9e8a2091c89126ebe482ba4403161e0423c884",
+    "selective_cascade/corrections/test_runs.py": "56d6ac64fae16d520b1393ff4bfc5b5c3d646a4e620b4dc47a42be3eef1db31a"
+  },
+  "kind": "correction_implementation",
+  "previous": "34859e7f4f5bc4b2a0ce4474e14de153528c0985f8b718a4c9b1cb54af6728e5",
+  "requires": [
+    {
+      "content_sha256": "ab8d40e267445c29a14c3a63955a2ccc5603284a7d6e88b7dc917ae22212d794",
+      "kind": "hypothesis",
+      "scope": "glass.iteration2",
+      "seq": 17
+    }
+  ],
+  "scope": "glass.iteration2",
+  "seq": 20,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

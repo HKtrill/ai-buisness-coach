@@ -329,8 +329,12 @@ def test_a0_decided_fold_is_label_invariant_given_its_realized_partitions(a0_wor
     assert np.allclose(np.asarray(router1.oof_pass1_proba_)[inj], np.asarray(router2.oof_pass1_proba_)[inj],
                        rtol=0, atol=1e-12)
     assert np.array_equal(np.asarray(router1.remainder_mask_)[inj], np.asarray(router2.remainder_mask_)[inj])
-    t1j = [router.fit_report_.remainder["eligibility_fold_t1"] for router in (router1, router2)]
-    assert t1j[0][j] == t1j[1][j] and t1j[0] != t1j[1]                              # other folds' cuts move
+    t1j = [np.asarray(router.fit_report_.remainder["eligibility_fold_t1"], float) for router in (router1, router2)]
+    # The forests accumulate probabilities in parallel, so two fits can differ in the last bit (about 2.2e-16, seen on
+    # Windows); a cut read from those scores inherits it. The tolerance is the one the scores use above, and the other
+    # folds must move by more than it, so last-bit noise can neither fail invariance nor count as movement.
+    assert abs(t1j[0][j] - t1j[1][j]) <= 1e-12                                      # the decided fold's cut
+    assert (np.delete(np.abs(t1j[0] - t1j[1]), j) > 1e-12).any()                    # other folds' cuts move
 
 
 def test_a0_outcomes_are_classified_from_their_own_evidence(a0_world):

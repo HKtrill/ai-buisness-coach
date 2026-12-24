@@ -1,0 +1,214 @@
+{
+ "id": "pr48-step4a-iteration1-hypotheses",
+ "status": "draft until sealed: the Step 4A workflow seals each arm's record write-once (selective_cascade.registry kind hypothesis, scope <arm>.iteration1) after both comparator locks and before the comparators' outer release and before any code change or fit of iteration 1 (amendment 1.1.0 timing.iteration_1); the exposure record is added at sealing from the registry chain",
+ "governing": "pr48-decision-contract 1.1.0: correction_mechanisms.recommended_first_iterations, iteration_records, stopping, comparisons.multiplicity",
+ "arms": {
+  "glass": {
+   "id": "G-1",
+   "mechanism": "filter level and selection",
+   "limitation": "GLASS-A0 is infeasible under 1.0.0: fold 3 has no candidate meeting the fitting floors (1,845 of the 1,860 subscribers the recall floor needs). The positive filter's nested level grid starts at the precision floor (ceil(0.33 x 1000) = 330 thousandths), where 15 of the 20 nested block levels sit, so the honest filter cannot issue rows below that level although its honest precision exceeds 0.33 in every fold.",
+   "evidence": {
+    "records": [
+     "history.dispositions_under_1_0_0.GLASS-A0 of the amendment",
+     "research_logs/pr48/README.md, Commit 4 Step 4A, Part D (fitting rows, fitting labels in-sample, descriptive)"
+    ],
+    "honest_positive_filter": {
+     "fold_0": {
+      "issued": 5683,
+      "tp": 1934,
+      "recall_floor_tp": 1862,
+      "precision": 0.3403,
+      "effective_recall": 0.6545,
+      "blocks_at_level_330": "3 of 4"
+     },
+     "fold_1": {
+      "issued": 5322,
+      "tp": 1882,
+      "recall_floor_tp": 1859,
+      "precision": 0.3536,
+      "effective_recall": 0.638,
+      "blocks_at_level_330": "4 of 4"
+     },
+     "fold_2": {
+      "issued": 5126,
+      "tp": 1872,
+      "recall_floor_tp": 1861,
+      "precision": 0.3652,
+      "effective_recall": 0.6339,
+      "blocks_at_level_330": "2 of 4"
+     },
+     "fold_3": {
+      "issued": 5149,
+      "tp": 1845,
+      "recall_floor_tp": 1860,
+      "precision": 0.3583,
+      "effective_recall": 0.6252,
+      "blocks_at_level_330": "2 of 4"
+     },
+     "fold_4": {
+      "issued": 5101,
+      "tp": 1872,
+      "recall_floor_tp": 1858,
+      "precision": 0.367,
+      "effective_recall": 0.6348,
+      "blocks_at_level_330": "4 of 4"
+     }
+    },
+    "precision_slack_tp": {
+     "fold_0": 58.61,
+     "fold_1": 125.74,
+     "fold_2": 180.42,
+     "fold_3": 145.83,
+     "fold_4": 188.67,
+     "definition": "S = tp - 0.33 x issued. This is the precision margin in true-positive equivalents. If all existing calls stay fixed, adding n positive calls with t subscribers preserves the precision floor exactly when 0.33 x n - t <= S. With no added subscribers, fold 3 allows floor(145.83 / 0.33) = 441 extra calls."
+    },
+    "recall_slack_tp": {
+     "fold_0": 72,
+     "fold_1": 23,
+     "fold_2": 11,
+     "fold_3": -15,
+     "fold_4": 14
+    },
+    "whole_plateaus": "adding every block's next calibrated plateau breaks the precision floor in every fold (0.2604-0.3278), so the extension has to choose levels, not whole plateaus"
+   },
+   "change": "correction_mechanisms.recommended_first_iterations.glass.change, verbatim: the positive filter's internal level grid becomes 1...1000 thousandths instead of ceil(0.33 x 1000)...1000; the constraint is unchanged (a level is admissible only if its pooled leave-one-block-out decisions meet precision 0.33 exactly; then most issued rows, ties to the lower level); the fold lock still requires the integrated system to meet every floor on the fitting rows; negative side, ILP passes, gates, CBC settings, nested structure and fold lock unchanged; reporting.gate_rejections recorded. Implemented after this record is sealed, as a GLASS-A0 variant with its own registration id, reservation and publication records recognised by the existing-runs guard (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+   "expected_effect": {
+    "S0": "not a no-op: with 15 of 20 nested levels at the lower bound, at least one positive cut changes in at least one fold",
+    "fitting": "The honest filter is expected to issue more positive calls in every fold where a nested level sat at 330 and close the fold-3 recall shortfall of 15 subscribers. For purely additional calls at precision p below 0.33, at most floor(S / (0.33 - p)) calls can be added. At p >= 0.33 the precision floor alone puts no limit on additions. If calls are replaced, use the net changes in true positives and issued positives.",
+    "locks": "all five folds lock (primary expectation); falsified if fold 3 or any other fold stays infeasible",
+    "outer": "effective recall rises by about 0.5 to 3 points; pooled precision moves toward 0.33; coverage changes by at most about 0.02 in either direction, because the added positives come from rows the filter previously passed to the arbiter",
+    "claim": "no expectation about the primary claim is registered here: the comparators' outer statuses are not yet known"
+   },
+   "adverse_effects": [
+    "outer precision at or just below 0.33 (near-feasible within the 0.006 tolerance gives 'inconclusive: near-feasible', not qualification)",
+    "a smaller and lower-base-rate remainder for the arbiter, so Pass 2 may select fewer rules",
+    "levels chosen below the plateau boundaries may not transfer across blocks with different calibration maps",
+    "more issued positives at lower certainty raise FP and selective risk"
+   ],
+   "configurations": "1 of the 2 GLASS configurations of this iteration (budgets.discretionary_per_iteration.glass)",
+   "estimators": "S0 first with zero fits; then the GLASS-A0 fit graph: at most 5 base two-pass ILP fits and 5 conditional repeats (10 fits)",
+   "reused_artifacts": [
+    "the PR 47 Step 3B stream seal and Step 4A site tables (fitting rows and labels)",
+    "the GLASS-A0 registration settings, fold pools and router-bin construction (deterministic feature construction)",
+    "the sealed comparator locks C_ref and C_std (registry kind comparator_locks)"
+   ],
+   "runtime_and_charging": "within 16,200 seconds and 10 fits (budgets.discretionary_per_iteration.glass); charged to GLASS iteration 1 of the correction cycle; S0 runs with zero fits and, as a no-op, still consumes the iteration (stopping.S0)",
+   "stopping_rules": [
+    "stopping.S0",
+    "stopping.S1",
+    "stopping.S2",
+    "stopping.S3",
+    "stopping.S4 for any second iteration"
+   ],
+   "remaining_resources": {
+    "iterations_before": 2,
+    "iterations_after": 1,
+    "K_before": 1,
+    "K_if_outer_scored": 2,
+    "m": 4,
+    "reserve": "budgets.reserved unchanged and unspent; no ablation is run or charged in PR 48 (ablations: Phase 3)"
+   }
+  },
+  "opaque": {
+   "id": "A0-L",
+   "mechanism": "the A0 leakage cap and band allocation",
+   "limitation": "OPAQUE-A0 failed R1, R2 and error enrichment under 1.0.0 with constraints near-feasible; its negative coverage is limited by the inherited Pass 1 subscriber-leakage cap (0.15), which binds in every fold while the NPV floor does not.",
+   "evidence": {
+    "records": [
+     "history.dispositions_under_1_0_0.OPAQUE-A0 of the amendment",
+     "research_logs/pr48/README.md, Commit 4 Step 4A, Part C (fitting rows, in-sample, no refit)"
+    ],
+    "registered_fitting": {
+     "fold_0": {
+      "coverage": 0.5794,
+      "npv": 0.96,
+      "fn": 443
+     },
+     "fold_1": {
+      "coverage": 0.5806,
+      "npv": 0.9611,
+      "fn": 441
+     },
+     "fold_2": {
+      "coverage": 0.5686,
+      "npv": 0.9596,
+      "fn": 442
+     },
+     "fold_3": {
+      "coverage": 0.582,
+      "npv": 0.9607,
+      "fn": 441
+     },
+     "fold_4": {
+      "coverage": 0.5785,
+      "npv": 0.9598,
+      "fn": 442
+     }
+    },
+    "largest_npv_feasible_band_locked_pass2": {
+     "fold_0": {
+      "coverage": 0.8044,
+      "npv": 0.952,
+      "fn": 804
+     },
+     "fold_1": {
+      "coverage": 0.8164,
+      "npv": 0.952,
+      "fn": 832
+     },
+     "fold_2": {
+      "coverage": 0.7927,
+      "npv": 0.952,
+      "fn": 799
+     },
+     "fold_3": {
+      "coverage": 0.7916,
+      "npv": 0.952,
+      "fn": 795
+     },
+     "fold_4": {
+      "coverage": 0.7847,
+      "npv": 0.952,
+      "fn": 777
+     }
+    },
+    "pass2_positives_displaced": 0,
+    "why_refit": "the router refuses a t1 re-solve that moves rows across the Pass 2 remainder and any re-solve under nested_t1, so the cap can only be removed by the full nested refit (all 37 forests per fold); the zero-refit points are not policies and are not reused"
+   },
+   "change": "correction_mechanisms.recommended_first_iterations.opaque.change, verbatim: OPAQUE-A0 with max_subscriber_leakage_rate made non-binding for the global t1 and every nested t1_j, with a full nested refit; unchanged: Pass 1 NPV >= 0.952, Pass 2 precision >= 0.45, band supports 125 / 75, remainder >= 500 with both classes, nested_t1, 5 OOF and 5 eligibility folds, the PR 37 forest profile and the system-level recall floor at the fold lock. Band rejection reporting is recorded (reporting.gate_rejections). Implemented after this record is sealed, as a Step 3A registration revision with a new id, reservation and publication records (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+   "expected_effect": {
+    "fitting": "mean fitting coverage rises from 0.5778 toward, and not above about, the in-sample reference 0.7980 (per fold 0.7847-0.8164); the refit may land lower because Pass 2 is refitted on a smaller remainder; NPV at or just above 0.952; effective recall within about 0.02 of the registered value",
+    "locks": "all five folds lock",
+    "outer": "outer coverage rises by about 0.08 to 0.20 from OPAQUE-A0's 0.5921; outer NPV close to the floor",
+    "claim": "no expectation about the primary claim is registered here: the comparators' outer statuses are not yet known"
+   },
+   "adverse_effects": [
+    "outer NPV at or just below 0.952 (near-feasible within the 0.002 tolerance gives 'inconclusive: near-feasible')",
+    "fitting FN rises from about 440 to 777-832 per fold, raising selective risk under the FP 1 / FN 2 loss",
+    "a smaller Pass 2 remainder may lower positive coverage or recall after the refit"
+   ],
+   "configurations": "1 of the 4 OPAQUE configurations of this iteration (budgets.discretionary_per_iteration.opaque)",
+   "estimators": "5 folds x 37 forests = 185 of the 200 forests per configuration; no booster",
+   "reused_artifacts": [
+    "the PR 47 Step 3B stream seal and Step 4A site tables (fitting rows and labels)",
+    "the Step 3A OPAQUE inputs: 29 ordered router bins of each fold pool and the 21 binary score predicates",
+    "the sealed comparator locks C_ref and C_std (registry kind comparator_locks)"
+   ],
+   "runtime_and_charging": "within 3,600 seconds per configuration (budgets.discretionary_per_iteration.opaque); Commit 3's A0 took about 1,050-1,750 s for the same graph; charged to OPAQUE iteration 1 of the correction cycle",
+   "stopping_rules": [
+    "stopping.S1",
+    "stopping.S2",
+    "stopping.S3",
+    "stopping.S4 for any second iteration"
+   ],
+   "remaining_resources": {
+    "iterations_before": 2,
+    "iterations_after": 1,
+    "K_before": 2,
+    "K_if_outer_scored": 3,
+    "m": 4,
+    "reserve": "budgets.reserved unchanged and unspent; no ablation is run or charged in PR 48 (ablations: Phase 3)"
+   }
+  }
+ }
+}

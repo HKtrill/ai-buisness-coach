@@ -1,0 +1,470 @@
+{
+ "kind": "pr48_step4a_lr_ebm_disagreement_figure",
+ "version": "1.0.0",
+ "fits": 0,
+ "role": "descriptive visualization of existing findings: no hypothesis, branch, selection or evaluation",
+ "panel_a": {
+  "population": "outer common rows: all 32,033 eligible rows of the five outer blocks",
+  "calls": "PR 47 corrected GLASS cascade: Stage 1 (LR) and Stage 3 (EBM) binary calls, each at its PR 47 fitting-locked cut per outer fold",
+  "rows": 32033,
+  "subscribers": 3697,
+  "base_rate": 0.11541223113664034,
+  "cells": {
+   "lr_positive_ebm_positive": {
+    "lr_call": 1,
+    "ebm_call": 1,
+    "rows": 5253,
+    "rows_by_fold": [
+     1052,
+     1070,
+     1055,
+     1061,
+     1015
+    ],
+    "subscribers": 2131,
+    "rate": 0.40567294879116694,
+    "wilson95": [
+     0.39246817003542966,
+     0.41901558731906396
+    ],
+    "subscribers_by_fold": [
+     421,
+     429,
+     425,
+     434,
+     422
+    ]
+   },
+   "lr_positive_ebm_negative": {
+    "lr_call": 1,
+    "ebm_call": 0,
+    "rows": 2981,
+    "rows_by_fold": [
+     372,
+     517,
+     581,
+     496,
+     1015
+    ],
+    "subscribers": 236,
+    "rate": 0.07916806440791681,
+    "wilson95": [
+     0.07000835764301619,
+     0.08941098351311286
+    ],
+    "subscribers_by_fold": [
+     26,
+     39,
+     53,
+     37,
+     81
+    ]
+   },
+   "lr_negative_ebm_positive": {
+    "lr_call": 0,
+    "ebm_call": 1,
+    "rows": 461,
+    "rows_by_fold": [
+     108,
+     92,
+     119,
+     90,
+     52
+    ],
+    "subscribers": 147,
+    "rate": 0.3188720173535792,
+    "wilson95": [
+     0.27797635321074243,
+     0.36276137181128953
+    ],
+    "subscribers_by_fold": [
+     36,
+     29,
+     34,
+     30,
+     18
+    ]
+   },
+   "lr_negative_ebm_negative": {
+    "lr_call": 0,
+    "ebm_call": 0,
+    "rows": 23338,
+    "rows_by_fold": [
+     4874,
+     4734,
+     4644,
+     4763,
+     4323
+    ],
+    "subscribers": 1183,
+    "rate": 0.050689862027594484,
+    "wilson95": [
+     0.04794869901754121,
+     0.053578914517214866
+    ],
+    "subscribers_by_fold": [
+     254,
+     243,
+     228,
+     241,
+     217
+    ]
+   }
+  },
+  "checks": {
+   "disagreements": {
+    "rows": 3442,
+    "commit1": 3442
+   },
+   "previously_reported": {
+    "lr_positive_ebm_negative": {
+     "reported": {
+      "rows": 2981,
+      "rate_percent": 7.9
+     },
+     "rows_equal": true,
+     "rate_rounds_to_reported": true
+    },
+    "lr_negative_ebm_positive": {
+     "reported": {
+      "rows": 461,
+      "rate_percent": 31.9
+     },
+     "rows_equal": true,
+     "rate_rounds_to_reported": true
+    }
+   }
+  },
+  "observed_boundaries": {
+   "lr": [
+    {
+     "fold": 0,
+     "highest_negative": 0.13972369753638952,
+     "lowest_positive": 0.14030309095288865
+    },
+    {
+     "fold": 1,
+     "highest_negative": 0.1382593112863354,
+     "lowest_positive": 0.1409218699835847
+    },
+    {
+     "fold": 2,
+     "highest_negative": 0.13830813224157681,
+     "lowest_positive": 0.1405189056478542
+    },
+    {
+     "fold": 3,
+     "highest_negative": 0.1396736373029161,
+     "lowest_positive": 0.1414168729153244
+    },
+    {
+     "fold": 4,
+     "highest_negative": 0.0888756563966104,
+     "lowest_positive": 0.09092259128744645
+    }
+   ],
+   "ebm": [
+    {
+     "fold": 0,
+     "highest_negative": 0.11352657004830918,
+     "lowest_positive": 0.11352657004830918
+    },
+    {
+     "fold": 1,
+     "highest_negative": 0.10049627791563276,
+     "lowest_positive": 0.10049627791563276
+    },
+    {
+     "fold": 2,
+     "highest_negative": 0.11739130434782609,
+     "lowest_positive": 0.11739130434782609
+    },
+    {
+     "fold": 3,
+     "highest_negative": 0.1256544502617801,
+     "lowest_positive": 0.1256544502617801
+    },
+    {
+     "fold": 4,
+     "highest_negative": 0.12213467981681189,
+     "lowest_positive": 0.12903225806451613
+    }
+   ]
+  },
+  "sources": {
+   "calls": {
+    "registry_record": {
+     "seq": 15,
+     "kind": "iteration_outcome",
+     "scope": "glass.iteration1",
+     "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79"
+    },
+    "arrays": [
+     "rows",
+     "fold",
+     "trace.lr_flag",
+     "trace.ebm_flag",
+     "trace.lr_p",
+     "trace.ebm_p"
+    ]
+   },
+   "labels": {
+    "seal_run": "c2_20261220_004101",
+    "seal_content_sha256": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+    "exposure": "released at the comparator release (record 8)"
+   },
+   "disagreement_total": {
+    "record": "c1_20261219_171459/reference_comparisons",
+    "at": "arms/glass/structure/disagreement/rows"
+   }
+  },
+  "complete": true
+ },
+ "panel_b": {
+  "population": "fitting pools of each outer fold (fitting rows and fitting labels only; outer labels read: 0)",
+  "cell": "E1 (LR call != EBM call), band 0 of ten equal-count tie-preserving bands of the fitting-side EBM score (band 0 holds the highest scores), EBM positive calls; error = non-subscriber",
+  "rule": "stage_value.band_screen unchanged: a cell is supported with >= 30 rows, >= 5 errors and >= 5 correct in both strata; strong if supported, |delta| >= .05 and the Wilson 95% intervals do not overlap; an item is positive in a fold with >= 3 strong cells and the fold-weighted delta of the same sign in >= 4 upstream blocks (all four present)",
+  "item_rule": "an item is positive for an arm when it is positive in >= 4 of the 5 outer folds",
+  "source": {
+   "name": "pr48_ebm_reference_band_diagnostic.json",
+   "sha256": "deeda2953b0304c08855b541b325a25b26db638d53ae3e9b25e98169e4ff73a5",
+   "registered_in": "decision_contract_amendment_v1_1 exposure ledger (step4a_ebm_reference_band_diagnostic)"
+  },
+  "strong_folds": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "folds": [
+   {
+    "fold": 0,
+    "lr_disagrees": {
+     "rows": 63,
+     "errors": 46,
+     "error_rate": 0.7301587301587301,
+     "wilson95": [
+      0.6097009078044822,
+      0.82416155587684
+     ]
+    },
+    "lr_agrees": {
+     "rows": 2497,
+     "errors": 1284,
+     "error_rate": 0.5142170604725671,
+     "wilson95": [
+      0.4946067911445252,
+      0.5337836530995818
+     ]
+    },
+    "delta": 0.21594166968616302,
+    "supported": true,
+    "strong": true,
+    "band0": {
+     "rows": 2560,
+     "subscribers": 1230,
+     "ebm_score_range": [
+      0.36619718309859156,
+      0.8
+     ],
+     "ebm_positive_calls": 2560,
+     "a0_regions": {
+      "filter_positive": 2560,
+      "remainder": 0,
+      "filter_negative": 0
+     }
+    },
+    "screen": {
+     "E1": "negative",
+     "strong_cells": 1,
+     "supported_cells": 7,
+     "blocks_same_sign": 4
+    }
+   },
+   {
+    "fold": 1,
+    "lr_disagrees": {
+     "rows": 61,
+     "errors": 42,
+     "error_rate": 0.6885245901639344,
+     "wilson95": [
+      0.5640856563035855,
+      0.7906256721938473
+     ]
+    },
+    "lr_agrees": {
+     "rows": 2572,
+     "errors": 1317,
+     "error_rate": 0.5120528771384136,
+     "wilson95": [
+      0.4927315603736595,
+      0.5313382439955836
+     ]
+    },
+    "delta": 0.17647171302552078,
+    "supported": true,
+    "strong": true,
+    "band0": {
+     "rows": 2633,
+     "subscribers": 1274,
+     "ebm_score_range": [
+      0.36787564766839376,
+      1.0
+     ],
+     "ebm_positive_calls": 2633,
+     "a0_regions": {
+      "filter_positive": 2633,
+      "remainder": 0,
+      "filter_negative": 0
+     }
+    },
+    "screen": {
+     "E1": "negative",
+     "strong_cells": 1,
+     "supported_cells": 7,
+     "blocks_same_sign": 3
+    }
+   },
+   {
+    "fold": 2,
+    "lr_disagrees": {
+     "rows": 74,
+     "errors": 39,
+     "error_rate": 0.527027027027027,
+     "wilson95": [
+      0.4147735676194863,
+      0.6366129307915197
+     ]
+    },
+    "lr_agrees": {
+     "rows": 2523,
+     "errors": 1290,
+     "error_rate": 0.5112960760998811,
+     "wilson95": [
+      0.49178860842690625,
+      0.5307691978022994
+     ]
+    },
+    "delta": 0.015730950927145826,
+    "supported": true,
+    "strong": false,
+    "band0": {
+     "rows": 2597,
+     "subscribers": 1268,
+     "ebm_score_range": [
+      0.38114754098360654,
+      0.8
+     ],
+     "ebm_positive_calls": 2597,
+     "a0_regions": {
+      "filter_positive": 2597,
+      "remainder": 0,
+      "filter_negative": 0
+     }
+    },
+    "screen": {
+     "E1": "negative",
+     "strong_cells": 0,
+     "supported_cells": 7,
+     "blocks_same_sign": 2
+    }
+   },
+   {
+    "fold": 3,
+    "lr_disagrees": {
+     "rows": 50,
+     "errors": 37,
+     "error_rate": 0.74,
+     "wilson95": [
+      0.6044684273515117,
+      0.8412847250644762
+     ]
+    },
+    "lr_agrees": {
+     "rows": 2607,
+     "errors": 1326,
+     "error_rate": 0.5086306098964327,
+     "wilson95": [
+      0.48944168117979125,
+      0.5277941413355776
+     ]
+    },
+    "delta": 0.23136939010356727,
+    "supported": true,
+    "strong": true,
+    "band0": {
+     "rows": 2657,
+     "subscribers": 1294,
+     "ebm_score_range": [
+      0.365234375,
+      0.6630060179444939
+     ],
+     "ebm_positive_calls": 2657,
+     "a0_regions": {
+      "filter_positive": 2657,
+      "remainder": 0,
+      "filter_negative": 0
+     }
+    },
+    "screen": {
+     "E1": "negative",
+     "strong_cells": 1,
+     "supported_cells": 7,
+     "blocks_same_sign": 3
+    }
+   },
+   {
+    "fold": 4,
+    "lr_disagrees": {
+     "rows": 90,
+     "errors": 58,
+     "error_rate": 0.6444444444444445,
+     "wilson95": [
+      0.5415017311001208,
+      0.7355613104035182
+     ]
+    },
+    "lr_agrees": {
+     "rows": 2516,
+     "errors": 1275,
+     "error_rate": 0.5067567567567568,
+     "wilson95": [
+      0.487225913407132,
+      0.526266998966773
+     ]
+    },
+    "delta": 0.1376876876876877,
+    "supported": true,
+    "strong": true,
+    "band0": {
+     "rows": 2606,
+     "subscribers": 1273,
+     "ebm_score_range": [
+      0.3918032786885246,
+      1.0
+     ],
+     "ebm_positive_calls": 2606,
+     "a0_regions": {
+      "filter_positive": 2606,
+      "remainder": 0,
+      "filter_negative": 0
+     }
+    },
+    "screen": {
+     "E1": "negative",
+     "strong_cells": 2,
+     "supported_cells": 8,
+     "blocks_same_sign": 3
+    }
+   }
+  ],
+  "screen_outcome": {
+   "0": "negative",
+   "1": "negative",
+   "2": "negative",
+   "3": "negative",
+   "4": "negative"
+  }
+ },
+ "script_sha256": "5e309aa4901dbc3d68f8d9dfffad9449596bf2e672fb2bae9cd90ce8a6619f29"
+}

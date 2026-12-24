@@ -1,0 +1,299 @@
+{
+ "estimator_fits": 0,
+ "kind": "pr48_step4a_closure_figures",
+ "outer_labels_read": "released at registry record 8; read from the sealed evaluation records only",
+ "progression": {
+  "configurations": {
+   "G-1": {
+    "folds": {
+     "0": {
+      "candidate": null,
+      "eligible": 0,
+      "offered": 100,
+      "pass2_rules": 0,
+      "status": "infeasible"
+     },
+     "1": {
+      "candidate": null,
+      "eligible": 0,
+      "offered": 100,
+      "pass2_rules": 0,
+      "status": "infeasible"
+     },
+     "2": {
+      "candidate": "filter+pass1",
+      "eligible": 0,
+      "offered": 100,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "3": {
+      "candidate": null,
+      "eligible": 0,
+      "offered": 100,
+      "pass2_rules": 0,
+      "status": "infeasible"
+     },
+     "4": {
+      "candidate": "filter+pass1",
+      "eligible": 0,
+      "offered": 100,
+      "pass2_rules": 0,
+      "status": "locked"
+     }
+    },
+    "outcome": "infeasible_S2",
+    "outer": {
+     "abstained": 9930,
+     "coverage": 0.6900071800955265,
+     "effective_recall": 0.6556667568298621,
+     "fn": 628,
+     "folds": {
+      "0": {
+       "coverage": 0.6820168591945052
+      },
+      "1": {
+       "coverage": 0.7450491189770778
+      },
+      "2": {
+       "coverage": 0.6726050945460228
+      },
+      "3": {
+       "coverage": 0.6424336973478939
+      },
+      "4": {
+       "coverage": 0.7078844652615145
+      }
+     },
+     "fp": 4729,
+     "issued": 22103,
+     "npv": 0.9579933110367893,
+     "pass1": {
+      "correct": 633,
+      "leaked": 39,
+      "rows": 672
+     },
+     "pass2": {
+      "fp": 0,
+      "rows": 0,
+      "tp": 0
+     },
+     "positives": 3697,
+     "precision": 0.33887879211519645,
+     "rows": 32033,
+     "status": "infeasible_S2",
+     "tn": 14322,
+     "tp": 2424
+    }
+   },
+   "G-2": {
+    "folds": {
+     "0": {
+      "candidate": "filter+pass1",
+      "eligible": 40,
+      "offered": 40,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "1": {
+      "candidate": "filter+pass1",
+      "eligible": 42,
+      "offered": 42,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "2": {
+      "candidate": "filter+pass1",
+      "eligible": 66,
+      "offered": 66,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "3": {
+      "candidate": null,
+      "eligible": 0,
+      "offered": 0,
+      "pass2_rules": 0,
+      "status": "infeasible"
+     },
+     "4": {
+      "candidate": "filter+pass1",
+      "eligible": 0,
+      "offered": 0,
+      "pass2_rules": 0,
+      "status": "locked"
+     }
+    },
+    "outcome": "no_op_S3",
+    "outer": null
+   },
+   "GLASS-A0": {
+    "folds": {
+     "0": {
+      "candidate": "filter+pass1",
+      "eligible": null,
+      "offered": null,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "1": {
+      "candidate": "filter+pass1",
+      "eligible": null,
+      "offered": null,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "2": {
+      "candidate": "filter+pass1",
+      "eligible": null,
+      "offered": null,
+      "pass2_rules": 0,
+      "status": "locked"
+     },
+     "3": {
+      "candidate": null,
+      "eligible": null,
+      "offered": null,
+      "pass2_rules": 0,
+      "status": "infeasible"
+     },
+     "4": {
+      "candidate": "filter+pass1",
+      "eligible": null,
+      "offered": null,
+      "pass2_rules": 0,
+      "status": "locked"
+     }
+    },
+    "outcome": "Commit 2 evaluation",
+    "outer": {
+     "abstained": 9969,
+     "coverage": 0.6887896856366872,
+     "effective_recall": 0.6556667568298621,
+     "fn": 624,
+     "folds": {},
+     "fp": 4729,
+     "issued": 22064,
+     "npv": 0.958151700087184,
+     "pass1": {
+      "correct": 598,
+      "leaked": 35,
+      "rows": 633
+     },
+     "pass2": {
+      "fp": 0,
+      "rows": 0,
+      "tp": 0
+     },
+     "positives": 3697,
+     "precision": 0.33887879211519645,
+     "rows": 32033,
+     "status": "Commit 2 evaluation",
+     "tn": 14287,
+     "tp": 2424
+    }
+   },
+   "R-1": {
+    "folds": {
+     "0": {
+      "candidate": "filter+pass1+pass2",
+      "eligible": 103,
+      "offered": 1855,
+      "pass2_rules": 3,
+      "status": "locked",
+      "union_rows": 145,
+      "union_subscribers": 29
+     },
+     "1": {
+      "candidate": "filter+pass1+pass2",
+      "eligible": 112,
+      "offered": 1984,
+      "pass2_rules": 4,
+      "status": "locked",
+      "union_rows": 210,
+      "union_subscribers": 42
+     },
+     "2": {
+      "candidate": "filter",
+      "eligible": 104,
+      "offered": 1900,
+      "pass2_rules": 4,
+      "status": "locked",
+      "union_rows": 159,
+      "union_subscribers": 33
+     },
+     "3": {
+      "candidate": "filter+pass1+pass2",
+      "eligible": 118,
+      "offered": 1897,
+      "pass2_rules": 1,
+      "status": "locked",
+      "union_rows": 72,
+      "union_subscribers": 15
+     },
+     "4": {
+      "candidate": "filter",
+      "eligible": 104,
+      "offered": 1958,
+      "pass2_rules": 3,
+      "status": "locked",
+      "union_rows": 185,
+      "union_subscribers": 37
+     }
+    },
+    "outcome": "scored",
+    "outer": {
+     "abstained": 9770,
+     "coverage": 0.6950020291574314,
+     "effective_recall": 0.6578306735190695,
+     "fn": 630,
+     "folds": {
+      "0": {
+       "coverage": 0.7057446144239775
+      },
+      "1": {
+       "coverage": 0.7622017776391704
+      },
+      "2": {
+       "coverage": 0.639943741209564
+      },
+      "3": {
+       "coverage": 0.6825273010920437
+      },
+      "4": {
+       "coverage": 0.6844652615144419
+      }
+     },
+     "fp": 4801,
+     "issued": 22263,
+     "npv": 0.9580838323353293,
+     "pass1": {
+      "correct": 711,
+      "leaked": 41,
+      "rows": 752
+     },
+     "pass2": {
+      "fp": 72,
+      "rows": 80,
+      "tp": 8
+     },
+     "positives": 3697,
+     "precision": 0.3362366929351583,
+     "rows": 32033,
+     "status": "scored",
+     "tn": 14400,
+     "tp": 2432
+    }
+   }
+  }
+ },
+ "script_sha256_lf": "23f084c41818eb9633c003e8f98b4a2a53d904f7f062d02dc1818d03c5605cbe",
+ "sources": {
+  "r1_evaluation": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+  "r1_locks": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+  "r1_run": "c4_20261223_213927",
+  "refinement_records": 3,
+  "registry_records": 21
+ },
+ "version": "1.0.0"
+}

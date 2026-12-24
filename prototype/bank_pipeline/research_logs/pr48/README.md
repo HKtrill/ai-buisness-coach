@@ -385,7 +385,7 @@ Every record has its `.sha256` sidecar beside it. The `nodes/` stores of both ru
 | Pooled outer floors met exactly | Precision .3389, NPV .9582 and recall .6557: all met, but descriptive only. Folds 1 and 4 are below the precision floor and fold 1 is below the NPV floor (descriptive). |
 | Error enrichment ≥ 2 | **No:** 1.289 from (3,502 / 9,969) ÷ (6,012 / 22,064). Filter alone gives 1.305 from (3,732 / 10,602) ÷ (5,782 / 21,431). |
 | R1 and R2 ≥ 10% risk reduction, lower bound > 0, ≥ 4 of 5 folds | Not evaluated (no matched comparison) |
-| Ablations (Commit 4B) | Not required: ablations become required only once every other criterion is met |
+| Ablations (Commit 4B; since moved to [Phase 3](#scope-decision-ablations-move-to-phase-3-2026-12-22-before-registration)) | Not required: ablations become required only once every other criterion is met |
 | Fold coverage SD ≤ .05 | .0444 |
 | Support flag | Holds |
 
@@ -468,7 +468,7 @@ The three hypotheses below are recorded only. None is implemented, registered or
 * **Feasible frontier.** A0's frontier is its three nested candidates (above).
 * **AP, ROC-AUC and calibration.** Not applicable: A0 issues actions, not a ranking score or a probability.
 * **Final table.** The Commit 6 per-arm table must carry GLASS-A0 as an executed, infeasible architecture with these values.
-* **Commit 4B ablations.** Not required for GLASS-A0.
+* **Commit 4B ablations.** Not required for GLASS-A0. All model-removal ablations have since moved to [Phase 3](#scope-decision-ablations-move-to-phase-3-2026-12-22-before-registration).
 
 ### Limitations
 
@@ -787,7 +787,7 @@ The evaluation uses the 32,033 common outer rows of the bound seal (3,697 subscr
   * When K < 2, a K = 2 interval is added as a labelled sensitivity, never the registered quantity.
   * No arm-wide familywise claim is made.
 
-The evaluation reports the numbers of prototypes authorized, attempted (at least one fit attempt), completed (every fold locked or infeasible) and scored (= K) separately. A_model stays pending until the Commit 4B ablations.
+The evaluation reports the numbers of prototypes authorized, attempted (at least one fit attempt), completed (every fold locked or infeasible) and scored (= K) separately. A_model stays pending until the ablations, which have since moved from Commit 4B to [Phase 3](#scope-decision-ablations-move-to-phase-3-2026-12-22-before-registration).
 
 **Costs.** The outer receipt records wall-clock seconds per fold and phase, on one thread:
 * replay preparation: rebuilding the fold's fitting-side state and node identity — for A0, the pool engineer, edges and inner-bin provider;
@@ -1462,7 +1462,7 @@ Any such continuation goes through the registered correction cycle. It does not 
 ### Outstanding reporting requirements
 
 * **Matched-point metrics.** The contract's reporting list includes precision at matched effective recall, effective recall at matched precision, and the complete feasible frontier on 0.50–1.00. The registered Step 3B evaluation does not compute them, and neither does the Step 3A plan above. They remain due for the Commit 6 per-arm table. They need zero-fit reads of the local outer traces and sealed curves, and a registered matching rule for recall and precision targets.
-* **Ablations.** A_model is pending. Commit 4B ablations are required only once every other criterion is met.
+* **Ablations.** A_model is pending. Commit 4B ablations are required only once every other criterion is met. They have since moved to [Phase 3](#scope-decision-ablations-move-to-phase-3-2026-12-22-before-registration) and gate nothing in PR 48.
 * **Unopened branches.** None in Commit 3: both authorized prototypes ran. OPAQUE-C and feature-conditioned abstention belong to Commit 4.
 
 ### Limitations
@@ -1487,3 +1487,602 @@ Step 3B is complete. Commit 3 consists of:
 The run's `nodes/`, `.opaque_session.lock` and `.opaque_staging/` stay ignored. The comparator diagnostic script and its output stay with the external evidence.
 
 Commit 4 may open its correction cycle for the OPAQUE arm with the named failed criteria (R1, R2 and enrichment) and written hypotheses from those above, after the planning investigation.
+
+## Commit 4, Step 4A — planning investigation
+
+**Status.** [pr48-decision-contract 1.1.0](#amendment-pr48-decision-contract-110) governs Commits 4–6 from the methodology record (registry record 1, Run A; see [Step 4A implementation](#commit-4-step-4a--implementation-registration-comparators-screens-and-workflow)). The original contract and dispositions for Commits 1–3 remain unchanged. Development decisions reflect outer results already exposed in Steps 2B and 3B. This section records the planning investigation; the iterations, their outcomes and the correction cycle are in [Run A](#commit-4-step-4a--run-a-results-and-the-g-1-and-a0-l-corrections) and [Run B](#commit-4-step-4a--run-b-results-opaque-closure-and-glass-g-2).
+
+**Research direction.** The central question and the Phase 2 / Phase 3 roles are stated in the [root README](../../../../README.md#research-question-application-context-and-phase-roles). For PR 48 this means two things:
+* the floors, safeguards and registered dispositions stay as they are;
+* the proposed amendment aims to keep credible predictive trade-offs available for Phase 3 without treating them as demonstrated improvements and without introducing economic assumptions.
+
+### Evidence and provenance
+
+| Item | Identity | Role |
+|---|---|---|
+| Preliminary planning report | `pr48_step4a_planning_report.md` (external) | Records-only analysis of the Commit 1–3 evidence and PR 47 locked policies |
+| Methodology supplement | `pr48_step4a_methodology_supplement_r6a.md` (external, revision 6a) | Proposed amendment, ranked first-iteration plans, diagnostic interpretation, disposition taxonomy, economic scope and Phase 2 exit criteria |
+| Literature benchmark | [`step4a/literature_benchmark.md`](step4a/literature_benchmark.md) (tracked); fuller report `pr48_step4a_literature_benchmark.md` (external) | Published Bank Marketing results, comparability and the external basis of the numerical requirements |
+| Read-only diagnostic | `pr48_step4a_feasibility_diagnostic.py`, SHA-256 `df3252d94e0e4d622a6fd589ebae1bf2f220fd9825d7b24bab71b0cc36c1dbe2` | Zero fits; writes nothing; reads the Commit 3 node stores, the Commit 2 GLASS tables and the seal's row array |
+| Diagnostic output | `pr48_step4a_feasibility_diagnostic.json`, SHA-256 `fc49f31ce101de57e8dceff3243c5f299fae993c164555f1ad3d8e35c7905ca2` (UTF-8 with BOM, CRLF) | External evidence; not tracked |
+| EBM-reference band diagnostic | `pr48_ebm_reference_band_diagnostic.py` 1.1.0, SHA-256 `627fdb0eb7f2b9a9fa27294fb2ea00ae8663c7ed62404a77e4e0c7fb4775cfa2` (external; supersedes 1.0.0, `e439b265…4d75`, never run) | Run once on Windows at `bd11513`; self-test passed (8 cases); stderr empty. Zero fits; the screen uses fitting tables and fitting labels only |
+| Band diagnostic output | `pr48_ebm_reference_band_diagnostic.json`, SHA-256 `deeda2953b0304c08855b541b325a25b26db638d53ae3e9b25e98169e4ff73a5` (UTF-8, LF; equal to the digest the run printed) | External evidence; not tracked |
+| Preservation audit, first run | `pr48_preservation_audit.py` 1.0.0, SHA-256 `2c93a8f56660cb41605fa43de6223810220710b51ae115999c01d055223c992d`; output `pr48_preservation_audit.json`, SHA-256 `b8af5c313da036c939a2e7dbccee071a89cca3180312f708e93826d0e8da652c` (external) | Run on Windows at `bd11513`; stderr empty. No digest mismatch; the reported "missing" items and the CSV mismatch were audit-script limitations, reconciled below |
+| Preservation audit, revision 2 | `pr48_preservation_audit.py` 1.1.0, SHA-256 `e9f2ca3b12d1aa67c6e9e808598bc1badd2d78ae03c2c7f1b1396937c4dd1be3`; output `pr48_preservation_audit_r2.json`, SHA-256 `8b0a776a6cbe5d5efd8a1379cb7f11a7e5132aaf68968b7f01bf9fc536e3ab94` (external) | Run on Windows at `bd11513`; stderr empty; Git status identical before and after. **Clean**: every binding and array authenticated |
+| Stage 2 configuration inventory | [`step4a/stage2_configuration_inventory.md`](step4a/stage2_configuration_inventory.md) (tracked) | Explored, fixed and inert router parameters, with the evidence against each unexplored opportunity |
+| Preservation plan | [`step4a/preservation_audit.md`](step4a/preservation_audit.md) (tracked) | What Phase 3 needs, where it lives, what binds it, and what no store holds |
+
+* **Run.** On Windows at `bd11513` (recorded `head.txt`), Parts B, C and D. Part A (outer-selected envelopes) was deliberately not requested. `diagnostic_stderr.txt` is empty.
+* **Authentication block.** It names evaluation contents `fcf320a6…` (OPAQUE) and `fe6dad40…` (GLASS), lock contents `d037ab55…`, `2b720dec…` and `3d1d1349…`, and the seal `c2_20261220_004101` with content `f53555d9…` and contract `236c5a9d…`. All equal the tracked records.
+* **Not returned.** The `git status` captures were not part of the returned archive; the repository was reported clean.
+
+### Part B — OPAQUE-B0 score transfer and head differentiation (label-free on outer rows)
+
+| Fold | Negative eligibility share: inner-OOF heads on fitting rows | Deployment heads on the same fitting rows | Deployment heads on outer rows | Outer Spearman (positive vs negated negative head) | Outer Jaccard (negative set / positive set vs other head's ranking) |
+|---|---:|---:|---:|---:|---|
+| 0 | .6353 | .6275 | .6513 | .965 | .924 / .923 |
+| 1 | .6602 | .6523 | .6789 | .979 | .979 / .951 |
+| 2 | .6661 | .6861 | .6970 | .993 | .997 / .994 |
+| 3 | .6162 | .6124 | .6546 | .992 | .990 / .996 |
+| 4 | .6162 | .6318 | .7182 | .925 | .875 / .936 |
+| Mean | .6388 | .6420 | .6800 | | |
+
+* **Refit shift is small and mixed.** Evaluating the deployment heads on the fitting rows moves the negative share by −.008 to +.020 (mean +.003). The fitting-to-outer change is +.011 to +.086 for the same deployment heads, positive in every fold.
+* **The deployment-on-fitting comparison is in-sample.** Those heads were trained on those rows, which is why their fitting points are better (precision .449–.461, NPV .953–.962). It cannot by itself separate refit scale from population or stream differences.
+* **A similar drift appears without any B0 refit.** PR 47 Step 5B locked single-score OPAQUE policies on the same Stage 4 fitting rows. Among those with fitting coverage .50–.95, their outer coverage exceeds their fitting coverage on average in every OPAQUE family: by +.008 to +.021 per family, in 71–100% of policies. At a fitting coverage of .80 the excess is about +.037 to +.039 (`F.shared.margin@0.80`, `J.native_recall@0.80`). GLASS families show no consistent drift. This is evidence against B0's deployment refit as the main source of its outer over-issuance, and it is consistent with a difference between the OPAQUE fitting-side and outer streams. It does not show that the refit contributes nothing, and it does not identify the source of the shift.
+* **Differentiation.** On outer rows the heads stay close to one ranking. High correlation is not equivalence. Whether the heads add anything over a single-score two-cut policy is a parsimony question for a constraint-aware comparator, not for another B0 configuration.
+
+### Part C — OPAQUE-A0 leakage cap (fitting rows, in-sample, no refit)
+
+| Fold | Registered: coverage / NPV / FN | Largest NPV-feasible Pass 1 band with the locked Pass 2: coverage / NPV / FN | Pass 2 positives displaced | All three floors (in-sample) |
+|---|---|---|---:|---|
+| 0 | .5794 / .9600 / 443 | .8044 / .9520 / 804 | 0 | met |
+| 1 | .5806 / .9611 / 441 | .8164 / .9520 / 832 | 0 | met |
+| 2 | .5686 / .9596 / 442 | .7927 / .9520 / 799 | 0 | met |
+| 3 | .5820 / .9607 / 441 | .7916 / .9520 / 795 | 0 | met |
+| 4 | .5785 / .9598 / 442 | .7847 / .9520 / 777 | 0 | met |
+
+* **The cap binds, the NPV floor does not.** Precision and effective recall are unchanged in every fold, because no Pass 2 positive call lies inside the enlarged band. Mean fitting coverage rises from .5778 to .7980. Mean NPV falls from .9603 to the floor (.9520). The added negative calls include subscribers who were previously deferred: fitting FN rises from about 440 to 777–832 per fold.
+* **These points are not a deployable policy.** Pass 2 was not refitted and `t2` was not re-solved. The router refuses a `t1` re-solve that moves rows across the Pass 2 remainder, and refuses any re-solve under `eligibility = "nested_t1"` (`blackbox_pipeline/models/rf_router/router/two_pass.py`, `resolve_at`): Pass 2's forest, out-of-fold scores and threshold belong to the remainder it was fitted on. A correction that removes the cap therefore needs the nested refit. The nested eligibility scores are not stored in the node, so the refit cannot be partial: all 37 forests per fold.
+
+### Part D — GLASS-A0 positive filter (fitting rows, descriptive)
+
+| Fold | Honest positive filter: issued / TP / recall-floor TP | Precision / effective recall | Adding every block's next calibrated plateau: precision / recall | Blocks at the floor level (330) |
+|---|---|---|---|---:|
+| 0 | 5,683 / 1,934 / 1,862 | .3403 / .6545 | .3143 / .6745 | 3 of 4 |
+| 1 | 5,322 / 1,882 / 1,859 | .3536 / .6380 | .2604 / .7108 | 4 of 4 |
+| 2 | 5,126 / 1,872 / 1,861 | .3652 / .6339 | .3278 / .6526 | 2 of 4 |
+| 3 | 5,149 / 1,845 / 1,860 | .3583 / .6252 | .3052 / .6645 | 2 of 4 |
+| 4 | 5,101 / 1,872 / 1,858 | .3670 / .6348 | .2661 / .7006 | 4 of 4 |
+
+* **Honest precision is unused.** In every fold the honest filter precision exceeds .33 while recall slack is small (+11 to +72 subscribers) or negative (fold 3: −15). The nested level grid starts at the floor (`glass_a0.select_level`), and 15 of the 20 nested block levels sit at that lower bound.
+* **Whole plateaus are too coarse.** Adding a full next plateau in every block breaks the precision floor in every fold.
+* **Each fitting block has its own calibration.** The calibrated score is monotone in the raw EBM score within every fitting block (0 decreasing steps in all 20 blocks), but not pooled (8,050–8,218 decreasing steps per fold). Each block's Stage 3 stream comes from a different excluded-block producer (PR 47 `step3a_execution_v1` populations). None of the 20 transferred block cuts equals a calibrated value present in its own block.
+* **Consequence.** The raw-to-calibrated maps differ across blocks, so a raw-score boundary chosen on other blocks would not carry the same calibrated meaning in the application block, and the existing evidence gives no basis for transferring one. The Step 2B raw-score tie-breaking idea is therefore withdrawn. Feasible subsets identified with a block's own labels exist in fold 3, but they are not a deployable selection procedure and are not used.
+
+### Implications for the recorded hypotheses
+
+| Hypothesis | Recorded at | Status after the diagnostic |
+|---|---|---|
+| A0 integrated negative-side allocation | Step 3B, 3 | **Supported** as the leading OPAQUE correction, in its refit form (Part C) |
+| B0 cut transfer | Step 3B, 2 | **Not supported**: a similar drift appears without a B0 refit, and a fitting-row quantile transfer would correct only the small inner-to-deployment change measured on those rows |
+| B0 head differentiation | Step 3B, 1 | **No correction justified**; the parsimony question goes to a constraint-aware comparator |
+| Deferral composition | Step 3B, 4 | Adopted as a reporting proposal (within-class and stratified enrichment) |
+| Less aggressive EBM filtering | Step 2B, 1 | Weakened: the binding constraint is recall, and stricter levels shrink the filter's honest positive set |
+| Remainder-calibrated Pass 2 gates | Step 2B, 2 | Unchanged; per-gate rejection counts are still needed and should be recorded by the next GLASS fit |
+| Integrated constraint allocation (GLASS) | Step 2B, 3 | Unchanged; ranked behind an honest extension of the filter's level grid below the floor |
+
+### Comparator streams for proposed constraint-aware comparators (records and code only)
+
+* **Corrected native calls.** PR 47 Step 4A's fitting-side archive (`step4a_inner.npz`, per-array digests in `pr47/c4_20261213_152316/step4a_locks.json`) holds `R.inner.score`, `R.inner.u` and `R.inner.decision` for both arms and every fold. Their lengths equal the PR 48 Stage 4 fitting rows, which are built by the same `corrected_stage4.step4a.assemble`. PR 47 Step 5B already locked policies on them with zero fits.
+* **Designated standalones.** Their Step 5A inner archives hold inner out-of-fold raw scores for the outer pools' fitting rows (25,627 rows in fold 0), and the lock records hold the frozen isotonic map and cut. The PR 48 Stage 4 fitting rows (25,219) should be a subset, because eligibility is a contact-day prefix and no pair pool starts before its outer pool (day 3), but that subset is not verified here.
+* **Differences.** The standalone used its own inner plan and its isotonic map was fitted on its own out-of-fold scores. Both are fitting-opportunity differences to be reported, not leakage.
+
+### Literature benchmarking (planning evidence)
+
+Details, the study table and references are in [`step4a/literature_benchmark.md`](step4a/literature_benchmark.md). Cross-study figures are descriptive context, not paired tests or independent validation.
+
+* **Dataset identity.** The project uses `bank-additional-full.csv`: 41,188 contacts, 4,640 subscribers (11.27%), 20 inputs. It does not use the older 45,211-row `bank-full.csv`. The PR 48 population is 32,033 development rows with 3,697 subscribers (11.54%).
+* **No closely comparable study was found** among the 14 dataset-specific sources reviewed (a targeted, not a systematic, review). Reviewed studies that exclude `duration` and keep or do not state prior-campaign variables, on random or unstated splits, report ROC-AUC of about .79–.81. The best are XGBoost .8025 and LightGBM .805 on this file, and stacking .8102 on the older `bank-full.csv`.
+* **Ranking.** The corrected cascades' pooled ROC-AUC (.7857 GLASS, .7848 OPAQUE) and the Stage 3 scores (.7910 EBM, .7915 XGBoost) are .011–.020 below the two same-file results (.8025, .805), and .011–.025 below once the older-file stacking result (.8102) is included, under a stricter feature contract and past-only encodings. A complete-case study (.7931) is .002–.008 above. The gap is modest and cannot be attributed reliably. *(Corrected in revision 5: the earlier ".011–.020" was stated against .798–.8102, which gives up to .0254.)*
+* **Chronological evaluation.** Published chronological results are lower: .742–.757 on the 2010 tail of the same file (an unreviewed thesis) and .715–.794 on Moro et al.'s 2012–2013 data. So are PR 42's: for LR on its five chronological windows, pooled ROC-AUC fell .056–.089.
+* **Interpretable against black-box.** Published gaps without `duration` are about .01 (LR .794 against LightGBM .805 in one study). Internally, GLASS and OPAQUE rank almost identically.
+* **Selective trade-offs.** None of the reviewed studies evaluates selective decisions under subscriber-recall and class-retention constraints, so the project's selective trade-offs have no external benchmark in this review.
+* **Expectations.** The floors keep their internal derivation; the reviewed literature neither supports nor contradicts their values. The statistical methodology is established practice. The .01, .005 and .02 values are project-specific practical margins or safeguards. Fold SD ≤ .05 and four of five folds are engineering safeguards. The 10% relative-risk and 2.0 enrichment gates have no external or internal basis. No source supplies practical margins for precision, NPV or effective recall.
+
+* **Correction (revision 4).** The designated standalones (`ebm_engineered`, `xgb_engineered`) are the corrected Stage 3 producers: their fold-0 score digests equal PR 47 Step 4B's `B.score` arrays, and their pooled counts are identical. Their ranking metrics are therefore recorded (Step 5B `stage3_raw`), and PR 47's P3/P4 already compare each cascade with its own best component.
+
+### Research framing and economic scope (planning)
+
+* **H1 and H2.** The central question is unchanged. Reported separately: H1, whether carefully engineered interpretable models are competitive; H2, whether cascade construction and complementary components add value beyond the strongest component under equivalent selection opportunities.
+* **H1 so far.** EBM and XGBoost differ by .0005 ROC-AUC and .011 AP. The parity predates engineering: in Step 5A, EBM against XGBoost was .2102 / .2091 in loss with original features and .1959 / .1917 with engineered features. No baseline gap was ever established with an interval, so "closing" it cannot yet be shown; the gap is measured and characterized instead.
+* **H2 so far (corrected producers).** Each cascade is worse than or comparable to its own Stage 3 (P3/P4); static averaging lowers AP; PR 47 Step 4A's anchored fusion records no complementary voter value in either arm; router-state regions add no reliability value; A0's Pass 2, whose predicates include the LR vote and LR/EBM disagreement, found no candidate in any fold. At the native cuts, the extra subscribers LR, the router and Stage 4 add over EBM arrive at 7–8% precision, the rate EBM reaches by lowering its own cut. The band screen with EBM (and, for OPAQUE, XGBoost) as the screened model, the one combination not tested before Step 4A, was negative in both arms (below).
+* **Economic scope.** Every PR 48 verdict holds under the registered statistical loss (FP 1, FN 2), floors and reviewer scenarios, and, for GLASS, under the inherited PR 38 primary router configuration. None is an economic finding, and failing a criterion does not remove an architecture from preservation. Phase 3 sources are listed in the [benchmark](step4a/literature_benchmark.md#sources-preserved-for-phase-3-economic-evaluation).
+
+### Read-only tools
+
+**EBM-reference band diagnostic (run; negative in both arms).** It tests the necessary condition for any correction of the Stage 3 model to beat a threshold policy on its own score: whether LR/MLP and router evidence change the Stage 3 model's error rate within its score band and issued class.
+* **Inputs and data access.** The accepted PR 47 stream seal (`c3_20261211_013655`; record and archive digests authenticated) through PR 47's own loaders; the tracked GLASS-A0 locks (evaluation `fe6dad40…`) for the filter cuts; `stage_value.band_screen` unchanged; the eight pinned module digests equal to the repository's. PR 47's `assemble()` loaded every site's fitting and outer tables (label-free score streams) for its structural checks, all 73 of which passed, and fitting labels through the seal's authenticated accessor. The screen used fitting tables and fitting labels only. Outer labels read: 0; the guard was never released.
+* **Computation.** d = the Stage 3 native call; s = its calibrated probability; ten equal-count tie-preserving bands per fold; folds = the four upstream blocks; items E1–E4 decide, E5 is reported only. A descriptive profile adds subscriber rates by band, class, upstream call and route.
+* **Decision rule, fixed in the script before the run.** An item is positive in an outer fold with ≥ 3 strong cells and the same sign in all four blocks, and positive for an arm in ≥ 4 of 5 folds.
+* **Result.** Every item, E1–E5, was negative in every one of the five outer folds for both arms, and every decision item was determinate. No item reached the three strong cells a positive fold needs: the most in any fold was two. So both arm outcomes are negative.
+* **GLASS disposition (E, under the rule fixed before the run).** No localized conditional competence was detected under the evaluated procedure, so the residual-correction and conditional-competence direction **closes for PR 48**: no residual-correction amendment is proposed in PR 48. G-1 and A0-L proceed unchanged, and the registered conditional gates (the E3 gate for GLASS-B and OPAQUE-C) stay exactly as registered.
+* **OPAQUE.** Negative; informational only. No PR 48 action follows from it.
+* **What the negative does not establish.** It is insufficient evidence for H2's localized form under this procedure (these strata, ten bands, these producers, fitting pools of about 25,000 rows), not a universal absence of complementarity. Its power is limited: of the 20 band × issued-class cells, only 11–12 hold rows, because the issued class nearly follows the band, and 7–11 met the support rule for E1–E4 (2–3 for E5). One cell recurred: for GLASS, the same cell was strong in four of five folds (0, 1, 3 and 4) for E1 (disagreement) and E2 (opposition). Band 0 contains the highest EBM scores. All calls in that band were positive under both EBM and the A0 filter. In the four folds with strong cells, EBM error rates were .644–.740 where LR disagreed (E1) and .619–.724 where LR or the router opposed EBM (E2), versus about .51 in each comparison group. It falls short of the fixed rule, the fitting pools overlap across folds, and it was noticed after the run, so it opens nothing in PR 48. It is recorded for Phase 3 hypothesis generation only.
+* **Role.** Diagnostic only, separate from the registered E3 gate. Fitting pools overlap across outer folds, so fold agreement is not independent replication.
+
+**Preservation audit (complete; clean).** It hashes every local file and archive array that tracked PR 43–48 records bind and reports present, missing or altered items; see the [preservation plan and findings](step4a/preservation_audit.md#6-findings-of-the-first-run).
+* **First run (1.0.0).** All 291 file bindings present and intact; no array digest mismatch; no unreadable record. All 1,038 Step 3B stream arrays authenticated.
+* **Reconciled false reports.** The CSV "mismatch" is a CRLF checkout: converting the LF file to CRLF gives exactly the Windows digest. The 445 "missing" PR 46 arrays are cross-run references whose PR 45 source records and archives authenticate, aliases included. The 536 "missing" PR 47 arrays are in the nested `step4b_local` and `step4br_local` archives, whose whole-file digests match.
+* **Revision 2 (1.1.0)** reports raw and LF-normalised CSV digests, resolves cross-run references through their source records and source array names, finds nested archives and verifies each archive's arrays in its own file only, with strict digests.
+* **Revision 2 run: clean.** 291 / 291 file bindings and 5,885 / 5,885 archive arrays authenticated, including the 981 the first run could not resolve; no mismatch, nothing missing, no unreadable record. The CSV authenticates through its LF-normalised digest (raw digest kept). The PR 46 references resolved through their PR 45 sources (21 aliases); the PR 47 Step 4B archives were verified in `step4b_local` and `step4br_local`.
+
+### Registered requirements and proposals
+
+| Item | Status |
+|---|---|
+| Floors, tolerances, fitting lock, support, coverage range, populations, budgets and ceilings, matching, bootstrap, integrity and reproducibility safeguards | In force, unchanged; carried into the registered 1.1.0 unchanged |
+| R1/R2 at 10% and pooled enrichment ≥ 2.0 as continuation criteria | In force for Commits 1–3, whose dispositions stand. Descriptive for Commits 4–6; implemented in the registered 1.1.0 |
+| Improved constrained coverage as the only formal primary claim (margin .01; exact candidate floors; at least one exact fitting-locked comparator; improved against every exact comparator; the .02 / .02 / .005 safeguards); C_ref, C_std and descriptive-only C_env; the status rule | **Approved**; implemented in the registered 1.1.0 (specifications only: comparator code is a later step) |
+| Selective-call definitions for the E3 and feature-abstention screens; deterministic feature-construction accounting | **Approved**; implemented in the registered 1.1.0. Opening conditions unchanged |
+| Permitted correction-mechanism families; G-1 (GLASS) and A0-L (OPAQUE) recommended first; no OPAQUE-B0 correction; per-candidate rejection reasons with aggregate gate counts; S0 no-op stop consuming its iteration | **Approved**; implemented in the registered 1.1.0. Neither iteration is authorized by it |
+| Ablations only after every other qualification condition; reserve-first charging; degradation or proven infeasibility still required | **Approved**; implemented in the registered 1.1.0. Ceilings and outcome classes unchanged **Superseded on 2026-12-22**: ablations move to Phase 3 (Scope decision, below). |
+| Five disposition levels; uncapped experimental preservation; Phase 3 designation capped at two non-reference policies per arm; full-training qualification unchanged; Phase 2 exit criteria; economic scope clauses; exposure ledger | **Approved**; implemented in the registered 1.1.0 |
+| Economic evaluation and qualification, architectural retirement, the broad Stage 2 configuration study, the developer experimentation environment | Deferred (Phase 3; PR 49 for the environment); recorded in the registered 1.1.0 |
+| EBM-reference band diagnostic | **Complete**: negative in both arms; the residual-correction direction closes for PR 48 under the rule fixed before the run; OPAQUE informational; not a registered gate, and the registered conditional gates are unchanged |
+| Preservation audit | **Complete and clean** (revision 2): every binding and array authenticated |
+
+### Amendment `pr48-decision-contract` 1.1.0
+
+**Status.** Registered (registry record 1, Run A). It governs Commits 4–6 from its authoritative local registration: the write-once methodology record that the Step 4A workflow writes after Windows authentication (amendment section `registration`). Commit 4 stays one Git commit with Steps 4A and 4B; no registration requires an intermediate commit. Registering it uses no estimator fit and no new outer label and locks no policy.
+
+| File | Role |
+|---|---|
+| [`decision_contract_amendment_v1_1.json`](decision_contract_amendment_v1_1.json) | The amendment record. Canonical SHA-256 `e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308` (`content_digest({'registration': file})`, the 1.0.0 convention) |
+| `selective_cascade/amendment.py` | Loading, validation and authentication; the effective specification; the registered decision rules; a read-only CLI |
+| `selective_cascade/amendment_pin.py` | The pin, one line as in `pin.py` |
+| `selective_cascade/test_amendment.py` | 101 regression and negative tests |
+
+**Identity and binding.** Id `pr48-decision-contract`, version 1.1.0. It binds 1.0.0 by its canonical digest `87130350…c8df` (the `pin.py` value) and its LF file digest `294e257a…55b7`. `decision_contract_v1.json`, `pin.py`, `contract.py`, the GLASS-A0 and OPAQUE registrations and their pins, and every historical record are unchanged.
+
+**What the reader checks.**
+* 1.0.0 on its own: file digest, canonical digest against its pin and against the binding, and agreement with `contract.registration()`; with `--full`, `contract.authenticate` too.
+* The amendment's canonical digest against `amendment_pin.SHA256`; duplicate JSON keys and non-finite values are refused.
+* Every one of the 10 changes records the exact 1.0.0 value at its path, and changes it. Paths must equal the authorized list, in order: a missing, duplicate, overlapping or unauthorized path is refused, and no addition may overwrite a 1.0.0 value.
+* The section accounting: 14 sections unchanged, 6 amended, 2 extended, 15 added.
+* 53 machine-readable checks, one per approved decision, plus a scan showing that no 1.0.0 wording contradicting the reclassification survives (it finds exactly the 8 passages the changes replace).
+* The tracked evidence: 3 registrations by canonical digest and pin, and 8 run records through their sidecars and content digests.
+
+**What changes.**
+
+| 1.0.0 path | Change |
+|---|---|
+| `version`, `status`, `roadmap` | 1.1.0 identity; the 1.0.0 status kept verbatim inside the new one |
+| `continuation.qualifies` | Enrichment and R1/R2 items replaced by the primary claim and the safeguards; constraints, A_model, stability and support items verbatim |
+| `continuation.full_coverage_policy` | Judged by the same primary claim; R1/R2 at coverage 1.0 descriptive; A_model's equal-coverage endpoint kept |
+| `continuation.otherwise` | "No exact comparator" added as an inconclusive route; "infeasible match" no longer sets a disposition |
+| `comparisons.zero_reference_risk`, `comparisons.matching.infeasible` | Consequences restated for now-descriptive R1/R2; matching rule and window unchanged |
+| `comparisons.multiplicity.candidate` | The two constrained-coverage contrasts take R1/R2's slots: m stays 4 / 5 / +1 and never falls with a comparator's status |
+| `budgets.required_ablations` | No ablation is required, run or charged in PR 48 (Phase 3) |
+
+**What is added** (25 paths): the primary claim; the comparators and status rule; the Phase 3 deferral of ablations, with the keyed predictive qualification conditions; the screen definitions and feature-construction accounting; the mechanism families, first iterations, timing, iteration records and stopping rules; retention labels, the five dispositions, Phase 2 exit criteria and preservation; the scope clauses and deferrals; the completed diagnostic and the exposure ledger; the local registration mechanism (`registration`). Historical facts (Commit 2–3 dispositions, both iterations unspent per arm, the clean audit) sit in the record's `history` and `exposure_ledger`, never as requirements.
+
+**Resolved inconsistencies and ambiguity.**
+* 1.0.0 judged a full-coverage policy on R1/R2 at coverage 1.0. Once R1/R2 are descriptive, such a policy qualifies only through the primary claim, which cannot be "improved" when it and every exact comparator lock at full coverage. No equal-coverage substitute is introduced.
+* Router-bin construction for the feature screen (the as-of engineer fitted on a fold's fitting pool, its 29 locked bins and the label-free predicate edges) is feature construction, not an estimator fit, as in Commit 2. It charges no fit, configuration, iteration, K or reserve; its seconds count only inside a candidate's trainer node.
+* The four-stage alternatives' "fails a continuation criterion" clause is read on the Commit 2–3 dispositions decided under 1.0.0, which stand.
+
+**Historical compatibility.** `contract.registration()` still returns 1.0.0, and no Commit 1–3 module imports the amendment (only the Commit 4 modules it governs do). `amendment.governing(commit)` gives 1.0.0 to Commits 1–3 and the effective 1.1.0 to Commits 4–6. The recorded code identities of the Commit 1–3 runs (`c1_20261219_171459`, `c2_20261220_004101`, `c2_20261220_005121`, `c3_20261220_132028`; 6, 21, 21 and 32 files) still match the tree, and none includes the new files. The new modules sit outside every PR 47 code root.
+
+**Review clarifications.** Precision and NPV lack registered margins. PR 48 cannot label a policy dominated when any required margin or paired evidence is missing. Preservation and designation rules remain unchanged.
+
+The exposure ledger records the illustrative $100 subscription value at $5 and $4 per contact from previously exposed aggregate counts. Neither illustration can select or qualify a policy. No new outer labels were released.
+
+**Windows validation (before the registration-timing correction, canonical `b3e2ebaa…5369`).** Python 3.14.3 and PuLP 3.3.2 passed 190 tests in 413.86 seconds, including 84 amendment tests. All 51 decision checks passed with no contradictions. The follow-up authentication across the Commit 3 and 4 evidence folders verified all 17 external files. The complete validation ZIP has SHA-256 `9a00457d19af39f21972f20d52901377430962b38dd7f7eab9ffb3fd98db1267`.
+
+**Registration-timing correction (Step 4A, before the first registration).** The 1.1.0 file named the commit that adds it as the moment it comes into force and listed “code committed with results excluded” as a comparator step. Commit 4 is one Git commit, so neither could be honoured. The corrected file:
+* puts the amendment in force from its methodology record, the first record of the local registry, and says that Commit 4 (Steps 4A and 4B) is one commit made after Step 4B;
+* replaces the commit step of `comparators.order` with a local registration and names the record kinds of the lock, hypothesis and release steps;
+* keeps `timing.iteration_1` (no code change or fit of an iteration before its sealed hypothesis record) and names the records that implement it;
+* adds the section `registration`: record kinds, contents, rules and limits (a local timestamp proves order and integrity in the repository, not chronology to a third party);
+* adds two decision checks (`registration_local_write_once`, `no_intermediate_commit_requirement`) and eight tests.
+
+Every other provision, the 1.0.0 contract, every pin of Commits 1–3, every record and every disposition are unchanged. The canonical digest changes from `b3e2ebaa…5369` to `754c5aeb…65fb`, then, with the scope decision below, to `e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308`.
+
+**Commands** (from `prototype/bank_pipeline`; every one is read-only):
+```
+python -m selective_cascade.amendment --authenticate --full
+python -m selective_cascade.amendment --authenticate --evidence <evidence folder> [<more folders>]
+python -m selective_cascade.amendment --digest
+python -m selective_cascade.amendment --effective
+python -m pytest selective_cascade -q -p no:cacheprovider
+```
+
+**What followed.** The Step 4A workflow (next section) registered the amendment, locked and sealed C_ref and C_std with zero fits, sealed both arms’ first hypothesis records before the comparators’ outer results were released and their statuses fixed, and computed the screens. G-1 and A0-L followed under the registered conditions. Step 4A is complete ([closure](step4a/correction_cycle.md)).
+
+
+### Limitations
+
+* **In-sample fitting points.** Every Part C and Part D point uses fitting labels in-sample. Part C holds Pass 2 fixed.
+* **Partial source attribution.** Part B cannot by itself attribute the drift; the PR 47 cross-check is descriptive and uses PR 47 locks.
+* **Development evidence only.** No value here is outer performance of a correction, and no correction has been evaluated.
+
+## Commit 4, Step 4A — implementation: registration, comparators, screens and workflow
+
+**Status.** Implemented and tested in R3, then executed through workflow stage 7 in Run A (see *Run A results* below). Commit 4 remains one Git commit with Steps 4A and 4B.
+
+**Local registration** (`selective_cascade/registry.py`, amendment section `registration`). Registrations are write-once records in `research_logs/pr48/step4a_registry/` (tracked, committed with Commit 4), with Git-ignored arrays bound by SHA-256.
+* Each record holds:
+  * kind, scope, a random identity, a sequence number and a UTC timestamp;
+  * the previous record's digest, the base HEAD and branch, and digests of the staged and unstaged differences and of the status listing;
+  * the sealed inputs (LF SHA-256), the 1.0.0 and 1.1.0 pins, its dependencies and the exposure ledger;
+  * its body, a content digest and a `.sha256` sidecar.
+* Kinds: `methodology`, `comparator_implementation`, `implementation_revision`, `comparator_locks` (per arm), `hypothesis` (per arm and iteration), `exposure`, `comparator_release`, `screens` (per prototype), `correction_implementation`, `iteration_outcome` and `second_iteration`.
+* Files are created exclusively and never replaced. A second record of a once-only kind is refused.
+* Before any dependent step, every sidecar, digest, link, identity, timestamp, dependency and sealed input is verified.
+* A sealed file may change only through a record that lists it. That is a `correction_implementation`, or for implementation code an `implementation_revision`, which is refused unless the self-checks pass and every sealed result replays identically under the revised code. Methodology files are never revisable. New files and documentation edits invalidate nothing.
+* A missing sidecar is completed only for a self-verifying record (`--repair`).
+* **Limitation.** The timestamp is the local clock's. The chain proves order and integrity inside the repository, not chronology to a third party.
+
+**Comparators** (`selective_cascade/comparators.py`; amendment `comparators`). C_ref and C_std are class-specific two-cut policies on fixed native calls with whole ties (`selective5b.selective.apply_class`).
+* C_ref reads the PR 47 Step 4A inner archive (native calls, `u`, the primary reliability estimate). It orders by reliability or margin, and the lock chooses between them.
+* C_std scores the designated standalone through its frozen Step 5A lock on its inner out-of-fold scores, by row id.
+* The lock is the candidates' rule on each fold's fitting rows: the largest coverage meeting every floor exactly (integer arithmetic), with coverage ≥ ½ and ≥ 20 retained rows per class. Ties go to fewer FP + 2 FN, then more TP, then the first-listed ordering. The optimum is exact: the largest NPV-feasible negative prefix with the largest positive prefix feasible with it. A brute-force check confirms it.
+* Every fold records its rejection report: prefixes, precision, recall and NPV failures, coupling failures, near-misses and the reason it cannot lock.
+* Alignment fails closed. A missing row, non-finite score, outer-block row, mismatched count or broken native rule makes the comparator unavailable before any candidate runs.
+* The release is refused until both arms' iteration-1 hypothesis records exist. It then applies each fold's sealed cuts to its own outer block and fixes `exact` / `near_feasible` / `materially_infeasible` / `unavailable` from the sealed lock alone (`comparators.status_rule`).
+* `assess` is the registered decision for a later candidate:
+  * pairings and protocol 1.0.1 verdicts: 12,000 stratified replicates, seed 4506, two-sided 1 − 0.05/m, fold SD, ≥ 4 of 5 positive folds;
+  * the intersection–union rule over exact comparators;
+  * the safeguards.
+
+**Screens** (`selective_cascade/screens.py`; amendment `screens`). Fitting rows of each outer fold only, from the authenticated Commit 2–3 decisions; zero fits; no outer row.
+* Bands are ten equal-count tie-preserving groups per issued class of its own decision score.
+* **E3** (GLASS-B, OPAQUE-C) applies the PR 46 D6 rule:
+  * a fold is positive with ≥ 3 strong cells and the consistency count read on its four fitting blocks;
+  * the gate needs the same sign in ≥ 4 of 5 folds.
+* **Feature regions** are the 29 locked router bins and the levels of the nine permitted categorical fields. Wilson intervals are at 1 − 0.05/R, and support is required in every fold.
+* Results are dispositions only: `unopened: gate negative` or `eligible: hypothesis required`. Nothing opens automatically.
+* Only honest out-of-fit decisions at the locks are screened (`screens.decisions`).
+  * GLASS-A0's are the leave-one-block-out filter decisions plus, on the filter's remainder, the arbiter's out-of-fold Pass 1 decisions, rebuilt with zero fits from each fold's serving copy (below).
+  * OPAQUE-B0's and OPAQUE-A0's are their registered out-of-fold scores at the locked cuts.
+  * A fold without a lock, or whose locked candidate issues calls without out-of-fold lineage, is *not assessable* and has no statistic.
+* A gate is positive only on ≥ 4 same-sign positive folds of assessable evidence. It is negative only when the non-assessable folds could not change that; otherwise it is `not assessable`, recorded as `unopened: screen not assessable` (an evidence limitation, not a negative finding).
+
+**Iteration-1 hypotheses** ([`step4a_iteration1_hypotheses.json`](step4a_iteration1_hypotheses.json)). G-1 and A0-L drafts with the eleven fixed contents of `iteration_records`. The workflow adds the twelfth, the exposure record, when it seals them.
+* Each draft quotes its registered change verbatim and states numeric expectations drawn from Parts C and D, with the condition that would falsify them.
+* **Review this file before running the workflow.** Sealing is write-once.
+
+**Step 4B preparation** (`selective_cascade/traces.py`).
+* The per-row trace contents that ablations need.
+* Declared upstream dependencies for every evidence column, so an ablation removes every derived term of the removed model.
+* The gate-rejection report (`reporting.gate_rejections`).
+* The comparator locks already keep their fitting-side calls, confidences and actions by row id. The screens keep their actions and bands.
+* No ablation runs and no reserve is spent.
+
+**The workflow** (`python -m selective_cascade.step4a run`). Ten stages, each its own write-once record, verified before the next stage runs. It is resumable: a completed stage is verified and skipped, and an interrupted stage completes only what is missing.
+
+| Stage | Record | Needs |
+|---|---|---|
+| 1 amendment | — (read-only) | full authentication, 53 checks, no contradiction, evidence; every Git-ignored input of stages 4–7 present |
+| 2 methodology | `methodology` | stage 1 |
+| 3 implementation | `comparator_implementation` | synthetic self-checks |
+| 4 locks | `comparator_locks` × 2 | PR 47 Step 4A and Step 5A archives (Windows) |
+| 5 hypotheses | `hypothesis` × 2 | both locks and their arrays; `--seal-hypotheses` with the reviewed draft's digest |
+| 6 release | `comparator_release` | both hypotheses and both locks' arrays; the Commit 2 curve seal (outer labels) |
+| 7 screens | `screens` × 3 | the Commit 2–3 node stores (Windows) |
+| 8 corrections | `iteration_outcome` × 2 | each arm's `correction_implementation` |
+| 9 dispositions | — | stage 8 |
+| 10 second iteration | `second_iteration` × 2 | qualification, or the person's S4 decision |
+
+* **Dependency (stage 8).** The amendment bars any code change of an iteration before its hypothesis record is sealed (`timing.iteration_1`). So the G-1 and A0-L code is written after stage 5, as a GLASS-A0 variant and a Step 3A revision, with gate-rejection reporting and the S0 precondition. It is sealed as `correction_implementation` with `python -m selective_cascade.step4a implement --arm <arm> --runner <module:function> --files <files> --reason <text>`, which is refused before the arm's hypothesis record exists; until then the workflow stops at stage 8.
+* **After a stage failure.** A defect in sealed implementation code is corrected with `python -m selective_cascade.step4a revise --files … --reason … --failure …`. That registers an `implementation_revision` only after the self-checks pass and `replay` reproduces every sealed result. Then rerun `run`.
+* **Review before sealing.** Stage 5 waits until it is rerun with `--seal-hypotheses <LF SHA-256 of the draft>`, printed when it waits, so it seals exactly the file that was reviewed.
+* **Exit status.** 0 complete, 3 waiting at a registered dependency, 1 failed. The report is written atomically with `outcome` and `report_complete`.
+* `iteration_outcome` keeps distinct a zero-fit S0 no-op (which consumes the iteration), an S3 no-op, a ceiling, an exhausted allowance, a computational failure (one infrastructure retry), an infeasible candidate and a scored candidate. A scored or descriptive outcome must name what it exposed (`exposure_ledger`).
+
+**Tests** (synthetic; no archive, fit or outer label):
+* `test_registry.py` (17): chain, write-once, order, tampering, sealed inputs, re-sealing and revisions, interruption, clock, identities, arrays, byte-exact records in Git;
+* `test_evaluation.py` (13): candidate status, primary claim, safeguards, stability, support, predictive qualification, the five disposition levels and their precedence, the binding to the release's rows and the arm's own comparators, the K count and the verified release inputs;
+* `test_comparators.py` (54): exact locks against brute force, floor equality, reasons, ties, alignment, unavailable inputs, statuses, the release gate, verdicts, safeguards, the intersection–union decision, the wording of all 16 candidate/comparator status pairs and the consistency of sealed lock arrays;
+* `test_screens.py` (26): the screens, conclusions with non-assessable folds, the GLASS-A0 structural limit, the GLASS-A0 out-of-fold lineage and its authentication failures;
+* `test_step4a.py` (28): drafts and the review gate, outcomes, stage order, resumption, interrupted records and arrays, missing and corrupted arrays, replay of reordered rows with unchanged summaries, failure, tamper stops, revisions, the preflight, the stage-8 dependency and `implement`, stopping S4, re-derived qualification and packaging.
+
+
+### Audit corrections (independent code review of the implementation)
+
+An independent review verified the delivery's identities, its application, both contracts' authentication, 53 of 53 decision checks and 169 targeted tests. It reported six findings. All six are corrected; no methodology, scope or milestone changed.
+
+1. **GLASS-A0 screening provenance.** The screen had replayed GLASS-A0's deployment rules on the filter remainder, which are in-sample decisions.
+   * **Lineage.** The investigation found authenticated out-of-fold lineage in each fold's stored serving copy:
+     * the inner-fold Pass 1 rules (`inner_pass1_rules_`), each remainder row's inner fold (`inner_fold_id_`) and the out-of-fold remainder mask (`fit_report_`);
+     * the serving copy drops only fit-time machinery (`GLASS_FIT_ONLY`).
+   * **Reconstruction.** Honest Pass 1 decisions are rebuilt with zero fits: each row is decided by the rules fitted without its inner fold, on its fold's label-excluded inner bins. Four checks authenticate them:
+     * the inner plan equals the fit's own stratified split;
+     * the rebuilt bins carry the fit's recorded fingerprints;
+     * the routing reproduces the recorded out-of-fold remainder exactly;
+     * the serving rules equal the tracked lock's.
+   * **Pass 2.** It has no out-of-fold lineage. The tracked locks show it selected no rules in any fold, and folds 0, 1, 2 and 4 locked `filter+pass1`. So those four folds have complete honest decisions.
+   * **Fold 3** has no lock and is not assessable. It previously stood in for the full design.
+   * **Consequence.** The GLASS-B gate can be positive only if all four assessable folds are positive. In-sample decisions are never substituted.
+2. **Replay integrity.** Replay now compares every rebuilt array with the sealed identities and the verified local arrays: names, digest (which covers dtype, shape, row order and values), dtype and element-wise values. This applies to comparator locks, the release and the screens. Reordered rows, or swapped decisions with unchanged counts, no longer pass, and absent arrays fail.
+3. **Missing sealed arrays.** Stages 4–8, the release itself and replays load and verify the sealed arrays they depend on. Lock arrays are also checked against their record, label-free: rows, calls, actions and counts. Absent, corrupted or inconsistent arrays stop execution, with a message to restore them from the evidence package. `registry --verify`, `--list`, `status` and `package` still work without local arrays.
+4. **Comparator wording.** The registered pairing wording describes an exact candidate. A non-exact candidate is now reported with its own status, and its verdicts are labelled with its shortfall. An unavailable candidate gets no verdict. All 16 status pairs are tested.
+5. **Windows procedure.**
+   * Stage 5 waits for the reviewed draft's digest (`--seal-hypotheses`).
+   * The Commit 2–3 evaluation replays (`a0 --verify`, `opaque_run --verify`), which release already-exposed outer labels in memory, are no longer part of validation. They form a separate, opt-in step that refuses to run before both iteration-1 hypotheses are sealed.
+   * A failed process, a missing or malformed report, or an exit status that disagrees with the report counts as a failure. The evidence is packaged on any failure.
+6. **Roadmap.** The temporary Step 4A status paragraph is removed from the roadmap by a checked edit, not a patch hunk. The edit supports a roadmap from which the paragraph was already removed, and keeps the two Step 4A and two Step 4B checkboxes. Progress and validation are recorded here.
+
+**Outer access.** The comparators and screens use fitting rows and fitting labels only. The authenticated loaders still hold some outer data in memory:
+* `corrected_stage4.step4a.assemble`, through `a0.load` and `opaque_run.load`, builds outer-row tables;
+* the training population holds every training label.
+
+This structural access is recorded in each record's `outer_access` (with outer rows and labels used: 0; outer labels released: no). It replaces the earlier `outer_rows_read: 0`, which overstated the separation. `fitting_inputs` drops the outer tables and the population after taking the fitting rows and labels, and the outer-label guard must still be closed.
+
+
+### Scope decision: ablations move to Phase 3 (2026-12-22, before registration)
+
+**Decision.** Phase 2 constructs, corrects, evaluates and preserves the selective architectures under the predictive criteria. Comparative architectural contribution, economic viability, model-removal experiments, robustness and configuration sensitivity are Phase 3. The amendment was still unregistered, so it is corrected before its first registration (canonical `e4621b3c…c4308`; 1.0.0 and every historical record unchanged):
+
+* **Not a prerequisite.** Model-removal ablations no longer gate anything in Phase 2:
+  * `continuation.qualifies` loses its A_model / R_route item;
+  * `continuation.otherwise` loses "ablation incomplete";
+  * `budgets.required_ablations` requires none in PR 48;
+  * `phase2_exit` no longer lists them;
+  * `retention` qualifies on the predictive conditions only.
+* **Predictive qualification.** It is checked by seven keyed conditions (`ablations.qualification_conditions`) and establishes no component contribution or complementarity.
+* **Kept for Phase 3.** The A_model and R_route definitions, outcome classes and margins stay registered. The traces, upstream evidence and matched comparison information they need are preserved. The comparators and the feature-conditioned score-based comparator are unchanged.
+* **Multiplicity.** m is unchanged (4, 5, +1 with F1): the deferred slots stay counted, so the deferral never loosens the primary contrast.
+* **Budgets.** No ablation is run or charged in PR 48. The 1.0.0 ablation budget wording stays registered but has nothing to apply to.
+* **Qualification identity defect.** An independent audit supplied `{"unrelated": "degradation_shown"}` and was returned `qualified: true`. `amendment.qualification` now takes only the seven registered conditions, by key, as booleans. An unregistered key (an ablation result included) or a missing key is refused.
+* **Roadmap.** The Step 4B ablation checkbox now preserves what Phase 3 ablations need. Commit 5's criteria and the PR 48 exit criteria drop the ablation requirement. The Phase 3 stage-removal item names the deferred ablations. Headings and checkbox counts are unchanged.
+
+### Step 4A completion state
+
+* **GLASS feature-conditioned screen.** GLASS-A0's fold 3 has no lock, so support on every fold cannot be established. The feature gate for GLASS-A0 is therefore recorded as structurally unable to pass: `positive_possible: false`, with the reason, and the gate is only ever negative or `not assessable`. This is non-assessability, not a negative finding. The requirement is not relaxed. GLASS-A0's E3 screen can still pass on its four assessable folds.
+* **Kept apart.** Fold results separate positive, negative, insufficient evidence (assessable, no supported cell) and not assessable (no honest decisions at a lock).
+* **Candidate evaluation** (`selective_cascade/evaluation.py`). This is the registered evaluation every correction runner uses. It is sealed with the implementation before any candidate exists. It computes:
+  * the outer status and the primary claim against the sealed comparators;
+  * the safeguards, the descriptive selection-adjusted interval at 1 − 0.05/(mK), stability and support;
+  * the keyed predictive qualification and the five disposition levels.
+
+  The candidate must carry the release's row ids in the release's order, and it is compared only with its own arm's comparators. K follows `comparisons.multiplicity.k_count`: the arm's count at registration (GLASS 1, OPAQUE 2), plus every Commit 4–5 candidate already scored or scored descriptively, plus the one being scored. In the statistical disposition, the candidate's own floors decide first: near-feasible is `inconclusive: near-feasible`, materially infeasible is `failed`. A failed named criterion outweighs an inconclusive one. An inconclusive protocol verdict is insufficient evidence, reported as `inconclusive: primary_claim_improved`, never as failed.
+* **Second iteration** (stopping.S4). Qualification closes it automatically. Otherwise it opens only on a sealed iteration-2 hypothesis, or is closed by the person's decision (`--close-second-iteration`). Nothing is assumed either way. A recorded qualification is re-derived from the outcome's recorded conditions by `amendment.qualification`, both when the runner records it and at S4, so a flag in a record cannot establish it.
+* **Correction code.** The G-1 and A0-L runners were written after both iteration-1 hypothesis records were sealed (`timing.iteration_1`). They ran through stage 8 in Run B; see [Run B results, OPAQUE closure and GLASS G-2](#commit-4-step-4a--run-b-results-opaque-closure-and-glass-g-2).
+* **Windows newline fix.** `test_registry.py` uses byte writes for its LF and CRLF fixtures (blob `0abb1b2a…c9f3`). `write_text("…\r\n")` becomes CR CR LF on Windows.
+* **Registry records in Git.** The registration records and their sidecars are verified as raw bytes. `research_logs/.gitattributes` now marks `pr48/step4a_registry/*.json` and `*.json.sha256` `-text`, so a Windows checkout of Commit 4 cannot convert their line endings and break every sidecar.
+
+The real-data stages (4, 6 and 7) need the Git-ignored PR 47 and Commit 2–3 stores and run on the accepted Windows machine.
+
+## Commit 4, Step 4A — Run A results and the G-1 and A0-L corrections
+
+**Status.** Run A executed workflow stages 1–7 on the accepted Windows machine (2026-12-22, evidence `step4a_final/run_20261222_204118`). The registry holds 12 records and verifies with every sealed input unchanged. The G-1 and A0-L correction runners were written after both hypothesis records were sealed (`timing.iteration_1`). Run B registered their implementations and ran them (records 13–16); see [Run B results, OPAQUE closure and GLASS G-2](#commit-4-step-4a--run-b-results-opaque-closure-and-glass-g-2). Commit 4 remains one Git commit with Steps 4A and 4B.
+
+### Run A: registry records 1–12
+
+| Seq | Kind | Scope |
+|---|---|---|
+| 1 | methodology | |
+| 2 | comparator_implementation | |
+| 3 | comparator_locks | glass |
+| 4 | implementation_revision | r1 |
+| 5 | comparator_locks | opaque |
+| 6 | hypothesis | glass.iteration1 (G-1, content `1d3b03fa…76fc`) |
+| 7 | hypothesis | opaque.iteration1 (A0-L, content `348949cd…939e`) |
+| 8 | comparator_release | |
+| 9 | implementation_revision | r2 |
+| 10–12 | screens | GLASS-A0, OPAQUE-B0, OPAQUE-A0 |
+
+* **Order.** Both hypotheses were sealed (records 6 and 7) before the comparator release (record 8).
+* **Implementation revision r1** (record 4, `selective_cascade/comparators.py`). The failure was "C_std unavailable after fold evaluation with sealed fitting arrays". `check_lock_arrays` now accepts a comparator that cannot lock in some fold:
+  * it keeps its fitting inputs (rows, native calls, confidences) for every fold;
+  * it has an action array only for its locked folds;
+  * an infeasible fold records no ordering, point or cuts.
+  A comparator that is unavailable before fold evaluation still has no arrays, and no unavailable comparator can be released.
+* **Implementation revision r2** (record 9, `selective_cascade/screens.py`). The failure was "Run A stage 7 KeyError route": Commit 3's model tables deliberately exclude the RF router's route column. The OPAQUE E3 screens now read the fitting routes from the authenticated PR 47 OPAQUE stream (`_opaque_screen_routes`). The stream's seal must equal the accepted one, and its row ids and fitting evidence must equal the Commit 3 tables.
+* **Coverage of both revisions.** `selective_cascade/corrections/test_repairs.py` is new; the sealed test files are unchanged. It tests:
+  * both repaired paths and every refusal;
+  * Run A's records 3 and 5 against their sealed arrays, where the registry is present.
+
+### Comparator outcome (record 8)
+
+| Arm | Comparator | Status | Coverage | Precision | NPV | Effective recall | Floor not met |
+|---|---|---|---|---|---|---|---|
+| GLASS | C_ref | near-feasible | 0.6447 | 0.32991 | 0.9582 | 0.6438 | precision 0.33 |
+| GLASS | C_std | unavailable | — | — | — | — | no lock in any fold (record 3) |
+| OPAQUE | C_ref | near-feasible | 0.7858 | 0.4588 | 0.95147 | 0.5256 | NPV 0.952 |
+| OPAQUE | C_std | near-feasible | 0.8038 | 0.4438 | 0.9522 | 0.5618 | precision 0.45 |
+
+* **No exact comparator** exists for either arm. `primary_claim.no_exact_comparator` therefore applies to every Commit 4 candidate:
+  * the primary claim is not assessable;
+  * there is no qualification route;
+  * the best attainable disposition is `inconclusive: no exact comparator`, which stays designation-eligible.
+  Contrasts against the near-feasible comparators and floor attainment are still reported.
+* **Not a stop.** This is not a futility stop: `stopping.coverage_futility_rule` is false. The comparators are not relaxed, re-locked or replaced, and no registered rule changes.
+* **G-1 and A0-L still run.** They run under their sealed hypotheses for their empirical results and for the Phase 3 preservation, without any qualification claim (the person's decision, 2026-12-22).
+
+### Screens (records 10–12)
+
+* Every gate is negative. GLASS-B, OPAQUE-C and the three feature-conditioned variants are `unopened: gate negative`, and no conditional branch is opened.
+* **GLASS fold 3 limitation.** GLASS-A0's fold 3 has no lock: under 1.0.0 it reached 1,845 of the 1,860 subscribers its recall floor needs. Support on every fold therefore cannot be established. GLASS-A0's feature-conditioned gate can only be negative or not assessable, and not assessable is not a negative finding. G-1 is the registered correction aimed at this fold; whether fold 3 locks is its falsifiable expectation.
+
+### The G-1 and A0-L correction runners (`selective_cascade/corrections/`)
+
+* **Placement.** The runners are a subpackage because the sealed isolation test (record 1) enumerates the top-level `selective_cascade` modules. They import the Commit 2–3 machinery and change none of it. Nothing modifies a Commit 1–3 module, a PR 47 code root (`corrected_cascade.graph.CODE_ROOTS`) or a sealed Step 4A file.
+* **Registrations.** Each arm has its own variant registration, pinned by canonical digest in `corrections/pins.py`:
+  * `research_logs/pr48/step4a_glass_g1_v1.json` (`pr48-step4a-glass-g1`, `1441d801…0f35`);
+  * `research_logs/pr48/step4a_opaque_a0l_v1.json` (`pr48-step4a-opaque-a0l`, `1bd63fcb…8f`).
+  Each one restates its sealed hypothesis's change verbatim. It binds that hypothesis record by sequence and content digest, together with amendment 1.1.0, the decision contract, its base registration (Step 2A GLASS-A0 or Step 3A OPAQUE) and the arbiter or settings digest.
+* **Runs.** Correction runs live in `research_logs/pr48/step4a_corrections/`:
+  * Each registration has write-once reservation and publication records, written under an OS session lock before any fit.
+  * The guard classifies every run folder there and fails closed on an unknown one.
+  * A run resumes from its node store without refits.
+  The Commit 3 guard (`opaque_run.existing_runs`) scans only the PR 48 root, where an unknown registration would make `opaque_run --check` refuse. That guard and the Commit 2–3 runs are untouched.
+* **Registration before fitting.** `python -m selective_cascade.step4a implement` registers each arm's `correction_implementation` record. The record seals:
+  * the runner and its tests;
+  * the shared files, `test_repairs.py` included;
+  * the arm's registration.
+  Stage 8 then runs the sealed runner. Before starting, the runner checks:
+  * the hypothesis, the implementation naming it and the comparator release all verify;
+  * no outcome exists yet;
+  * the code identity, the PR 47 environment (`PYTHONHASHSEED=0`) and the arbiter or settings digest are the registration's.
+  `python -m selective_cascade.corrections.runs --check` reports each arm's state read-only.
+* **G-1** (record 6; GLASS-A0 variant):
+  * The change: the positive filter's internal level grid becomes 1…1000 thousandths instead of 330…1000. Its constraint is unchanged: pooled leave-one-block-out precision must meet 0.33 exactly, then the most issued rows win, with ties going to the lower level.
+  * S0 runs first, with zero fits. In every fold the runner rebuilds GLASS-A0's filter, which must equal the Commit 2 lock record, and then runs the extended filter. If no positive cut changes in any fold (nested or deployment), the outcome is `no_op_S0`, no ILP fit runs and the iteration is consumed.
+  * Otherwise GLASS-A0's fit graph runs: at most 5 base two-pass ILP fits and 5 conditional M3 repeats (10 fits, 16,200 s).
+  * The negative side, the ILP passes, the gates, the CBC settings, the nested structure and the fold lock are unchanged.
+* **A0-L** (record 7; OPAQUE-A0 variant):
+  * The change: `max_subscriber_leakage_rate` moves from 0.15 to 1.0, which can never bind, for the global t1 and every nested t1_j, with a full nested refit.
+  * The cost is 5 × 37 = 185 forests and no booster (ceiling 200 forests, 3,600 s), charged in Step 3A's ledger.
+  * Unchanged: Pass 1 NPV ≥ 0.952, Pass 2 precision ≥ 0.45, band supports 125 and 75, the remainder rule, nested_t1, the OOF and eligibility folds, the PR 37 forest profile and the system-level recall floor at the fold lock.
+* **Outcomes.** Each runner records exactly one `iteration_outcome`, which consumes the iteration:
+  * `no_op_S0` (G-1 only);
+  * `ceiling_S1`, never scored;
+  * `computational_failure`, after at most one infrastructure retry;
+  * `no_op_S3`: every fold's lock equals its Commit 2 or Commit 3 lock, so there is no outer scoring;
+  * `infeasible_S2`: a descriptive frontier only;
+  * `scored`.
+  Stage 8 re-derives a scored outcome's qualification from its recorded conditions. Stage 10 (S4) then waits for the person's decision; a second iteration is never opened automatically.
+* **Evaluation.** A locked candidate is evaluated by `selective_cascade.evaluation` (sealed in record 2), on the release's 32,033 common rows, against its own arm's released comparators. m = 4, and K follows `comparisons.multiplicity.k_count`. The evaluation record is bound to the outer node, the comparator release and the Commit 1 seal.
+* **Reporting, per arm.** Each outcome reports:
+  * the evaluation panel;
+  * R1 and R2 at matched coverage;
+  * error enrichment with counts and denominators;
+  * precision, NPV and effective-recall contrasts against C_ref and C_std;
+  * the changed-decision subset against C_ref;
+  * fold coverage SD and per-fold attainment;
+  * the fitting-to-outer shift;
+  * the nested candidates (G-1) or ranking and cost (A0-L);
+  * a Nadeau-Bengio-type corrected interval, as a sensitivity check;
+  * attainment of the roadmap's starting NPV (GLASS 0.967, OPAQUE 0.963).
+  GLASS has only C_ref, because its C_std is unavailable.
+* **Gate rejections** (`reporting.gate_rejections`). These are reporting only:
+  * G-1 records every base fit's Pass 1 and Pass 2 quality-gate calls. A class-level recorder wraps `QualityGateFilter` during the fit and restores it afterwards.
+  * A0-L keeps every band sweep: the global t1, each t1_j and t2.
+  Each candidate's predicates or band bounds, support, metrics, gate outcomes and first rejection reason are stored as arrays and aggregated per gate, pass, fold and call. Tests show identical decisions with and without the recorders: a real CBC fit, and the A0 fit inside the PR 47 worker environment. S0 reproduces the Commit 2 filter exactly before any fit.
+* **Row-level preservation.** The candidate's outer actions and traces on the common rows are kept in the run's outer node. G-1 keeps all three nested candidates; A0-L keeps Pass 1, Pass 2 and the joint decision. The same actions are sealed in the `iteration_outcome` record's registry arrays. The fitting-side decisions, gate and band arrays stay in the node store, for the Phase 3 ablations.
+* **Not computed.**
+  * Precision at matched effective recall, effective recall at matched precision and NPV at matched negative issuance have no registered matching rule. They stay due for the Commit 6 per-arm table, as for Commits 2–3.
+  * Model-removal ablations and A_model are Phase 3.
+  * No economic quantity is computed.
+
+### Audit observations (R4)
+
+* **The G-1 positive grid can issue a whole nested block.** On synthetic pools a level near 0.2 can pass the pooled leave-one-block-out precision through a mix of block cuts while a block's own cut is 0.0. This is the sealed procedure: the grid starts at 0.001 and the constraint is pooled. It is the hypothesis's registered adverse effect ("levels chosen below the plateau boundaries may not transfer across blocks"). The code is unchanged, and the fold lock still requires the integrated system to meet every floor on the fitting rows. The test `test_a_low_level_can_issue_a_whole_block_as_registered` documents it.
+* **r1 and r2 had no sealed test of their new paths.** `test_repairs.py` adds that coverage without changing a sealed test.
+* **Bit-reproducibility.** Synthetic OPAQUE-A0 fits are bit-reproducible only inside the PR 47 worker environment. Outside it, some out-of-fold probabilities differ in the last bit (2.2e-16), and a nested threshold with them. Production fits always run there, and the identical-decision tests use it.
+* **Stream digests.** A0-L's lock binds the fitting streams by the PR 47 receipts' digests (`corrected_cascade.store.array_digest`), which differ from the Commit 2 `a0.array_digest`. This was corrected during implementation.
+
+### Run B (Windows)
+
+The Run B script (`pr48_step4a_corrections.ps1`) runs these stages in order:
+
+1. **check:** HEAD, branch, the 10 staged blobs, the repaired working tree (R3 with r1 and r2) and the 12 registry records.
+2. **apply:** the R4 patch, to the working tree only.
+3. **validate:** the whitespace checks, the full suite, amendment authentication, the self-checks, Commit 1 integrity, the registry verification and the correction pre-flight.
+4. **implement:** both `correction_implementation` records, skipped if present.
+5. **run:** stages 1–10, resumable.
+6. **package.**
+
+Stage 10 waits for the S4 decision, which `-CloseSecondIteration` records only when the person passes it. Real-data execution happens only on the Windows machine.
+
+## Commit 4, Step 4A — Run B results, OPAQUE closure and GLASS G-2
+
+**Status.** Run B (2026-12-23, evidence `step4a_final/run_20261223_003239`) registered both correction implementations (records 13–14) and ran G-1 and A0-L (records 15–16). OPAQUE's correction cycle closed by your stopping-S4 decision. GLASS's second and last iteration, G-2, ran on the limitation Run B newly recorded (every Pass 2 candidate failed its gates) and ended `no_op_S3` (records 17–21, evidence `step4a_final/run_20261223_121913`). Amendment 1.2.0 then authorized one final refinement, R-1, which recorded `scored` ([next section](#commit-4-step-4a--the-final-two-pass-feasibility-refinement-r-1-a-diagnostic)). The records are [Step 4A correction cycle](step4a/correction_cycle.md) and [G-2 investigation](step4a/glass_g2.md).
+
+* **G-1 (GLASS): `infeasible_S2`.** Folds 0, 1 and 3 have no fitting lock.
+  * The extended filter grid chose levels below 330 that did not transfer across blocks. Fitting precision fell to 0.3212 and 0.2878 in folds 0 and 1.
+  * Fold 3 keeps exactly its 1,845 of the 1,860 subscribers its recall floor needs.
+  * On the outer rows G-1 issues the same positive calls as GLASS-A0.
+  * Cost: 5 fits and 1,416 s.
+* **A0-L (OPAQUE): `infeasible_S2`.** Fold 1 has no fitting lock: its effective recall is 0.5122 against 0.52.
+  * Removing the leakage cap raised pooled outer coverage from 0.5921 to 0.7937 at NPV 0.9523, with precision 0.4471 and effective recall 0.5399.
+  * Subscriber leakage rose from 15.7% to 27.0%.
+  * Cost: 185 forests and 1,147 s.
+* **Dispositions.** Both are not qualified (S2; neither arm has an exact comparator) and experimentally preserved. Both carry the retention label `unproductive`, so neither is designated by PR 48. Neither is economically assessed nor retired. Failing a criterion establishes neither economic inferiority nor removal from preservation (`scope.verdict_scope`).
+* **Gate evidence (reporting only).**
+  * G-1: every Pass 2 candidate failed its precision and recall gates (500 of 500), and Pass 1's rule leakage-rate gate rejected exactly half of every call (3,000 of 5,986).
+  * A0-L: the leakage gate never bound.
+* **G-2 (GLASS iteration 2).** The diagnosis traced the Pass 2 rejections to candidate generation:
+  * the Pass 2 beam score `recall³ × precision × coverage` equals TP⁴ / (P³ N), so it ranks rules by captured subscribers alone;
+  * depth-2 Pass 2 rules meet only structural checks;
+  * so the width-100 beam kept the 100 rules capturing the most subscribers, all too broad and too imprecise for the gates.
+
+  G-2 ("Pass 2 gate calibration and instrumentation") applies the existing per-rule Pass 2 constraints at depth 2, before beam pruning. Nothing else changes:
+  * no threshold value;
+  * GLASS-A0's filter (not G-1's grid), Pass 1, the selector and its union obligations;
+  * the floors and the comparators.
+
+  Its zero-fit S0 records a no-op if no fold holds an admissible rule. Out-of-family options (the beam score, Pass 2 cardinality, integrated allocation) are identified and not used.
+* **LR/EBM disagreement figure.** It is generated with zero fits from authenticated records ([figure and caveats](step4a/correction_cycle.md#10-lrebm-disagreement-figure)). The previously reported region is EBM's highest-score band, not a low-confidence band. Its E1 cell recurred in four folds but stayed below the fixed screen rule.
+* **Audit.**
+  * `test_opaque.py`'s decided-fold cut comparison now uses the scores' `1e-12` tolerance. Two Windows fits differed by about 2.22e-16.
+  * Preservation audit revision 3 also reads the untracked Step 4A records and the registry's nested arrays.
+  * The module renames stay deferred to PR 50, because the files are sealed paths.
+* **Development notebook.** [`glass_stage2_development.ipynb`](glass_stage2_development.ipynb) replays Pass 2 under the legacy, recommended, corrected, GLASS-A0, G-2 and custom configurations from the zero-fit extraction. Fitting-side experiments run only on explicit confirmation, with a ledger.
+* **Commands.** `pr48_step4a_g2.ps1` (outside the repository) runs, in order:
+  1. check;
+  2. apply;
+  3. test;
+  4. seal (record 17: `python -m selective_cascade.corrections.iteration2 seal --arm glass --sha256 …`);
+  5. decide (records 18–19: `python -m selective_cascade.step4a run --close-second-iteration opaque`);
+  6. implement (record 20);
+  7. extract (zero fits);
+  8. run (record 21: `python -m selective_cascade.corrections.iteration2 run --arm glass`);
+  9. verify;
+  10. audit;
+  11. figure;
+  12. package.
+
+## Commit 4, Step 4A — the final two-pass feasibility refinement (R-1, a diagnostic)
+
+**Status: R-1 ran once and recorded `scored`. Step 4A is complete.** The evidence is `step4a_final/run_20261223_194359`: refinement-ledger records 1–3, run `c4_20261223_213927`, 5 fits and 2,356.1 s. The R-1 document holds the investigation and the outcome ([R-1 refinement](step4a/glass_r1.md), [outcome](step4a/glass_r1.md#16-outcome)). The Step 4A closure is in [Step 4A closure](step4a/correction_cycle.md), and the [Step 4A index](step4a/README.md) lists every document and record. Step 4B is [below](#commit-4-step-4b--model-evidence).
+
+* **Outcome.** Every fold locked: folds 0, 1 and 3 with both passes (fold 3 for the first time, through Pass 2), and folds 2 and 4 with the filter alone, as expected.
+* **Pass 2 operational.** For the first time in GLASS, Pass 2 issued traceable positive calls on outer rows: 80 calls (locked folds), 8 subscribers and 72 false positives, for a precision of 0.100. Its in-sample precision was 0.200–0.208.
+* **Pass 1.** It issued 752 negative calls (41 subscribers leaked, NPV 0.945), 19% more than GLASS-A0 at the same outer NPV.
+* **Outer development values** (descriptive): coverage 0.695 (GLASS-A0 0.689), precision 0.336, NPV 0.958, effective recall 0.658. Coverage was +0.050 against the near-feasible GLASS C_ref.
+* **Disposition.** R-1 meets all three pooled GLASS floors (0.33 / 0.957 / 0.63) without any tolerance, but no exact comparator exists, so its primary claim cannot be assessed: `inconclusive: no exact comparator`, not qualified. Experimentally preserved; no economic quantity was computed.
+* **Why Pass 2 shrank.** The in-sample selection sat at its 0.20 floor, which the permutation null had shown to be partly chance. Score predicates also transfer imperfectly to the outer calibrated EBM scores: fold 4's Pass 2 reached no outer row.
+
+The pre-run investigation:
+
+
+
+* **Binding constraints (exhaustive frontier, zero fits).** Over every admissible rule of the router's depth-3 language on the Commit 2 Pass 2 populations, CBC proves that no Pass 2 union of ≥ 75 rows reaches precision 0.33 in any fold. The best attainable at 75 rows is 0.21–0.31.
+  * With a 25-row union support and a one-rule minimum, folds 0, 1, 2 and 4 become feasible at 0.33 (25/9, 45/15, 63/21, 32/11 rows/subscribers), and label permutations admit no such selection (0 of 40).
+  * Fold 3 has no union at 0.33 at the registered per-rule floors.
+  * G-2's depth-2 gate could not reach the optimum in folds 1 and 4.
+* **Your direction.** Loosen the constraints as far as needed for both passes to participate, keep the GLASS floors as evaluation references, and map the precision–coverage frontier.
+* **The loosened frontier (zero fits, fitting rows).**
+  * Pass 2 at per-rule floors 0.15 / 15 issues 36–70 rows per fold at union precision 0.33 (none in fold 3), 78–127 at 0.25 and 94–258 at 0.20. Deployed after the Commit 2 Pass 1 it meets every floor in-sample in every fold, fold 3 included, for 0.4–1.0 points of coverage at 0.20.
+  * Pass 1 at union NPV 0.95 routes 1.1–3.4 times GLASS-A0's rows, with an integrated NPV of 0.9568–0.9573. Below 0.95 every fold's integrated NPV falls below 0.957.
+  * Label permutations put the chance boundary near union precision 0.25. At 0.20 they reach comparable subscriber counts in folds 0, 1 and 3; at 0.15 they dominate.
+* **R-1.** GLASS-A0 with an unpruned depth-2 Pass 2 search (search breadth, registered separately), Pass 2 rules ≥ 0.15 precision and ≥ 15 rows, a Pass 2 union ≥ 0.20 precision and ≥ 50 rows from one rule, and a Pass 1 union NPV of 0.95. Everything else is unchanged: the filter, the OOF remainder procedure, the recall bounds, novelty, the Pass 1 per-rule gates, the fold lock, the floors (as references) and the comparators.
+  * Zero-fit replay: Pass 2 selects 4, 4, 3, 1 and 4 rules on the Commit 2 Pass 2 populations (160/32, 205/41, 158/32, 72/15, 208/42).
+  * In-sample with both passes: floors met in folds 0, 1 and 3; folds 2 and 4 fall just below the NPV reference, so their locks would fall back to the filter alone.
+  * Expected outcome: `scored` (or `infeasible_S2`), with a descriptive outer evaluation of every nested candidate. It cannot qualify (no exact comparator). *Recorded: `scored`, with exactly the expected locks.*
+* **Amendment 1.2.0** ([`decision_contract_amendment_v1_2.json`](decision_contract_amendment_v1_2.json)) authorizes this one evaluation outside the completed correction cycle. Its three records form the write-once refinement ledger (`step4a_refinement/`), anchored to registry record 21: amendment, implementation, outcome.
+* **Missing evidence.** G-2's run folder was not in the delivered package. The procedure collects its authenticated records (zero fits) before R-1 is registered. The local-evidence rules now also ignore iteration-2 and refinement node stores.
+* **Four-stage cascade.** The Pass 2 generator is shared with the frozen PR 47 cascade, but its Stage 2 population differs. The finding is not transferred; testing it belongs to PR 53 ([implications](step4a/glass_r1.md#13-implications-for-the-corrected-four-stage-cascade)).
+* **Commands.** `pr48_step4a_r1.ps1` (outside the repository) runs check, apply, test, collect, frontier, register, implement, run, report, verify, audit, figure and package. The ledger commands are `python -m selective_cascade.corrections.refinement status | digest | verify | register | implement | run | report | collect`.
+
+## Commit 4, Step 4B — model evidence
+
+**Status: complete, with zero estimator fits.** Both Step 4B requirements are closed. [Model evidence](step4b_model_evidence.md) holds the method, the dependency map, the findings and the Phase 3 handoff. The [verification record](step4b_verification.md) holds the numbers of the Windows run.
+
+* **Scope.** No model was removed or refitted, no branch or iteration was opened, no configuration was tried and no new outer label was released. The ablations, the routing contrasts and any claim of incremental value belong to Phase 3.
+* **Evidence preserved.** Row-level scores, routes, decisions, reasons, partitions, constraints, comparators and models are kept for LR, the symbolic router, the EBM, the MLP, the RF router and XGBoost, and for every executed policy.
+  * Every one of the 3,543 arrays that the PR 47 and PR 48 records bind is declared with the models it carries.
+  * All 242 nodes of the PR 47 run match its stream seal. The preservation audit had reached only 48 of the producer files, and none from the ten contexts that scored the fitting rows ([§9](step4a/preservation_audit.md#9-step-4b-the-pr-47-node-store-and-the-known-gaps)).
+  * All 50 scoring requests replay in full from the stored producers.
+* **Dependency map.** For each model and architecture it lists what an ablation drops, recomputes and may reuse. It also names what a removal leaves behind: design choices made with another model's predictions, and features that several models share.
+* **GLASS contribution variant: closed, zero of five refits.** The probability-based result stands.
+  * On the 32,033 outer rows the error totals are close to what the calibrated EBM probability implies: 4,729 against 4,713.4 among issued positives, and 624 against 593.4 among issued negatives. None of the 36 axis tests passes, so the review gives no error pattern to act on. Those tests are marginal: they do not show that combinations of features hold no complementary information ([what each kind of evidence shows](step4b_model_evidence.md#54-five-different-statements)).
+  * EBM interaction terms exist for one of the fifteen producers, so they could not support a rule.
+* **Additive traces.** The LR and EBM main-effect traces are verified on every row of the 25 requests the GLASS decision stages read. They describe fitted scores. They do not show that a model or a feature adds value.
+* **Phase 3 handoff.** The registered endpoint is defined for R-1, OPAQUE-B0 and OPAQUE-A0. R-1 has no reserved budget. The points to decide before any fit are [listed](step4b_model_evidence.md#10-phase-3-handoff).
+* **Fix.** `research_logs/.gitattributes` now also protects the refinement ledger's records from line-ending conversion. Without it, a Windows checkout of Commit 4 would have broken their sidecars.
+* **Commands.** `pr48_step4b.ps1` (outside the repository) runs check, apply, test, dependencies, store, replay, errors, policies, audit, document and package, and resumes after an interruption.

@@ -1,0 +1,452 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "b689e0cf3c370ff63ef07d5aa69efa24e9842e75471869e560b842c62926b356",
+    "unstaged_diff_sha256": "f661f412c45279fcca300467034093c57d451ccd76faf48f3e4b287b51b8682e"
+  },
+  "body": {
+    "adverse_effects": [
+      "Pass 2 rules are selected and measured on the same rows (in-sample, as in GLASS-A0): small unions can look better than they are",
+      "admissible rules of 25-75 rows have unstable precision",
+      "Pass 2 positives below 0.33 on the outer rows lower pooled precision; G-1's outer positives exceed the 0.33 floor by about 64 subscriber equivalents in all (2,424 of 7,153)",
+      "a depth-3 rule whose depth-2 parent is inadmissible is no longer reachable",
+      "one more configuration's compute (about 1,400 s at G-1's rate)"
+    ],
+    "bindings": {
+      "comparator_locks": {
+        "glass": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+        "opaque": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea"
+      },
+      "comparator_release": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+      "iteration1": {
+        "hypothesis": {
+          "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+          "id": "G-1",
+          "seq": 6
+        },
+        "outcome": {
+          "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+          "outcome": "infeasible_S2",
+          "seq": 15
+        }
+      },
+      "methodology": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0"
+    },
+    "change": "GLASS-A0 with one Pass 2 change, as a GLASS-A0 variant with its own registration (step4a_glass_g2_v1.json): the Pass 2 generator applies its existing per-rule quality constraints (support >= 25, coverage <= 0.99, precision in [0.20, 1.00], recall in the rescaled [0.01, 0.35]) to depth-2 rules, as it already does to depth-3 rules, before beam pruning, so every beam slot holds a rule the selector's gates can admit. No threshold value changes. Unchanged: the filter (the Commit 2 locks, not G-1's extended grid), the Pass 1 generators (full-population and inner), the OOF remainder procedure, the evaluator, the selector and its gates, union obligations, cardinality and novelty, the beam width and score, CBC settings, the nested structure, the fold lock and the floors. Instrumentation: the selector's per-rule gates as G-1, plus every Pass 2 generation depth (considered, accepted and rejected by reason).",
+    "configurations": "1 of the 2 GLASS configurations of this iteration (budgets.discretionary_per_iteration.glass)",
+    "considered_not_used": {
+      "allocation": "relaxing the union precision by the filter's slack belongs to 'integrated positive-side allocation'; for any union size the safe relaxation is only 0.33 - S / N2 = 0.309-0.323 per fold",
+      "beam_score": "ranking Pass 2 rules by precision as well as recall would change candidate-generation scoring, a mechanism outside the permitted families; it needs its own amendment (correction_mechanisms.new_mechanism)",
+      "cardinality": "min_pass2_rules 2 -> 1 would let one strong segment form Pass 2 (PR 47 amended Pass 1 this way); cardinality is not a named family, so it needs an amendment; G-2 records how many single rules meet the union obligations alone",
+      "lower_precision": "restoring the legacy lift (about 0.12 per rule) admits rules that cannot meet the 0.33 union and refills a beam that ranks by subscribers",
+      "recall_cap": "kept: relaxing it admits none of G-1's candidates, which all failed precision too, and a rule above it needs more than a third of the Pass 2 population's subscribers at about three times their rate"
+    },
+    "estimators": "S0 and the extraction first, with zero fits; then GLASS-A0's fit graph: at most 5 base two-pass ILP fits (6 ranker forests, 7 candidate generations, 7 selections and 14 CBC phases each) and 5 conditional M3 repeats",
+    "evidence": {
+      "fold_3": "effective recall 0.6252 (1,845 of 2,951 fitting subscribers): 15 more subscribers lock the fold",
+      "g1_pass2_gates": {
+        "fold_0": {
+          "base_fit_receipt": "c5e4e26d11711b2d5d6e37c38e4bd9a30d0cc82b0bc0b10ad96f50f18f95a65e",
+          "consistent": true,
+          "eligible": 0,
+          "pass2_candidates": 100,
+          "pass2_population": {
+            "rows": 7295,
+            "subscribers": 479
+          },
+          "rejected_by": {
+            "coverage_high": 0,
+            "coverage_low": 0,
+            "precision_high": 0,
+            "precision_low": 100,
+            "recall_high": 100,
+            "recall_low": 0
+          }
+        },
+        "fold_1": {
+          "base_fit_receipt": "4eb9e37788af51a51420c8303a2dd3c11ba4e910f7d1b2adf2865e76190c5b33",
+          "consistent": true,
+          "eligible": 0,
+          "pass2_candidates": 100,
+          "pass2_population": {
+            "rows": 4783,
+            "subscribers": 356
+          },
+          "rejected_by": {
+            "coverage_high": 0,
+            "coverage_low": 0,
+            "precision_high": 0,
+            "precision_low": 100,
+            "recall_high": 100,
+            "recall_low": 0
+          }
+        },
+        "fold_2": {
+          "base_fit_receipt": "29c6095eff404187c10aa54fd0164ed516c5e50ddc3637c1a69be9c54bb57f0d",
+          "consistent": true,
+          "eligible": 0,
+          "pass2_candidates": 100,
+          "pass2_population": {
+            "rows": 9174,
+            "subscribers": 591
+          },
+          "rejected_by": {
+            "coverage_high": 0,
+            "coverage_low": 0,
+            "precision_high": 0,
+            "precision_low": 100,
+            "recall_high": 100,
+            "recall_low": 0
+          }
+        },
+        "fold_3": {
+          "base_fit_receipt": "081665c26ae6a673978e90e0a2122adafa99351f84ec2f75304931cfc86e6ed7",
+          "consistent": true,
+          "eligible": 0,
+          "pass2_candidates": 100,
+          "pass2_population": {
+            "rows": 8522,
+            "subscribers": 604
+          },
+          "rejected_by": {
+            "coverage_high": 0,
+            "coverage_low": 0,
+            "precision_high": 0,
+            "precision_low": 100,
+            "recall_high": 100,
+            "recall_low": 0
+          }
+        },
+        "fold_4": {
+          "base_fit_receipt": "3f6f5d5f7a6330892e6475d8596f25450704970dd8e3e3a468186aab81ddda1b",
+          "consistent": true,
+          "eligible": 0,
+          "pass2_candidates": 100,
+          "pass2_population": {
+            "rows": 8970,
+            "subscribers": 597
+          },
+          "rejected_by": {
+            "coverage_high": 0,
+            "coverage_low": 0,
+            "precision_high": 0,
+            "precision_low": 100,
+            "recall_high": 100,
+            "recall_low": 0
+          }
+        }
+      },
+      "glass_a0_pass2": {
+        "fold_0": {
+          "arbiter_population": {
+            "rows": 8656,
+            "subscribers": 564
+          },
+          "base_fit_receipt": "97a624b61d4a4f0244ac78e88643411eed06ee2bd64e8c5a8907788ba95d368c",
+          "calibrated_ebm_between_cuts": [
+            0.0522,
+            0.0902
+          ],
+          "pass2_population": {
+            "rate": 0.0657,
+            "rows": 7870,
+            "subscribers": 517
+          },
+          "pass2_selection": {
+            "candidates": 0,
+            "min_rules": 2,
+            "source": "infeasible",
+            "stage": "quality gates"
+          },
+          "per_rule_precision_020_as_lift": 3.04,
+          "recall_cap_subscribers": 197,
+          "union_precision_033_as_lift": 5.02
+        },
+        "fold_1": {
+          "arbiter_population": {
+            "rows": 6768,
+            "subscribers": 500
+          },
+          "base_fit_receipt": "6c18b5bea16adb6e700fed3cba1842d59af30c3ea26de6d3dfbe0ef25ede51ae",
+          "calibrated_ebm_between_cuts": [
+            0.0625,
+            0.0746
+          ],
+          "pass2_population": {
+            "rate": 0.0741,
+            "rows": 6574,
+            "subscribers": 487
+          },
+          "pass2_selection": {
+            "candidates": 0,
+            "min_rules": 2,
+            "source": "infeasible",
+            "stage": "quality gates"
+          },
+          "per_rule_precision_020_as_lift": 2.7,
+          "recall_cap_subscribers": 175,
+          "union_precision_033_as_lift": 4.45
+        },
+        "fold_2": {
+          "arbiter_population": {
+            "rows": 10132,
+            "subscribers": 644
+          },
+          "base_fit_receipt": "0851c03c7c5b80dea18fe8d04cf9ae344fb0e9a6eb43baf7ecf5c2077ffb83a9",
+          "calibrated_ebm_between_cuts": [
+            0.0544,
+            0.0906
+          ],
+          "pass2_population": {
+            "rate": 0.0644,
+            "rows": 9174,
+            "subscribers": 591
+          },
+          "pass2_selection": {
+            "candidates": 0,
+            "min_rules": 2,
+            "source": "infeasible",
+            "stage": "quality gates"
+          },
+          "per_rule_precision_020_as_lift": 3.1,
+          "recall_cap_subscribers": 225,
+          "union_precision_033_as_lift": 5.12
+        },
+        "fold_3": {
+          "arbiter_population": {
+            "rows": 8940,
+            "subscribers": 627
+          },
+          "base_fit_receipt": "1eb8cd5e01e9a56a3c939c9b5490be4605fe8d4cabb042888ed0dbafac51cfd2",
+          "calibrated_ebm_between_cuts": [
+            0.0519,
+            0.0906
+          ],
+          "pass2_population": {
+            "rate": 0.0709,
+            "rows": 8522,
+            "subscribers": 604
+          },
+          "pass2_selection": {
+            "candidates": 0,
+            "min_rules": 2,
+            "source": "infeasible",
+            "stage": "quality gates"
+          },
+          "per_rule_precision_020_as_lift": 2.82,
+          "recall_cap_subscribers": 219,
+          "union_precision_033_as_lift": 4.66
+        },
+        "fold_4": {
+          "arbiter_population": {
+            "rows": 9753,
+            "subscribers": 636
+          },
+          "base_fit_receipt": "e432e3270add51d00b7bf497dd5ce02ef58fd038872d4c7611b574dd8be3ef7b",
+          "calibrated_ebm_between_cuts": [
+            0.051,
+            0.0903
+          ],
+          "pass2_population": {
+            "rate": 0.0666,
+            "rows": 8970,
+            "subscribers": 597
+          },
+          "pass2_selection": {
+            "candidates": 0,
+            "min_rules": 2,
+            "source": "infeasible",
+            "stage": "quality gates"
+          },
+          "per_rule_precision_020_as_lift": 3.01,
+          "recall_cap_subscribers": 222,
+          "union_precision_033_as_lift": 4.96
+        }
+      },
+      "integrated_slack_tp": {
+        "definition": "tp - 0.33 x issued of the honest filter positives (fitting rows): the subscriber equivalents by which they exceed the precision floor",
+        "fold_0": 58.61,
+        "fold_1": 125.74,
+        "fold_2": 180.42,
+        "fold_3": 145.83,
+        "fold_4": 188.67
+      },
+      "records": [
+        "registry record 15 (iteration_outcome glass.iteration1, content 344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79): G-1 run c4_20261223_003417, lock record 4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+        "Commit 2 GLASS-A0 run c2_20261220_005121, lock record 3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7 (fitting side)",
+        "PR 47 code read: glass_router/rule_generator/rule_scorer.py (compute_base_score), rule_constraints.py (check_depth2_constraints: the Pass 2 depth-2 precision floor and coverage cap exist but RuleGenerator never sets them), rule_generator.py (candidates are the depth >= 2 beams, width 100 each), beam_search.py"
+      ],
+      "verified_effective_values": {
+        "collective": "union precision >= 0.33 (GLASS-A0's amendment of the PR 47 0.30), union >= 75 rows, 2-8 rules, novelty >= 0.25, objective union rows",
+        "integrated": "the fold lock: precision 0.33, NPV 0.957, effective recall 0.63, coverage >= 1/2",
+        "per_rule_precision": "0.20 on the Pass 2 population (the OOF Pass 1 remainder), at depth 3 and at the selector's gate: 2.70-3.10 times that population's subscriber rate; the legacy profile set it on a whole training population, about 1.7-1.8 times its 11-12% rate",
+        "recall_bounds": "0.01-0.35 of the arbiter population's subscribers (the filter remainder: 175-225 subscribers at the cap), rescaled by the Pass 2 population's share of them at depth 3 and in the evaluator; the gate reads the rescaled value",
+        "support": "min_support_pass2 25 at depth 3 only; a depth-2 rule meets no support check in generation, and the evaluator's floor is 12 rows (min(120, 25) // 2)"
+      }
+    },
+    "expected_effect": {
+      "S0": "admissible depth-2 Pass 2 rules (zero-fit enumeration on the Commit 2 Pass 2 populations) in at least 3 of 5 folds, about 0-60 per fold, mostly of 25-100 rows",
+      "contribution": "where Pass 2 selects rules: 75-300 fitting rows and 25-100 subscribers at in-sample union precision >= 0.33; fold 3 locks only if Pass 2 adds at least 15 subscribers there",
+      "falsified_if": "any Pass 2 candidate fails a per-rule gate, or a fold where Pass 2 stays empty does not reproduce its Commit 2 lock",
+      "mechanism": "every Pass 2 candidate reaching the selector meets the per-rule gates: G-1's 100 of 100 rejections per fold by precision and recall fall to 0",
+      "outer": "if scored, Pass 2's outer precision is below its in-sample value and pooled outer precision falls by at most 0.01; most likely outcome: no_op_S3 (every lock equal to Commit 2's), which would locate the limitation in the filtered population rather than in the Pass 2 configuration",
+      "selection": "the Pass 2 selection stays proven infeasible at the collective obligations (2 rules, novelty 0.25, union precision 0.33, 75 rows) in at least 3 of 5 folds: 0.33 is 4.45-5.12 times the Pass 2 population's rate, inside a band where the calibrated EBM puts every row between 5% and 9%",
+      "unchanged": "every fold whose Pass 2 stays empty reproduces its Commit 2 lock exactly; NPV is unchanged by construction (Pass 2 issues only positives)"
+    },
+    "exposure": {
+      "chain": [
+        {
+          "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+          "kind": "comparator_release",
+          "scope": null,
+          "seq": 8,
+          "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+        },
+        {
+          "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+          "kind": "iteration_outcome",
+          "scope": "glass.iteration1",
+          "seq": 15,
+          "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible G-1 candidate"
+        },
+        {
+          "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+          "kind": "iteration_outcome",
+          "scope": "opaque.iteration1",
+          "seq": 16,
+          "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible A0-L candidate"
+        }
+      ],
+      "entries_at_registration": [
+        "pr47",
+        "commit1_reference_comparisons",
+        "commit2_comparator_curves",
+        "commit2_glass_a0",
+        "commit3_opaque",
+        "step3b_comparator_diagnostic",
+        "step4a_feasibility_diagnostic",
+        "step4a_ebm_reference_band_diagnostic",
+        "step4a_preservation_audits",
+        "step4a_economic_illustrations"
+      ],
+      "rule": "every outer result exposed before a hypothesis record is sealed is listed in that record's exposure record; each Commit 4-6 step that releases outer labels or reads outer results extends the ledger write-once (registration: the exposing records) before the next hypothesis record is sealed; entries are historical facts, not requirements",
+      "seen_before_sealing": [
+        "the Commit 2-3 outcomes and their outer evaluations (GLASS-A0, OPAQUE-B0, OPAQUE-A0)",
+        "the comparator release (record 8): C_ref and C_std outer points and statuses",
+        "G-1 and A0-L outcomes (records 15 and 16) with their descriptive outer panels",
+        "the Step 4A documentation of those panels and the LR/EBM disagreement counts on the outer rows (record 15)"
+      ],
+      "shaping": "the mechanism follows from fitting-side records only (G-1's per-gate rejection counts, the Pass 2 populations and PR 47's code); G-1's outer results showed the extended filter's adverse transfer, which is why G-2 keeps GLASS-A0's filter; the claim, the comparators, the floors and every threshold are unchanged",
+      "timing": "opened only under stopping.S4; its hypothesis record is sealed (registration.kinds.hypothesis) before its own implementation and evaluation and carries an exposure record listing every outer result seen before sealing (exposure_ledger); the exposure may shape the mechanism, which is recorded, but not the claim or the comparators"
+    },
+    "exposure_shaping": "the mechanism follows from fitting-side records only (G-1's per-gate rejection counts, the Pass 2 populations and PR 47's code); G-1's outer results showed the extended filter's adverse transfer, which is why G-2 keeps GLASS-A0's filter; the claim, the comparators, the floors and every threshold are unchanged",
+    "id": "G-2",
+    "iteration": 2,
+    "limitation": "Pass 2 receives only inadmissible candidates. In every G-1 fold all 100 Pass 2 candidates that reached the selector failed both the per-rule precision gate (below 0.20) and the recall cap (above 0.35 of the arbiter population's subscribers), so Pass 2 selected nothing and issued no positive decision (record 15, reporting.gate_rejections: the first per-gate record of this architecture; GLASS-A0's Pass 2 failed at the same stage in every fold of Commit 2). The cause is candidate generation, not the gate values: PR 47's Pass 2 beam score recall^3 x precision x coverage equals TP^4 / (P^3 N), so it ranks rules by captured subscribers alone, and a depth-2 Pass 2 rule meets no quality constraint (structure only) before the width-100 beam prunes. The depth-2 beam therefore keeps the 100 rules that capture the most subscribers, every one too broad for the recall cap and too imprecise for the precision gate, and all their depth-3 extensions fail the depth-3 constraints, which are at least as strict as the selector's gates. Narrower, admissible rules never reach the gates.",
+    "mechanism": "Pass 2 gate calibration and instrumentation",
+    "remaining_resources": {
+      "K_before": 2,
+      "K_if_outer_scored": 3,
+      "iterations_after": 0,
+      "iterations_before": 1,
+      "m": 4,
+      "reserve": "budgets.reserved unchanged and unspent; no ablation is run or charged in PR 48",
+      "unused": "the second configuration of this iteration"
+    },
+    "reused_artifacts": [
+      "the Commit 2 GLASS-A0 lock record and base-fit receipts (fold inputs and Pass 2 populations)",
+      "the PR 47 Step 3B stream seal, Step 4A site tables and Step 2A fold pools (fitting rows and labels)",
+      "G-1's gate recorder and evaluation (selective_cascade/corrections/glass_g1.py, sealed by record 13)",
+      "the sealed comparator locks and release (records 3, 5 and 8) and the comparator-curve seal"
+    ],
+    "rule": "a second iteration only with a newly observed, named limitation written as a hypothesis",
+    "runtime_and_charging": "within 16,200 seconds and 10 fits (budgets.discretionary_per_iteration.glass), charged to GLASS iteration 2; S0 and the extraction use zero fits; a zero-fit no-op still consumes the iteration",
+    "seen_before_sealing": [
+      "the Commit 2-3 outcomes and their outer evaluations (GLASS-A0, OPAQUE-B0, OPAQUE-A0)",
+      "the comparator release (record 8): C_ref and C_std outer points and statuses",
+      "G-1 and A0-L outcomes (records 15 and 16) with their descriptive outer panels",
+      "the Step 4A documentation of those panels and the LR/EBM disagreement counts on the outer rows (record 15)"
+    ],
+    "stopping_rules": [
+      "G-2 S0 (zero fits): no admissible depth-2 Pass 2 rule in any fold makes every arbiter GLASS-A0's; the iteration is recorded as no_op_S3 with no fit",
+      "stopping.S1: any ceiling; never scored",
+      "stopping.S3: every fold's lock equal to its Commit 2 lock (status, candidate, cuts, edges, rules; an infeasible fold included); no outer scoring",
+      "stopping.S2: any fold infeasible otherwise; descriptive frontier only",
+      "no third iteration (continuation.correction_cycle: at most two per arm)"
+    ],
+    "timing": "opened only under stopping.S4; its hypothesis record is sealed (registration.kinds.hypothesis) before its own implementation and evaluation and carries an exposure record listing every outer result seen before sealing (exposure_ledger); the exposure may shape the mechanism, which is recorded, but not the claim or the comparators",
+    "title": "Pass 2 candidate-stage gate calibration (GLASS iteration 2)"
+  },
+  "content_sha256": "ab8d40e267445c29a14c3a63955a2ccc5603284a7d6e88b7dc917ae22212d794",
+  "created_utc": "2026-12-23T20:35:58.227217+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      },
+      {
+        "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+        "kind": "iteration_outcome",
+        "scope": "glass.iteration1",
+        "seq": 15,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible G-1 candidate"
+      },
+      {
+        "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+        "kind": "iteration_outcome",
+        "scope": "opaque.iteration1",
+        "seq": 16,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible A0-L candidate"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "511012e97eba46788c07bd81222f8811",
+  "inputs": {
+    "research_logs/pr48/step4a_iteration2_hypotheses.json": "f3484c6de5047f1ff059f78e4314d3bbcae157e6e72595f1b0f81d7848e11a94",
+    "selective_cascade/corrections/iteration2.py": "6efe47e707c1fc18b9d98c27b4dc5913ac836146e33c1b27e804b4fa1a56f950"
+  },
+  "kind": "hypothesis",
+  "previous": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+  "requires": [
+    {
+      "content_sha256": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+      "kind": "comparator_locks",
+      "scope": "glass",
+      "seq": 3
+    },
+    {
+      "content_sha256": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+      "kind": "comparator_locks",
+      "scope": "opaque",
+      "seq": 5
+    }
+  ],
+  "scope": "glass.iteration2",
+  "seq": 17,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

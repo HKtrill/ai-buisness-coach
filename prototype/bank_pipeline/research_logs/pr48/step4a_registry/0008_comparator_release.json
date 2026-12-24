@@ -1,0 +1,471 @@
+{
+  "arrays": {
+    "arrays": {
+      "fold": {
+        "dtype": "|i1",
+        "sha256": "c79abda75ddf8590cf623c859e51d7b998ee6debc3d4f4f0f889d5fd303d5f4a",
+        "shape": [
+          32033
+        ]
+      },
+      "glass.C_ref.action": {
+        "dtype": "|i1",
+        "sha256": "7bd5152ff31dda90b5fac93e6da005dcf7b014308867dba83e10fb3397a52dcc",
+        "shape": [
+          32033
+        ]
+      },
+      "opaque.C_ref.action": {
+        "dtype": "|i1",
+        "sha256": "66955c42c84ba01c51cd04429891493925e2a1442bcf7faa2addcca14d87ec4b",
+        "shape": [
+          32033
+        ]
+      },
+      "opaque.C_std.action": {
+        "dtype": "|i1",
+        "sha256": "ac9e17e37fda25fd8f1d33f15ff5026a631d855d8510304d8373d7c6214b2c60",
+        "shape": [
+          32033
+        ]
+      },
+      "rows": {
+        "dtype": "<i8",
+        "sha256": "ef9db3520170aff6a94801a9059deada7a39bd9c1e88441065f6b8619082c9c6",
+        "shape": [
+          32033
+        ]
+      }
+    },
+    "file": "comparator_release_afecffa4203d515b.npz",
+    "sha256": "09240916087d4f46d1538e9b00d9385255ba6460c2bf9a5623823e88c9eaaaf9"
+  },
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "3b23e7f6335dee97568a9072540ab6d4d81d7e1be217f8aa5df0a05a88f45108",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "arms": {
+      "glass": {
+        "C_ref": {
+          "achievement": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "near-feasible"
+          },
+          "folds": {
+            "0": {
+              "coverage": 0.6314392756790509,
+              "effective_recall": 0.6485753052917232,
+              "fn": 109,
+              "fp": 955,
+              "kept": 4045,
+              "npv": 0.9582695252679939,
+              "positives": 737,
+              "precision": 0.3335659455687369,
+              "retention_negative": 0.6099841241841595,
+              "retention_positive": 0.7964721845318861,
+              "rows": 6406,
+              "selective_risk": 0.2899876390605686,
+              "tn": 2503,
+              "tp": 478
+            },
+            "1": {
+              "coverage": 0.7204116638078902,
+              "effective_recall": 0.65,
+              "fn": 132,
+              "fp": 1142,
+              "kept": 4620,
+              "npv": 0.955955955955956,
+              "positives": 740,
+              "precision": 0.2963647566235367,
+              "retention_negative": 0.7063282213996122,
+              "retention_positive": 0.8283783783783784,
+              "rows": 6413,
+              "selective_risk": 0.30432900432900434,
+              "tn": 2865,
+              "tp": 481
+            },
+            "2": {
+              "coverage": 0.6305672761368963,
+              "effective_recall": 0.6513513513513514,
+              "fn": 104,
+              "fp": 1015,
+              "kept": 4035,
+              "npv": 0.959022852639874,
+              "positives": 740,
+              "precision": 0.32197728790915164,
+              "retention_negative": 0.6094716380986039,
+              "retention_positive": 0.7918918918918919,
+              "rows": 6399,
+              "selective_risk": 0.3030978934324659,
+              "tn": 2434,
+              "tp": 482
+            },
+            "3": {
+              "coverage": 0.6477379095163807,
+              "effective_recall": 0.637466307277628,
+              "fn": 124,
+              "fp": 828,
+              "kept": 4152,
+              "npv": 0.9565064889512451,
+              "positives": 742,
+              "precision": 0.3635664873174481,
+              "retention_negative": 0.6272053634438955,
+              "retention_positive": 0.8045822102425876,
+              "rows": 6410,
+              "selective_risk": 0.2591522157996146,
+              "tn": 2727,
+              "tp": 473
+            },
+            "4": {
+              "coverage": 0.5932864949258392,
+              "effective_recall": 0.6314363143631436,
+              "fn": 93,
+              "fp": 894,
+              "kept": 3800,
+              "npv": 0.9618852459016394,
+              "positives": 738,
+              "precision": 0.3426470588235294,
+              "retention_negative": 0.5719075348508911,
+              "retention_positive": 0.7574525745257452,
+              "rows": 6405,
+              "selective_risk": 0.28421052631578947,
+              "tn": 2347,
+              "tp": 466
+            }
+          },
+          "pooled": {
+            "coverage": 0.6447101426653763,
+            "effective_recall": 0.643765215039221,
+            "fn": 562,
+            "fp": 4834,
+            "kept": 20652,
+            "npv": 0.9581783003423129,
+            "positives": 3697,
+            "precision": 0.3299140560022179,
+            "retention_negative": 0.625,
+            "retention_positive": 0.7957803624560454,
+            "rows": 32033,
+            "selective_risk": 0.2884950610110401,
+            "tn": 12876,
+            "tp": 2380
+          },
+          "reason": null,
+          "status": "near_feasible"
+        },
+        "C_std": {
+          "achievement": null,
+          "folds": null,
+          "pooled": null,
+          "reason": "cannot lock in fold(s) 0, 1, 2, 3, 4",
+          "status": "unavailable"
+        }
+      },
+      "opaque": {
+        "C_ref": {
+          "achievement": {
+            "effective_recall": "met",
+            "npv": "near-feasible",
+            "precision": "met"
+          },
+          "folds": {
+            "0": {
+              "coverage": 0.7536684358413986,
+              "effective_recall": 0.4843962008141113,
+              "fn": 200,
+              "fp": 375,
+              "kept": 4828,
+              "npv": 0.951171875,
+              "positives": 737,
+              "precision": 0.48770491803278687,
+              "retention_negative": 0.7533956606103369,
+              "retention_positive": 0.7557666214382632,
+              "rows": 6406,
+              "selective_risk": 0.16052195526097762,
+              "tn": 3896,
+              "tp": 357
+            },
+            "1": {
+              "coverage": 0.8136597536254483,
+              "effective_recall": 0.527027027027027,
+              "fn": 216,
+              "fp": 461,
+              "kept": 5218,
+              "npv": 0.950538126860545,
+              "positives": 740,
+              "precision": 0.4582843713278496,
+              "retention_negative": 0.8129737352370879,
+              "retention_positive": 0.8189189189189189,
+              "rows": 6413,
+              "selective_risk": 0.17113836719049444,
+              "tn": 4151,
+              "tp": 390
+            },
+            "2": {
+              "coverage": 0.8385685263322394,
+              "effective_recall": 0.5527027027027027,
+              "fn": 211,
+              "fp": 501,
+              "kept": 5366,
+              "npv": 0.9526481149012568,
+              "positives": 740,
+              "precision": 0.44945054945054946,
+              "retention_negative": 0.8386640749248984,
+              "retention_positive": 0.8378378378378378,
+              "rows": 6399,
+              "selective_risk": 0.17200894521058516,
+              "tn": 4245,
+              "tp": 409
+            },
+            "3": {
+              "coverage": 0.7530421216848674,
+              "effective_recall": 0.5471698113207547,
+              "fn": 177,
+              "fp": 513,
+              "kept": 4827,
+              "npv": 0.9547082906857728,
+              "positives": 742,
+              "precision": 0.44178454842219805,
+              "retention_negative": 0.7487649964714185,
+              "retention_positive": 0.7857142857142857,
+              "rows": 6410,
+              "selective_risk": 0.17961466749533872,
+              "tn": 3731,
+              "tp": 406
+            },
+            "4": {
+              "coverage": 0.7701795472287275,
+              "effective_recall": 0.516260162601626,
+              "fn": 212,
+              "fp": 442,
+              "kept": 4933,
+              "npv": 0.9484184914841849,
+              "positives": 738,
+              "precision": 0.4629404617253949,
+              "retention_negative": 0.7658373036880184,
+              "retention_positive": 0.8035230352303523,
+              "rows": 6405,
+              "selective_risk": 0.17555240218933713,
+              "tn": 3898,
+              "tp": 381
+            }
+          },
+          "pooled": {
+            "coverage": 0.78581462866419,
+            "effective_recall": 0.5255612658912632,
+            "fn": 1016,
+            "fp": 2292,
+            "kept": 25172,
+            "npv": 0.9514734680231169,
+            "positives": 3697,
+            "precision": 0.4587957497048406,
+            "retention_negative": 0.7839144551101073,
+            "retention_positive": 0.8003786854206113,
+            "rows": 32033,
+            "selective_risk": 0.17177816621643097,
+            "tn": 19921,
+            "tp": 1943
+          },
+          "reason": null,
+          "status": "near_feasible"
+        },
+        "C_std": {
+          "achievement": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "near-feasible"
+          },
+          "folds": {
+            "0": {
+              "coverage": 0.8481111458008117,
+              "effective_recall": 0.5698778833107191,
+              "fn": 234,
+              "fp": 530,
+              "kept": 5433,
+              "npv": 0.9478028106178898,
+              "positives": 737,
+              "precision": 0.4421052631578947,
+              "retention_negative": 0.8430058211324749,
+              "retention_positive": 0.8873812754409769,
+              "rows": 6406,
+              "selective_risk": 0.18369225105834713,
+              "tn": 4249,
+              "tp": 420
+            },
+            "1": {
+              "coverage": 0.8091376890690785,
+              "effective_recall": 0.5581081081081081,
+              "fn": 206,
+              "fp": 522,
+              "kept": 5189,
+              "npv": 0.9515749882463563,
+              "positives": 740,
+              "precision": 0.44171122994652406,
+              "retention_negative": 0.8055702450202714,
+              "retention_positive": 0.8364864864864865,
+              "rows": 6413,
+              "selective_risk": 0.17999614569281172,
+              "tn": 4048,
+              "tp": 413
+            },
+            "2": {
+              "coverage": 0.8062197218315362,
+              "effective_recall": 0.5702702702702702,
+              "fn": 193,
+              "fp": 534,
+              "kept": 5159,
+              "npv": 0.954080418748513,
+              "positives": 740,
+              "precision": 0.44142259414225943,
+              "retention_negative": 0.8029687223891147,
+              "retention_positive": 0.831081081081081,
+              "rows": 6399,
+              "selective_risk": 0.17832913355301416,
+              "tn": 4010,
+              "tp": 422
+            },
+            "3": {
+              "coverage": 0.7801872074882995,
+              "effective_recall": 0.568733153638814,
+              "fn": 187,
+              "fp": 527,
+              "kept": 5001,
+              "npv": 0.9538499506416585,
+              "positives": 742,
+              "precision": 0.4446786090621707,
+              "retention_negative": 0.7748764996471419,
+              "retention_positive": 0.8207547169811321,
+              "rows": 6410,
+              "selective_risk": 0.1801639672065587,
+              "tn": 3865,
+              "tp": 422
+            },
+            "4": {
+              "coverage": 0.775487900078064,
+              "effective_recall": 0.5420054200542005,
+              "fn": 188,
+              "fp": 490,
+              "kept": 4967,
+              "npv": 0.953887662496934,
+              "positives": 738,
+              "precision": 0.449438202247191,
+              "retention_negative": 0.7727192518087171,
+              "retention_positive": 0.7967479674796748,
+              "rows": 6405,
+              "selective_risk": 0.17435071471713307,
+              "tn": 3889,
+              "tp": 400
+            }
+          },
+          "pooled": {
+            "coverage": 0.8038273030936847,
+            "effective_recall": 0.5618068704354883,
+            "fn": 1008,
+            "fp": 2603,
+            "kept": 25749,
+            "npv": 0.9521571977787271,
+            "positives": 3697,
+            "precision": 0.4438034188034188,
+            "retention_negative": 0.7998306041784302,
+            "retention_positive": 0.8344603732756289,
+            "rows": 32033,
+            "selective_risk": 0.17938560720804692,
+            "tn": 20061,
+            "tp": 2077
+          },
+          "reason": null,
+          "status": "near_feasible"
+        }
+      }
+    },
+    "binding": {
+      "comparator_locks": {
+        "glass": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+        "opaque": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea"
+      },
+      "hypotheses": {
+        "glass": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+        "opaque": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e"
+      },
+      "seal_content": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+      "seal_contract": "236c5a9df0fa4e7402cfd229a6f53082bfc01b3545d76d8075495966eea1b666",
+      "seal_run": "c2_20261220_004101"
+    },
+    "estimator_fits": 0,
+    "exposure": {
+      "outer_rows": 32033,
+      "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+    },
+    "rule": "comparators.status_rule, fixed from the sealed comparator alone before any Commit 4 candidate result exists; never replaced or re-chosen",
+    "statuses": {
+      "glass": {
+        "C_ref": "near_feasible",
+        "C_std": "unavailable"
+      },
+      "opaque": {
+        "C_ref": "near_feasible",
+        "C_std": "near_feasible"
+      }
+    }
+  },
+  "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+  "created_utc": "2026-12-23T04:16:03.187659+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "89c6c68f8e7b4a52a4243b4050b2a172",
+  "inputs": {},
+  "kind": "comparator_release",
+  "previous": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+  "requires": [
+    {
+      "content_sha256": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+      "kind": "comparator_locks",
+      "scope": "glass",
+      "seq": 3
+    },
+    {
+      "content_sha256": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+      "kind": "comparator_locks",
+      "scope": "opaque",
+      "seq": 5
+    },
+    {
+      "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+      "kind": "hypothesis",
+      "scope": "glass.iteration1",
+      "seq": 6
+    },
+    {
+      "content_sha256": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+      "kind": "hypothesis",
+      "scope": "opaque.iteration1",
+      "seq": 7
+    }
+  ],
+  "scope": null,
+  "seq": 8,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

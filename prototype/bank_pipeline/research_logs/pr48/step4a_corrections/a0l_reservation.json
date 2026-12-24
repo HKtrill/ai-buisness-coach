@@ -1,0 +1,12 @@
+{
+ "content_sha256": "26d7039e517b1543f09834df640b68a0de3c1154e0b1df74758760765489476e",
+ "kind": "pr48_step4a_correction_reservation",
+ "pid": 42516,
+ "registration": {
+  "canonical_sha256": "1bd63fcb7dc546e8b224e034b44226e10d6ad70852a0ea6843f57c8b9e30da8f",
+  "id": "pr48-step4a-opaque-a0l",
+  "version": "1.0.0"
+ },
+ "reserved_utc": "2026-12-23T08:59:25+00:00",
+ "run_id": "c4_20261223_005925"
+}

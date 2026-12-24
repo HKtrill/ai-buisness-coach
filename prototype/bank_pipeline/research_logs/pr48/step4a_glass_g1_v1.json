@@ -1,0 +1,107 @@
+{
+ "id": "pr48-step4a-glass-g1",
+ "version": "1.0.0",
+ "status": "registered after the G-1 hypothesis record (registry seq 6) and before any G-1 fit; sealed with its runner as registry kind correction_implementation (python -m selective_cascade.step4a implement)",
+ "roadmap": "PR 48 Commit 4, Step 4A: GLASS correction iteration 1",
+ "governing": {
+  "amendment": {
+   "id": "pr48-decision-contract",
+   "version": "1.1.0",
+   "canonical_sha256": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308"
+  },
+  "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+ },
+ "hypothesis": {
+  "id": "G-1",
+  "scope": "glass.iteration1",
+  "seq": 6,
+  "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+  "mechanism": "filter level and selection"
+ },
+ "base_registration": {
+  "id": "pr48-step2a-glass-a0",
+  "version": "1.1.1",
+  "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319"
+ },
+ "authorization": "correction_mechanisms.authorization: a GLASS-A0 variant with its own registration id, reservation and publication records, recognised by a run guard that classifies every correction run folder; the correction implementation is sealed after its hypothesis record",
+ "change": "correction_mechanisms.recommended_first_iterations.glass.change, verbatim: the positive filter's internal level grid becomes 1...1000 thousandths instead of ceil(0.33 x 1000)...1000; the constraint is unchanged (a level is admissible only if its pooled leave-one-block-out decisions meet precision 0.33 exactly; then most issued rows, ties to the lower level); the fold lock still requires the integrated system to meet every floor on the fitting rows; negative side, ILP passes, gates, CBC settings, nested structure and fold lock unchanged; reporting.gate_rejections recorded. Implemented after this record is sealed, as a GLASS-A0 variant with its own registration id, reservation and publication records recognised by the existing-runs guard (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+ "filter": {
+  "unit": "thousandths",
+  "positive_grid": [
+   1,
+   1000
+  ],
+  "negative_grid": "ceil(0.957 x 1000)...1000 = 957...1000 (GLASS-A0's, unchanged)",
+  "constraint": "unchanged: a level is admissible only if its pooled leave-one-block-out decisions meet the floor exactly (precision 0.33 on the positive side); then the most issued rows, ties to the lower level; the deployment level on the whole fitting pool and, nested, on the pool without each fitting block"
+ },
+ "unchanged": [
+  "the negative side of the filter",
+  "the arbiter: GLASS-A0's two-pass ILP machinery, CBC 300 s per phase and gapRel 0, per-rule quality gates, predicates and edges, the OOF Pass 1 remainder over 5 inner folds",
+  "the nested structure (each fitting block decided by the procedure on the other blocks)",
+  "the fold lock (the integrated system meets every floor on the fitting rows, coverage >= 1/2, >= 20 retained rows per class; largest coverage, ties FP + 2 FN, TP, simpler candidate)",
+  "the GLASS floors (precision 0.33, NPV 0.957, effective recall 0.63) and outer tolerances"
+ ],
+ "arbiter": {
+  "settings_sha256": "bfc73c7d5b3c321b3c6df31bb68de8fd3a63eb2e2c39289e648337aa04e37241",
+  "machinery": "GLASS-A0's (step2a_glass_a0_v1.json arbiter), called unchanged"
+ },
+ "budget": {
+  "configurations": 1,
+  "two_pass_fits": 10,
+  "seconds": 16200,
+  "unit_seconds": 1510,
+  "basis": "budgets.discretionary_per_iteration.glass: 2 configurations of 10 two-pass fits within 16,200 s per iteration; G-1 is 1 of the 2 (hypothesis: configurations, runtime_and_charging)",
+  "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and repeated fits count",
+  "admission": "a fit starts only if fewer than 10 fits were charged and charged seconds + max(1,510, longest ended fit) <= 16,200 (an estimate)",
+  "interrupted": "an attempt that never ended is charged its last durable progress (written before the attempt file and every 30 s) plus 30 s, and counts as a fit",
+  "stop": "a refused or stopped fit stops the configuration: unresolved, never scored (budgets.stop)",
+  "enforcement": "the actual ceiling binds throughout: an admitted fit may use only the seconds the ledger leaves, checked after every metered estimator call and CBC phase (the registered 300 s per-phase limit is never shortened, so no solve's semantics change); reaching them stops the fit (failure cause 'ceiling'); after every fit, and again before the locks, the outer actions and the evaluation, charged fits > 10 or charged seconds > 16,200 make the configuration unresolved; every charge and completed receipt is kept"
+ },
+ "fit_graph": {
+  "zero_fit": [
+   "stopping.S0: per fold, GLASS-A0's filter rebuilt and compared with the Commit 2 lock record, and the extended filter (deployment and nested levels and cuts)",
+   "authentication and input assembly",
+   "per fold: the filter (per side the level procedure on the whole pool and, nested, on the pool without each fitting block: 16 leave-one-block-out cut scans), the remainder, predicates and edges, the pool engineer and the inner-bins provider",
+   "locks, outer decisions, traces and evaluation"
+  ],
+  "per_fit": {
+   "unit": "glass_two_pass_fit",
+   "selections": 7,
+   "cbc_phases": 14,
+   "ranker_forests": 6,
+   "population": "the fold's honest filter remainder"
+  },
+  "base": "one two-pass fit per fold with a non-empty remainder (at most 5)",
+  "conditional": "one M3 repeat per fold whose base fit ended with an unproven ILP selection (at most 5), after every base fit",
+  "maximum": 10
+ },
+ "stopping": {
+  "S0": "the extended filter is run in every fold before any ILP fit; when no positive cut changes in any fold (deployment or nested) the iteration is a zero-fit no-op that consumes it",
+  "S1": "any ceiling (fits, seconds, the single retry): the configuration is failed and never scored",
+  "S2": "any fold infeasible: the candidate is infeasible; a descriptive frontier only",
+  "S3": "every fold's lock equal to its Commit 2 lock (candidate, filter cuts, edges, rules): no outer scoring",
+  "S4": "a second iteration only with a newly observed, named limitation written as a sealed hypothesis; never opened automatically"
+ },
+ "commit2": {
+  "run_id": "c2_20261220_005121",
+  "a0_evaluation": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+  "role": "S0's reproduction check and S3's existing locks"
+ },
+ "reporting": {
+  "gate_rejections": "every base fit's per-rule quality-gate calls (Pass 1 and Pass 2, every nested OOF selection and the deployment selection): per-candidate predicates, support, metrics, gate outcomes and reason, aggregated per gate, pass, fold and call; reporting only (decisions unchanged)",
+  "descriptive": "reporting.descriptive_panel and every_policy through the existing Commit 2-3 endpoint code, plus contrasts at the locked points, the changed-decision subset against C_ref, the fitting-to-outer shift and a Nadeau-Bengio-type sensitivity interval",
+  "row_level": "the candidate's outer actions (all three nested candidates) and traces on the common rows, in the run's outer node and in the iteration_outcome record's registry arrays"
+ },
+ "runs": {
+  "root": "research_logs/pr48/step4a_corrections",
+  "reservation": "g1_reservation.json",
+  "publication": "g1_publication.json",
+  "rule": "research_logs/pr48/step4a_corrections: one Commit 4 node-store run per registration id, with write-once reservation and publication records written under an OS session lock before any fit; every folder named as a run there is classified fail closed (selective_cascade.corrections.runs). The PR 48 root is not used: the Commit 3 duplicate-run guard (opaque_run.existing_runs) classifies every run folder in the root and fails closed on a registration it does not know, so a correction run there would make opaque_run --check refuse"
+ },
+ "evaluation": "selective_cascade.evaluation.evaluate (sealed in registry record 2, before any candidate existed): the candidate's locked outer actions on the release's 32,033 common rows against its arm's fitting-locked comparators (registry record 8), protocol 1.0.1 verdicts at 1 - 0.05/m (m = 4), safeguards, stability, support, keyed predictive qualification and the five disposition levels; K = comparisons.multiplicity.k_count",
+ "limitations": [
+  "fold 3 of GLASS-A0 had no feasible lock under 1.0.0 (1,845 of the 1,860 subscribers its recall floor needs); G-1 is the registered correction aimed at it, and whether fold 3 locks is the hypothesis's falsifiable expectation",
+  "the comparators' released outer statuses (registry record 8) leave this arm without an exact comparator, so under primary_claim.no_exact_comparator the primary claim is not assessable, no qualification route exists, and the best attainable disposition is 'inconclusive: no exact comparator' (designation-eligible), reported with the contrasts against the near-feasible comparators and the floor attainment; this is not a futility stop (stopping.coverage_futility_rule is false)",
+  "GLASS's C_std (Step 5A ebm_engineered) could not lock in any fold (registry record 3): GLASS's only released comparator is C_ref, near-feasible"
+ ]
+}
