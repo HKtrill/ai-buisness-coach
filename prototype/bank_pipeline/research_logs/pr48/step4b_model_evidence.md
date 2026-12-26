@@ -258,7 +258,7 @@ The corrected GLASS reference has one related result. In PR 47, a model that add
 | EBM interaction terms for 14 producers | never fitted | Not pursued (§4) |
 | Calibrated probabilities of the corrected cascades | need a calibration fit | Open. Phase 3 can fit it on the preserved fitting-side scores |
 | Contact period of each row | the CSV holds month and weekday only | Kept as before: the CSV digest, the row ids and PR 42's period mapping |
-| Second copy of the PR 47 and PR 48 stores | outside this run's reach | Open. Amendment 1.1.0 asks for it to be extended after each Commit 4–6 run |
+| Second copy of the PR 47 and PR 48 stores | outside this run's reach | Open at Step 4B; Commit 5 adds the command that makes it ([preservation audit, §10](step4a/preservation_audit.md#10-commit-5-the-second-copy)) |
 
 **Limits of the map.**
 

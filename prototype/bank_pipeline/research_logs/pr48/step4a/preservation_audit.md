@@ -58,6 +58,8 @@ Hashing cannot find these, because nothing was ever written.
 
 ## 5. Preservation as a Phase 2 exit requirement (proposed)
 
+**Since registered** in contract 1.1.0, as `preservation` and `phase2_exit`. The list below is the proposal as written.
+
 PR 48 is not complete until:
 * the audit reports every PR 47 and PR 48 binding present and intact, or each exception has a recorded disposition;
 * the CSV hash matches (raw, or LF-normalised on a CRLF checkout);
@@ -148,4 +150,18 @@ It covers all 242 nodes, including the 17 in the `recovery/` store, and writes a
 
 **The known gaps of §3.** Their current state is in [Step 4B, §6](../step4b_model_evidence.md#6-gaps-and-limitations). In short, GLASS-A0's rejected candidates can be rebuilt with zero fits, the package list is saved with the run's evidence, and calibrated probabilities for the corrected cascades still need a fit in Phase 3.
 
-**Second copy.** §4 and §5 ask for a second copy of every PR 47 and PR 48 store. No script here makes or checks it. The manifest above and the audit's output list the files and digests to compare it with.
+**Second copy.** §4 and §5 ask for a second copy of every PR 47 and PR 48 store. No script in Step 4B makes or checks it; Commit 5 adds one (§10). The manifest above and the audit's output list the files and digests to compare it with.
+
+## 10. Commit 5: the second copy
+
+`python -m selective_cascade.closeout backup --dest DIR [--search DIR ...]` makes the copy. `backup-plan` with the same arguments first reports the size and the free space, and writes nothing.
+
+* **Copied:** the files under `research_logs/pr47` and `research_logs/pr48` that Git ignores. Tracked records are on GitHub and are not duplicated. Session locks and Python caches are left out.
+* **Not copied again:** a run folder that an earlier backup already holds in full, byte for byte. The backup made before Commit 4 (§4) is reused where `--search` finds it.
+* **Never counted as a copy:** the original itself, whether it is reached by its own path or through a symbolic link, a junction or a hard link. A search folder inside the repository is refused, and so is a destination that leads back to the originals.
+* **Checked:** each copy is read back and compared with its original by SHA-256. The originals are only read, and their sizes and times are compared before and after. A destination file that differs from its original stops the run.
+* **Never written to:** a name that already exists. Each copy starts as a new file under a random name and takes its own name only when that name is free. An earlier manifest is kept beside the new one, and a manifest or checksum list from another program is refused.
+* **Manifest:** `MANIFEST.json` in the destination lists every file with its size, digest and the place of its copy, earlier backups included. `backup-check` tells later whether the backup still stands. It hashes a copy again only when that copy's size or time changed.
+* **Limits.** It covers PR 47 and PR 48, as `preservation.manifest` asks. The PR 43–46 archives and the `models/` folders, which the audit also checks, are not copied. A destination on the same drive does not protect against losing the drive.
+
+**The audit in Commit 5.** The tool is unchanged (revision 3, version 1.2.0, SHA-256 `fdef88d22c192bf1c52dad97d8eb135b0f83313718b9920c887602f78e3ff63e`). It exits 0 whenever it completes, clean or not, and never overwrites an output. `python -m selective_cascade.closeout audit-check` therefore accepts a run only when its output is complete, comes from that tool, commit and repository, is the file the run printed, and covers every current record. Exceptions are reported and recorded, as `preservation.audit.rule` asks; they do not fail the run.

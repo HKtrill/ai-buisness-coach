@@ -164,10 +164,10 @@ Pooled over the 32,033 outer rows (3,697 subscribers):
 
 | Policy | Predictive qualification | Experimental preservation | Phase 3 designation | Economic viability |
 |---|---|---|---|---|
-| GLASS-A0, OPAQUE-B0, OPAQUE-A0 | not qualified | preserved | as recorded at Commits 2–3 | not assessed |
+| GLASS-A0, OPAQUE-B0, OPAQUE-A0 | not qualified | preserved | none recorded at Commits 2–3; decided in [Commit 5](../step5_operating_policies.md#4-phase-3-designation) | not assessed |
 | G-1, A0-L | not qualified (`infeasible_S2`) | preserved | not designated (`unproductive`) | not assessed |
 | G-2 | not qualified (`no_op_S3`; no outer scoring) | preserved | not designated | not assessed |
-| R-1 | not qualified (`inconclusive: no exact comparator`), although it meets the pooled floors | preserved | not decided here | not assessed |
+| R-1 | not qualified (`inconclusive: no exact comparator`), although it meets the pooled floors | preserved | not designated by PR 48 (amendment 1.2.0, `dispositions.designation`) | not assessed |
 
 * **Every PR 48 verdict is predictive.** It holds under the registered statistical loss (FP 1, FN 2), the floors and the reviewer scenarios, and is not an economic finding.
 * **R-1 meets all three pooled GLASS floors**, without any tolerance (precision 0.336, NPV 0.958 and effective recall 0.658 against 0.33, 0.957 and 0.63). Its verdict is inconclusive, not failed: qualification also needs an improvement over an exact comparator, and none exists.

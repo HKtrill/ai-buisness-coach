@@ -605,7 +605,7 @@ Each needs its own registration. Manual exploration belongs to the PR 49 develop
 | Statistical qualification | not qualified: `inconclusive: no exact comparator (primary claim not assessable)`. The record's two open conditions, the primary claim and its safeguards, both need an exact comparator; neither was tested and failed. R-1 is descriptive under amendment 1.2.0 and consumes no correction iteration. |
 | Descriptive predictive performance | §16.4–§16.6 |
 | Experimental preservation | granted (automatic, uncapped): records, locks, node stores, row-level outer actions and traces, the frontier and its figure |
-| Phase 3 designation | not decided here |
+| Phase 3 designation | not designated by PR 48 (amendment 1.2.0, `dispositions.designation`); Phase 3 can add it by its own registration |
 | Full training | not eligible |
 | Economic viability | not assessed: no economic quantity was computed |
 | Deployment eligibility | not conferred (Phase 3 only) |

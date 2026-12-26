@@ -1,5 +1,15 @@
 # PR 48 research log
 
+**Start here.** This log keeps every commit's account in order, so earlier sections describe the rules and plans of their time.
+
+| To find | Read |
+|---|---|
+| Current results, dispositions and the Phase 3 designation | [Commit 5](#commit-5--operating-policies) |
+| How the corrections ended | [Step 4A closure](step4a/correction_cycle.md) |
+| What each model's evidence shows | [Step 4B](step4b_model_evidence.md) |
+| The rules in force | [Decision contract 1.0.0](decision_contract_v1.json) as amended by [1.1.0](decision_contract_amendment_v1_1.json); [1.2.0](decision_contract_amendment_v1_2.json) covers R-1 alone |
+| What is stored, audited and backed up | [Preservation audit](step4a/preservation_audit.md) |
+
 ## Commit 1 — Decision contract and PR 47 reference comparisons
 
 **Status.** Registered before any PR 48 prototype is implemented, fitted, locked or scored. Zero estimator fits. The [decision contract](decision_contract_v1.json) (canonical SHA-256 `87130350…`, pinned in `selective_cascade/pin.py`) fixes the references, constraints, decision semantics, prototype authorizations, feature-conditioned abstention, comparison and continuation rules, budgets and the full-training procedure. The [reference record](c1_20261219_171459/reference_comparisons.json) (content `899affb6…`) recomputes every PR 47 number the contract cites from the tracked PR 47 records. `contract.authenticate` runs first in every command: it checks comparison specification 1.0.0 and amendment 1.1.0 through the existing PR 46 reader, the PR 47 registrations and parent records, the designated standalone cells' Step 5A records (chained to the authenticated handoff), and it cross-binds every row-archive digest to the tracked manifests. The record was written in the Linux sandbox and becomes authoritative after a Windows `--verify` receipt.
@@ -2086,3 +2096,41 @@ The pre-run investigation:
 * **Phase 3 handoff.** The registered endpoint is defined for R-1, OPAQUE-B0 and OPAQUE-A0. R-1 has no reserved budget. The points to decide before any fit are [listed](step4b_model_evidence.md#10-phase-3-handoff).
 * **Fix.** `research_logs/.gitattributes` now also protects the refinement ledger's records from line-ending conversion. Without it, a Windows checkout of Commit 4 would have broken their sidecars.
 * **Commands.** `pr48_step4b.ps1` (outside the repository) runs check, apply, test, dependencies, store, replay, errors, policies, audit, document and package, and resumes after an interruption.
+
+## Commit 5 — Operating policies
+
+**Zero estimator fits, no new cut, rule or policy, and no newly released label.** Both correction cycles closed in Commit 4, so no refinement was left to run. [Operating policies](step5_operating_policies.md) holds every number; it is rendered from one write-once record, `c5_<run>/operating_policies.json`, computed from the sealed stores.
+
+**What verifies it.** Only the Windows research machine holds the row-level stores, so the contrasts, matched points and intervals exist only once its run has written that record and report. Until both are in this folder, this section describes an implementation, not a verified result.
+
+* **No policy qualifies, and the corrected PR 47 reference stays in both arms.** The dispositions decided in Commits 2–4 are unchanged.
+* **Phase 3 designation** (`retention.designation`; decided by the repository owner on 2026-12-24, before any Phase 3 economic scenario):
+  * OPAQUE: the reference, OPAQUE-B0 and OPAQUE-A0. Both are near-feasible, meet the recall floor and offer different trade-offs. Neither qualified, and neither is shown to be better than the reference. Failing the predictive criteria does not establish economic inferiority, which is why they are kept.
+  * **OPAQUE-A0 carries an inherited exposure:** PR 37 tuned its forest profile on all training rows, the outer rows included. Part of its result may come from that.
+  * GLASS: the reference only. Amendment 1.2.0 leaves R-1 undesignated, and the other GLASS policies have a fold without a lock. Phase 3 can add R-1 by its own registration.
+* **What the record adds:**
+  * retention labels, with paired intervals on the five registered axes for the three locked policies;
+  * the matched points left open since Commit 2, by the rule below;
+  * the feasible frontiers, the Mantel-Haenszel error enrichment and exact intervals of the pooled shares;
+  * the full-coverage calls, the kept reference and the recall each policy gives up, beside every policy;
+  * per-fold locks, cuts, rules and support;
+  * every fit attempt, forest, booster and CBC phase against the registered ceiling of its iteration. Optuna was not used.
+* **Matched-point rule (descriptive).** The policy stays at its own locked point, and only the comparator is read along its curve.
+  * Precision at matched effective recall uses the comparator's smallest set of positive calls that finds as many subscribers.
+  * Effective recall at matched precision uses its largest recall at the policy's precision.
+  * NPV at matched negative issuance uses its smallest set of negative calls with as many rows.
+  * The first two are PR 47's `selective5b.selective.best_at` applied to one issued class. Ties stay whole, nothing is interpolated, and an unreachable target is unavailable. The comparator's sets are chosen on outer rows, which flatters the comparator, and none becomes a policy.
+* **Reading GLASS beside OPAQUE.** Equal opportunity to perform is more important than identical configuration. That is an interpretation, not a criterion ([limits](step5_operating_policies.md#12-reading-glass-beside-opaque)).
+  * Different architectures may work at different thresholds and settings. Objectives are matched, thresholds are not.
+  * The chance to select must be comparable: the same rows, the same lock rule, registered ceilings, and choices made on fitting rows only.
+  * The arms worked under comparable rules with unequal effort, and some inherited settings were not chosen on fitting rows alone. Neither architecture's ceiling is established.
+  * Predictive qualification and business utility are different questions. Phase 3 answers the second.
+* **Store backup.** `python -m selective_cascade.closeout backup` makes the second copy that `preservation.manifest` asks for ([preservation audit, §10](step4a/preservation_audit.md#10-commit-5-the-second-copy)).
+* **Code.** `selective_cascade/closeout/` is a new subpackage. No sealed file, PR 47 code root or earlier record changed.
+* **What the record authenticates.** Each conclusion is derived from the policy's own committed records, read through the verified registry chain and refinement ledger. A missing or contradictory one stops the record. Every array must describe the same rows, folds and labels. Every field of R-1's committed coverage contrast is recomputed, the five fold benefits included.
+* **Reproducing it.**
+  * **Any clone:** `python -m pytest selective_cascade/closeout` from `prototype/bank_pipeline` checks the calculations, the conclusions and the charges against the committed records.
+  * **The research machine:** `python -m selective_cascade.closeout run` recomputes the record from the stores and compares it. `pr48_commit5_r3.ps1` (outside the repository) runs everything: check, apply, originals, backup, test, run, report, confirm, audit and package.
+  * **Resuming.** A finished stage is kept only while what it read and what it wrote are unchanged; otherwise it runs again with every stage that relies on it.
+  * **The audit.** An audit that completes with exceptions is recorded with them. One that fails, or whose output is stale or incomplete, is not a completed stage.
+  * **The module's commands** are `run`, `report`, `backup-plan`, `backup`, `backup-check`, `inventory` and `audit-check`.
