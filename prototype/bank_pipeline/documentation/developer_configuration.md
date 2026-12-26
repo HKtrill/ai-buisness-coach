@@ -1,6 +1,6 @@
 # Developer Configuration Surface
 
-Documented in PR 45 Step 5C. PR 48 implements it in the cascade notebooks with developer controls, and PR 49 consolidates the configuration sources behind it. PR 46 froze two opt-in full-coverage research references. PR 47 develops selective candidates using the original four-stage cascades as references. Each new preset needs its own registration.
+Documented in PR 45 Step 5C, with the PR numbers of that time: what it calls PR 47, PR 48 and PR 49 is now PR 48, PR 49 and PR 50. PR 48 implements it in the cascade notebooks with developer controls, and PR 49 consolidates the configuration sources behind it. PR 46 froze two opt-in full-coverage research references. PR 47 develops selective candidates using the original four-stage cascades as references. Each new preset needs its own registration.
 
 The authoritative values are in the PR 45 `baseline_specification` record (`feature_research.arbiter_baseline`). This page names the settings, their class and where their values come from; it does not copy values that a record already holds.
 

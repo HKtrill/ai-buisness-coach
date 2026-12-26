@@ -247,8 +247,8 @@ registers them.
 | Feature-engineering copies | `shared/stage2/feature_engineering.py` keeps self-contained copies of `feature_research/feature_engineering/{crisis,integrals,derivatives,temporal,prior,overlap}.py`, which Stage 3 imports directly. The two agree in sample but differ on held-out rows at rounded bin edges, and in how they treat non-finite values | Decided in PR 42 Step 6A (`research_logs/pr42/feature_contract_recommendations.md`, section 6): one production-owned implementation under `shared/`, imported by Stages 2 and 3, with `feature_research.feature_engineering` kept as compatibility aliases for the class paths pickled in Stage 3 artifacts. Any move changes accepted feature values or recorded identities | PR 45, with the first adopted Stage 2 or Stage 3 contract revision; if none is adopted, keep both |
 | Research threshold and abstention helpers | `feature_research/model_training/glass_arbiter/{thresholds,arbiter}.py` vs `glass_pipeline/glass_arbiter/meta_stage.py` and `shared/stage4/protocol.py` | `find_recall_threshold` is an identical copy. The research `tune_min_confidence` applies the same F2-under-coverage rule over a fixed grid, while production searches every distinct confidence value. Stage 4 policy research may change both | PR 43 |
 | Training helper overlap | `feature_research/model_training/rf/trainer.py` vs `glass_pipeline/glass_router/rf/rf_training.py` (`_build_pipe`, `_normalize_params`) | Small private helpers; research trainers are the Training Research starting point | PR 43 |
-| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 48 |
-| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 48 |
+| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 49 (then numbered 48) |
+| Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 49 (then numbered 48) |
 
 ---
 
@@ -270,6 +270,7 @@ PR 42, Step 6B. A notebook exists in three forms:
 | E | the outputs committed in PR 36 (commit `42753db`, Git blob `266860ba…`) | Git | `research_logs/pr42/c4_20261123_081749/binning_drift.json` pins the blob and its LF SHA-256 |
 | F | one copy per accepted PR 42 run (`research_logs/pr42/feature_contract_recommendations.md`, section 1), named `<run_id>_feature_research_executed.ipynb` except the first three (below). The current one is the manifest's `current` for F: Step 6C's final run once it is registered | `C:\Users\phill\projects\notebook_outputs\pr42\` (outside the repository) | the run's record in `research_logs/pr42/<run_id>/`, intact against its sidecar, with the run id in the notebook's saved outputs |
 | `feature_research/training_research.ipynb` | one copy per PR's final clean-kernel run, named `<run_id>_training_research_executed.ipynb`: PR 43 `c2_20261126_231759`, PR 44 `c6_20261130_151231`, PR 45 its Commit 6 freeze run. PR 46 reserves `c6_20261208_153446_training_research_executed.ipynb` for a successful full Windows clean-kernel execution against the accepted Step 6A checkpoint. Register it as current and in snapshot `pr46` after validation | `C:\Users\phill\projects\notebook_outputs\` (outside the repository) | the run's record (`nested_references`, `f10_evaluation`, `artifact_freeze` or `pr46_checkpoint`): its run id and content digest |
+| `research_logs/pr48/final_evidence.ipynb` (PR 48 evidence, fits nothing) and `research_logs/pr48/glass_stage2_development.ipynb` (Stage 2 development) | none | — | output-free by design, listed with the reason. PR 48 Commit 6 executes the first one twice in clean kernels; the copy is in that run's evidence archive |
 | `prototype/churn_pipeline/notebooks/*.ipynb` | none | — | listed with the reason they have none |
 
 The validation commands of the first three PR 42 runs named their copies differently (Step 6C). The records
@@ -287,7 +288,7 @@ named `<run_id>_feature_research_executed.ipynb`.
 
 G and B have had cell edits since PR 39 Commit 6 (PR 41's cleanup), so their executed copies are of the
 notebooks as Phase 1 froze them (tag `phase1-baseline-2026-11-17`). A newer accepted execution, such as
-PR 48's, replaces them.
+PR 49's, replaces them.
 
 **Archives** (`python -m notebook_packaging`, run from `prototype/bank_pipeline/`). Archives are written
 outside the repository and are never tracked. The root `.gitignore` also ignores their names, executed and

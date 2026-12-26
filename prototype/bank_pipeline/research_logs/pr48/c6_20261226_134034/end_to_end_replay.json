@@ -1,0 +1,1583 @@
+{
+  "artifacts": {
+    "arms": {
+      "glass": {
+        "artifact": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859",
+        "columns": 42,
+        "different": {},
+        "discrete": 18,
+        "fixture_rows": 160,
+        "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 24,
+        "storage": {}
+      },
+      "opaque": {
+        "artifact": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657",
+        "columns": 42,
+        "different": {},
+        "discrete": 17,
+        "fixture_rows": 160,
+        "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 25,
+        "storage": {}
+      }
+    },
+    "passed": true,
+    "role": "PR 47 full-population artifacts, unchanged; PR 48 froze none"
+  },
+  "boundary": {
+    "glass": {
+      "folds": {
+        "0": {
+          "columns": 11,
+          "different": {},
+          "discrete": 5,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 6,
+          "storage": {}
+        },
+        "1": {
+          "columns": 11,
+          "different": {},
+          "discrete": 5,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 6,
+          "storage": {}
+        },
+        "2": {
+          "columns": 11,
+          "different": {},
+          "discrete": 5,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 6,
+          "storage": {}
+        },
+        "3": {
+          "columns": 11,
+          "different": {},
+          "discrete": 5,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 6,
+          "storage": {}
+        },
+        "4": {
+          "columns": 11,
+          "different": {},
+          "discrete": 5,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 6,
+          "storage": {}
+        }
+      },
+      "passed": true
+    },
+    "opaque": {
+      "folds": {
+        "0": {
+          "columns": 6,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 2,
+          "storage": {}
+        },
+        "1": {
+          "columns": 6,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 2,
+          "storage": {}
+        },
+        "2": {
+          "columns": 6,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 2,
+          "storage": {}
+        },
+        "3": {
+          "columns": 6,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 2,
+          "storage": {}
+        },
+        "4": {
+          "columns": 6,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 2,
+          "storage": {}
+        }
+      },
+      "passed": true
+    }
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+      "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+      "research_logs/pr48/comparison_amendment_v1_2.json": "950d21fa846b1bc68a5af78e636e2ec7eb5ec65f8d819015fa06d4d5ee759b58",
+      "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+      "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/closeout/measures.py": "00429d44e619210b51d5ab39398e210d0b957d7922561653b85012376dd122b0",
+      "selective_cascade/closeout/record.py": "e516c409a246e41551191410619e77b017538bd8e156efab9e3a1d71024f3c6e",
+      "selective_cascade/completion/__init__.py": "f1d6e8412dc806ea658aeb48bc2551fb9ddc027d85bea37634666c369b34b48e",
+      "selective_cascade/completion/__main__.py": "39b81da8a8d9b7408cd658b14e75e41d70530b22fcf910b3314beb31baf4df1c",
+      "selective_cascade/completion/comparison.py": "3e1a10ab82a635388066406e807b2c8bea492e4c0707454a02fe63a84590d1f5",
+      "selective_cascade/completion/eligibility.py": "4a10471d36ac8fa5e98c84eedb55ad4bcb262aa738d26c3dc352d551da9d09f2",
+      "selective_cascade/completion/exits.py": "c2a7f666452928b4bd36cbcc6cf0b4172107503e6274e1a5345ead5bece7941e",
+      "selective_cascade/completion/handoff.py": "3baab15ed77a152ad006863c050306ad2b0ca229c81eae80f06491e14496e7ee",
+      "selective_cascade/completion/notebook.py": "740c57db80c9f8d9ab465a4149b6ff3cf813af1b1383c956f60d09a37c4c7bf4",
+      "selective_cascade/completion/panel.py": "36aadcc94a8bec02aa77e9b627c7a992f4ec99e724cba804b0e2906e9dee1aa2",
+      "selective_cascade/completion/reconcile.py": "4d204978632b79df4665a75855d1fda1b1ed8ba34314dcbffc5ce4a57d9b6924",
+      "selective_cascade/completion/record.py": "bf3ddc927003531744c62a2627e17e075dad285a803ddc496057ca08b7b181fc",
+      "selective_cascade/completion/regression.py": "4fc6b728f7585d3708a4fbe36a41063f21c5b4eee0321ea3e427e3e912d5127e",
+      "selective_cascade/completion/replay.py": "e60796f45b1fde6f0e5945444ed22905108ee338d2ee92c7bbd65b35dc7b6f57",
+      "selective_cascade/completion/reuse.py": "a3a688a5018d010ff1811b934f959e542e43881a0868cfdd937fc7020ef3c40e",
+      "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+      "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+      "selective_cascade/corrections/glass_r1.py": "a267f709cec68f5b741516a3643d2cc4676400e4cfc8b96abc35e14064722a04",
+      "selective_cascade/corrections/opaque_a0l.py": "49b841af70f400428f6e9072f4fbc2603f13ce67504dd15ab36f63eeba7e66b8",
+      "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+      "selective_cascade/model_evidence/replay.py": "a9907fb76d872b1950075794fcc3786335d83be10da0b063fdf1c21654b433ee",
+      "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f"
+    },
+    "head": "d61c3676f78c00c5852a56ccd41230791aca6339",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "94ff5ee731df00879ec968456774bd0160fc881c513c46386aa9d8a3ffcd58e8",
+  "csv": {
+    "lf_digest": "233e260d5d1d506a2c10381da5b8c2f75f2c08d1b373ca7b825e39ebe1bd30df",
+    "passed": true,
+    "source": "data/raw/bank-additional-full.csv"
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "fits": {},
+  "fitting_side": {
+    "arms": {
+      "glass": {
+        "max_abs_diff": {
+          "stage1_proba": 0.0,
+          "stage2_confidence": 0.0,
+          "stage3_calibrated": 0.0,
+          "stage3_margin": 0.0,
+          "stage3_raw": 0.0
+        },
+        "mismatches": {
+          "stage1_flag": 0,
+          "stage1_flag_at_cut": 0,
+          "stage2_decision": 0,
+          "stage2_pred": 0,
+          "stage3_flag": 0,
+          "stage3_flag_at_cut": 0
+        },
+        "requests": 25,
+        "rows": 158956
+      },
+      "opaque": {
+        "max_abs_diff": {
+          "stage1_proba": 0.0,
+          "stage2_confidence": 0.0,
+          "stage3_calibrated": 0.0,
+          "stage3_margin": 0.0,
+          "stage3_raw": 0.0
+        },
+        "mismatches": {
+          "stage1_flag": 0,
+          "stage1_flag_at_cut": 0,
+          "stage2_decision": 0,
+          "stage2_pred": 0,
+          "stage3_flag": 0,
+          "stage3_flag_at_cut": 0
+        },
+        "requests": 25,
+        "rows": 158956
+      }
+    },
+    "checks": {
+      "every_request": true,
+      "identity": true,
+      "kind": true,
+      "no_failed_request": true,
+      "no_fit": true,
+      "passed": true
+    },
+    "passed": true,
+    "requests": 50,
+    "seal": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5"
+  },
+  "format": "pr42.research_record/1",
+  "kind": "pr48.end_to_end_replay/2",
+  "passed": true,
+  "policies": {
+    "A0-L": {
+      "abstention_reasons": {
+        "band_uncertain": 6609
+      },
+      "actions": {
+        "abstained": 6609,
+        "negative": 20960,
+        "positive": 4464
+      },
+      "aggregates_equal": true,
+      "lock_status": "infeasible",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 12,
+        "different": {},
+        "discrete": 8,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 4,
+        "storage": {}
+      },
+      "passed": true
+    },
+    "G-1": {
+      "abstention_reasons": {
+        "filter_uncertain_no_rule": 9930
+      },
+      "actions": {
+        "abstained": 9930,
+        "negative": 14950,
+        "positive": 7153
+      },
+      "aggregates_equal": true,
+      "lock_status": "infeasible",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 20,
+        "different": {},
+        "discrete": 18,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 2,
+        "storage": {}
+      },
+      "passed": true
+    },
+    "G-2": {
+      "lock_status": "infeasible",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": "not scored (see unavailable)",
+      "passed": true
+    },
+    "GLASS-A0": {
+      "abstention_reasons": {
+        "filter_uncertain_no_rule": 9969
+      },
+      "actions": {
+        "abstained": 9969,
+        "negative": 14911,
+        "positive": 7153
+      },
+      "aggregates_equal": true,
+      "lock_status": "infeasible",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 20,
+        "different": {},
+        "discrete": 18,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 2,
+        "storage": {}
+      },
+      "passed": true
+    },
+    "OPAQUE-A0": {
+      "abstention_reasons": {
+        "band_uncertain": 13066
+      },
+      "actions": {
+        "abstained": 13066,
+        "negative": 14464,
+        "positive": 4503
+      },
+      "aggregates_equal": true,
+      "lock_status": "locked",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 13,
+        "different": {},
+        "discrete": 9,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 4,
+        "storage": {}
+      },
+      "passed": true
+    },
+    "OPAQUE-B0": {
+      "abstention_reasons": {
+        "eligibility_neither": 5794
+      },
+      "actions": {
+        "abstained": 5794,
+        "negative": 21782,
+        "positive": 4457
+      },
+      "aggregates_equal": true,
+      "lock_status": "locked",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 15,
+        "different": {},
+        "discrete": 11,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 4,
+        "storage": {}
+      },
+      "passed": true
+    },
+    "R-1": {
+      "abstention_reasons": {
+        "filter_uncertain_no_rule": 9770
+      },
+      "actions": {
+        "abstained": 9770,
+        "negative": 15030,
+        "positive": 7233
+      },
+      "aggregates_equal": true,
+      "lock_status": "locked",
+      "locks_reproduced": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "outer": {
+        "columns": 21,
+        "different": {},
+        "discrete": 19,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "rows_and_folds": true,
+        "scores": 2,
+        "storage": {}
+      },
+      "passed": true
+    }
+  },
+  "population": {
+    "folds": {
+      "0": {
+        "checks": {
+          "folds": true,
+          "labels": true,
+          "no_outer_row_in_the_fitting_pool": true,
+          "registered_counts": true,
+          "rows": true
+        },
+        "eligible": 6406,
+        "eligible_positives": 737,
+        "passed": true,
+        "refused": 184,
+        "refused_positives": 5
+      },
+      "1": {
+        "checks": {
+          "folds": true,
+          "labels": true,
+          "no_outer_row_in_the_fitting_pool": true,
+          "registered_counts": true,
+          "rows": true
+        },
+        "eligible": 6413,
+        "eligible_positives": 740,
+        "passed": true,
+        "refused": 177,
+        "refused_positives": 2
+      },
+      "2": {
+        "checks": {
+          "folds": true,
+          "labels": true,
+          "no_outer_row_in_the_fitting_pool": true,
+          "registered_counts": true,
+          "rows": true
+        },
+        "eligible": 6399,
+        "eligible_positives": 740,
+        "passed": true,
+        "refused": 191,
+        "refused_positives": 2
+      },
+      "3": {
+        "checks": {
+          "folds": true,
+          "labels": true,
+          "no_outer_row_in_the_fitting_pool": true,
+          "registered_counts": true,
+          "rows": true
+        },
+        "eligible": 6410,
+        "eligible_positives": 742,
+        "passed": true,
+        "refused": 180,
+        "refused_positives": 1
+      },
+      "4": {
+        "checks": {
+          "folds": true,
+          "labels": true,
+          "no_outer_row_in_the_fitting_pool": true,
+          "registered_counts": true,
+          "rows": true
+        },
+        "eligible": 6405,
+        "eligible_positives": 738,
+        "passed": true,
+        "refused": 185,
+        "refused_positives": 5
+      }
+    },
+    "membership": {
+      "checks": {
+        "every_row_is_a_training_row": true,
+        "population_identity": true,
+        "unique_rows": true
+      },
+      "passed": true,
+      "row_ids_digest": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+      "test_rows": "the CSV holds the test rows too. As in PR 47, their labels only take part in redrawing the stratified split; no test row is scored or evaluated",
+      "training_rows": 32950
+    },
+    "passed": true,
+    "positives": 3697,
+    "rows": 32033
+  },
+  "references": {
+    "glass": {
+      "C_ref": {
+        "first": [],
+        "max_abs_diff": 0.0,
+        "mismatched": 0,
+        "passed": true,
+        "status": "near_feasible"
+      },
+      "kept": {
+        "counts": {
+          "fn": 590,
+          "fp": 4681,
+          "tn": 13371,
+          "tp": 2370
+        },
+        "different": {},
+        "folds": {
+          "0": {
+            "fn": 133,
+            "fp": 927,
+            "tn": 2915,
+            "tp": 477
+          },
+          "1": {
+            "fn": 122,
+            "fp": 1141,
+            "tn": 2705,
+            "tp": 481
+          },
+          "2": {
+            "fn": 116,
+            "fp": 1006,
+            "tn": 2592,
+            "tp": 481
+          },
+          "3": {
+            "fn": 124,
+            "fp": 818,
+            "tn": 2657,
+            "tp": 472
+          },
+          "4": {
+            "fn": 95,
+            "fp": 789,
+            "tn": 2502,
+            "tp": 459
+          }
+        },
+        "passed": true,
+        "policy": "F.grid.margin@0.60x0.70"
+      },
+      "native": {
+        "columns": 3,
+        "different": {},
+        "discrete": 1,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 2,
+        "storage": {}
+      },
+      "passed": true,
+      "step5b": {
+        "different": {},
+        "passed": true,
+        "replayed": 761
+      }
+    },
+    "opaque": {
+      "C_ref": {
+        "first": [],
+        "max_abs_diff": 0.0,
+        "mismatched": 0,
+        "passed": true,
+        "status": "near_feasible"
+      },
+      "kept": {
+        "counts": {
+          "fn": 896,
+          "fp": 2412,
+          "tn": 18202,
+          "tp": 1987
+        },
+        "different": {},
+        "folds": {
+          "0": {
+            "fn": 182,
+            "fp": 375,
+            "tn": 3635,
+            "tp": 357
+          },
+          "1": {
+            "fn": 171,
+            "fp": 531,
+            "tn": 3663,
+            "tp": 416
+          },
+          "2": {
+            "fn": 171,
+            "fp": 497,
+            "tn": 3594,
+            "tp": 406
+          },
+          "3": {
+            "fn": 154,
+            "fp": 513,
+            "tn": 3349,
+            "tp": 406
+          },
+          "4": {
+            "fn": 218,
+            "fp": 496,
+            "tn": 3961,
+            "tp": 402
+          }
+        },
+        "passed": true,
+        "policy": "F.grid.margin@0.80x0.70"
+      },
+      "native": {
+        "columns": 3,
+        "different": {},
+        "discrete": 1,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 2,
+        "storage": {}
+      },
+      "passed": true,
+      "step5b": {
+        "different": {},
+        "passed": true,
+        "replayed": 761
+      }
+    }
+  },
+  "registry": {
+    "passed": true,
+    "results": {
+      "comparator_locks:glass": true,
+      "comparator_locks:opaque": true,
+      "comparator_release": true,
+      "screens:GLASS-A0": true,
+      "screens:OPAQUE-A0": true,
+      "screens:OPAQUE-B0": true
+    }
+  },
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-12-26T21:40:35+00:00",
+    "notebook": "selective_cascade.completion (PR 48 Commit 6)",
+    "run_id": "c6_20261226_134034",
+    "started_utc": "2026-12-26T21:40:34+00:00"
+  },
+  "scope": {
+    "PR 48 decisions": {
+      "ends_at": "actions, reasons and traces",
+      "policies": [
+        "A0-L",
+        "G-1",
+        "GLASS-A0",
+        "OPAQUE-A0",
+        "OPAQUE-B0",
+        "R-1"
+      ],
+      "raw_input_fidelity": true,
+      "reproduced": true,
+      "starts_from": "raw rows, through the corrected producers"
+    },
+    "corrected cascade producers": {
+      "ends_at": "PR 47 Stage 4 calls, the kept selective references and C_ref",
+      "raw_input_fidelity": true,
+      "reproduced": true,
+      "starts_from": "raw rows"
+    },
+    "deployment validation": {
+      "ends_at": null,
+      "limitation": "not done: no evidence on unexposed or later rows exists for any system",
+      "raw_input_fidelity": null,
+      "reproduced": null,
+      "starts_from": null
+    },
+    "full-training artifacts": {
+      "ends_at": "scores of the two PR 47 bundles after reload",
+      "limitation": "PR 48 froze no artifact",
+      "raw_input_fidelity": null,
+      "reproduced": true,
+      "starts_from": "fixture rows from the CSV"
+    },
+    "standalone comparators": {
+      "ends_at": "full-coverage calls (R2) and C_std",
+      "limitation": "PR 47 Step 5A kept each cell's raw scores, locks and fit journal, but never the fitted models. Scoring the raw rows again would need refits, which this commit may not run",
+      "raw_input_fidelity": false,
+      "reproduced": true,
+      "starts_from": "archived raw scores"
+    },
+    "unscored policies": {
+      "ends_at": "locks only: no outer action exists",
+      "policies": [
+        "G-2"
+      ],
+      "raw_input_fidelity": null,
+      "reproduced": true,
+      "starts_from": "stored fitting-side tables"
+    }
+  },
+  "seeds": {
+    "bootstrap": 4506
+  },
+  "sources": {
+    "comparator_release": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+    "policies": {
+      "A0-L": {
+        "evaluation": "0a3ea3649039920e3b3b501ccbf66a400613b605dcc8966bad23f9e3f90ff122",
+        "locks": "ea416b647dbdf159ce9fa6904398939c1bd022691d4478471951ad44ed87aaad",
+        "outcome": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957"
+      },
+      "G-1": {
+        "evaluation": "1ddd128d7a94f6cb269bec8b52c1f73a2c404218334b7230be8373a2cff587b3",
+        "locks": "4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+        "outcome": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79"
+      },
+      "G-2": {
+        "evaluation": null,
+        "locks": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+        "outcome": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e"
+      },
+      "GLASS-A0": {
+        "evaluation": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+        "locks": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+        "outcome": null
+      },
+      "OPAQUE-A0": {
+        "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+        "locks": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+        "outcome": null
+      },
+      "OPAQUE-B0": {
+        "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+        "locks": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+        "outcome": null
+      },
+      "R-1": {
+        "evaluation": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+        "locks": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+        "outcome": "040962b9c4ee1a1dc92f13f4a22f509d70b9d6224da7293c68c2fbb0ec20fe1d"
+      }
+    },
+    "step4b_outer": "97256e982626b93734351a31c7cd5e12a81a20e710c6d07c2a6c1d9a6655d63e",
+    "step5b_locks": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+    "stream_seal": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5"
+  },
+  "standalone": {
+    "glass": {
+      "C_std": {
+        "note": "no outer actions are registered",
+        "passed": true,
+        "status": "unavailable"
+      },
+      "cell": "ebm_engineered",
+      "folds": {
+        "0": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "1": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "2": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "3": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "4": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        }
+      },
+      "passed": true,
+      "raw_input_replayed": false,
+      "sealed_curves": {
+        "columns": 2,
+        "different": {},
+        "discrete": 1,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 1,
+        "storage": {}
+      },
+      "start": "archived raw scores"
+    },
+    "opaque": {
+      "C_std": {
+        "first": [],
+        "max_abs_diff": 0.0,
+        "mismatched": 0,
+        "passed": true,
+        "status": "near_feasible"
+      },
+      "cell": "xgb_engineered",
+      "folds": {
+        "0": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "1": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "2": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "3": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        },
+        "4": {
+          "columns": 8,
+          "different": {},
+          "discrete": 4,
+          "max_abs_diff": 0.0,
+          "passed": true,
+          "scores": 4,
+          "storage": {}
+        }
+      },
+      "passed": true,
+      "raw_input_replayed": false,
+      "sealed_curves": {
+        "columns": 2,
+        "different": {},
+        "discrete": 1,
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "scores": 1,
+        "storage": {}
+      },
+      "start": "archived raw scores"
+    }
+  },
+  "tolerance": 1e-09,
+  "unavailable": {
+    "G-2": {
+      "evidence": "its five locks are re-derived here and equal the Commit 2 locks",
+      "implication": "none: its decision function is GLASS-A0's, which is replayed",
+      "part": "outer actions",
+      "population": "none",
+      "reason": "never scored: its locks equal GLASS-A0's in every fold (no_op_S3), so the registered workflow stopped before outer scoring"
+    },
+    "standalone": {
+      "evidence": "the row ids, folds, labels, eligibility, archived raw scores (record and archive digests), frozen locks, issued calls and C_std's outer actions are verified",
+      "implication": "R2 and C_std rest on authenticated stored scores, not on a raw replay. OPAQUE-B0 and OPAQUE-A0 each also fail R1 and the enrichment criterion, whose comparator is replayed from the raw rows. For GLASS, C_std has no feasible lock in any fold, which is one of the two reasons R-1 has no exact comparator; the other, C_ref, is replayed",
+      "part": "raw rows to raw scores of ebm_engineered and xgb_engineered",
+      "population": "the 32,033 common outer rows, and the fitting rows behind C_std",
+      "reason": "PR 47 Step 5A kept each cell's raw scores, locks and fit journal, but never the fitted models. Scoring the raw rows again would need refits, which this commit may not run"
+    }
+  },
+  "upstream": {
+    "glass": {
+      "folds": {
+        "0": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "fitted_without_early_stopping": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6406,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 19,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 24,
+            "storage": {}
+          }
+        },
+        "1": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "fitted_without_early_stopping": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6413,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 19,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 24,
+            "storage": {}
+          }
+        },
+        "2": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "fitted_without_early_stopping": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6399,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 19,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 24,
+            "storage": {}
+          }
+        },
+        "3": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "fitted_without_early_stopping": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6410,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 19,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 24,
+            "storage": {}
+          }
+        },
+        "4": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "fitted_without_early_stopping": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6405,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 19,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 24,
+            "storage": {}
+          }
+        }
+      },
+      "passed": true
+    },
+    "opaque": {
+      "folds": {
+        "0": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_early_stopping_row": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true,
+                "registered_early_stopping_rule": true,
+                "same_fitting_rows": true,
+                "the_engineer_used_that_split": true,
+                "the_network_used_that_split": true,
+                "the_split_is_a_partition": true
+              },
+              "digest": "851edb96e38c5021cef02e20caf7485c153fa301ff41c225bd3cd6fcda3bf922",
+              "fitted_on": "history-only and gradient rows, without the early-stopping rows",
+              "rows": 22515
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6406,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 18,
+            "max_abs_diff": 2.220446049250313e-16,
+            "passed": true,
+            "scores": 25,
+            "storage": {}
+          }
+        },
+        "1": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_early_stopping_row": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true,
+                "registered_early_stopping_rule": true,
+                "same_fitting_rows": true,
+                "the_engineer_used_that_split": true,
+                "the_network_used_that_split": true,
+                "the_split_is_a_partition": true
+              },
+              "digest": "58c1ce2b3747eef2a1b4b9dbc31ffaea49fdb73895acaa134d60c0cded91dbcd",
+              "fitted_on": "history-only and gradient rows, without the early-stopping rows",
+              "rows": 22517
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6413,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 18,
+            "max_abs_diff": 3.3306690738754696e-16,
+            "passed": true,
+            "scores": 25,
+            "storage": {}
+          }
+        },
+        "2": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_early_stopping_row": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true,
+                "registered_early_stopping_rule": true,
+                "same_fitting_rows": true,
+                "the_engineer_used_that_split": true,
+                "the_network_used_that_split": true,
+                "the_split_is_a_partition": true
+              },
+              "digest": "3914b2d45c2a652e0999ff7f17940069362705587e35f6b315107d5b79c8edaa",
+              "fitted_on": "history-only and gradient rows, without the early-stopping rows",
+              "rows": 22514
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6399,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 18,
+            "max_abs_diff": 3.3306690738754696e-16,
+            "passed": true,
+            "scores": 25,
+            "storage": {}
+          }
+        },
+        "3": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_early_stopping_row": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true,
+                "registered_early_stopping_rule": true,
+                "same_fitting_rows": true,
+                "the_engineer_used_that_split": true,
+                "the_network_used_that_split": true,
+                "the_split_is_a_partition": true
+              },
+              "digest": "e4595415895e0da29dc1465bf37652e89507175e7bee423b362ac094625519cb",
+              "fitted_on": "history-only and gradient rows, without the early-stopping rows",
+              "rows": 22516
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6410,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 18,
+            "max_abs_diff": 2.220446049250313e-16,
+            "passed": true,
+            "scores": 25,
+            "storage": {}
+          }
+        },
+        "4": {
+          "passed": true,
+          "references": {
+            "router": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            },
+            "stage1": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_early_stopping_row": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true,
+                "registered_early_stopping_rule": true,
+                "same_fitting_rows": true,
+                "the_engineer_used_that_split": true,
+                "the_network_used_that_split": true,
+                "the_split_is_a_partition": true
+              },
+              "digest": "6ef30bc640d94378ce8f113cc73e6ea9a65e9b341fde1988657ebf23939583bb",
+              "fitted_on": "history-only and gradient rows, without the early-stopping rows",
+              "rows": 22515
+            },
+            "stage3": {
+              "checks": {
+                "equals_the_rebuilt_reference": true,
+                "equals_the_recorded_reference": true,
+                "no_outer_row": true,
+                "only_training_context_rows": true
+              },
+              "digest": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+              "fitted_on": "history-only and fitting rows",
+              "rows": 26360
+            }
+          },
+          "rows": 6405,
+          "sealed_stream": {
+            "columns": 13,
+            "different": {},
+            "discrete": 6,
+            "max_abs_diff": 0.0,
+            "passed": true,
+            "scores": 7,
+            "storage": {
+              "stage2_decision": "object against <U9"
+            }
+          },
+          "stored_step4b": {
+            "columns": 43,
+            "different": {},
+            "discrete": 18,
+            "max_abs_diff": 3.3306690738754696e-16,
+            "passed": true,
+            "scores": 25,
+            "storage": {}
+          }
+        }
+      },
+      "passed": true
+    }
+  }
+}

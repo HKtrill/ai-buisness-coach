@@ -46,7 +46,7 @@ def test_a_new_store_file_changes_the_stores(world):
     assert changed(world, lambda: (world[0] / "research_logs/pr47/c3_x/b.npz").write_bytes(b"b")) == {"stores", "audited"}
 
 
-def test_a_new_record_that_is_not_commit_5s_changes_the_stores(world):
+def test_a_new_record_that_is_not_the_scripts_own_changes_the_stores(world):
     def act():
         (world[0] / "research_logs/pr48/step4a_registry").mkdir()
         (world[0] / "research_logs/pr48/step4a_registry/0022_new.json").write_text("{}", encoding="utf-8")
@@ -71,6 +71,9 @@ def test_what_the_stages_themselves_write_changes_nothing(world):
         (world[0] / "research_logs/pr48/c5_x").mkdir()
         (world[0] / "research_logs/pr48/c5_x/operating_policies.json").write_text("{}", encoding="utf-8")
         (world[0] / "research_logs/pr48/step5_operating_policies.md").write_text("x", encoding="utf-8")
+        (world[0] / "research_logs/pr48/c6_x").mkdir()
+        (world[0] / "research_logs/pr48/c6_x/final_validation.json").write_text("{}", encoding="utf-8")
+        (world[0] / "research_logs/pr48/step6_final_validation.md").write_text("x", encoding="utf-8")
         (world[0] / "research_logs/pr48/_session.lock").write_text("1", encoding="utf-8")
         (world[0] / "__pycache__").mkdir()
         (world[0] / "__pycache__/x.npz").write_bytes(b"x")

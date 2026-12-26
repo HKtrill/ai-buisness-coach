@@ -4,11 +4,15 @@
 
 | To find | Read |
 |---|---|
-| Current results, dispositions and the Phase 3 designation | [Commit 5](#commit-5--operating-policies) |
+| The final decision, exit criteria and handoff | [Commit 6](#commit-6--final-validation-and-handoff) |
+| The evidence as a notebook, without a fit | [final_evidence.ipynb](final_evidence.ipynb) |
+| Results, dispositions and the Phase 3 designation | [Commit 5](#commit-5--operating-policies) |
 | How the corrections ended | [Step 4A closure](step4a/correction_cycle.md) |
 | What each model's evidence shows | [Step 4B](step4b_model_evidence.md) |
 | The rules in force | [Decision contract 1.0.0](decision_contract_v1.json) as amended by [1.1.0](decision_contract_amendment_v1_1.json); [1.2.0](decision_contract_amendment_v1_2.json) covers R-1 alone |
+| The rules for later test-side comparisons (PR 51) | [Comparison amendment 1.2.0](comparison_amendment_v1_2.json), a different document from the decision-contract amendment with the same number |
 | What is stored, audited and backed up | [Preservation audit](step4a/preservation_audit.md) |
+| How to run everything again | [Reproducing PR 48](#reproducing-pr-48) |
 
 ## Commit 1 — Decision contract and PR 47 reference comparisons
 
@@ -2099,9 +2103,7 @@ The pre-run investigation:
 
 ## Commit 5 — Operating policies
 
-**Zero estimator fits, no new cut, rule or policy, and no newly released label.** Both correction cycles closed in Commit 4, so no refinement was left to run. [Operating policies](step5_operating_policies.md) holds every number; it is rendered from one write-once record, `c5_<run>/operating_policies.json`, computed from the sealed stores.
-
-**What verifies it.** Only the Windows research machine holds the row-level stores, so the contrasts, matched points and intervals exist only once its run has written that record and report. Until both are in this folder, this section describes an implementation, not a verified result.
+**Zero estimator fits, no new cut, rule or policy, and no newly released label.** Both correction cycles closed in Commit 4, so no refinement was left to run. [Operating policies](step5_operating_policies.md) holds every number; it is rendered from one write-once record, [`c5_20261225_225958/operating_policies.json`](c5_20261225_225958/operating_policies.json), computed from the sealed stores on the Windows research machine, the only one that holds them.
 
 * **No policy qualifies, and the corrected PR 47 reference stays in both arms.** The dispositions decided in Commits 2–4 are unchanged.
 * **Phase 3 designation** (`retention.designation`; decided by the repository owner on 2026-12-24, before any Phase 3 economic scenario):
@@ -2134,3 +2136,66 @@ The pre-run investigation:
   * **Resuming.** A finished stage is kept only while what it read and what it wrote are unchanged; otherwise it runs again with every stage that relies on it.
   * **The audit.** An audit that completes with exceptions is recorded with them. One that fails, or whose output is stale or incomplete, is not a completed stage.
   * **The module's commands** are `run`, `report`, `backup-plan`, `backup`, `backup-check`, `inventory` and `audit-check`.
+
+## Commit 6 — Final validation and handoff
+
+**Zero estimator fits, no new policy, no released label and no test-side comparison.** [Final validation](step6_final_validation.md) holds the numbers and the tables. It is rendered from the records of one Windows run, `c6_<run>/`: `end_to_end_replay.json`, `final_validation.json` and `exit_matrix.json`.
+
+**What verifies it.** The run writes `exit_matrix.json` only if every exit requirement holds. Until that file is in this folder, this section describes an implementation, not a verified result.
+
+**Two verdicts.** The exit matrix is the research record. It cannot hold the tests and the audit of itself, so the run's `final_validation_summary.json` gives the final acceptance: the recorded matrix closes, the tests of the written records passed, and the audit that covers them is clean. The script then checks the evidence package.
+
+* **Decision.** The corrected PR 47 cascade stays selected in GLASS and in OPAQUE. No selective architecture met the registered criteria, so none replaces it.
+* **Full training: nothing to train.** The registered procedure applies to qualifying architectures, and there are none. No fit was run to fill the slot, and no PR 48 artifact covers the full population.
+* **Replay.** It starts at the tracked CSV for the corrected cascade and for the six scored PR 48 policies, and ends at every recorded call and abstention.
+  * It rebuilds the rows, folds, labels and as-of features, scores them with the stored PR 47 producers and recomputes the calibrated probabilities, routes and Stage 4 outputs.
+  * It derives each PR 48 lock again from the fitting rows and compares every outer action, reason, count and cut with the committed record, for all six scored policies, the native cascades, the Step 5B policies, the kept references and C_ref. G-2 has no actions: it was never scored.
+  * It also reloads the two frozen PR 47 bundles and scores their fixtures.
+  * **Each producer has its own fitting reference.** Every corrected producer builds its as-of features from a stored set of training rows. For the logistic regression, both routers and both Stage 3 models that set is the fold's whole pool. For the MLP it leaves out the rows it stops early on, so their labels never reach its features. The replay rebuilds both sets from the CSV and the registered split, and compares them with the stored producers and with the digests PR 47 recorded.
+  * **Values decide, storage types do not.** The stored route column is text in a table (`object`), and the inference returns it as fixed-width text (`<U9`). Equal text passes and the two types are reported. Different text, a missing value on one side only, or anything that is not text does not pass. Scores keep PR 47's tolerance of 1e-9; features, histories, fallback flags and the native cut must be equal.
+  * **A stopped replay keeps what it found.** `replay_progress.jsonl` gets one line per fold, table, reference and policy before the next one starts. A difference is given with its boundary, column, types, shapes, number of rows, largest difference, tolerance and example rows.
+  * **Raw-input fidelity is not shown for the standalone comparators.** PR 47 stored their raw scores, not their fitted models, so R2 and C_std are replayed from the archived scores onward. The record's `scope` states for each path where it starts.
+  * **Membership, not only a count.** The rows have to be the registered training population by row id. The CSV holds the test rows too. As in PR 47, their labels only take part in redrawing the split, and none is scored.
+* **Metrics completed.** Every executed policy has the same prediction and abstention metrics on the same 32,033 rows, negative results included. Values that Step 4A left out and committed counts determine are computed; a value that cannot be defined says why.
+* **Reading the tables.** An advantage on one axis is not qualification. OPAQUE-B0 and OPAQUE-A0 stay available to Phase 3 because failing a predictive criterion does not show that a policy is economically worse. Nothing here assesses utility or readiness for deployment.
+* **Downstream comparisons.** [Comparison amendment 1.2.0](comparison_amendment_v1_2.json) names the PR 46, PR 47 and PR 48 systems, their roles, populations, margins and multiplicity for test rows. It amends the [PR 45 comparison specification](../pr45/stage4_comparison_v1.json) as amended by [1.1.0](../pr46/comparison_amendment_v1_1.json). The [decision-contract amendment](decision_contract_amendment_v1_2.json) with the same number is another document and covers R-1. PR 51 executes the comparisons, `contrasts.pr49` included. The repository holds no record of a test-side comparison of a PR 46, PR 47 or PR 48 system. That is a scan of its records, not a statement about work elsewhere.
+* **Notebook.** [final_evidence.ipynb](final_evidence.ipynb) reads the committed records and fits nothing. The tracked file holds no outputs; the run executes it in two clean kernels and requires the same result from both.
+* **Backup and audit.** The backup of Commit 5 is extended by whatever Git ignores since then, and its manifest is compared with the Commit 5 one. The preservation audit runs again after the last record ([preservation audit, §11](step4a/preservation_audit.md#11-commit-6-the-last-check)).
+* **Regression.** `completion/regression.py` defines the required suites. Each runs in its own process and keeps the list of tests it collected, so a test without an outcome is found. A test that ran twice counts once: a failure anywhere is a failure, and otherwise a pass anywhere is a pass.
+* **Two historical tests are not green, at Commit 5 or now.** Neither touches a result, and PR 50 owns both corrections. The run repeats them at the unmodified Commit 5 tree and reports them apart from the regression.
+  * `test_the_repository_manifest_lists_every_tracked_notebook` allows two notebooks without an accepted execution, and PR 48 has two more. Both are now listed in `accepted_executions.json`, which the packaging tool needs. PR 47's identity check pins every file under `tests/`, so the test cannot change here. `completion/test_packaging.py` checks the manifest and the tool instead.
+  * `test_explicit_none_arguments_equal_the_historical_call` passes in its own process and fails after `test_step3b_recovery.py`. That file's fixture removes PR 47's recovery hook before the monkeypatch that saved it is undone, so the hook stays. It adds a fingerprint to each router report and changes no selection.
+* **PR 48 closing does not complete Phase 2.** PR 49 finishes the notebooks and the developer configuration; PR 50 owns the completion gate.
+* **Code.** `selective_cascade/completion/` is a new subpackage. In `closeout/`, only the inventory changed: it now leaves out the outputs of Commit 6, as it did those of Commit 5. No sealed file, PR 47 code root or earlier record changed.
+
+### Reproducing PR 48
+
+From `prototype/bank_pipeline`, with the repository's Python 3.14.3 environment.
+
+**In any clone** (nothing here needs the stores):
+
+| Command | Checks |
+|---|---|
+| `python -m selective_cascade --check` | the decision contract, its parents and the PR 47 reference numbers it cites |
+| `python -m selective_cascade.registry --verify` | the 21 registry records and the files they seal |
+| `python -m selective_cascade.corrections.refinement status` | the refinement ledger |
+| `python -m selective_cascade.completion comparison` | comparison amendment 1.2.0 against 1.0.0, 1.1.0 and the records it cites |
+| `python -m pytest selective_cascade` | the implementation. Tests that need a store or symbolic links skip and say so |
+| `python -m selective_cascade.completion suite NAME --out DIR` | one suite of the regression, with its inventory. Without the stores, the suites that need them say which checks are missing |
+| `python -m selective_cascade.completion diagnose --out DIR` | both historical test failures, at Commit 5 and now |
+| `python -m selective_cascade.completion notebook --out DIR` | the notebook, executed twice in clean kernels |
+| `python -m selective_cascade.completion report` | writes the final report again from the records |
+
+**On the research machine** (needs the Git-ignored PR 47 and PR 48 stores):
+
+| Command | Checks |
+|---|---|
+| `python -m selective_cascade.registry --verify --arrays` and `python -m selective_cascade.corrections.refinement verify` | the row-level arrays too |
+| `python -m selective_cascade.model_evidence replay --out DIR` | all 50 scoring requests, fitting rows included |
+| `python -m selective_cascade.completion replay --fitting DIR/replay.json --out FILE` | the corrected cascade and the PR 48 policies from the raw rows, the standalone comparators from archived scores. The diagnostics are written beside `FILE` as it runs |
+| `python -m selective_cascade.completion reuse --from DIR --digest SHA --out NEW` | takes over the finished contexts of an earlier `model_evidence replay` if its result, code, seal and environment are unchanged; anything else is refused and the replay runs in full |
+| `python -m selective_cascade.closeout run` and `python -m selective_cascade.completion run` | recompute the Commit 5 and Commit 6 records; each must answer `reproduced` |
+
+`pr48_commit6.ps1` (outside the repository) runs all of it, with the backup, the audit, the exit matrix and the packaging, and resumes after an interruption.
+
+**Runners of earlier commits are history.** Each expects its own base commit and stops on any other. Their commands above still work.

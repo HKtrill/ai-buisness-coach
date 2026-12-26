@@ -165,3 +165,10 @@ It covers all 242 nodes, including the 17 in the `recovery/` store, and writes a
 * **Limits.** It covers PR 47 and PR 48, as `preservation.manifest` asks. The PR 43–46 archives and the `models/` folders, which the audit also checks, are not copied. A destination on the same drive does not protect against losing the drive.
 
 **The audit in Commit 5.** The tool is unchanged (revision 3, version 1.2.0, SHA-256 `fdef88d22c192bf1c52dad97d8eb135b0f83313718b9920c887602f78e3ff63e`). It exits 0 whenever it completes, clean or not, and never overwrites an output. `python -m selective_cascade.closeout audit-check` therefore accepts a run only when its output is complete, comes from that tool, commit and repository, is the file the run printed, and covers every current record. Exceptions are reported and recorded, as `preservation.audit.rule` asks; they do not fail the run.
+
+## 11. Commit 6: the last check
+
+* **Backup.** The same command runs again on the same destination. Verified copies are kept, files that appeared since are added, and the Commit 5 manifest stays beside the new one. The exit matrix then compares the two manifests: every original of Commit 5 must still be listed with the same size and digest.
+* **Audit.** The tool of §10 runs twice: before the exit matrix, which binds that result, and once more after it, so the last record is audited too. The Commit 5 audit was clean, so any exception now is a new loss: the exit matrix records it and stays open.
+* **Bindings.** The Commit 6 records hold digests of records, not of new arrays. The number of audited files and arrays therefore stays as it was.
+* **Not in Git and not in the evidence archive:** the traces of the fitting-side replay. They can be computed again from the stores.
