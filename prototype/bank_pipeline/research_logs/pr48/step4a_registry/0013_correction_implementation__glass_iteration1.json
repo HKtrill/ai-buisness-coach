@@ -1,0 +1,75 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "3231b03edd1a03b753e851154b69d435d36c9f62d09519a4812839ab9dabfdd2",
+    "unstaged_diff_sha256": "014757dca25208c51813a20a3958350b42b1a42e05f78a30d45337257e030892"
+  },
+  "body": {
+    "hypothesis": {
+      "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+      "id": "G-1",
+      "seq": 6
+    },
+    "modifies": [],
+    "reason": "G-1 (hypothesis record 6) as sealed: the positive filter level grid starts at 1 thousandth instead of 330, with the zero-fit S0 check first; GLASS-A0 fit graph, fold lock and evaluation unchanged; reporting.gate_rejections (R4)",
+    "runner": "selective_cascade.corrections.glass_g1:run"
+  },
+  "content_sha256": "df35339909dc8e2a488c3e1de3106cf748cd5b37ea4db2ceced2feb9d686eb42",
+  "created_utc": "2026-12-23T08:33:23.887159+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "0613b7aaa08f460ba57670b56ecf5598",
+  "inputs": {
+    "research_logs/pr48/step4a_glass_g1_v1.json": "20849bcfa8ca67fde1a62f24b110ecfd21bd97f57414d494e0cc0f07c04f14ce",
+    "selective_cascade/corrections/__init__.py": "e9940d0d506ab2e9d4fc1a95e851942fc34bdff674b796851c3e49d60430d818",
+    "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+    "selective_cascade/corrections/pins.py": "71367b306dbf26d5b68f884c49a78fd92d701fbd4f2602d966f3628e2014e9cd",
+    "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+    "selective_cascade/corrections/test_glass_g1.py": "7f328582584772d61047c5329dbebf098d4757a1225b556cc35a4add82a3a97e",
+    "selective_cascade/corrections/test_repairs.py": "5c380394fcc6669f5ef2541e8f9e8a2091c89126ebe482ba4403161e0423c884",
+    "selective_cascade/corrections/test_runs.py": "56d6ac64fae16d520b1393ff4bfc5b5c3d646a4e620b4dc47a42be3eef1db31a"
+  },
+  "kind": "correction_implementation",
+  "previous": "af2da8a57df5ca84def08805141f35155d485fe08b8c7c6c54900e284be85fc3",
+  "requires": [
+    {
+      "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+      "kind": "hypothesis",
+      "scope": "glass.iteration1",
+      "seq": 6
+    }
+  ],
+  "scope": "glass.iteration1",
+  "seq": 13,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

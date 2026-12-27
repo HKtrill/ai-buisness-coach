@@ -1,0 +1,13 @@
+{
+ "content_sha256": "efe0d89e0ad6fcbef1d3407832ab10344ad9b2f07e1416a6a096ccffba730c2c",
+ "kind": "pr48_opaque_run_publication",
+ "plan_sha256": "a4b024af2cb88d9873b46d206931aeda4e4e1a578f18d78863e2aecccb832576",
+ "published_utc": "2026-12-20T21:20:28+00:00",
+ "registration": {
+  "canonical_sha256": "ef2903c29cc5b7a7ae3222cd766dbdd46db70884ca8a7eba7f662ab80cf92109",
+  "id": "pr48-step3a-opaque",
+  "version": "1.2.0"
+ },
+ "reservation_sha256": "8e396804b8bc7356d4761b7bb453bc3273035db6bb2f214b62ebbd59d641a60e",
+ "run_id": "c3_20261220_132028"
+}

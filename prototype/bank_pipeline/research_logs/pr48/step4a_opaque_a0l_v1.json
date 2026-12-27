@@ -1,0 +1,117 @@
+{
+ "id": "pr48-step4a-opaque-a0l",
+ "version": "1.0.0",
+ "status": "registered after the A0-L hypothesis record (registry seq 7) and before any A0-L fit; sealed with its runner as registry kind correction_implementation (python -m selective_cascade.step4a implement)",
+ "roadmap": "PR 48 Commit 4, Step 4A: OPAQUE correction iteration 1",
+ "governing": {
+  "amendment": {
+   "id": "pr48-decision-contract",
+   "version": "1.1.0",
+   "canonical_sha256": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308"
+  },
+  "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+ },
+ "hypothesis": {
+  "id": "A0-L",
+  "scope": "opaque.iteration1",
+  "seq": 7,
+  "content_sha256": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+  "mechanism": "the A0 leakage cap and band allocation"
+ },
+ "base_registration": {
+  "id": "pr48-step3a-opaque",
+  "version": "1.2.0",
+  "canonical_sha256": "ef2903c29cc5b7a7ae3222cd766dbdd46db70884ca8a7eba7f662ab80cf92109"
+ },
+ "authorization": "correction_mechanisms.authorization: a Step 3A registration revision with a new id, reservation and publication records; the correction implementation is sealed after its hypothesis record",
+ "change": "correction_mechanisms.recommended_first_iterations.opaque.change, verbatim: OPAQUE-A0 with max_subscriber_leakage_rate made non-binding for the global t1 and every nested t1_j, with a full nested refit; unchanged: Pass 1 NPV >= 0.952, Pass 2 precision >= 0.45, band supports 125 / 75, remainder >= 500 with both classes, nested_t1, 5 OOF and 5 eligibility folds, the PR 37 forest profile and the system-level recall floor at the fold lock. Band rejection reporting is recorded (reporting.gate_rejections). Implemented after this record is sealed, as a Step 3A registration revision with a new id, reservation and publication records (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+ "constraint_change": {
+  "max_subscriber_leakage_rate": [
+   0.15,
+   1.0
+  ],
+  "why": "a band can never route away more than every subscriber, so a cap of 1.0 never binds; the same constraints object serves the global t1 and every nested t1_j"
+ },
+ "unchanged": [
+  "Pass 1 NPV >= 0.952 and Pass 2 precision >= 0.45",
+  "band supports 125 (Pass 1) and 75 (Pass 2)",
+  "remainder >= 500 rows with both classes; nested_t1; 5 OOF and 5 eligibility folds",
+  "the PR 37 forest profile (37 forests per fold fit), the seeds and the split fingerprints",
+  "the absolute leakage cap (unbounded in the PR 37 profile)",
+  "Step 3A's inputs: 29 ordered router bins and 21 binary score predicates per fold",
+  "the lock rule (opaque.lock_a0) and the system-level recall floor at the fold lock"
+ ],
+ "settings_sha256": "f641538775cba72a7859452df4656a4bfb16873e18d829b828a7d9dec12699b2",
+ "base_settings_sha256": "d10e37f2fa285881f533dc10db54941623aba49716d26b2fd26ba1346057ca8f",
+ "budget": {
+  "configurations": {
+   "OPAQUE-A0L": 1
+  },
+  "estimators": {
+   "OPAQUE-B0": {
+    "category": "xgb_fits",
+    "unit": "booster",
+    "per_fold": 0,
+    "ceiling": 0
+   },
+   "OPAQUE-A0": {
+    "category": "forests",
+    "unit": "forest",
+    "per_fold": 37,
+    "ceiling": 200
+   }
+  },
+  "seconds": 3600,
+  "unit_seconds": {
+   "OPAQUE-B0": 40,
+   "OPAQUE-A0": 210
+  },
+  "basis": "budgets.discretionary_per_iteration.opaque: up to 4 configurations per iteration, 200 forests and 3,600 s per configuration; A0-L is 1 configuration and no booster (the OPAQUE-B0 slots have a zero ceiling); the run uses Step 3A's shared ledger with only its OPAQUE-A0 fit nodes",
+  "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and retried fits count; outer scoring is recorded separately",
+  "estimator_accounting": "each attempt has one durable estimator file (node, attempt, category, allowance, count), written with count 0 before its progress and attempt files and raised to j before estimator j starts (temporary file, fsync, atomic replace); a failed write stops the attempt before that estimator (AccountingStop), so the count is never below the estimators that ran (an estimator reserved but never started is charged); every attempt is charged its count, which its receipt or failure record must equal where it states one; a missing, orphaned, foreign, impossible or conflicting count fails closed; a count above its allowance is a recorded overrun, charged as recorded, never clamped, and stops the prototype",
+  "admission": "a fit of prototype p starts only if p's charged estimators + its per-fold count <= p's ceiling and the shared charged seconds + max(p's unit, p's longest ended fit) <= 3,600; an interrupted node gets one retry"
+ },
+ "fit_graph": {
+  "zero_fit": [
+   "authentication and input assembly",
+   "per fold: Step 3A's arbiter frame, edges and inner-bins provider",
+   "locks, outer decisions, traces and evaluation"
+  ],
+  "per_fold": {
+   "OPAQUE-A0": {
+    "node": "a0_fit_f<k>",
+    "forests": 37,
+    "detail": "5 + 25 + 5 + 2",
+    "observed_unit": "PR 47 router nodes 134-206 s; 50 binary columns instead of 29 (about 1.7x features per split): estimated up to 350 s"
+   }
+  }
+ },
+ "stopping": {
+  "S1": "any ceiling (forests, seconds, the single retry): the configuration is failed and never scored",
+  "S2": "any fold infeasible: the candidate is infeasible; a descriptive frontier only",
+  "S3": "every fold's lock equal to its Commit 3 lock (thresholds and fitting scores, remainder and decisions): no outer scoring",
+  "S4": "a second iteration only with a newly observed, named limitation written as a sealed hypothesis; never opened automatically",
+  "S0": "not applicable (G-1 only)"
+ },
+ "commit3": {
+  "run_id": "c3_20261220_132028",
+  "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+  "role": "S3's existing locks"
+ },
+ "reporting": {
+  "gate_rejections": "every solve's band sweep (the global t1, each nested t1_j and t2): per-candidate band bounds, support, metrics, constraint outcomes and first binding constraint, aggregated per constraint, pass, fold and solve; reporting only (decisions unchanged)",
+  "descriptive": "reporting.descriptive_panel and every_policy through the existing Commit 2-3 endpoint code, plus contrasts at the locked points, the changed-decision subset against C_ref, the fitting-to-outer shift and a Nadeau-Bengio-type sensitivity interval",
+  "row_level": "the candidate's outer actions (Pass 1, Pass 2 and joint) and traces on the common rows, in the run's outer node and in the iteration_outcome record's registry arrays"
+ },
+ "runs": {
+  "root": "research_logs/pr48/step4a_corrections",
+  "reservation": "a0l_reservation.json",
+  "publication": "a0l_publication.json",
+  "rule": "research_logs/pr48/step4a_corrections: one Commit 4 node-store run per registration id, with write-once reservation and publication records written under an OS session lock before any fit; every folder named as a run there is classified fail closed (selective_cascade.corrections.runs). The PR 48 root is not used: the Commit 3 duplicate-run guard (opaque_run.existing_runs) classifies every run folder in the root and fails closed on a registration it does not know, so a correction run there would make opaque_run --check refuse"
+ },
+ "evaluation": "selective_cascade.evaluation.evaluate (sealed in registry record 2, before any candidate existed): the candidate's locked outer actions on the release's 32,033 common rows against its arm's fitting-locked comparators (registry record 8), protocol 1.0.1 verdicts at 1 - 0.05/m (m = 4), safeguards, stability, support, keyed predictive qualification and the five disposition levels; K = comparisons.multiplicity.k_count",
+ "limitations": [
+  "the comparators' released outer statuses (registry record 8) leave this arm without an exact comparator, so under primary_claim.no_exact_comparator the primary claim is not assessable, no qualification route exists, and the best attainable disposition is 'inconclusive: no exact comparator' (designation-eligible), reported with the contrasts against the near-feasible comparators and the floor attainment; this is not a futility stop (stopping.coverage_futility_rule is false)",
+  "OPAQUE-A0's Pass 1 negative coverage was limited by the inherited leakage-rate cap, which bound in every fold while the NPV floor did not; A0-L removes only that cap"
+ ]
+}

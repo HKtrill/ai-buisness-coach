@@ -1,0 +1,1870 @@
+{
+  "ceiling": {
+    "budget": {
+      "admission": "a fit of prototype p starts only if p's charged estimators + its per-fold count <= p's ceiling and the shared charged seconds + max(p's unit, p's longest ended fit) <= 3,600; an interrupted node gets one retry",
+      "configurations": {
+        "OPAQUE-A0": 1,
+        "OPAQUE-B0": 1
+      },
+      "enforcement": "inside an attempt the shared seconds left bind after every metered call (the Commit 2 deadline listener, an overrun bounded by one call); an estimator beyond the attempt's allowance (min of the node's count and the ceiling left) is never started, so the estimators that run never exceed 200 forests or 60 boosters, interrupted attempts included; after every fit and before each prototype's locks, outer actions and evaluation, an exceeded ceiling or a recorded overrun makes that prototype unresolved; every charge is kept",
+      "estimator_accounting": "each attempt has one durable estimator file (node, attempt, category, allowance, count), written with count 0 before its progress and attempt files and raised to j before estimator j starts (temporary file, fsync, atomic replace); a failed write stops the attempt before that estimator (AccountingStop), so the count is never below the estimators that ran (an estimator reserved but never started is charged); every attempt is charged its count, which its receipt or failure record must equal where it states one; a missing, orphaned, foreign, impossible or conflicting count fails closed; a count above its allowance is a recorded overrun, charged as recorded, never clamped, and stops the prototype",
+      "estimators": {
+        "OPAQUE-A0": {
+          "category": "forests",
+          "ceiling": 200,
+          "per_fold": 37,
+          "unit": "forest"
+        },
+        "OPAQUE-B0": {
+          "category": "xgb_fits",
+          "ceiling": 60,
+          "per_fold": 8,
+          "unit": "booster"
+        }
+      },
+      "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and retried fits count; outer scoring is recorded separately",
+      "order": "the ledger of a prototype covers the work through it in registered order (B0, then B0 and A0), so a ceiling A0 exceeds never moves B0's accounting or disposition",
+      "reconciliation": "B0 5 x 8 = 40 boosters (20 of headroom: two node retries); A0 5 x 37 = 185 forests (15 of headroom: an A0 retry fits only when the interrupted attempt's charge is <= 15 forests); seconds about 1,200-2,000 expected of 3,600",
+      "seconds": 3600,
+      "shared": "one run holds both prototypes' first-evaluation allocation (decision contract budgets.reserved.first_evaluation.opaque: 1 configuration each, B0 <= 60 boosters, A0 <= 200 forests, 3,600 charged seconds together, not per prototype); no GLASS, ablation, full-training or discretionary allocation is borrowed",
+      "stop": "a refused or stopped fit stops that prototype: unresolved, never scored; the other prototype continues within the remaining shared ceilings",
+      "unit_seconds": {
+        "OPAQUE-A0": 210,
+        "OPAQUE-B0": 40
+      }
+    },
+    "exceeded": null,
+    "stop": null
+  },
+  "code": {
+    "files_sha256_lf": {
+      "blackbox_pipeline/models/meta_xgb/estimator.py": "c7fe8d576339089948dd481020cf189a3c1bcd434474c470d45adae1cc8ff73e",
+      "blackbox_pipeline/models/rf_router/config.py": "cb050b9b56ad2442aebe2860d61c1dd3b396de818c8ce53b1f778d1ba297d5ab",
+      "blackbox_pipeline/models/rf_router/constraints.py": "c6dd510503b20523417381e3b53f70a16969900930f3badd45d90d331679a193",
+      "blackbox_pipeline/models/rf_router/forest.py": "f08a8076553d316544d9e1d6604498a56dc5b0d20ca665ee315683af2328984b",
+      "blackbox_pipeline/models/rf_router/oof/eligibility.py": "4bd7a47119734c41dbf72742596e2f36f13fefb71b10e19e8bbf143014c723ab",
+      "blackbox_pipeline/models/rf_router/oof/scorer.py": "b2afe3f164be5707c2b35be3e02048a1b1b4e7e34828bf0a1c8ab44c43cd3145",
+      "blackbox_pipeline/models/rf_router/router/base.py": "0817d35620f2bdb729d67c5cdf69b5f6788e125a8b2a86909514862e14cb2a18",
+      "blackbox_pipeline/models/rf_router/router/two_pass.py": "ee42c05194af0cdeb01f605d685a1b73b9d999e2bf8ca807912e3d628cd308cb",
+      "blackbox_pipeline/models/rf_router/thresholds/bandscan.py": "c97307bcd535891a6b69184c45c4c33a5a6be27835bd04104c002a955a32ff09",
+      "blackbox_pipeline/models/rf_router/thresholds/solver.py": "0ba40c096e252e09c0c98d9d2f619aedd451cf0b70669e44ba05781c415e667b",
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b",
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+      "selective_cascade/opaque.py": "f48094193dc76a4a505d3a147fcd80c631159a3c4188dc03c37f9de21d3c1c8b",
+      "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f",
+      "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+      "shared/features/fitting.py": "64849f7c5cedb20f90f4d414313b0e537b6b60076fa4922c356adcd434b72d5d",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/inner_features.py": "e546940bfd3e4ba7d41680b83f9e28d75e2fbef206307aa319cb091a07c88180",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "773e36f8022ed2e2a748444ec83cd3b1f1ae909a",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "folds": {
+    "0": {
+      "evidence": "inner-OOF forest scores and nested (honest) remainder; cuts selected on all fitting labels (fitting diagnostics)",
+      "fold": 0,
+      "importances": {
+        "pass1": {
+          "agreement": 0.43389293138141277,
+          "families": {
+            "mlp": 0.14988241119118315,
+            "xgb": 0.7605840182036796
+          },
+          "score_share": 0.9207785715391108,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.018901759085722773
+            ],
+            [
+              "behav_cold",
+              0.007816148759148114
+            ],
+            [
+              "cpi_cellular",
+              0.00594273429214013
+            ],
+            [
+              "nsd_hot",
+              0.004512538699065997
+            ],
+            [
+              "jed_hot",
+              0.0043882819882776
+            ]
+          ]
+        },
+        "pass2": {
+          "agreement": 0.4167385374527878,
+          "families": {
+            "mlp": 0.15997085309033118,
+            "xgb": 0.7054541884123555
+          },
+          "score_share": 0.8785524053216373,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.037480501733059404
+            ],
+            [
+              "jed_hot",
+              0.011982837095908609
+            ],
+            [
+              "cpi_cellular",
+              0.007948888055887142
+            ],
+            [
+              "nsd_hot",
+              0.007904292775132314
+            ],
+            [
+              "eci_mid",
+              0.0056467285828432304
+            ]
+          ]
+        }
+      },
+      "lock": {
+        "missed": [],
+        "points": {
+          "joint": {
+            "coverage": 0.5794044173044134,
+            "effective_recall": 0.5367174280879865,
+            "fn": 443,
+            "fp": 1938,
+            "issued_negative": 11088,
+            "issued_positive": 3524,
+            "kept": 14612,
+            "npv": 0.9600468975468975,
+            "positives": 2955,
+            "precision": 0.4500567536889898,
+            "retained_negative": 12583,
+            "retained_positive": 2029,
+            "rows": 25219,
+            "selective_risk": 0.19326580892417192,
+            "tn": 10645,
+            "tp": 1586
+          },
+          "pass1": {
+            "coverage": 0.4396685039057853,
+            "effective_recall": 0.0,
+            "fn": 443,
+            "fp": 0,
+            "issued_negative": 11088,
+            "issued_positive": 0,
+            "kept": 11088,
+            "npv": 0.9600468975468975,
+            "positives": 2955,
+            "precision": null,
+            "retained_negative": 10645,
+            "retained_positive": 443,
+            "rows": 25219,
+            "selective_risk": 0.07990620490620491,
+            "tn": 10645,
+            "tp": 0
+          },
+          "pass2": {
+            "coverage": 0.139735913398628,
+            "effective_recall": 0.5367174280879865,
+            "fn": 0,
+            "fp": 1938,
+            "issued_negative": 0,
+            "issued_positive": 3524,
+            "kept": 3524,
+            "npv": null,
+            "positives": 2955,
+            "precision": 0.4500567536889898,
+            "retained_negative": 1938,
+            "retained_positive": 1586,
+            "rows": 25219,
+            "selective_risk": 0.5499432463110102,
+            "tn": 0,
+            "tp": 1586
+          }
+        },
+        "reason": null,
+        "status": "locked"
+      },
+      "nested_remainder": {
+        "positives": 2529,
+        "rows": 14454
+      },
+      "nodes": {
+        "a0_fit_f0": {
+          "attempt": 1,
+          "content_sha256": "e47a04f7ed40d1f035ce8da6c963b4c04ba1ca2708c94007ea0b0b00307b3c1c",
+          "estimators": 37,
+          "seconds": 220.82673000000068,
+          "status": "completed"
+        }
+      },
+      "outcome": "fitted",
+      "remainder": {
+        "min_size": 500,
+        "population": 25219,
+        "positives": 2529,
+        "rows": 14454
+      },
+      "solver": [
+        {
+          "band_fraction": 0.4396685039057853,
+          "band_precision": 0.9600468975468975,
+          "band_size": 11088,
+          "bands": 9140,
+          "best_npv_supported": 0.9653251886453468,
+          "feasible": true,
+          "feasible_bands": 3039,
+          "largest_npv_band": {
+            "band_size": 16763,
+            "leakage_rate": 0.2720812182741117
+          },
+          "leakage_rate": 0.14991539763113368,
+          "pass_name": "Pass 1",
+          "positives_in_band": 443,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5912,
+            "npv": 3622,
+            "support": 47
+          },
+          "role": "t1",
+          "threshold": 0.2981975332408692
+        },
+        {
+          "band_fraction": 0.4130359355638166,
+          "band_precision": 0.9575183007320293,
+          "band_size": 8333,
+          "bands": 8168,
+          "best_npv_supported": 0.9640287769784173,
+          "feasible": true,
+          "feasible_bands": 2606,
+          "largest_npv_band": {
+            "band_size": 12895,
+            "leakage_rate": 0.2614213197969543
+          },
+          "leakage_rate": 0.14974619289340102,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5526,
+            "npv": 3238,
+            "support": 24
+          },
+          "role": "t1_nested[0]",
+          "threshold": 0.28932876614961944
+        },
+        {
+          "band_fraction": 0.4403469640644362,
+          "band_precision": 0.960153084196308,
+          "band_size": 8884,
+          "bands": 8077,
+          "best_npv_supported": 0.9777777777777777,
+          "feasible": true,
+          "feasible_bands": 2862,
+          "largest_npv_band": {
+            "band_size": 13042,
+            "leakage_rate": 0.26480541455160744
+          },
+          "leakage_rate": 0.14974619289340102,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5180,
+            "npv": 3139,
+            "support": 35
+          },
+          "role": "t1_nested[1]",
+          "threshold": 0.3018367745070449
+        },
+        {
+          "band_fraction": 0.4361338289962825,
+          "band_precision": 0.9597681554722127,
+          "band_size": 8799,
+          "bands": 7927,
+          "best_npv_supported": 0.9636256390090444,
+          "feasible": true,
+          "feasible_bands": 2489,
+          "largest_npv_band": {
+            "band_size": 14610,
+            "leakage_rate": 0.29653130287648055
+          },
+          "leakage_rate": 0.14974619289340102,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5148,
+            "npv": 2847,
+            "support": 61
+          },
+          "role": "t1_nested[2]",
+          "threshold": 0.2865170357311561
+        },
+        {
+          "band_fraction": 0.4351920693928129,
+          "band_precision": 0.9596810933940775,
+          "band_size": 8780,
+          "bands": 8139,
+          "best_npv_supported": 0.9779411764705882,
+          "feasible": true,
+          "feasible_bands": 2847,
+          "largest_npv_band": {
+            "band_size": 11964,
+            "leakage_rate": 0.2428087986463621
+          },
+          "leakage_rate": 0.14974619289340102,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5228,
+            "npv": 3714,
+            "support": 50
+          },
+          "role": "t1_nested[3]",
+          "threshold": 0.3039533308566103
+        },
+        {
+          "band_fraction": 0.4425059476605868,
+          "band_precision": 0.9603494623655914,
+          "band_size": 8928,
+          "bands": 8044,
+          "best_npv_supported": 0.9665318131666054,
+          "feasible": true,
+          "feasible_bands": 2776,
+          "largest_npv_band": {
+            "band_size": 14325,
+            "leakage_rate": 0.2906091370558376
+          },
+          "leakage_rate": 0.14974619289340102,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5122,
+            "npv": 2765,
+            "support": 38
+          },
+          "role": "t1_nested[4]",
+          "threshold": 0.29399105318429797
+        },
+        {
+          "band_fraction": 0.24380794243807943,
+          "band_precision": 0.4500567536889898,
+          "band_size": 3524,
+          "bands": 6274,
+          "best_precision_supported": 0.6465116279069767,
+          "feasible": true,
+          "feasible_bands": 1436,
+          "largest_precision_band": 3524,
+          "leakage_rate": 0.0,
+          "pass_name": "Pass 2",
+          "positives_in_band": 1586,
+          "reason": "ok",
+          "recall": 0.5367174280879865,
+          "rejected_by": {
+            "precision": 4823,
+            "support": 15
+          },
+          "role": "t2",
+          "threshold": 0.6506625172016888
+        }
+      ],
+      "status": "locked",
+      "thresholds": {
+        "t1": 0.2981975332408692,
+        "t2": 0.6506625172016888
+      }
+    },
+    "1": {
+      "evidence": "inner-OOF forest scores and nested (honest) remainder; cuts selected on all fitting labels (fitting diagnostics)",
+      "fold": 1,
+      "importances": {
+        "pass1": {
+          "agreement": 0.44740271998486936,
+          "families": {
+            "mlp": 0.12559451083893014,
+            "xgb": 0.8077457856723437
+          },
+          "score_share": 0.9430322739605472,
+          "top_bins": [
+            [
+              "behav_cold",
+              0.006151597535143565
+            ],
+            [
+              "cpi_cellular",
+              0.00518695053440871
+            ],
+            [
+              "eci_cold",
+              0.0048839578069911765
+            ],
+            [
+              "nsd_hot",
+              0.0034363139117777356
+            ],
+            [
+              "jed_hot",
+              0.003428978387943968
+            ]
+          ]
+        },
+        "pass2": {
+          "agreement": 0.44456655276954943,
+          "families": {
+            "mlp": 0.11283371793070061,
+            "xgb": 0.7756919864595633
+          },
+          "score_share": 0.9011902384245821,
+          "top_bins": [
+            [
+              "jed_hot",
+              0.0248477620868171
+            ],
+            [
+              "eci_cold",
+              0.009874495202522867
+            ],
+            [
+              "cpi_cellular",
+              0.007899062754362017
+            ],
+            [
+              "nsd_hot",
+              0.006079479986695828
+            ],
+            [
+              "nsd_warm",
+              0.005166729133519605
+            ]
+          ]
+        }
+      },
+      "lock": {
+        "missed": [],
+        "points": {
+          "joint": {
+            "coverage": 0.580576643197105,
+            "effective_recall": 0.5220338983050847,
+            "fn": 441,
+            "fp": 1880,
+            "issued_negative": 11340,
+            "issued_positive": 3420,
+            "kept": 14760,
+            "npv": 0.9611111111111111,
+            "positives": 2950,
+            "precision": 0.4502923976608187,
+            "retained_negative": 12779,
+            "retained_positive": 1981,
+            "rows": 25423,
+            "selective_risk": 0.18712737127371273,
+            "tn": 10899,
+            "tp": 1540
+          },
+          "pass1": {
+            "coverage": 0.44605278684655625,
+            "effective_recall": 0.0,
+            "fn": 441,
+            "fp": 0,
+            "issued_negative": 11340,
+            "issued_positive": 0,
+            "kept": 11340,
+            "npv": 0.9611111111111111,
+            "positives": 2950,
+            "precision": null,
+            "retained_negative": 10899,
+            "retained_positive": 441,
+            "rows": 25423,
+            "selective_risk": 0.07777777777777778,
+            "tn": 10899,
+            "tp": 0
+          },
+          "pass2": {
+            "coverage": 0.13452385635054873,
+            "effective_recall": 0.5220338983050847,
+            "fn": 0,
+            "fp": 1880,
+            "issued_negative": 0,
+            "issued_positive": 3420,
+            "kept": 3420,
+            "npv": null,
+            "positives": 2950,
+            "precision": 0.4502923976608187,
+            "retained_negative": 1880,
+            "retained_positive": 1540,
+            "rows": 25423,
+            "selective_risk": 0.5497076023391813,
+            "tn": 0,
+            "tp": 1540
+          }
+        },
+        "reason": null,
+        "status": "locked"
+      },
+      "nested_remainder": {
+        "positives": 2503,
+        "rows": 14006
+      },
+      "nodes": {
+        "a0_fit_f1": {
+          "attempt": 1,
+          "content_sha256": "8c4aaf4bc39bcb87a454d5a9a9b1213636a6de1fe6ff431923b819c2d7b8b6f8",
+          "estimators": 37,
+          "seconds": 219.39334920000692,
+          "status": "completed"
+        }
+      },
+      "outcome": "fitted",
+      "remainder": {
+        "min_size": 500,
+        "population": 25423,
+        "positives": 2503,
+        "rows": 14006
+      },
+      "solver": [
+        {
+          "band_fraction": 0.44605278684655625,
+          "band_precision": 0.9611111111111111,
+          "band_size": 11340,
+          "bands": 8647,
+          "best_npv_supported": 0.9682274247491639,
+          "feasible": true,
+          "feasible_bands": 2875,
+          "largest_npv_band": {
+            "band_size": 17336,
+            "leakage_rate": 0.28203389830508474
+          },
+          "leakage_rate": 0.14949152542372882,
+          "pass_name": "Pass 1",
+          "positives_in_band": 441,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5712,
+            "npv": 3492,
+            "support": 54
+          },
+          "role": "t1",
+          "threshold": 0.28673547688088785
+        },
+        {
+          "band_fraction": 0.441095486281837,
+          "band_precision": 0.9605395162189276,
+          "band_size": 8971,
+          "bands": 7585,
+          "best_npv_supported": 0.9677835051546392,
+          "feasible": true,
+          "feasible_bands": 2548,
+          "largest_npv_band": {
+            "band_size": 13632,
+            "leakage_rate": 0.2771186440677966
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 4986,
+            "npv": 3048,
+            "support": 45
+          },
+          "role": "t1_nested[0]",
+          "threshold": 0.2872271597555088
+        },
+        {
+          "band_fraction": 0.4378011603894188,
+          "band_precision": 0.9602425876010782,
+          "band_size": 8904,
+          "bands": 7678,
+          "best_npv_supported": 0.9740932642487047,
+          "feasible": true,
+          "feasible_bands": 2525,
+          "largest_npv_band": {
+            "band_size": 13905,
+            "leakage_rate": 0.2826271186440678
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5083,
+            "npv": 3136,
+            "support": 54
+          },
+          "role": "t1_nested[1]",
+          "threshold": 0.29088014390336464
+        },
+        {
+          "band_fraction": 0.4444881502605959,
+          "band_precision": 0.9608407079646017,
+          "band_size": 9040,
+          "bands": 7558,
+          "best_npv_supported": 0.9760479041916168,
+          "feasible": true,
+          "feasible_bands": 2524,
+          "largest_npv_band": {
+            "band_size": 13719,
+            "leakage_rate": 0.2788135593220339
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 4973,
+            "npv": 3036,
+            "support": 61
+          },
+          "role": "t1_nested[2]",
+          "threshold": 0.29148346531282215
+        },
+        {
+          "band_fraction": 0.44313879738433554,
+          "band_precision": 0.9607233995340064,
+          "band_size": 9013,
+          "bands": 7602,
+          "best_npv_supported": 0.9672131147540983,
+          "feasible": true,
+          "feasible_bands": 2490,
+          "largest_npv_band": {
+            "band_size": 12397,
+            "leakage_rate": 0.2521186440677966
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5025,
+            "npv": 3510,
+            "support": 59
+          },
+          "role": "t1_nested[3]",
+          "threshold": 0.28729188631519353
+        },
+        {
+          "band_fraction": 0.4477604601996165,
+          "band_precision": 0.9611288020204238,
+          "band_size": 9107,
+          "bands": 7716,
+          "best_npv_supported": 0.9665551839464883,
+          "feasible": true,
+          "feasible_bands": 2574,
+          "largest_npv_band": {
+            "band_size": 13875,
+            "leakage_rate": 0.28220338983050847
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5094,
+            "npv": 3043,
+            "support": 48
+          },
+          "role": "t1_nested[4]",
+          "threshold": 0.28215112332632714
+        },
+        {
+          "band_fraction": 0.2441810652577467,
+          "band_precision": 0.4502923976608187,
+          "band_size": 3420,
+          "bands": 5933,
+          "best_precision_supported": 0.73,
+          "feasible": true,
+          "feasible_bands": 1385,
+          "largest_precision_band": 3420,
+          "leakage_rate": 0.0,
+          "pass_name": "Pass 2",
+          "positives_in_band": 1540,
+          "reason": "ok",
+          "recall": 0.5220338983050847,
+          "rejected_by": {
+            "precision": 4535,
+            "support": 13
+          },
+          "role": "t2",
+          "threshold": 0.6636558029959406
+        }
+      ],
+      "status": "locked",
+      "thresholds": {
+        "t1": 0.28673547688088785,
+        "t2": 0.6636558029959406
+      }
+    },
+    "2": {
+      "evidence": "inner-OOF forest scores and nested (honest) remainder; cuts selected on all fitting labels (fitting diagnostics)",
+      "fold": 2,
+      "importances": {
+        "pass1": {
+          "agreement": 0.441739037519984,
+          "families": {
+            "mlp": 0.09782534667462264,
+            "xgb": 0.7679953041227061
+          },
+          "score_share": 0.8745895466980043,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.06947153328398889
+            ],
+            [
+              "cpi_cellular",
+              0.007203867347491691
+            ],
+            [
+              "behav_cold",
+              0.006497357556076684
+            ],
+            [
+              "cci_low",
+              0.004242365776880694
+            ],
+            [
+              "jed_hot",
+              0.003359618267703645
+            ]
+          ]
+        },
+        "pass2": {
+          "agreement": 0.4379139418459522,
+          "families": {
+            "mlp": 0.09518796136114649,
+            "xgb": 0.7005249590538615
+          },
+          "score_share": 0.8065788169604156,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.11529331500590914
+            ],
+            [
+              "jed_hot",
+              0.0086785294112553
+            ],
+            [
+              "cpi_cellular",
+              0.007574682518564657
+            ],
+            [
+              "cci_low",
+              0.006635648942523294
+            ],
+            [
+              "eci_mid",
+              0.006362049579024533
+            ]
+          ]
+        }
+      },
+      "lock": {
+        "missed": [],
+        "points": {
+          "joint": {
+            "coverage": 0.5685543964232489,
+            "effective_recall": 0.5414832373857095,
+            "fn": 442,
+            "fp": 1953,
+            "issued_negative": 10945,
+            "issued_positive": 3552,
+            "kept": 14497,
+            "npv": 0.9596162631338511,
+            "positives": 2953,
+            "precision": 0.4501689189189189,
+            "retained_negative": 12456,
+            "retained_positive": 2041,
+            "rows": 25498,
+            "selective_risk": 0.19569566117127682,
+            "tn": 10503,
+            "tp": 1599
+          },
+          "pass1": {
+            "coverage": 0.42924935289042276,
+            "effective_recall": 0.0,
+            "fn": 442,
+            "fp": 0,
+            "issued_negative": 10945,
+            "issued_positive": 0,
+            "kept": 10945,
+            "npv": 0.9596162631338511,
+            "positives": 2953,
+            "precision": null,
+            "retained_negative": 10503,
+            "retained_positive": 442,
+            "rows": 25498,
+            "selective_risk": 0.08076747373229785,
+            "tn": 10503,
+            "tp": 0
+          },
+          "pass2": {
+            "coverage": 0.1393050435328261,
+            "effective_recall": 0.5414832373857095,
+            "fn": 0,
+            "fp": 1953,
+            "issued_negative": 0,
+            "issued_positive": 3552,
+            "kept": 3552,
+            "npv": null,
+            "positives": 2953,
+            "precision": 0.4501689189189189,
+            "retained_negative": 1953,
+            "retained_positive": 1599,
+            "rows": 25498,
+            "selective_risk": 0.549831081081081,
+            "tn": 0,
+            "tp": 1599
+          }
+        },
+        "reason": null,
+        "status": "locked"
+      },
+      "nested_remainder": {
+        "positives": 2529,
+        "rows": 14945
+      },
+      "nodes": {
+        "a0_fit_f2": {
+          "attempt": 1,
+          "content_sha256": "64688cea43cb1bbcabf8e6b533eb28f118e0aa98a883692438c8dc9abd41a3fb",
+          "estimators": 37,
+          "seconds": 217.73152650000702,
+          "status": "completed"
+        }
+      },
+      "outcome": "fitted",
+      "remainder": {
+        "min_size": 500,
+        "population": 25498,
+        "positives": 2529,
+        "rows": 14945
+      },
+      "solver": [
+        {
+          "band_fraction": 0.42924935289042276,
+          "band_precision": 0.9596162631338511,
+          "band_size": 10945,
+          "bands": 8842,
+          "best_npv_supported": 0.975,
+          "feasible": true,
+          "feasible_bands": 2829,
+          "largest_npv_band": {
+            "band_size": 16660,
+            "leakage_rate": 0.2705722993565865
+          },
+          "leakage_rate": 0.14967829326109042,
+          "pass_name": "Pass 1",
+          "positives_in_band": 442,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5986,
+            "npv": 3677,
+            "support": 27
+          },
+          "role": "t1",
+          "threshold": 0.3023302371672306
+        },
+        {
+          "band_fraction": 0.42018825375036767,
+          "band_precision": 0.9586979348967448,
+          "band_size": 8571,
+          "bands": 7835,
+          "best_npv_supported": 0.9719101123595506,
+          "feasible": true,
+          "feasible_bands": 2409,
+          "largest_npv_band": {
+            "band_size": 12675,
+            "leakage_rate": 0.2574089754445385
+          },
+          "leakage_rate": 0.14987298899237933,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5348,
+            "npv": 3401,
+            "support": 78
+          },
+          "role": "t1_nested[0]",
+          "threshold": 0.28600250445687436
+        },
+        {
+          "band_fraction": 0.42778703794489653,
+          "band_precision": 0.9594315837726335,
+          "band_size": 8726,
+          "bands": 7838,
+          "best_npv_supported": 0.9709302325581395,
+          "feasible": true,
+          "feasible_bands": 2521,
+          "largest_npv_band": {
+            "band_size": 11924,
+            "leakage_rate": 0.24216765453005928
+          },
+          "leakage_rate": 0.14987298899237933,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5240,
+            "npv": 3831,
+            "support": 77
+          },
+          "role": "t1_nested[1]",
+          "threshold": 0.30574237437512597
+        },
+        {
+          "band_fraction": 0.4364153348367487,
+          "band_precision": 0.9602336553583465,
+          "band_size": 8902,
+          "bands": 7906,
+          "best_npv_supported": 0.9776119402985075,
+          "feasible": true,
+          "feasible_bands": 2644,
+          "largest_npv_band": {
+            "band_size": 12866,
+            "leakage_rate": 0.2612193056731583
+          },
+          "leakage_rate": 0.14987298899237933,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5208,
+            "npv": 3433,
+            "support": 53
+          },
+          "role": "t1_nested[2]",
+          "threshold": 0.30343721442562016
+        },
+        {
+          "band_fraction": 0.4272268248443551,
+          "band_precision": 0.959380378657487,
+          "band_size": 8715,
+          "bands": 7886,
+          "best_npv_supported": 0.9823529411764705,
+          "feasible": true,
+          "feasible_bands": 2527,
+          "largest_npv_band": {
+            "band_size": 13078,
+            "leakage_rate": 0.26534066864155736
+          },
+          "leakage_rate": 0.14980956411341514,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5326,
+            "npv": 3306,
+            "support": 33
+          },
+          "role": "t1_nested[3]",
+          "threshold": 0.3042626097077112
+        },
+        {
+          "band_fraction": 0.4243835482131477,
+          "band_precision": 0.9591082361095068,
+          "band_size": 8657,
+          "bands": 7775,
+          "best_npv_supported": 0.9763779527559056,
+          "feasible": true,
+          "feasible_bands": 2464,
+          "largest_npv_band": {
+            "band_size": 13360,
+            "leakage_rate": 0.27126534066864155
+          },
+          "leakage_rate": 0.14980956411341514,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5274,
+            "npv": 3174,
+            "support": 37
+          },
+          "role": "t1_nested[4]",
+          "threshold": 0.29732850452818727
+        },
+        {
+          "band_fraction": 0.23767146202743392,
+          "band_precision": 0.4501689189189189,
+          "band_size": 3552,
+          "bands": 6333,
+          "best_precision_supported": 0.6818181818181818,
+          "feasible": true,
+          "feasible_bands": 1482,
+          "largest_precision_band": 3552,
+          "leakage_rate": 0.0,
+          "pass_name": "Pass 2",
+          "positives_in_band": 1599,
+          "reason": "ok",
+          "recall": 0.5414832373857095,
+          "rejected_by": {
+            "precision": 4834,
+            "support": 17
+          },
+          "role": "t2",
+          "threshold": 0.66900616166453
+        }
+      ],
+      "status": "locked",
+      "thresholds": {
+        "t1": 0.3023302371672306,
+        "t2": 0.66900616166453
+      }
+    },
+    "3": {
+      "evidence": "inner-OOF forest scores and nested (honest) remainder; cuts selected on all fitting labels (fitting diagnostics)",
+      "fold": 3,
+      "importances": {
+        "pass1": {
+          "agreement": 0.4049411522388355,
+          "families": {
+            "mlp": 0.17261163344627228,
+            "xgb": 0.7187835335784727
+          },
+          "score_share": 0.8996147825107078,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.036495029189438616
+            ],
+            [
+              "behav_cold",
+              0.008824554503262378
+            ],
+            [
+              "cpi_cellular",
+              0.00604348765215523
+            ],
+            [
+              "jed_hot",
+              0.0048270580075302485
+            ],
+            [
+              "cci_low",
+              0.004587315359327971
+            ]
+          ]
+        },
+        "pass2": {
+          "agreement": 0.38529677064887463,
+          "families": {
+            "mlp": 0.15665771607509407,
+            "xgb": 0.6987822528937898
+          },
+          "score_share": 0.8652282684818967,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.04217124239885275
+            ],
+            [
+              "jed_hot",
+              0.01242649215240681
+            ],
+            [
+              "cci_low",
+              0.007383604195254719
+            ],
+            [
+              "cpi_cellular",
+              0.0068740396638567545
+            ],
+            [
+              "eci_mid",
+              0.006789932867270472
+            ]
+          ]
+        }
+      },
+      "lock": {
+        "missed": [],
+        "points": {
+          "joint": {
+            "coverage": 0.5820222073998509,
+            "effective_recall": 0.5513385293120976,
+            "fn": 441,
+            "fp": 1983,
+            "issued_negative": 11224,
+            "issued_positive": 3610,
+            "kept": 14834,
+            "npv": 0.9607091945830364,
+            "positives": 2951,
+            "precision": 0.4506925207756233,
+            "retained_negative": 12766,
+            "retained_positive": 2068,
+            "rows": 25487,
+            "selective_risk": 0.19313738708372657,
+            "tn": 10783,
+            "tp": 1627
+          },
+          "pass1": {
+            "coverage": 0.44038137089496604,
+            "effective_recall": 0.0,
+            "fn": 441,
+            "fp": 0,
+            "issued_negative": 11224,
+            "issued_positive": 0,
+            "kept": 11224,
+            "npv": 0.9607091945830364,
+            "positives": 2951,
+            "precision": null,
+            "retained_negative": 10783,
+            "retained_positive": 441,
+            "rows": 25487,
+            "selective_risk": 0.0785816108339273,
+            "tn": 10783,
+            "tp": 0
+          },
+          "pass2": {
+            "coverage": 0.14164083650488485,
+            "effective_recall": 0.5513385293120976,
+            "fn": 0,
+            "fp": 1983,
+            "issued_negative": 0,
+            "issued_positive": 3610,
+            "kept": 3610,
+            "npv": null,
+            "positives": 2951,
+            "precision": 0.4506925207756233,
+            "retained_negative": 1983,
+            "retained_positive": 1627,
+            "rows": 25487,
+            "selective_risk": 0.5493074792243767,
+            "tn": 0,
+            "tp": 1627
+          }
+        },
+        "reason": null,
+        "status": "locked"
+      },
+      "nested_remainder": {
+        "positives": 2518,
+        "rows": 14451
+      },
+      "nodes": {
+        "a0_fit_f3": {
+          "attempt": 1,
+          "content_sha256": "3624ccc5a4ec55915077f7cef85413b052d94077c85271d6726874aae84f64bf",
+          "estimators": 37,
+          "seconds": 214.559524900018,
+          "status": "completed"
+        }
+      },
+      "outcome": "fitted",
+      "remainder": {
+        "min_size": 500,
+        "population": 25487,
+        "positives": 2518,
+        "rows": 14451
+      },
+      "solver": [
+        {
+          "band_fraction": 0.44038137089496604,
+          "band_precision": 0.9607091945830364,
+          "band_size": 11224,
+          "bands": 8720,
+          "best_npv_supported": 0.9665565648224608,
+          "feasible": true,
+          "feasible_bands": 2882,
+          "largest_npv_band": {
+            "band_size": 16565,
+            "leakage_rate": 0.2694002033209082
+          },
+          "leakage_rate": 0.1494408675025415,
+          "pass_name": "Pass 1",
+          "positives_in_band": 441,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5763,
+            "npv": 3548,
+            "support": 53
+          },
+          "role": "t1",
+          "threshold": 0.29788746484187945
+        },
+        {
+          "band_fraction": 0.43474422482711267,
+          "band_precision": 0.9600631768953068,
+          "band_size": 8864,
+          "bands": 7614,
+          "best_npv_supported": 0.966903073286052,
+          "feasible": true,
+          "feasible_bands": 2514,
+          "largest_npv_band": {
+            "band_size": 12795,
+            "leakage_rate": 0.26005929690808977
+          },
+          "leakage_rate": 0.14993646759847523,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5025,
+            "npv": 3368,
+            "support": 54
+          },
+          "role": "t1_nested[0]",
+          "threshold": 0.3001286405482194
+        },
+        {
+          "band_fraction": 0.4195399480111825,
+          "band_precision": 0.9586158522328735,
+          "band_size": 8554,
+          "bands": 7817,
+          "best_npv_supported": 0.9851851851851852,
+          "feasible": true,
+          "feasible_bands": 2478,
+          "largest_npv_band": {
+            "band_size": 12677,
+            "leakage_rate": 0.2576271186440678
+          },
+          "leakage_rate": 0.15,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5285,
+            "npv": 3388,
+            "support": 54
+          },
+          "role": "t1_nested[1]",
+          "threshold": 0.29629141984556556
+        },
+        {
+          "band_fraction": 0.43536047081902896,
+          "band_precision": 0.9601216627238932,
+          "band_size": 8877,
+          "bands": 7677,
+          "best_npv_supported": 0.9634782608695652,
+          "feasible": true,
+          "feasible_bands": 2465,
+          "largest_npv_band": {
+            "band_size": 12710,
+            "leakage_rate": 0.2583650995340957
+          },
+          "leakage_rate": 0.14993646759847523,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5133,
+            "npv": 3394,
+            "support": 57
+          },
+          "role": "t1_nested[2]",
+          "threshold": 0.28375279287298416
+        },
+        {
+          "band_fraction": 0.43874448258950466,
+          "band_precision": 0.9605410239213056,
+          "band_size": 8946,
+          "bands": 7665,
+          "best_npv_supported": 0.9641979641979642,
+          "feasible": true,
+          "feasible_bands": 2496,
+          "largest_npv_band": {
+            "band_size": 13297,
+            "leakage_rate": 0.2698009318085557
+          },
+          "leakage_rate": 0.1495129182549767,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5042,
+            "npv": 3075,
+            "support": 70
+          },
+          "role": "t1_nested[3]",
+          "threshold": 0.2965384472911924
+        },
+        {
+          "band_fraction": 0.4413928396272683,
+          "band_precision": 0.9606666666666667,
+          "band_size": 9000,
+          "bands": 7719,
+          "best_npv_supported": 0.9692307692307692,
+          "feasible": true,
+          "feasible_bands": 2519,
+          "largest_npv_band": {
+            "band_size": 13271,
+            "leakage_rate": 0.2698009318085557
+          },
+          "leakage_rate": 0.14993646759847523,
+          "pass_name": "Pass 1",
+          "positives_in_band": 354,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5111,
+            "npv": 3157,
+            "support": 39
+          },
+          "role": "t1_nested[4]",
+          "threshold": 0.29633691412629737
+        },
+        {
+          "band_fraction": 0.2498097017507439,
+          "band_precision": 0.4506925207756233,
+          "band_size": 3610,
+          "bands": 6025,
+          "best_precision_supported": 0.6842105263157895,
+          "feasible": true,
+          "feasible_bands": 1500,
+          "largest_precision_band": 3610,
+          "leakage_rate": 0.0,
+          "pass_name": "Pass 2",
+          "positives_in_band": 1627,
+          "reason": "ok",
+          "recall": 0.5513385293120976,
+          "rejected_by": {
+            "precision": 4507,
+            "support": 18
+          },
+          "role": "t2",
+          "threshold": 0.6136926319787357
+        }
+      ],
+      "status": "locked",
+      "thresholds": {
+        "t1": 0.29788746484187945,
+        "t2": 0.6136926319787357
+      }
+    },
+    "4": {
+      "evidence": "inner-OOF forest scores and nested (honest) remainder; cuts selected on all fitting labels (fitting diagnostics)",
+      "fold": 4,
+      "importances": {
+        "pass1": {
+          "agreement": 0.4285649764956881,
+          "families": {
+            "mlp": 0.15382433469481802,
+            "xgb": 0.7554707289582301
+          },
+          "score_share": 0.9212557149966076,
+          "top_bins": [
+            [
+              "cpi_cellular",
+              0.011425435595811733
+            ],
+            [
+              "eci_cold",
+              0.010581784334666246
+            ],
+            [
+              "jed_hot",
+              0.005795066434710587
+            ],
+            [
+              "behav_cold",
+              0.0057396438924904505
+            ],
+            [
+              "nsd_warm",
+              0.0043074421223963716
+            ]
+          ]
+        },
+        "pass2": {
+          "agreement": 0.41879953722072955,
+          "families": {
+            "mlp": 0.1300111535636113,
+            "xgb": 0.7570541911494226
+          },
+          "score_share": 0.8975222087956434,
+          "top_bins": [
+            [
+              "eci_cold",
+              0.019218712136966902
+            ],
+            [
+              "jed_hot",
+              0.017259700942859772
+            ],
+            [
+              "cci_low",
+              0.006019885939596427
+            ],
+            [
+              "behav_hot",
+              0.005111267082257539
+            ],
+            [
+              "nsd_warm",
+              0.004808795027343868
+            ]
+          ]
+        }
+      },
+      "lock": {
+        "missed": [],
+        "points": {
+          "joint": {
+            "coverage": 0.5785499683744465,
+            "effective_recall": 0.5567989148864022,
+            "fn": 442,
+            "fp": 2006,
+            "issued_negative": 10987,
+            "issued_positive": 3648,
+            "kept": 14635,
+            "npv": 0.9597706380267589,
+            "positives": 2949,
+            "precision": 0.45010964912280704,
+            "retained_negative": 12551,
+            "retained_positive": 2084,
+            "rows": 25296,
+            "selective_risk": 0.19747181414417492,
+            "tn": 10545,
+            "tp": 1642
+          },
+          "pass1": {
+            "coverage": 0.43433744465528146,
+            "effective_recall": 0.0,
+            "fn": 442,
+            "fp": 0,
+            "issued_negative": 10987,
+            "issued_positive": 0,
+            "kept": 10987,
+            "npv": 0.9597706380267589,
+            "positives": 2949,
+            "precision": null,
+            "retained_negative": 10545,
+            "retained_positive": 442,
+            "rows": 25296,
+            "selective_risk": 0.08045872394648221,
+            "tn": 10545,
+            "tp": 0
+          },
+          "pass2": {
+            "coverage": 0.1442125237191651,
+            "effective_recall": 0.5567989148864022,
+            "fn": 0,
+            "fp": 2006,
+            "issued_negative": 0,
+            "issued_positive": 3648,
+            "kept": 3648,
+            "npv": null,
+            "positives": 2949,
+            "precision": 0.45010964912280704,
+            "retained_negative": 2006,
+            "retained_positive": 1642,
+            "rows": 25296,
+            "selective_risk": 0.549890350877193,
+            "tn": 0,
+            "tp": 1642
+          }
+        },
+        "reason": null,
+        "status": "locked"
+      },
+      "nested_remainder": {
+        "positives": 2525,
+        "rows": 14603
+      },
+      "nodes": {
+        "a0_fit_f4": {
+          "attempt": 1,
+          "content_sha256": "84185905093ce758236717cd79cdcea88605bc4f4b02d11b1ddf22c726de519e",
+          "estimators": 37,
+          "seconds": 215.2647103999916,
+          "status": "completed"
+        }
+      },
+      "outcome": "fitted",
+      "remainder": {
+        "min_size": 500,
+        "population": 25296,
+        "positives": 2525,
+        "rows": 14603
+      },
+      "solver": [
+        {
+          "band_fraction": 0.43433744465528146,
+          "band_precision": 0.9597706380267589,
+          "band_size": 10987,
+          "bands": 8819,
+          "best_npv_supported": 0.9905660377358491,
+          "feasible": true,
+          "feasible_bands": 2888,
+          "largest_npv_band": {
+            "band_size": 16201,
+            "leakage_rate": 0.2634791454730417
+          },
+          "leakage_rate": 0.14988131570023736,
+          "pass_name": "Pass 1",
+          "positives_in_band": 442,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5866,
+            "npv": 3670,
+            "support": 65
+          },
+          "role": "t1",
+          "threshold": 0.2947680544042926
+        },
+        {
+          "band_fraction": 0.4430223364301245,
+          "band_precision": 0.9606246514221974,
+          "band_size": 8965,
+          "bands": 7761,
+          "best_npv_supported": 0.973621103117506,
+          "feasible": true,
+          "feasible_bands": 2670,
+          "largest_npv_band": {
+            "band_size": 13589,
+            "leakage_rate": 0.2763883001271725
+          },
+          "leakage_rate": 0.1496396778295888,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5031,
+            "npv": 3108,
+            "support": 60
+          },
+          "role": "t1_nested[0]",
+          "threshold": 0.3003637500471151
+        },
+        {
+          "band_fraction": 0.44388990463013295,
+          "band_precision": 0.9607035511521763,
+          "band_size": 8983,
+          "bands": 7829,
+          "best_npv_supported": 1.0,
+          "feasible": true,
+          "feasible_bands": 2662,
+          "largest_npv_band": {
+            "band_size": 14410,
+            "leakage_rate": 0.29279661016949154
+          },
+          "leakage_rate": 0.14957627118644068,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5080,
+            "npv": 2661,
+            "support": 87
+          },
+          "role": "t1_nested[1]",
+          "threshold": 0.29268701323306456
+        },
+        {
+          "band_fraction": 0.4283737708158324,
+          "band_precision": 0.9592801937939786,
+          "band_size": 8669,
+          "bands": 7820,
+          "best_npv_supported": 0.9790209790209791,
+          "feasible": true,
+          "feasible_bands": 2427,
+          "largest_npv_band": {
+            "band_size": 12914,
+            "leakage_rate": 0.26239932174650277
+          },
+          "leakage_rate": 0.1496396778295888,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5334,
+            "npv": 3248,
+            "support": 59
+          },
+          "role": "t1_nested[2]",
+          "threshold": 0.2847619198068098
+        },
+        {
+          "band_fraction": 0.4325245836833523,
+          "band_precision": 0.9596709699531589,
+          "band_size": 8753,
+          "bands": 7854,
+          "best_npv_supported": 0.9781144781144782,
+          "feasible": true,
+          "feasible_bands": 2639,
+          "largest_npv_band": {
+            "band_size": 12788,
+            "leakage_rate": 0.2598558711318355
+          },
+          "leakage_rate": 0.1496396778295888,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5150,
+            "npv": 3292,
+            "support": 65
+          },
+          "role": "t1_nested[3]",
+          "threshold": 0.29387927881317355
+        },
+        {
+          "band_fraction": 0.426891337648861,
+          "band_precision": 0.9591387892117144,
+          "band_size": 8639,
+          "bands": 7870,
+          "best_npv_supported": 0.9861111111111112,
+          "feasible": true,
+          "feasible_bands": 2716,
+          "largest_npv_band": {
+            "band_size": 12463,
+            "leakage_rate": 0.2534972445951674
+          },
+          "leakage_rate": 0.1496396778295888,
+          "pass_name": "Pass 1",
+          "positives_in_band": 353,
+          "reason": "ok",
+          "recall": 0.0,
+          "rejected_by": {
+            "leak_rate": 5120,
+            "npv": 3297,
+            "support": 34
+          },
+          "role": "t1_nested[4]",
+          "threshold": 0.29738414040477135
+        },
+        {
+          "band_fraction": 0.2498116825309868,
+          "band_precision": 0.45010964912280704,
+          "band_size": 3648,
+          "bands": 6178,
+          "best_precision_supported": 0.6583850931677019,
+          "feasible": true,
+          "feasible_bands": 1475,
+          "largest_precision_band": 3648,
+          "leakage_rate": 0.0,
+          "pass_name": "Pass 2",
+          "positives_in_band": 1642,
+          "reason": "ok",
+          "recall": 0.5567989148864022,
+          "rejected_by": {
+            "precision": 4681,
+            "support": 22
+          },
+          "role": "t2",
+          "threshold": 0.6298749131073735
+        }
+      ],
+      "status": "locked",
+      "thresholds": {
+        "t1": 0.2947680544042926,
+        "t2": 0.6298749131073735
+      }
+    }
+  },
+  "format": "pr42.research_record/1",
+  "ledger": {
+    "charges": [
+      {
+        "allowed": 8,
+        "attempt": 1,
+        "estimators": 8,
+        "node": "b0_fit_f0",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-B0",
+        "seconds": 1.0483285999798682
+      },
+      {
+        "allowed": 8,
+        "attempt": 1,
+        "estimators": 8,
+        "node": "b0_fit_f1",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-B0",
+        "seconds": 6.905813100005616
+      },
+      {
+        "allowed": 8,
+        "attempt": 1,
+        "estimators": 8,
+        "node": "b0_fit_f2",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-B0",
+        "seconds": 7.340012000015122
+      },
+      {
+        "allowed": 8,
+        "attempt": 1,
+        "estimators": 8,
+        "node": "b0_fit_f3",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-B0",
+        "seconds": 7.2437678999849595
+      },
+      {
+        "allowed": 8,
+        "attempt": 1,
+        "estimators": 8,
+        "node": "b0_fit_f4",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-B0",
+        "seconds": 8.90288349999173
+      },
+      {
+        "allowed": 37,
+        "attempt": 1,
+        "estimators": 37,
+        "node": "a0_fit_f0",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-A0",
+        "seconds": 221.25111159999506
+      },
+      {
+        "allowed": 37,
+        "attempt": 1,
+        "estimators": 37,
+        "node": "a0_fit_f1",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-A0",
+        "seconds": 219.80858009999793
+      },
+      {
+        "allowed": 37,
+        "attempt": 1,
+        "estimators": 37,
+        "node": "a0_fit_f2",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-A0",
+        "seconds": 218.14896760000556
+      },
+      {
+        "allowed": 37,
+        "attempt": 1,
+        "estimators": 37,
+        "node": "a0_fit_f3",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-A0",
+        "seconds": 214.97611160001543
+      },
+      {
+        "allowed": 37,
+        "attempt": 1,
+        "estimators": 37,
+        "node": "a0_fit_f4",
+        "outcome": "completed",
+        "overrun": false,
+        "prototype": "OPAQUE-A0",
+        "seconds": 215.68009500000335
+      }
+    ],
+    "prototypes": {
+      "OPAQUE-A0": {
+        "estimators": 185,
+        "fits": 5,
+        "longest": 221.25111159999506,
+        "seconds": 1089.8648659000173
+      },
+      "OPAQUE-B0": {
+        "estimators": 40,
+        "fits": 5,
+        "longest": 8.90288349999173,
+        "seconds": 31.440805099977297
+      }
+    },
+    "seconds": 1121.3056709999946
+  },
+  "plan": "a4b024af2cb88d9873b46d206931aeda4e4e1a578f18d78863e2aecccb832576",
+  "prototype": "OPAQUE-A0",
+  "registration": {
+    "canonical_sha256": "ef2903c29cc5b7a7ae3222cd766dbdd46db70884ca8a7eba7f662ab80cf92109",
+    "id": "pr48-step3a-opaque",
+    "version": "1.2.0"
+  },
+  "run": {
+    "commit": 3,
+    "finished_utc": "2026-12-20T21:39:35+00:00",
+    "notebook": "selective_cascade.opaque_run (PR 48 Commit 3)",
+    "run_id": "c3_20261220_132028",
+    "started_utc": "2026-12-20T21:20:28+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "inner_seed": 42,
+    "random_state": 42
+  },
+  "status": "locked"
+}

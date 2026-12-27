@@ -1,0 +1,1230 @@
+{
+ "id": "pr48-decision-contract",
+ "version": "1.1.0",
+ "status": "prospective amendment of pr48-decision-contract 1.0.0. It is in force for PR 48 Commit 4-6 steps from its authoritative local registration: the write-once methodology record (registration.kinds.methodology), made after Windows authentication, that binds this file's canonical digest, its pin in selective_cascade/amendment_pin.py, the authenticated 1.0.0 contract, the base HEAD and the sealed working-tree inputs; until that record exists it is a proposal. That registration precedes any Commit 4 comparator lock, hypothesis record, correction-code change, estimator fit, correction iteration or outer scoring, and it fits nothing. Commit 4 (Steps 4A and 4B) is one Git commit made after Step 4B; the registration records are committed with it",
+ "roadmap": "PR 48 Commit 4, Step 4A: decision contract amendment 1.1.0",
+ "amendment": {
+  "amends": {
+   "id": "pr48-decision-contract",
+   "version": "1.0.0",
+   "path": "research_logs/pr48/decision_contract_v1.json",
+   "canonical_sha256": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+   "file_sha256_lf": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+   "convention": "content_digest({'registration': file}) (feature_research.research_records), pinned in selective_cascade/pin.py"
+  },
+  "convention": "content_digest({'registration': file}), the 1.0.0 convention, pinned in selective_cascade/amendment_pin.py",
+  "kept": "1.0.0 stays byte-identical beside this file and remains the registration of every Commit 1-3 record, run and disposition; contract.registration() keeps returning it",
+  "effective": "selective_cascade.amendment.specification(): 1.0.0 with every change applied and every addition inserted, built on a copy; nothing else differs",
+  "applies_to": "PR 48 Commit 4-6 steps registered after this amendment (selective_cascade.amendment.governing)",
+  "path_syntax": "dot-separated keys of the 1.0.0 object; every path names a whole value (lists are replaced whole)",
+  "sections": {
+   "unchanged": [
+    "id",
+    "governing",
+    "parents",
+    "decision",
+    "populations",
+    "references",
+    "constraints",
+    "commit1_findings",
+    "prototypes",
+    "feature_abstention",
+    "full_training",
+    "evidence_roles",
+    "boundaries",
+    "evidence"
+   ],
+   "amended": [
+    "version",
+    "status",
+    "roadmap",
+    "comparisons",
+    "continuation",
+    "budgets"
+   ],
+   "extended": [
+    "scope",
+    "reporting"
+   ],
+   "added": [
+    "primary_claim",
+    "comparators",
+    "ablations",
+    "screens",
+    "correction_mechanisms",
+    "timing",
+    "iteration_records",
+    "stopping",
+    "retention",
+    "dispositions",
+    "phase2_exit",
+    "preservation",
+    "diagnostics",
+    "exposure_ledger",
+    "registration"
+   ]
+  }
+ },
+ "provenance": {
+  "head": "bd11513ea020ef67212262c6844303f1defcb909",
+  "branch": "pr-48-selective-cascade-architectures",
+  "supplement": {
+   "file": "pr48_step4a_methodology_supplement_r6a.md",
+   "sha256": "a076b9ffc4ce1462e7f3e07148ce2fde6cecd0e3343f1c7fdc0d55defab31814",
+   "sections": "3.2-3.5, 3.10-3.13, 4, 5, 6 and 10"
+  },
+  "documentation_baseline": {
+   "patch": "pr48_step4a_documentation_r5a.patch",
+   "sha256": "ac9bfb0ae58bad3557aa03142da12a9cff04fbd4ef346e216d5fa95cfaec5bf8",
+   "git_blobs_after": {
+    "README.md": "c28cf331a13bbd14cffaab02f40bec71abe47509",
+    "prototype/bank_pipeline/documentation/research_roadmap.md": "c3856f9da500402a9b339fedc2262451f6586761",
+    "prototype/bank_pipeline/research_logs/pr48/README.md": "864fa834bb76353e05b6f314fde636243fd81c46",
+    "prototype/bank_pipeline/research_logs/pr48/step4a_literature_benchmark.md": "9ff1d49df8d950fdb79e649301aa0496c28b73c9",
+    "prototype/bank_pipeline/research_logs/pr48/step4a_preservation_audit.md": "592f46d510ab69ba043fcdee016dc49db3b80755",
+    "prototype/bank_pipeline/research_logs/pr48/step4a_stage2_configuration_inventory.md": "2d9b47db10cc42d31d4482d5641f60602065a814"
+   },
+   "check": "verified by apply_step4a_docs.py on Windows; the amendment commit changes the two README-type files again, so the reader does not re-check these blobs"
+  },
+  "approvals": [
+   "existing predictive floors, tolerances, support requirements and populations preserved",
+   "existing stability and statistical safeguards and the registered bootstrap preserved",
+   "R1/R2 at 10% and pooled enrichment >= 2.0 become descriptive reporting requirements",
+   "improved constrained coverage is the primary formal qualification claim, margin 0.01",
+   "exact candidate floor attainment required",
+   "at least one exact fitting-locked comparator required; improvement against every exact comparator required",
+   "the .005 and .02 safeguards preserved in their roles",
+   "no exact comparator means no formal qualification route",
+   "near-feasible and unavailable comparisons keep their evidence classifications",
+   "multiplicity rules not relaxed when a comparator is unavailable",
+   "C_ref, C_std and descriptive-only C_env registered as specifications",
+   "the selective-call definitions of supplement 6a section 4 for the E3 and feature-abstention screens",
+   "registered branch-opening conditions, support requirements and fitting-side restrictions preserved",
+   "the deterministic feature-construction accounting resolved and documented",
+   "the permitted correction-mechanism families preserved; G-1 and A0-L recommended first; no OPAQUE-B0 correction currently justified",
+   "per-candidate rejection reasons and aggregate gate counts as reporting requirements",
+   "iteration and computational ceilings preserved; a zero-fit no-change stop for G-1 consumes its iteration",
+   "required ablations only after every other qualification condition; reserve-first charging; ceilings and the degradation-or-proven-infeasibility requirement preserved; completion alone does not qualify; incomplete ablations stay inconclusive",
+   "five distinct disposition levels; uncapped experimental preservation; Phase 3 designation capped at two non-reference policies per arm; full-training qualification unchanged",
+   "Phase 2 exit criteria, evidence requirements, economic scope clauses and the exposure ledger preserved",
+   "economic evaluation, broad Stage 2 configuration studies, developer experimentation infrastructure and architectural retirement deferred",
+   "2026-12-22 research decision (supersedes the approved ablation trigger, reserve-first charging and ablation qualification rules): experimental model-removal ablations belong to Phase 3 and are not a prerequisite for predictive qualification, continuation, full-training eligibility or PR 48 completion; traces preserved; no contribution claim in PR 48"
+  ],
+  "approved": "PR 48 Commit 4, Step 4A implementation assignment, 2026-12-21"
+ },
+ "evidence": {
+  "tracked_registrations": [
+   {
+    "name": "decision_contract_v1",
+    "path": "research_logs/pr48/decision_contract_v1.json",
+    "id": "pr48-decision-contract",
+    "version": "1.0.0",
+    "canonical_sha256": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+    "pin": "selective_cascade/pin.py"
+   },
+   {
+    "name": "step2a_glass_a0",
+    "path": "research_logs/pr48/step2a_glass_a0_v1.json",
+    "id": "pr48-step2a-glass-a0",
+    "version": "1.1.1",
+    "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319",
+    "pin": "selective_cascade/a0_pin.py"
+   },
+   {
+    "name": "step3a_opaque",
+    "path": "research_logs/pr48/step3a_opaque_v1.json",
+    "id": "pr48-step3a-opaque",
+    "version": "1.2.0",
+    "canonical_sha256": "ef2903c29cc5b7a7ae3222cd766dbdd46db70884ca8a7eba7f662ab80cf92109",
+    "pin": "selective_cascade/opaque_pin.py"
+   }
+  ],
+  "tracked_records": [
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c1_20261219_171459",
+    "name": "reference_comparisons",
+    "content_sha256": "899affb6981a3d82e7122d9d2ad4751144edf81bccbe536a423f5a90108933f7",
+    "role": "Commit 1 reference comparisons"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c2_20261220_004101",
+    "name": "node_comparator_curves",
+    "content_sha256": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+    "role": "Commit 2 comparator-curve seal"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c2_20261220_005121",
+    "name": "a0_locks",
+    "content_sha256": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+    "role": "GLASS-A0 fold locks"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c2_20261220_005121",
+    "name": "a0_evaluation",
+    "content_sha256": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+    "role": "GLASS-A0 evaluation (infeasible)"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c3_20261220_132028",
+    "name": "opaque_b0_locks",
+    "content_sha256": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+    "role": "OPAQUE-B0 fold locks"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c3_20261220_132028",
+    "name": "opaque_a0_locks",
+    "content_sha256": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+    "role": "OPAQUE-A0 fold locks"
+   },
+   {
+    "root": "research_logs/pr48",
+    "run_id": "c3_20261220_132028",
+    "name": "opaque_evaluation",
+    "content_sha256": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+    "role": "OPAQUE-B0 and OPAQUE-A0 evaluation"
+   },
+   {
+    "root": "research_logs/pr47",
+    "run_id": "c4_20261213_152316",
+    "name": "step4a_locks",
+    "content_sha256": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+    "role": "PR 47 Step 4A locks: per-array digests of the C_ref fitting-side streams (step4a_inner.npz)"
+   }
+  ],
+  "external": [
+   {
+    "file": "pr48_step4a_methodology_supplement_r6a.md",
+    "sha256": "a076b9ffc4ce1462e7f3e07148ce2fde6cecd0e3343f1c7fdc0d55defab31814",
+    "role": "accepted planning baseline (sections 3.2-3.5, 3.11-3.13, 4, 5, 6, 10)",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_step4a_documentation_r5a.patch",
+    "sha256": "ac9bfb0ae58bad3557aa03142da12a9cff04fbd4ef346e216d5fa95cfaec5bf8",
+    "role": "accepted documentation baseline (applied and verified on Windows)",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "apply_step4a_docs.py",
+    "sha256": "8dab31cd40d26c880de030d8a482e112d64972c0dff40133d623a8ed14c1df62",
+    "role": "R5a application and verification script",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_ebm_reference_band_diagnostic.py",
+    "sha256": "627fdb0eb7f2b9a9fa27294fb2ea00ae8663c7ed62404a77e4e0c7fb4775cfa2",
+    "role": "band diagnostic 1.1.0 (the script that ran)",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_ebm_reference_band_diagnostic.json",
+    "sha256": "deeda2953b0304c08855b541b325a25b26db638d53ae3e9b25e98169e4ff73a5",
+    "role": "band diagnostic output: GLASS and OPAQUE negative",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "band_selftest.json",
+    "sha256": "27d89b995f60399ab87181638560cac0c7968bd1deee0882daf38358fc385a29",
+    "role": "band diagnostic self-test: eight synthetic cases passed",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "band_summary.json",
+    "sha256": "a469fc7dcbe600894deed1c16193e628e7a1491bb5b7bb1f5fa7a23f426a1ec0",
+    "role": "band diagnostic printed summary",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_preservation_audit.py",
+    "sha256": "2c93a8f56660cb41605fa43de6223810220710b51ae115999c01d055223c992d",
+    "role": "preservation audit 1.0.0 (first run)",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_preservation_audit.json",
+    "sha256": "b8af5c313da036c939a2e7dbccee071a89cca3180312f708e93826d0e8da652c",
+    "role": "preservation audit 1.0.0 output",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_preservation_audit.py",
+    "sha256": "e9f2ca3b12d1aa67c6e9e808598bc1badd2d78ae03c2c7f1b1396937c4dd1be3",
+    "role": "preservation audit 1.1.0",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_preservation_audit_r2.json",
+    "sha256": "8b0a776a6cbe5d5efd8a1379cb7f11a7e5132aaf68968b7f01bf9fc536e3ab94",
+    "role": "preservation audit 1.1.0 output: clean, 291 / 291 bindings and 5,885 / 5,885 arrays",
+    "required": true,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "audit_r2_summary.json",
+    "sha256": "5a3d92f7ba86c8d21b52e3b9405f183e742b48344727e4cb4d22a8c96a7834a7",
+    "role": "preservation audit 1.1.0 printed summary",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "tools_r2_status_before.txt",
+    "sha256": "8d0ef2cb6cd9afc805ddbb3d5d3b2d37426d85ccf26e33d364a5fbbd4d76a575",
+    "role": "git status before the Step 4A tool runs (identical after)",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_step4a_feasibility_diagnostic.py",
+    "sha256": "df3252d94e0e4d622a6fd589ebae1bf2f220fd9825d7b24bab71b0cc36c1dbe2",
+    "role": "Step 4A feasibility diagnostic script",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_step4a_feasibility_diagnostic.json",
+    "sha256": "fc49f31ce101de57e8dceff3243c5f299fae993c164555f1ad3d8e35c7905ca2",
+    "role": "Step 4A feasibility diagnostic output (Parts B, C, D)",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_step3b_comparator_diagnostic.py",
+    "sha256": "8a49b0a33d244a40e17b799ebd7087bdc4c8c7b5f30862924c8433b641a41e95",
+    "role": "Step 3B comparator diagnostic script",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   },
+   {
+    "file": "pr48_step3b_comparator_diagnostic.json",
+    "sha256": "2e2b553b7d686edad109e609e173be79b23c140f8d7c8d4572a1b7a375e7ef22",
+    "role": "Step 3B comparator diagnostic output",
+    "required": false,
+    "verification": "SHA-256 recomputed from the returned file during Step 4A"
+   }
+  ],
+  "external_rule": "external files stay with the Windows evidence and are not tracked; 'python -m selective_cascade.amendment --authenticate --evidence <folder>' finds them by digest (raw bytes, then LF-normalised) and reports each"
+ },
+ "history": {
+  "rule": "records of completed work: they impose no requirement and are not part of the effective specification",
+  "dispositions_under_1_0_0": {
+   "GLASS-A0": "infeasible: fold 3 has no candidate meeting the fitting floors (1,845 of the 1,860 subscribers the recall floor needs); outer actions a descriptive trace; no matched comparison",
+   "OPAQUE-B0": "failed: R1, R2 and error enrichment; constraints inconclusive: near-feasible",
+   "OPAQUE-A0": "failed: R1, R2 and error enrichment; constraints inconclusive: near-feasible",
+   "OPAQUE-A0 against OPAQUE-B0": "unmatched (coverages .5921 and .8191)",
+   "references": "the corrected references stay in place for both arms",
+   "status": "final; unchanged by this amendment"
+  },
+  "correction_cycle": {
+   "glass": {
+    "iterations_consumed": 0,
+    "iterations_available": 2
+   },
+   "opaque": {
+    "iterations_consumed": 0,
+    "iterations_available": 2
+   },
+   "entry": "both arms enter Commit 4 with named criteria from their Commit 2-3 dispositions (continuation.correction_cycle, unchanged)"
+  },
+  "budget": "no Commit 4 fit has been charged; the reserved ablation and full-training allowances of both arms are unspent",
+  "step4a": {
+   "estimator_fits": 0,
+   "outer_label_releases": 0,
+   "preservation_audit": "revision 1.1.0 clean at bd11513: 291 / 291 file bindings and 5,885 / 5,885 archive array declarations verified; no missing binding, digest mismatch or unreadable record",
+   "band_diagnostic": "1.1.0: eight synthetic self-test cases passed; GLASS and OPAQUE negative in all five folds"
+  }
+ },
+ "changes": [
+  {
+   "path": "version",
+   "v1_0_0": "1.0.0",
+   "v1_1_0": "1.1.0",
+   "reason": "Amendment identity: the contract id pr48-decision-contract is kept and the version becomes 1.1.0. Every reference writes the id with the version, because the bare string 1.1.0 also names the PR 45-47 comparison amendment and the PR 48 Step 3A registration revision."
+  },
+  {
+   "path": "status",
+   "v1_0_0": "prospective: registered before any PR 48 prototype is implemented, fitted, locked or scored; derived from sealed PR 47 training-side outcomes (development reuse disclosed); zero estimator fits",
+   "v1_1_0": "1.0.0 (registered in Commit 1, unchanged as a historical statement): prospective: registered before any PR 48 prototype is implemented, fitted, locked or scored; derived from sealed PR 47 training-side outcomes (development reuse disclosed); zero estimator fits. 1.1.0: prospective amendment registered after the Commit 2-3 outer exposures (a development refinement) and before any Commit 4 comparator lock, hypothesis record, correction-code change, estimator fit, correction iteration or outer scoring; zero estimator fits; it governs PR 48 Commit 4-6 steps registered after it and changes no Commit 1-3 record, run or disposition",
+   "reason": "The 1.0.0 status describes the 1.0.0 registration and is kept verbatim inside the new value; 1.1.0 adds its own timing and evidence role so that the effective specification does not describe itself as registered before any prototype was scored."
+  },
+  {
+   "path": "roadmap",
+   "v1_0_0": "PR 48 Commit 1: Decision Contract and PR 47 Reference Comparisons",
+   "v1_1_0": "PR 48 Commit 1: Decision Contract and PR 47 Reference Comparisons; amended by pr48-decision-contract 1.1.0 in Commit 4, Step 4A",
+   "reason": "Names the commit and step in which the amendment is registered: locally in Step 4A (registration), inside the single Commit 4 that also holds Step 4B."
+  },
+  {
+   "path": "continuation.qualifies",
+   "v1_0_0": [
+    "constraints: fitting locks feasible in every fold and every pooled outer floor met exactly (near-feasible is 'inconclusive: near-feasible', never qualified)",
+    "error enrichment >= 2.0: the corrected native calls' error rate on abstained rows / on issued rows, pooled (counts and denominators shown; undefined when nothing is abstained or no issued error exists: criterion not met unless the policy is full coverage, where enrichment is not applicable)",
+    "R1 and R2: a matched comparator (comparisons.matching), relative reduction >= 0.10 pooled, the candidate-level Bonferroni lower bound of the absolute risk benefit > 0, and positive in >= 4 of 5 folds",
+    "every A_model (and R_route for a four-stage alternative): coverage loss >= 0.01 pooled with candidate-level Bonferroni lower bound > 0 and positive in >= 4 of 5 folds, or the ablation infeasible_proven; an incomplete ablation is inconclusive; an ablated system as good as the candidate records insufficient complementarity",
+    "stability: fold coverage SD <= 0.05 at the operating point",
+    "support flag on pooled and every fold"
+   ],
+   "v1_1_0": [
+    "constraints: fitting locks feasible in every fold and every pooled outer floor met exactly (near-feasible is 'inconclusive: near-feasible', never qualified)",
+    "primary claim (primary_claim): the candidate meets every pooled outer floor exactly; at least one fitting-locked comparator (C_ref, C_std; comparators) is exact; and the protocol 1.0.1 verdict on the outer coverage difference at the two fitting-locked operating points is 'improved' (margin 0.01; two-sided candidate-level Bonferroni interval at 1 - 0.05/m with its lower bound above the margin; pooled benefit above the SD of the five fold benefits; positive in >= 4 of 5 folds) against every exact comparator",
+    "safeguards against every exact comparator, at the same two locked points (pooled point estimates, protocol 1.0.1): neither class retention lower by more than 0.02, effective recall not lower by more than 0.02, selective risk not worse by more than 0.005",
+    "stability: fold coverage SD <= 0.05 at the operating point",
+    "support flag on pooled and every fold"
+   ],
+   "reason": "Approved reclassification: pooled error enrichment >= 2.0 and R1/R2 at 0.10 become descriptive reporting requirements (reporting.descriptive_panel; still computed exactly as registered), and improved constrained coverage against every exact fitting-locked comparator, with the registered 0.01 margin and the protocol 1.0.1 safeguards, becomes the formal primary claim. Research decision (ablations): the A_model and R_route item is removed, because experimental model-removal ablations belong to Phase 3; qualification is predictive only and establishes no component contribution. The constraints, stability and support items are carried over verbatim. Prospective only: Commit 2-3 dispositions decided under these criteria stand."
+  },
+  {
+   "path": "continuation.full_coverage_policy",
+   "v1_0_0": "a qualifying full-coverage policy is judged on constraints, R1/R2 at coverage 1.0 and A_model with the equal-coverage risk endpoint",
+   "v1_1_0": "a full-coverage policy is judged by the same primary claim: when it and every exact comparator lock at full coverage, the coverage difference is zero and cannot be 'improved', so the policy does not qualify through the primary claim; R1/R2 at coverage 1.0 are computed as registered and reported descriptively; A_model keeps its equal-coverage risk endpoint",
+   "reason": "Consequential: 1.0.0 judged a full-coverage policy on R1/R2 at coverage 1.0, which this amendment makes descriptive. Without this change the effective specification would contradict the reclassification. No equal-coverage substitute for the primary claim is introduced; the A_model endpoint is unchanged."
+  },
+  {
+   "path": "continuation.otherwise",
+   "v1_0_0": "retain the simpler qualifying policy or the corrected reference and record the disposition: qualified; inconclusive (near-feasible, ablation incomplete, infeasible match or a named criterion); failed (named criterion); unresolved (incomplete or budget); unopened. Full coverage, inconclusive comparisons and failed branches stay in the final table",
+   "v1_1_0": "retain the simpler qualifying policy or the corrected reference and record the disposition: qualified; inconclusive (near-feasible, no exact comparator (primary claim not assessable) or a named criterion); failed (named criterion); unresolved (incomplete or budget); unopened. Full coverage, inconclusive comparisons and failed branches stay in the final table",
+   "reason": "Consequential: 'infeasible match' governed only the R1/R2 matched comparisons, now descriptive, so it no longer sets a disposition; 'no exact comparator' is the new route to inconclusive (primary_claim.no_exact_comparator); 'ablation incomplete' is removed because no ablation is required in PR 48 (ablations). Every other disposition is unchanged."
+  },
+  {
+   "path": "comparisons.zero_reference_risk",
+   "v1_0_0": "R1 or R2 with zero comparator risk is undefined: not met, absolute risks reported",
+   "v1_1_0": "R1 or R2 with zero comparator risk is undefined: the relative reduction is not computed and the absolute risks are reported (descriptive under pr48-decision-contract 1.1.0)",
+   "reason": "Consequential: 'not met' would read as a criterion outcome for comparisons that are now descriptive. The computation is unchanged."
+  },
+  {
+   "path": "comparisons.matching.infeasible",
+   "v1_0_0": "no attainable neighbour (a tie group or a curve end spans the window): infeasible match, the contrast is unavailable and the criterion is inconclusive; never widened, interpolated or relaxed",
+   "v1_1_0": "no attainable neighbour (a tie group or a curve end spans the window): infeasible match, the contrast is unavailable and is reported as such (R1 and R2 are descriptive under pr48-decision-contract 1.1.0); never widened, interpolated or relaxed",
+   "reason": "Consequential: the matching rule, its window and its refusal to widen, interpolate or relax are unchanged; only the consequence for a now-descriptive comparison is restated."
+  },
+  {
+   "path": "comparisons.multiplicity.candidate",
+   "v1_0_0": "Each evaluated candidate (each OPAQUE prototype, each four-stage alternative, each correction-cycle configuration that reaches outer scoring and each feature-conditioned variant) has its own family: {R1, R2} plus one A_model per upstream model, plus R_route for a four-stage alternative and F1 for a feature-conditioned variant (m = 4 for A0 and B0, 5 for GLASS-B and OPAQUE-C, +1 with F1). Its verdicts use two-sided Bonferroni intervals at 1 - 0.05/m.",
+   "v1_1_0": "Each evaluated candidate (each OPAQUE prototype, each four-stage alternative, each correction-cycle configuration that reaches outer scoring and each feature-conditioned variant) has its own primary family: the constrained-coverage contrast against C_ref and against C_std (primary_claim), plus one A_model per upstream model, plus R_route for a four-stage alternative and F1 for a feature-conditioned variant (m = 4 for a candidate of an initial-prototype design such as GLASS-A0, OPAQUE-A0 or OPAQUE-B0 and their correction-cycle variants, 5 for GLASS-B and OPAQUE-C, +1 with F1). m does not change with the comparators' status: a near-feasible, materially infeasible or unavailable comparator keeps its slot, so losing a comparator never loosens the remaining contrast. Its verdicts use two-sided Bonferroni intervals at 1 - 0.05/m. 'Improved against every exact comparator' is an intersection-union decision and needs no further adjustment. R1, R2 and error enrichment are outside the family (descriptive).",
+   "reason": "The two primary contrasts take the slots R1 and R2 held, so m keeps its registered values (4, 5, +1) and is not relaxed when a comparator is unavailable (approved multiplicity rules)."
+  },
+  {
+   "path": "budgets.required_ablations",
+   "v1_0_0": "A candidate's ablations are required only once it meets every non-ablation criterion (constraints met exactly, enrichment, R1, R2, stability, support); before that they are optional and descriptive and run only from unspent reserve after every required item",
+   "v1_1_0": "No ablation is required in PR 48: experimental model-removal ablations (comparisons.endpoints.A_model and R_route) belong to Phase 3 and do not gate predictive qualification, continuation, full-training eligibility or PR 48 completion (ablations). No ablation is run or charged in PR 48, so the reserved ablation allowance (budgets.reserved.ablations) stays unspent",
+   "reason": "Research decision: Phase 2 constructs, corrects, evaluates and preserves the selective architectures under the predictive criteria; comparative architectural contribution and model-removal experiments are Phase 3. The 1.0.0 trigger and the earlier approved trigger (after every other qualification condition) are both superseded."
+  }
+ ],
+ "additions": [
+  {
+   "path": "scope.verdict_scope",
+   "value": {
+    "loss_and_floors": "every PR 48 verdict holds under the registered statistical loss (FP 1, FN 2), the floors and the registered reviewer scenarios; none is an economic finding",
+    "glass_configuration": "GLASS verdicts hold under the inherited PR 38 primary router configuration (amended min_pass1_rules = 1) and the A0 union floors",
+    "consequence": "failing a criterion keeps its registered disposition but establishes neither economic inferiority nor removal from preservation"
+   },
+   "reason": "Approved economic scope clause (supplement 6a section 3.10): states the scope of every verdict without changing any criterion."
+  },
+  {
+   "path": "scope.outside_pr48",
+   "value": {
+    "phase3": [
+     "economic evaluation and economic qualification",
+     "architectural retirement",
+     "the broad Stage 2 configuration study (roadmap PR 53)",
+     "full training of non-qualifying designated alternatives (Phase 3 registration)"
+    ],
+    "pr49": [
+     "corrected execution paths and the developer experimentation environment (requirements recorded in Step 4A; implementation follows the existing PR order)"
+    ],
+    "rule": "no PR 48 step implements, evaluates or registers these; Phase 3 inherits scope.verdict_scope"
+   },
+   "reason": "Approved deferrals; keeps scope.deferred_to_phase3 unchanged and adds the items the Step 4A review deferred."
+  },
+  {
+   "path": "comparisons.endpoints.constrained_coverage",
+   "value": "outer coverage of the candidate's fitting-locked operating point minus that of the comparator's fitting-locked operating point, pooled over the common rows, both locked by constraints.fitting_lock under the arm's floors; benefit positive favours the candidate (primary_claim)",
+   "reason": "The primary endpoint, defined beside the registered endpoints, which keep their definitions."
+  },
+  {
+   "path": "comparisons.margins.constrained_coverage",
+   "value": 0.01,
+   "reason": "The registered 0.01 coverage margin (as for A_model, R_route and F1) applied to the primary claim."
+  },
+  {
+   "path": "comparisons.multiplicity.k_count",
+   "value": {
+    "rule": "K counts every candidate of the arm that has reached outer scoring since first exposure, failed, infeasible and unresolved ones included; comparator locks (C_ref, C_std) are not candidates and are not counted",
+    "at_registration": {
+     "glass": 1,
+     "opaque": 2
+    },
+    "counted_at_registration": {
+     "glass": [
+      "GLASS-A0"
+     ],
+     "opaque": [
+      "OPAQUE-B0",
+      "OPAQUE-A0"
+     ]
+    },
+    "increments": "+1 for every Commit 4-5 candidate that reaches outer scoring",
+    "selection_adjusted": "the selected candidate is also reported at 1 - 0.05/(m K), descriptive (comparisons.multiplicity.arm)"
+   },
+   "reason": "Makes the registered K rule explicit, with the values it has when the amendment is registered."
+  },
+  {
+   "path": "comparisons.multiplicity.axis_family",
+   "value": {
+    "axes": [
+     "coverage",
+     "precision",
+     "npv",
+     "effective_recall",
+     "selective_risk_fp1_fn2"
+    ],
+    "comparators": [
+     "C_ref",
+     "C_std"
+    ],
+    "tests": 10,
+    "adjustment": "Bonferroni at 0.05 / 10, with the sidedness of the registered intervals",
+    "fixed": "in advance and whatever the comparators' status; an unavailable comparator gives no label",
+    "role": "evidence labels for designation (retention.labels), never qualification; not adjusted across the arm's K candidates, and each label states K"
+   },
+   "reason": "Approved axis-label family (supplement 6a sections 3.2 and 3.4)."
+  },
+  {
+   "path": "budgets.correction_candidates",
+   "value": "a correction-cycle candidate is charged to the discretionary iteration that produced it (budgets.discretionary_per_iteration); no ablation is run or charged in PR 48 (ablations), so the reserved ablation allowance stays unspent",
+   "reason": "Research decision (ablations): the approved reserve-first charging of required ablations has nothing to charge in PR 48."
+  },
+  {
+   "path": "budgets.deterministic_feature_construction",
+   "value": {
+    "classification": "deterministic as-of feature construction: not an estimator fit and not a cut selection",
+    "covers": [
+     "a fold's PR 47 as-of router engineer fitted on that fold's fitting pool (FittingPool.router_engineer() fitted on the pool's fitting rows and fitting labels; past-only encodings under the PR 47 as-of contract)",
+     "its 29 stage2-router-bins 2.0.0 at their locked thresholds, and its transform of the fold's outer rows",
+     "the permitted categorical decision-time fields, as read",
+     "the GLASS predicate generator's label-free tercile edges and score predicates"
+    ],
+    "precedent": "selective_cascade.glass_a0.prepare, recorded as zero fits in Commit 2 (selective_cascade.a0.prep_summary records the engineer reference and the arbiter frame)",
+    "charge": {
+     "estimator_fits": 0,
+     "configurations": 0,
+     "iterations": 0,
+     "k": 0,
+     "reserve": 0
+    },
+    "seconds": "recorded with every construction; zero-fit work outside an iteration (screens, comparator preparation) is charged to no allocation; inside a candidate's trainer node the construction's seconds are part of that node's elapsed seconds under budgets.measurement, so the iteration's seconds ceiling still binds",
+    "identity": "every construction reproduces its fold pool's registered PR 47 Step 2A reference digest (FittingPool.reference.digest()) and is recorded by frame fingerprint; a mismatch stops the step",
+    "limits": "fitting rows and fitting labels only; outer rows are transformed by the fold's engineer and never used to fit it; anything that selects a new threshold, bin, encoding, vocabulary or interaction is new feature engineering, which feature_abstention.permitted.rule excludes and which needs its own amendment"
+   },
+   "reason": "Resolves the accounting ambiguity recorded in supplement 6a section 4 ('confirm its accounting at registration'), following the Commit 2 precedent and budgets.measurement."
+  },
+  {
+   "path": "reporting.descriptive_panel",
+   "value": [
+    "coverage, precision, NPV and effective recall with exact intervals",
+    "TP, FP, FN and TN, deferred subscribers and deferred non-subscribers",
+    "subscriber and non-subscriber retention",
+    "R1 and R2 computed exactly as registered (comparisons.matching; relative reduction against the 0.10 margins), with each comparator's recall, precision and NPV: descriptive",
+    "risk at matched coverage, precision at matched effective recall, effective recall at matched precision and NPV at matched negative issuance, each labelled with its comparator (R1, R2 or C_env) and that comparator's recall",
+    "pooled, within-class and Mantel-Haenszel (native call class) error enrichment, with counts, denominators and undefined cases: descriptive (the 2.0 value is reported, not applied)",
+    "precision, NPV and effective-recall contrasts at the locked points against C_ref and C_std: descriptive (no practical margin)",
+    "fold coverage SD, per-fold attainment and the fitting-to-outer shift",
+    "stage contributions (nested GLASS candidates; A_model when run)",
+    "the changed-decision subset against C_ref: rows whose action differs, by class, with that subset's precision or NPV",
+    "fold-level benefits and a Nadeau-Bengio-type corrected interval as a sensitivity check"
+   ],
+   "reason": "Approved descriptive panel (supplement 6a section 3.2): 95% intervals, unadjusted and labelled descriptive, reported for every executed candidate beside reporting.every_policy."
+  },
+  {
+   "path": "reporting.gate_rejections",
+   "value": {
+    "applies_to": "every correction candidate whose procedure applies candidate quality gates: GLASS candidate rules (Pass 1 and Pass 2, every fold and nested call; G-1 first) and OPAQUE candidate bands (Pass 1 and Pass 2, every fold and nested call; A0-L first)",
+    "aggregate": "per-gate rejection counts per pass, fold and nested call",
+    "per_candidate": "each candidate's predicates (or band bounds) and its rejection reason",
+    "role": "reporting only: selection and decisions are unchanged, and a test shows identical decisions on the Commit 2-3 inputs",
+    "implementation": "recorded by PR 48 code without modifying any module under the PR 47 code roots (corrected_cascade.graph.CODE_ROOTS), whose change would invalidate PR 47 node identities"
+   },
+   "reason": "Approved reporting requirement: per-candidate rejection reasons beside the aggregate gate counts."
+  },
+  {
+   "path": "primary_claim",
+   "value": {
+    "name": "improved constrained coverage",
+    "status": "the only formal primary claim for every Commit 4-5 iteration of both arms; frozen at registration",
+    "endpoint": "comparisons.endpoints.constrained_coverage",
+    "margin": 0.01,
+    "verdicts": "protocol 1.0.1 (research_logs/pr45/stage4_comparison_v1.json, margins.training_side): improved, comparable, noninferior, worse, inconclusive; 'comparable' needs the whole interval inside the margin, and a non-significant difference is never 'no difference'",
+    "improved_requires": {
+     "lower_bound_above_margin": true,
+     "pooled_benefit_above_fold_sd": true,
+     "positive_folds_min": 4,
+     "folds": 5
+    },
+    "interval": "two-sided candidate-level Bonferroni at 1 - 0.05/m (comparisons.multiplicity.candidate) from comparisons.uncertainty; conditional on the locks, the upstream producers and the fixed splits",
+    "candidate_floor_attainment": "met",
+    "comparators": [
+     "C_ref",
+     "C_std"
+    ],
+    "min_exact_comparators": 1,
+    "required_verdict": "improved",
+    "required_against": "every_exact_comparator",
+    "decision": "intersection-union over the exact comparators; no further adjustment",
+    "scope_record": "the qualification record names its scope, for example 'improved against C_ref (exact); C_std near-feasible, coverage +0.0xx (scope-limited, non-qualifying)'",
+    "safeguards": {
+     "basis": "pooled point estimates at the same two locked points, against every exact comparator (protocol 1.0.1)",
+     "class_retention_drop_max": 0.02,
+     "effective_recall_drop_max": 0.02,
+     "selective_risk_increase_max": 0.005
+    },
+    "pairings": {
+     "exact": {
+      "verdict_computed": true,
+      "qualifying": true,
+      "wording": "improved (or comparable, noninferior, worse, inconclusive) constrained coverage against C_x: both policies meet every floor exactly"
+     },
+     "near_feasible": {
+      "verdict_computed": true,
+      "qualifying": false,
+      "blocks_qualification": false,
+      "wording": "coverage improved (etc.) against near-feasible C_x, with its shortfall: not a comparison under identical achieved constraints; scope-limited"
+     },
+     "materially_infeasible": {
+      "verdict_computed": false,
+      "qualifying": false,
+      "blocks_qualification": false,
+      "wording": "constraint-attainment finding: the candidate meets every floor and C_x misses one beyond tolerance; the coverage difference is descriptive"
+     },
+     "unavailable": {
+      "verdict_computed": false,
+      "qualifying": false,
+      "blocks_qualification": false,
+      "wording": "C_x unavailable (reason fixed before any candidate result): not assessable"
+     }
+    },
+    "candidate_not_met_exactly": "verdicts against exact comparators are computed and labelled with the candidate's shortfall; the candidate does not qualify and the contract's disposition applies ('inconclusive: near-feasible' or failed)",
+    "candidate_unavailable": "no verdict; the contract's disposition ('infeasible', 'unresolved: incomplete')",
+    "no_exact_comparator": {
+     "primary_claim": "not assessable",
+     "qualification_route": false,
+     "disposition": "inconclusive: no exact comparator",
+     "designation_eligible": true,
+     "reported": "contrasts against near-feasible comparators and attainment findings"
+    },
+    "descriptive_only": [
+     "R1 and R2 (computed as registered)",
+     "pooled, within-class and Mantel-Haenszel error enrichment",
+     "precision, NPV and effective recall at the locked points",
+     "every outer-matched comparison (R1, R2, C_env)"
+    ],
+    "historical": "Commit 2-3 candidates keep the dispositions decided under 1.0.0; the primary claim applies to candidates registered after this amendment"
+   },
+   "reason": "Approved statistical qualification: exact floor attainment, at least one exact fitting-locked comparator, improvement against every exact comparator with the registered 0.01 margin, and the .02 / .02 / .005 safeguards in their protocol 1.0.1 roles (supplement 6a sections 3.2-3.3)."
+  },
+  {
+   "path": "comparators",
+   "value": {
+    "C_ref": {
+     "name": "corrected cascade reference comparator",
+     "definition": "the arm's corrected PR 47 native calls (references.corrected_native) with abstention by a class-specific two-cut policy on the PR 47 Step 4A fitting-side confidence streams (R.inner.score, R.inner.u and R.inner.decision of step4a_inner.npz, bound by research_logs/pr47/c4_20261213_152316/step4a_locks.json), with the reliability and margin orderings of references.corrected_selective and the lock choosing between them",
+     "family": "class-specific two cuts",
+     "orderings": [
+      "reliability",
+      "margin"
+     ],
+     "not": "the corrected reference policy of continuation.otherwise and retention.designation, which it neither replaces nor redefines"
+    },
+    "C_std": {
+     "name": "designated standalone comparator under equivalent selection opportunities",
+     "definition": "the arm's designated standalone (references.standalone: GLASS ebm_engineered, OPAQUE xgb_engineered) scored through its frozen Step 5A isotonic map and cut, with abstention by a class-specific two-cut policy on its own confidence |p - cut|, from the Step 5A inner archives and lock records of the designated cells (parents.standalone_cells)",
+     "family": "class-specific two cuts",
+     "orderings": [
+      "own Step 5A confidence"
+     ],
+     "alignment": "fails closed: every PR 48 Stage 4 fitting row of every fold must be present by row id with a finite raw score, otherwise C_std is unavailable for that arm before any candidate runs",
+     "known_differences": "its own inner plan and a larger pool; an isotonic map fitted on its own out-of-fold scores (monotone: it changes ties, not order); reported, not corrected"
+    },
+    "C_env": {
+     "definition": "the outer-selected class-specific envelope at the candidate's matched point",
+     "role": "descriptive",
+     "verdict": false,
+     "substitutes_for_unavailable_comparator": false
+    },
+    "lock": "constraints.fitting_lock under the arm's floors on each fold's Stage 4 fitting rows (populations.fitting); the same floors and rows as the candidates",
+    "status_rule": {
+     "source": "constraints.outer_achievement applied to the sealed comparator's pooled outer point alone, fixed before any candidate result exists",
+     "levels": {
+      "exact": "locked in every fold; pooled outer precision, NPV and effective recall all meet their floors exactly",
+      "near_feasible": "locked in every fold; recall met; every precision or NPV shortfall within the registered tolerance",
+      "materially_infeasible": "locked in every fold; a floor not met beyond tolerance, or recall below its floor (recall has no tolerance)",
+      "unavailable": "cannot lock in some fold, or its stream fails the alignment check"
+     }
+    },
+    "order": [
+     "specification registered by this amendment",
+     "implementation registered locally with results excluded (registration.kinds.comparator_implementation)",
+     "streams aligned, failing closed",
+     "locked on fitting rows with zero fits",
+     "sealed write-once with digests as local registration records (registration.kinds.comparator_locks), before any Commit 4 candidate is fitted",
+     "outer-scored only after both arms' iteration-1 hypothesis records are sealed, in one write-once release record (registration.kinds.comparator_release)",
+     "status fixed from the sealed comparator alone"
+    ],
+    "rules": {
+     "outer_results_always_reported": true,
+     "replaced_or_re_chosen": false,
+     "counted_in_k": false,
+     "correction_iteration": false,
+     "estimator_fits": 0
+    },
+    "implementation": "a subsequent locally registered step (registration); this amendment registers specifications and requirements only"
+   },
+   "reason": "Approved comparator definitions (C_ref, C_std, C_env descriptive only) and the status rule (supplement 6a sections 3.3 and 3.5)."
+  },
+  {
+   "path": "ablations",
+   "value": {
+    "phase": "Phase 3 (research decision, 2026-12-22): experimental model-removal ablations are not run or required in PR 48",
+    "not_a_prerequisite_for": [
+     "predictive qualification (continuation.qualifies)",
+     "continuation",
+     "full-training eligibility (full_training.rule: qualifying architectures)",
+     "PR 48 completion (phase2_exit)"
+    ],
+    "qualification": "predictive only: continuation.qualifies, checked by its keyed conditions below; it establishes no component contribution or complementarity",
+    "qualification_conditions": [
+     {
+      "key": "locks_feasible_every_fold",
+      "condition": "fitting locks feasible in every fold"
+     },
+     {
+      "key": "outer_floors_met_exactly",
+      "condition": "every pooled outer floor met exactly"
+     },
+     {
+      "key": "primary_claim_improved",
+      "condition": "the primary claim improved against every exact comparator, with at least one exact"
+     },
+     {
+      "key": "safeguards_met",
+      "condition": "primary_claim.safeguards against every exact comparator"
+     },
+     {
+      "key": "stability",
+      "condition": "fold coverage SD <= 0.05 at the operating point"
+     },
+     {
+      "key": "support",
+      "condition": "support flag on pooled and every fold"
+     },
+     {
+      "key": "integrity_resolved",
+      "condition": "authentication and integrity checks passed, no ceiling reached and no unresolved fit"
+     }
+    ],
+    "contribution": "not established in PR 48: a claim of component contribution or complementarity needs the Phase 3 ablations; a qualifying predictive policy is not evidence of either",
+    "preserved_for_phase3": "the architecture identities, row-level decision traces, upstream evidence with declared dependencies and the matched comparison information (preservation, selective_cascade.traces)",
+    "definitions_kept": "comparisons.endpoints.A_model, comparisons.endpoints.R_route and comparisons.ablation_outcomes stay registered, unchanged, for Phase 3",
+    "inoperative_in_pr48": "the 1.0.0 budget wording on ablations (budgets.priority, budgets.conditional_alternatives, budgets.reserved.ablations, the code 'inconclusive: ablation incomplete' of budgets.unresolved) stays registered but has nothing to apply to in PR 48",
+    "score_based_comparisons": "unchanged: the comparators (C_ref, C_std) and the feature-conditioned score-based comparator stay required where registered",
+    "multiplicity": "unchanged: the A_model and R_route slots of comparisons.multiplicity.candidate stay counted although the ablations are deferred, so the deferral never loosens the primary contrast (m = 4, 5, +1 with F1)"
+   },
+   "reason": "Research decision (2026-12-22): model-removal ablations move to Phase 3; the earlier approved trigger and qualification rules are superseded. The non-ablation qualification conditions keep their registered keys."
+  },
+  {
+   "path": "screens",
+   "value": {
+    "status": "selective-call definitions (supplement 6a section 4, approved) for screening abstaining policies; they complete, and do not change, the registered opening conditions",
+    "opening_conditions": [
+     "prototypes.four_stage_alternatives",
+     "feature_abstention.gate",
+     "feature_abstention.support",
+     "feature_abstention.construction"
+    ],
+    "opening_basis": "the four-stage alternatives' 'fails a continuation criterion' clause is read on the prototypes' registered Commit 2-3 dispositions, decided under 1.0.0, which stand: GLASS-A0 infeasible; OPAQUE-B0 and OPAQUE-A0 failed R1, R2 and error enrichment. The reclassification neither removes nor creates those failures",
+    "population": "each outer fold's Stage 4 fitting rows (populations.fitting); never an outer row or outer label",
+    "decisions": {
+     "GLASS-A0": "honest out-of-fit actions at the locks: nested filter and rule decisions",
+     "OPAQUE-B0": "inner out-of-fold heads at the locked cuts",
+     "OPAQUE-A0": "out-of-fold p1 and p2 at the locked thresholds"
+    },
+    "issued_classes": "issued positives and issued negatives screened separately",
+    "abstentions": "excluded from the error response; counted and reported",
+    "response": "e = 1[issued call != y]",
+    "bands": {
+     "count": 10,
+     "construction": "stage_value.groups_by_count: equal-count, tie-preserving groups of a descending score (band 0 holds the highest scores)",
+     "order": "descending",
+     "band_0": "highest",
+     "score": {
+      "GLASS-A0": "the calibrated EBM probability",
+      "OPAQUE-B0": "hp for issued positives, hn for issued negatives",
+      "OPAQUE-A0": "p2 for issued positives, p1 for issued negatives"
+     },
+     "basis": "the issued class's own decision score; pooled bands (the PR 46 default for full-coverage streams) would leave most cells single-class, because an abstaining policy's issued classes occupy disjoint score ranges"
+    },
+    "e3_router_evidence": {
+     "applies_to": [
+      "GLASS-B",
+      "OPAQUE-C"
+     ],
+     "strata": {
+      "first": "rows the corrected PR 47 router left uncertain",
+      "second": "rows it routed (the sealed route column)"
+     },
+     "candidate_regions": "one item: router state",
+     "support": {
+      "rule": "stage_value.supported_cell for both strata",
+      "rows_min": 30,
+      "errors_min": 5,
+      "correct_min": 5
+     },
+     "strong_cell": "supported, |delta| >= 0.05 and 95% Wilson intervals apart (registered S9)",
+     "within_fold": ">= 3 strong cells and the registered block-consistency rule (the four fitting blocks present)",
+     "cross_fold": "positive with the same sign in >= 4 of 5 outer folds",
+     "selection": "none",
+     "tier": "screening, descriptive (as registered)"
+    },
+    "feature_abstention": {
+     "strata": {
+      "first": "rows inside the region",
+      "second": "the other rows of the same band x class cell"
+     },
+     "candidate_regions": "pre-declared only: each of the 29 stage2-router-bins 2.0.0 at their locked thresholds and each level of the permitted categorical decision-time fields (job, marital, education, default, housing, loan, contact, month, day_of_week); no new cut points",
+     "region_count": "R, fixed per fold before any screen statistic is computed: the 29 bins plus every level of the nine categorical fields present in that fold's fitting rows; recorded with the screen",
+     "support": {
+      "rule": "feature_abstention.support (unchanged): on every fold's fitting rows",
+      "rows_min": 30,
+      "errors_min": 5,
+      "correct_min": 5
+     },
+     "uncertainty": "Wilson intervals at 1 - 0.05/R (Bonferroni over the pre-declared regions), then the registered rule: non-overlapping intervals and a positive pooled weighted difference",
+     "within_fold": "positive pooled weighted difference with the registered block-consistency rule",
+     "cross_fold": "same sign in >= 4 of 5 outer folds",
+     "selection": "every passing region is reported; a hypothesis names the regions it uses; the registered F1 comparison on outer rows controls the efficacy claim",
+     "tier": "gate only; opens nothing by itself"
+    },
+    "issuing_evidence": "not part of either screen and not removed: GLASS-A0's router-bin rule predicates and OPAQUE-A0's router-bin inputs",
+    "feature_construction": "budgets.deterministic_feature_construction",
+    "estimator_fits": 0,
+    "order": "computed once per prototype after registration and before any GLASS-B, OPAQUE-C or feature-conditioned hypothesis is written; opening still requires the full registered conditions",
+    "separate_from": "diagnostics.ebm_reference_band_screen, which is neither of these screens"
+   },
+   "reason": "Approved selective-call definitions for the E3 router-evidence screen and the feature-conditioned abstention gate (supplement 6a section 4). Registered opening conditions, support requirements and the fitting-side restriction are unchanged."
+  },
+  {
+   "path": "correction_mechanisms",
+   "value": {
+    "permitted_families": {
+     "glass": [
+      "filter level and selection",
+      "Pass 2 gate calibration and instrumentation",
+      "integrated positive-side allocation"
+     ],
+     "opaque": [
+      "the A0 leakage cap and band allocation",
+      "B0 cut transfer",
+      "B0 head differentiation"
+     ]
+    },
+    "currently_justified": {
+     "B0 cut transfer": false,
+     "B0 head differentiation": false
+    },
+    "opaque_b0_correction": {
+     "planned": false,
+     "rule": "no OPAQUE-B0 correction is currently justified; the B0 families stay registered, so a B0 iteration would need newly recorded evidence in a sealed hypothesis record under timing"
+    },
+    "recommended_first_iterations": {
+     "glass": {
+      "id": "G-1",
+      "mechanism": "filter level and selection",
+      "change": "the positive filter's internal level grid becomes 1...1000 thousandths instead of ceil(0.33 x 1000)...1000; the constraint is unchanged (a level is admissible only if its pooled leave-one-block-out decisions meet precision 0.33 exactly; then most issued rows, ties to the lower level); the fold lock still requires the integrated system to meet every floor on the fitting rows; negative side, ILP passes, gates, CBC settings, nested structure and fold lock unchanged; reporting.gate_rejections recorded",
+      "precondition": "stopping.S0"
+     },
+     "opaque": {
+      "id": "A0-L",
+      "mechanism": "the A0 leakage cap and band allocation",
+      "change": "OPAQUE-A0 with max_subscriber_leakage_rate made non-binding for the global t1 and every nested t1_j, with a full nested refit; unchanged: Pass 1 NPV >= 0.952, Pass 2 precision >= 0.45, band supports 125 / 75, remainder >= 500 with both classes, nested_t1, 5 OOF and 5 eligibility folds, the PR 37 forest profile and the system-level recall floor at the fold lock"
+     }
+    },
+    "authorization": "recommended, not authorized by this amendment: each first iteration needs its sealed hypothesis record (iteration_records) and its own registration (GLASS: a GLASS-A0 variant with its own id, reservation and publication records, recognised by the existing-runs guard; OPAQUE: a Step 3A registration revision with a new id, reservation and publication records); each correction implementation is sealed as a local registration record after its hypothesis record (registration.kinds.correction_implementation)",
+    "new_mechanism": "a mechanism outside the permitted families needs its own pr48-decision-contract amendment, registered before implementation",
+    "conditional_branches": "open only through their registered screens and opening conditions (screens)",
+    "ceilings": "unchanged: continuation.correction_cycle and budgets.discretionary_per_iteration",
+    "reporting": "reporting.gate_rejections"
+   },
+   "reason": "Approved mechanism families (supplement 6a section 3.5), first iterations G-1 and A0-L, no OPAQUE-B0 correction, and unchanged iteration and computational ceilings."
+  },
+  {
+   "path": "timing",
+   "value": {
+    "frozen_at_registration": [
+     "comparators",
+     "primary_claim",
+     "comparisons.endpoints.constrained_coverage",
+     "comparisons.margins",
+     "primary_claim.safeguards",
+     "reporting.descriptive_panel",
+     "comparisons.multiplicity",
+     "correction_mechanisms.permitted_families",
+     "screens"
+    ],
+    "iteration_1": "each arm's hypothesis record is sealed write-once, with its digest, before the comparators' outer results are released and before any code change or fit for that iteration; the seal is a local registration record (registration.kinds.hypothesis), and the iteration's code is sealed afterwards (registration.kinds.correction_implementation)",
+    "iteration_2": "opened only under stopping.S4; its hypothesis record is sealed (registration.kinds.hypothesis) before its own implementation and evaluation and carries an exposure record listing every outer result seen before sealing (exposure_ledger); the exposure may shape the mechanism, which is recorded, but not the claim or the comparators",
+    "new_mechanism": "correction_mechanisms.new_mechanism",
+    "evidence_role": "every Commit 4-5 result is development evidence conditional on its adaptive path; the arm-level statement reads 'qualified on development evidence after K candidates'"
+   },
+   "reason": "Approved registration and iteration timing (supplement 6a section 3.5): every choice comparator or candidate outcomes could influence is frozen here."
+  },
+  {
+   "path": "iteration_records",
+   "value": {
+    "contents": [
+     "the named limitation",
+     "its evidence",
+     "the exact change",
+     "the numeric expected effect",
+     "potential adverse effects",
+     "configurations",
+     "estimators",
+     "reused artifacts",
+     "runtime and charging",
+     "stopping rules",
+     "remaining resources",
+     "the exposure record"
+    ],
+    "sealing": "write-once with its digest, under timing"
+   },
+   "reason": "Approved contents of each written hypothesis (supplement 6a sections 3.5 and 5)."
+  },
+  {
+   "path": "stopping",
+   "value": {
+    "S0": {
+     "applies_to": "G-1",
+     "rule": "zero-fit precondition: the extended filter lock is run in every fold before any ILP fit; it stops the iteration only as a no-op, when no positive cut changes in any fold (nested or deployment), and then no ILP fit runs",
+     "estimator_fits": 0,
+     "consumes_iteration": true
+    },
+    "S1": "any ceiling: the configuration is failed and never scored",
+    "S2": "any fold infeasible: the candidate is infeasible, descriptive frontier only",
+    "S3": "no-op: if every fold's lock equals an existing lock, there is no outer scoring",
+    "S4": "a second iteration only with a newly observed, named limitation written as a hypothesis",
+    "coverage_futility_rule": false
+   },
+   "reason": "Approved stopping rules, including that a zero-fit no-change stop for G-1 consumes its iteration."
+  },
+  {
+   "path": "retention",
+   "value": {
+    "labels": {
+     "demonstrated_improvement": "qualified under continuation.qualifies (constraints, primary claim, safeguards, stability and support): predictive qualification only, which establishes no component contribution (Phase 3)",
+     "demonstrated_axis_advantage": "every floor met or near-feasible; lower bound > 0 on at least one axis against C_ref or C_std at the locked points, in comparisons.multiplicity.axis_family; K stated",
+     "unresolved_trade_off": "every floor met or near-feasible; a point-estimate advantage on at least one axis against C_ref or C_std; no demonstrated advantage",
+     "dominated": "Apply dominance_rule only when every axis has a registered margin and sufficient paired evidence. Otherwise dominance is not established and cannot exclude a policy.",
+     "unproductive": "no feasible fitting-locked policy (infeasible, no-op or stopped by a ceiling)",
+     "no_observed_advantage": "feasible; no point advantage on any axis"
+    },
+    "labels_beside_dispositions": "labels are reported beside the registered disposition and never replace it",
+    "designation": {
+     "reference": "always designated: the arm's corrected reference (references.corrected_selective.operating_point), the fallback of continuation.otherwise",
+     "max_non_reference_per_arm": 2,
+     "eligible": "every floor met or near-feasible, recall met; a policy with any floor not met is preserved but not designated",
+     "order": [
+      "demonstrated_improvement",
+      "demonstrated_axis_advantage",
+      "unresolved_trade_off"
+     ],
+     "rationale": "within a tier, a written rationale names the axis and why the policy is distinct from those already designated",
+     "frozen": "recorded and frozen before Phase 3 computes any economic scenario",
+     "excluded": "policies left out stay preserved and listed; Phase 3 can add one only by its own registration"
+    },
+    "full_training": "full_training.rule, unchanged: qualifying architectures only, within budgets.reserved.full_training; non-qualifying designated alternatives are deferred to Phase 3 registration",
+    "dominance_rule": {
+     "requires": "A comparator meeting or near-feasible on every floor, noninferior on every axis within its registered margin and superior on at least one axis (paired lower bound > 0) in the fixed family.",
+     "margins": {
+      "coverage": 0.01,
+      "effective_recall": 0.02,
+      "selective_risk_fp1_fn2": 0.005,
+      "precision": null,
+      "npv": null
+     },
+     "missing_margin_or_evidence": "dominance_not_established",
+     "can_assign_dominated_in_pr48": false
+    }
+   },
+   "reason": "Approved retention rules: evidence labels separate from preservation and designation; designation capped at two non-reference policies per arm in addition to the reference; full-training qualification unchanged."
+  },
+  {
+   "path": "dispositions",
+   "value": {
+    "levels": [
+     "statistical_qualification",
+     "experimental_preservation",
+     "phase3_designation",
+     "full_training",
+     "deployment_eligibility"
+    ],
+    "statistical_qualification": {
+     "granted_by": "this contract (continuation.qualifies)",
+     "cap": null
+    },
+    "experimental_preservation": {
+     "granted_by": "automatic for every executed policy, configuration and comparator",
+     "cap": null
+    },
+    "phase3_designation": {
+     "granted_by": "retention.designation",
+     "cap": "the reference plus at most 2 non-reference policies per arm",
+     "max_non_reference_per_arm": 2
+    },
+    "full_training": {
+     "granted_by": "full_training.rule (qualifying architectures only)",
+     "cap": "budgets.reserved.full_training"
+    },
+    "deployment_eligibility": {
+     "granted_by": "Phase 3 only, after economic and any registered independent or forward-in-time evidence",
+     "conferred_by_pr48": false
+    },
+    "rule": "no level is inferred from another, and a later level never upgrades an earlier disposition"
+   },
+   "reason": "Approved five distinct disposition levels (supplement 6a section 3.11)."
+  },
+  {
+   "path": "phase2_exit",
+   "value": [
+    "G-1 and A0-L, and any second iteration each justifies under timing, are resolved: evaluated, stopped or consumed as a no-op",
+    "C_ref and C_std are sealed and every candidate has comparator statuses and verdicts",
+    "experimental model-removal ablations are not a Phase 2 exit item: they belong to Phase 3 (ablations), and the traces they need are preserved (preservation)",
+    "every executed policy has its disposition at each of the five levels (dispositions)",
+    "the preservation audit reports every PR 47 and PR 48 binding present and intact, or records each exception (preservation.audit)",
+    "no correction mechanism outside correction_mechanisms.permitted_families was opened without its own amendment"
+   ],
+   "reason": "Approved Phase 2 exit criteria (supplement 6a section 3.12). Further predictive improvement after they hold belongs to Phase 3 registrations."
+  },
+  {
+   "path": "preservation",
+   "value": {
+    "experimental": {
+     "scope": "every executed policy, configuration and comparator, whatever its label or disposition",
+     "cap": null,
+     "contents": [
+      "records and seals",
+      "fold locks",
+      "node stores",
+      "row-level outer and fitting-side scores",
+      "routing",
+      "abstention reasons",
+      "models"
+     ],
+     "digests": "every item kept with its SHA-256",
+     "estimator_fits": 0
+    },
+    "manifest": "a hashed manifest and a second copy of every PR 47 and PR 48 store, extended after each Commit 4-6 run",
+    "audit": {
+     "rule": "every binding present and intact, or each exception recorded; re-run after each Commit 4-6 run",
+     "csv": "data/raw/bank-additional-full.csv authenticates by its raw digest or, on a CRLF checkout, by its LF-normalised digest 233e260d5d1d506a2c10381da5b8c2f75f2c08d1b373ca7b825e39ebe1bd30df"
+    },
+    "gate_rejections": "reporting.gate_rejections",
+    "known_gaps": [
+     "GLASS-A0's pre-gate candidate pools and per-candidate rejection reasons (never written)",
+     "A0's per-row rule membership on fitting rows (recomputable from serving.joblib)",
+     "calibrated probabilities for the corrected cascades (fittable later from preserved fitting-side scores)",
+     "a full package lock",
+     "the per-row period mapping (kept with the CSV digest and row ids)"
+    ]
+   },
+   "reason": "Approved uncapped experimental preservation and preservation evidence requirements (supplement 6a section 3.13)."
+  },
+  {
+   "path": "diagnostics",
+   "value": {
+    "ebm_reference_band_screen": {
+     "role": "descriptive; separate from screens.e3_router_evidence and screens.feature_abstention; its outcome cannot open a branch by itself",
+     "procedure": "the registered PR 46 band screen (stage_value.band_screen) with the Stage 3 model as the screened model (GLASS: EBM; OPAQUE: XGBoost), on fitting rows and fitting labels only; rule fixed in the script before the run",
+     "outcome": {
+      "kind": "historical",
+      "glass": "negative",
+      "opaque": "negative",
+      "items": "E1-E5 negative in 5 of 5 folds in both arms; no item above two strong cells in a fold"
+     },
+     "disposition": {
+      "glass": "E: the residual-correction and conditional-competence direction closes for PR 48",
+      "opaque": "informational"
+     },
+     "interpretation": "insufficient evidence for H2's localized form under the evaluated procedure, not a universal absence of architectural complementarity",
+     "conditional_gates": "unchanged (screens)",
+     "bands": "stage_value.groups_by_count orders scores descending: band 0 holds the highest EBM scores",
+     "phase3_hypothesis": {
+      "statement": "upstream disagreement may carry localized information about errors even among EBM's highest-ranked predictions: in band 0 (EBM- and A0-filter-issued positives), EBM's error rate was .644-.740 where LR disagreed (E1) and .619-.724 where LR or the router opposed EBM (E2), against about .51 in each comparison group, in folds 0, 1, 3 and 4",
+      "status": "post hoc and exploratory: the fixed screening criteria were not met and the fitting pools overlap across folds",
+      "required_controls": "continuous score-only controls (the within-band score position), registered before any new data are examined",
+      "stage": "Phase 3",
+      "influences": {
+       "qualification_thresholds": false,
+       "opening_conditions": false,
+       "correction_mechanisms": false
+      }
+     }
+    }
+   },
+   "reason": "Records the completed Step 4A EBM-reference diagnostic, its pre-fixed disposition, the corrected band order and the post-hoc Phase 3 hypothesis, without letting either change any requirement."
+  },
+  {
+   "path": "exposure_ledger",
+   "value": {
+    "rule": "every outer result exposed before a hypothesis record is sealed is listed in that record's exposure record; each Commit 4-6 step that releases outer labels or reads outer results extends the ledger write-once (registration: the exposing records) before the next hypothesis record is sealed; entries are historical facts, not requirements",
+    "entries_at_registration": [
+     {
+      "id": "pr47",
+      "kind": "historical",
+      "what": "PR 47 development comparisons and selective results on the 32,033 common outer rows",
+      "outer_labels": "released in PR 47",
+      "binding": "governing.pr47_development_comparisons and parents.records"
+     },
+     {
+      "id": "commit1_reference_comparisons",
+      "kind": "historical",
+      "what": "the Commit 1 reference comparisons, recomputed from tracked PR 47 records",
+      "outer_labels": "none newly released",
+      "binding": "c1_20261219_171459/reference_comparisons"
+     },
+     {
+      "id": "commit2_comparator_curves",
+      "kind": "historical",
+      "what": "the comparator-curve seal of the corrected_selective and standalone outer curves",
+      "outer_labels": "none newly released (PR 47 curves)",
+      "binding": "c2_20261220_004101/node_comparator_curves"
+     },
+     {
+      "id": "commit2_glass_a0",
+      "kind": "historical",
+      "what": "GLASS-A0 outer scoring, a descriptive trace of an infeasible configuration",
+      "outer_labels": "released against the sealed GLASS-A0 locks",
+      "binding": "c2_20261220_005121/a0_evaluation"
+     },
+     {
+      "id": "commit3_opaque",
+      "kind": "historical",
+      "what": "OPAQUE-B0 and OPAQUE-A0 outer evaluation, R1/R2 and enrichment",
+      "outer_labels": "released against the sealed OPAQUE locks",
+      "binding": "c3_20261220_132028/opaque_evaluation"
+     },
+     {
+      "id": "step3b_comparator_diagnostic",
+      "kind": "historical",
+      "what": "comparator compositions recovered from the sealed curves (external; zero fits)",
+      "outer_labels": "none newly released",
+      "binding": "external: pr48_step3b_comparator_diagnostic.json"
+     },
+     {
+      "id": "step4a_feasibility_diagnostic",
+      "kind": "historical",
+      "what": "Parts B (label-free on outer rows), C and D (fitting rows); Part A (outer-selected envelopes) not run",
+      "outer_labels": "none read",
+      "binding": "external: pr48_step4a_feasibility_diagnostic.json"
+     },
+     {
+      "id": "step4a_ebm_reference_band_diagnostic",
+      "kind": "historical",
+      "what": "the EBM-reference band screen on fitting rows and fitting labels",
+      "outer_labels": "none read",
+      "binding": "external: pr48_ebm_reference_band_diagnostic.json"
+     },
+     {
+      "id": "step4a_preservation_audits",
+      "kind": "historical",
+      "what": "hash audits of every bound artifact",
+      "outer_labels": "none read",
+      "binding": "external: pr48_preservation_audit.json, pr48_preservation_audit_r2.json"
+     },
+     {
+      "id": "step4a_economic_illustrations",
+      "kind": "historical",
+      "what": "Pre-registration discussion of contact-all, GLASS, recut EBM and contact unless issued negative, using previously exposed aggregate development counts. Illustrative scenarios only. No economic finding or new outer evaluation.",
+      "binding": "User-provided Step 4A discussion derived from PR 47 and PR 48 Commit 2 aggregate results. No separate run.",
+      "outer_labels": "none newly released",
+      "assumptions_usd": {
+       "subscription_value": 100,
+       "contact_costs": [
+        5,
+        4
+       ]
+      },
+      "selection_authority": false,
+      "qualification_authority": false
+     }
+    ]
+   },
+   "reason": "Approved exposure ledger: what every later exposure record starts from."
+  },
+  {
+   "path": "registration",
+   "value": {
+    "mechanism": "authenticated write-once local registration records (selective_cascade.registry, format pr48.registration/1) under research_logs/pr48/step4a_registry/, tracked and committed with Commit 4; their local arrays are Git-ignored and bound by SHA-256",
+    "roadmap": "Commit 4 is one Git commit holding Step 4A and Step 4B, made after Step 4B; no intermediate, temporary or squashed commit and no renumbering: the six-commit PR 48 structure is unchanged",
+    "in_force": "this amendment governs Commit 4-6 steps from its methodology record, the first record of the chain",
+    "kinds": {
+     "methodology": "this amendment: canonical digest, independent pin and LF file digest, the authenticated 1.0.0 contract and its pin, every decision check, the contradiction scan, the tracked and external evidence and the governing files; first and only once",
+     "comparator_implementation": "the comparator, screen, registry and workflow code and its tests with the comparator and screen definitions, after synthetic self-checks and before any lock or screen statistic; once",
+     "implementation_revision": "a registered correction of implementation code that comparator_implementation sealed (never a methodology file), before or between the lock, release and screen stages: it lists the files, the reason and the failure that prompted it, and is refused unless every existing comparator_locks and screens record replays identically under the revised code; no result is replaced",
+     "comparator_locks": "one per arm: both comparators' fitting-row alignment, per-fold locks or unavailability with reasons, rejection reports and the digests of their fitting-side calls, confidences and actions; zero fits; before any Commit 4 candidate fit",
+     "hypothesis": "one per arm and iteration (iteration_records), with its exposure record, before the comparators' outer release and before any code change or fit of that iteration (timing)",
+     "exposure": "an outer release or read outside the other exposing records, appended to the ledger before the next hypothesis record",
+     "comparator_release": "once, after both arms' iteration-1 hypothesis records: the comparators' outer points and fixed statuses (comparators.status_rule); an exposing record",
+     "screens": "one per prototype: the fitting-side screens and the resulting opening dispositions; zero fits; no outer row",
+     "correction_implementation": "one per arm and iteration, after its hypothesis record: the correction code and its registration identities; the only kind that may re-seal a file sealed earlier, and only the files it lists",
+     "iteration_outcome": "one per arm and iteration: the stopping outcome (S0-S3), an infeasible candidate, a computational failure or an exhausted allowance kept distinct, fits and seconds charged and the disposition; an exposing record when outer results are read",
+     "second_iteration": "one per arm: the stopping.S4 decision"
+    },
+    "record": [
+     "kind and scope",
+     "a random unique identity and a sequence number",
+     "the registering machine's UTC timestamp",
+     "the content digest of the previous record",
+     "the base HEAD and branch and the digests of the staged and unstaged differences and of the status listing",
+     "the sealed inputs: repository paths with LF SHA-256",
+     "the governing identities: the 1.0.0 and 1.1.0 pins",
+     "the records it depends on, by content digest",
+     "the exposure ledger at registration",
+     "the kind's body and any local arrays by SHA-256",
+     "its content digest (feature_research.research_records.content_digest) and a .sha256 sidecar of its bytes"
+    ],
+    "rules": {
+     "write_once": "a record is created exclusively and never overwritten, replaced or deleted by the registry; a second record of a once-only kind and scope is refused",
+     "verification_before_execution": "every dependent step verifies the whole chain (sidecars, content digests, canonical form, predecessors, sequence, identities, timestamp order, kinds, scopes and dependencies) and every sealed input first, and does not run on any mismatch",
+     "sealed_inputs": "a sealed file may change later only through a record that lists it: a correction_implementation record, or for implementation files an implementation_revision record under which every existing result record replays identically; any other change is an unauthorised change and stops every dependent step",
+     "additions": "new files, new records and documentation updates do not invalidate earlier records: only sealed inputs are compared",
+     "interruption": "a record whose sidecar is missing is completed only if its own content digest verifies; any other partial state fails closed",
+     "reproducibility": "the chain and its sealed inputs verify from the eventual Commit 4 state (python -m selective_cascade.registry --verify)"
+    },
+    "limitations": [
+     "a local timestamp and a local chain prove order and integrity within the repository, not chronology to a third party",
+     "the registry cannot stop a person from rewriting the folder; the committed chain, its digests and the external evidence copies are what reviewers check",
+     "local arrays are Git-ignored; their digests are tracked and the arrays are kept with the evidence"
+    ]
+   },
+   "reason": "Commit 4 is one Git commit holding Steps 4A and 4B, so the registrations the amendment requires before dependent execution are authenticated write-once local records, not intermediate commits; the record states what such a registration proves and what it does not."
+  }
+ ],
+ "limitations": [
+  "Specifications only: the comparators, screens, correction candidates and reporting are implemented by later locally registered steps (registration), which must conform to the effective specification.",
+  "Development evidence only: every Commit 4-5 verdict is conditional on the adaptive path after the Commit 2-3 exposures; independent validation needs comparison amendment 1.2.0 and an unexposed population (evidence_roles).",
+  "The external evidence is verified by digest on the Windows machine, not from the repository.",
+  "Local registration: the registry's timestamps come from the registering machine's clock and its chain is local, so it proves order and integrity inside the repository (digests, write-once files, chained predecessors, sealed inputs), not chronology to a third party; no external timestamp is used."
+ ]
+}

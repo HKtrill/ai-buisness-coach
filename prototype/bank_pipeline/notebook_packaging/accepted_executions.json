@@ -24,6 +24,14 @@
   "prototype/churn_pipeline/notebooks/churn_distributions.ipynb": {
    "current": null,
    "reason": "Legacy IBM Telco feasibility prototype (prototype/churn_pipeline); its tracked copy has no outputs and no accepted execution is recorded"
+  },
+  "prototype/bank_pipeline/research_logs/pr48/glass_stage2_development.ipynb": {
+   "current": null,
+   "reason": "PR 48 Step 4A development notebook, output-free by design; PR 49 folds it into the developer environment, and no accepted execution is recorded"
+  },
+  "prototype/bank_pipeline/research_logs/pr48/final_evidence.ipynb": {
+   "current": null,
+   "reason": "PR 48 evidence notebook, output-free by design; its two clean-kernel executions are part of the Commit 6 evidence archive, and its record is research_logs/pr48/c6_<run>/exit_matrix.json"
   }
  },
  "executions": {

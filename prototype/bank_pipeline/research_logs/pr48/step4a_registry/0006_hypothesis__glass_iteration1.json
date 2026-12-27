@@ -1,0 +1,188 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "35cab77a12eb171c585226c1b6779a166d7039a16ecf86d2e75dde694c33b08a",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "adverse_effects": [
+      "outer precision at or just below 0.33 (near-feasible within the 0.006 tolerance gives 'inconclusive: near-feasible', not qualification)",
+      "a smaller and lower-base-rate remainder for the arbiter, so Pass 2 may select fewer rules",
+      "levels chosen below the plateau boundaries may not transfer across blocks with different calibration maps",
+      "more issued positives at lower certainty raise FP and selective risk"
+    ],
+    "bindings": {
+      "comparator_locks": {
+        "glass": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+        "opaque": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea"
+      },
+      "methodology": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0"
+    },
+    "change": "correction_mechanisms.recommended_first_iterations.glass.change, verbatim: the positive filter's internal level grid becomes 1...1000 thousandths instead of ceil(0.33 x 1000)...1000; the constraint is unchanged (a level is admissible only if its pooled leave-one-block-out decisions meet precision 0.33 exactly; then most issued rows, ties to the lower level); the fold lock still requires the integrated system to meet every floor on the fitting rows; negative side, ILP passes, gates, CBC settings, nested structure and fold lock unchanged; reporting.gate_rejections recorded. Implemented after this record is sealed, as a GLASS-A0 variant with its own registration id, reservation and publication records recognised by the existing-runs guard (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+    "configurations": "1 of the 2 GLASS configurations of this iteration (budgets.discretionary_per_iteration.glass)",
+    "estimators": "S0 first with zero fits; then the GLASS-A0 fit graph: at most 5 base two-pass ILP fits and 5 conditional repeats (10 fits)",
+    "evidence": {
+      "honest_positive_filter": {
+        "fold_0": {
+          "blocks_at_level_330": "3 of 4",
+          "effective_recall": 0.6545,
+          "issued": 5683,
+          "precision": 0.3403,
+          "recall_floor_tp": 1862,
+          "tp": 1934
+        },
+        "fold_1": {
+          "blocks_at_level_330": "4 of 4",
+          "effective_recall": 0.638,
+          "issued": 5322,
+          "precision": 0.3536,
+          "recall_floor_tp": 1859,
+          "tp": 1882
+        },
+        "fold_2": {
+          "blocks_at_level_330": "2 of 4",
+          "effective_recall": 0.6339,
+          "issued": 5126,
+          "precision": 0.3652,
+          "recall_floor_tp": 1861,
+          "tp": 1872
+        },
+        "fold_3": {
+          "blocks_at_level_330": "2 of 4",
+          "effective_recall": 0.6252,
+          "issued": 5149,
+          "precision": 0.3583,
+          "recall_floor_tp": 1860,
+          "tp": 1845
+        },
+        "fold_4": {
+          "blocks_at_level_330": "4 of 4",
+          "effective_recall": 0.6348,
+          "issued": 5101,
+          "precision": 0.367,
+          "recall_floor_tp": 1858,
+          "tp": 1872
+        }
+      },
+      "precision_slack_tp": {
+        "definition": "S = tp - 0.33 x issued. This is the precision margin in true-positive equivalents. If all existing calls stay fixed, adding n positive calls with t subscribers preserves the precision floor exactly when 0.33 x n - t <= S. With no added subscribers, fold 3 allows floor(145.83 / 0.33) = 441 extra calls.",
+        "fold_0": 58.61,
+        "fold_1": 125.74,
+        "fold_2": 180.42,
+        "fold_3": 145.83,
+        "fold_4": 188.67
+      },
+      "recall_slack_tp": {
+        "fold_0": 72,
+        "fold_1": 23,
+        "fold_2": 11,
+        "fold_3": -15,
+        "fold_4": 14
+      },
+      "records": [
+        "history.dispositions_under_1_0_0.GLASS-A0 of the amendment",
+        "research_logs/pr48/README.md, Commit 4 Step 4A, Part D (fitting rows, fitting labels in-sample, descriptive)"
+      ],
+      "whole_plateaus": "adding every block's next calibrated plateau breaks the precision floor in every fold (0.2604-0.3278), so the extension has to choose levels, not whole plateaus"
+    },
+    "expected_effect": {
+      "S0": "not a no-op: with 15 of 20 nested levels at the lower bound, at least one positive cut changes in at least one fold",
+      "claim": "no expectation about the primary claim is registered here: the comparators' outer statuses are not yet known",
+      "fitting": "The honest filter is expected to issue more positive calls in every fold where a nested level sat at 330 and close the fold-3 recall shortfall of 15 subscribers. For purely additional calls at precision p below 0.33, at most floor(S / (0.33 - p)) calls can be added. At p >= 0.33 the precision floor alone puts no limit on additions. If calls are replaced, use the net changes in true positives and issued positives.",
+      "locks": "all five folds lock (primary expectation); falsified if fold 3 or any other fold stays infeasible",
+      "outer": "effective recall rises by about 0.5 to 3 points; pooled precision moves toward 0.33; coverage changes by at most about 0.02 in either direction, because the added positives come from rows the filter previously passed to the arbiter"
+    },
+    "exposure": {
+      "chain": [],
+      "comparators_outer": "not released: this record is sealed before the comparator release",
+      "entries_at_registration": [
+        "pr47",
+        "commit1_reference_comparisons",
+        "commit2_comparator_curves",
+        "commit2_glass_a0",
+        "commit3_opaque",
+        "step3b_comparator_diagnostic",
+        "step4a_feasibility_diagnostic",
+        "step4a_ebm_reference_band_diagnostic",
+        "step4a_preservation_audits",
+        "step4a_economic_illustrations"
+      ],
+      "rule": "every outer result exposed before a hypothesis record is sealed is listed in that record's exposure record; each Commit 4-6 step that releases outer labels or reads outer results extends the ledger write-once (registration: the exposing records) before the next hypothesis record is sealed; entries are historical facts, not requirements"
+    },
+    "id": "G-1",
+    "iteration": 1,
+    "limitation": "GLASS-A0 is infeasible under 1.0.0: fold 3 has no candidate meeting the fitting floors (1,845 of the 1,860 subscribers the recall floor needs). The positive filter's nested level grid starts at the precision floor (ceil(0.33 x 1000) = 330 thousandths), where 15 of the 20 nested block levels sit, so the honest filter cannot issue rows below that level although its honest precision exceeds 0.33 in every fold.",
+    "mechanism": "filter level and selection",
+    "remaining_resources": {
+      "K_before": 1,
+      "K_if_outer_scored": 2,
+      "iterations_after": 1,
+      "iterations_before": 2,
+      "m": 4,
+      "reserve": "budgets.reserved unchanged and unspent; no ablation is run or charged in PR 48 (ablations: Phase 3)"
+    },
+    "reused_artifacts": [
+      "the PR 47 Step 3B stream seal and Step 4A site tables (fitting rows and labels)",
+      "the GLASS-A0 registration settings, fold pools and router-bin construction (deterministic feature construction)",
+      "the sealed comparator locks C_ref and C_std (registry kind comparator_locks)"
+    ],
+    "runtime_and_charging": "within 16,200 seconds and 10 fits (budgets.discretionary_per_iteration.glass); charged to GLASS iteration 1 of the correction cycle; S0 runs with zero fits and, as a no-op, still consumes the iteration (stopping.S0)",
+    "stopping_rules": [
+      "stopping.S0",
+      "stopping.S1",
+      "stopping.S2",
+      "stopping.S3",
+      "stopping.S4 for any second iteration"
+    ],
+    "timing": "each arm's hypothesis record is sealed write-once, with its digest, before the comparators' outer results are released and before any code change or fit for that iteration; the seal is a local registration record (registration.kinds.hypothesis), and the iteration's code is sealed afterwards (registration.kinds.correction_implementation)"
+  },
+  "content_sha256": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+  "created_utc": "2026-12-23T04:16:02.349983+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "b872ff0e7a01455a9f7c2229559cb6f5",
+  "inputs": {
+    "research_logs/pr48/step4a_iteration1_hypotheses.json": "4a2835cc4c26ceee57b1b717a8da32c3253612c973956c1afa66e9fcd71bfd3d"
+  },
+  "kind": "hypothesis",
+  "previous": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+  "requires": [
+    {
+      "content_sha256": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+      "kind": "comparator_locks",
+      "scope": "glass",
+      "seq": 3
+    },
+    {
+      "content_sha256": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+      "kind": "comparator_locks",
+      "scope": "opaque",
+      "seq": 5
+    }
+  ],
+  "scope": "glass.iteration1",
+  "seq": 6,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

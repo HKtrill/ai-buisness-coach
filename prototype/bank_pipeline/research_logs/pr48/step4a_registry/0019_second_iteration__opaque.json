@@ -1,0 +1,77 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "730f8a1c1951aefda358b2b6ca5143288e14a2ccbdabcba4cb6edbc2943517db",
+    "unstaged_diff_sha256": "f661f412c45279fcca300467034093c57d451ccd76faf48f3e4b287b51b8682e"
+  },
+  "body": {
+    "decision": "not opened: no newly observed, named limitation (the person's decision)",
+    "iteration1_outcome": "infeasible_S2",
+    "iterations_remaining": 0,
+    "qualified": false,
+    "rule": "stopping.S4"
+  },
+  "content_sha256": "34859e7f4f5bc4b2a0ce4474e14de153528c0985f8b718a4c9b1cb54af6728e5",
+  "created_utc": "2026-12-23T20:36:21.167001+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      },
+      {
+        "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+        "kind": "iteration_outcome",
+        "scope": "glass.iteration1",
+        "seq": 15,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible G-1 candidate"
+      },
+      {
+        "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+        "kind": "iteration_outcome",
+        "scope": "opaque.iteration1",
+        "seq": 16,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible A0-L candidate"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "3c3f91181f5c4a2f8552d37979d0afbb",
+  "inputs": {},
+  "kind": "second_iteration",
+  "previous": "89473239b9a01aa57c674b0eb4a09ab389d17e1361261a5b602018cc8cea4b35",
+  "requires": [
+    {
+      "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+      "kind": "iteration_outcome",
+      "scope": "opaque.iteration1",
+      "seq": 16
+    }
+  ],
+  "scope": "opaque",
+  "seq": 19,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

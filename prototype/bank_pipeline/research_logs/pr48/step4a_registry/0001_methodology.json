@@ -1,0 +1,315 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "08b7803ac283e85643f41438db1b52648d5c14cb2c1995342114a52934ece235",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "decisions": {
+      "ablation_definitions_kept_for_phase3": true,
+      "ablations_phase3_not_a_prerequisite": true,
+      "at_least_one_exact_comparator": true,
+      "axis_family_fixed": true,
+      "band_0_is_highest": true,
+      "bootstrap_preserved": true,
+      "both_iterations_available": true,
+      "ceilings_preserved": true,
+      "comparators_registered": true,
+      "contribution_not_claimed": true,
+      "deferrals": true,
+      "designation_cap_two": true,
+      "diagnostic_outcome_and_disposition": true,
+      "diagnostic_separate_from_screens": true,
+      "dominance_requires_all_axes": true,
+      "economic_illustrations_inert": true,
+      "economic_scope_clauses": true,
+      "exact_candidate_floor_attainment": true,
+      "exposure_ledger": true,
+      "feature_construction_accounted": true,
+      "first_iterations_g1_a0l": true,
+      "fitting_lock_preserved": true,
+      "five_disposition_levels": true,
+      "floors_preserved": true,
+      "full_training_rule_preserved": true,
+      "g1_noop_stop_consumes_iteration": true,
+      "historical_dispositions_stand": true,
+      "improvement_against_every_exact_comparator": true,
+      "k_rule": true,
+      "matching_rule_preserved": true,
+      "mechanism_families_preserved": true,
+      "multiplicity_not_relaxed": true,
+      "near_feasible_and_unavailable_classified": true,
+      "no_ablation_charged_in_pr48": true,
+      "no_exact_comparator_no_route": true,
+      "no_intermediate_commit_requirement": true,
+      "no_opaque_b0_correction": true,
+      "opening_conditions_preserved": true,
+      "phase2_exit_criteria": true,
+      "phase3_hypothesis_inert": true,
+      "populations_preserved": true,
+      "primary_claim_is_constrained_coverage": true,
+      "qualification_conditions_keyed": true,
+      "r1_r2_enrichment_descriptive": true,
+      "registration_local_write_once": true,
+      "rejection_reasons_reported": true,
+      "safeguards_in_their_roles": true,
+      "screen_definitions_registered": true,
+      "stability_and_support_items_preserved": true,
+      "support_preserved": true,
+      "tolerances_preserved": true,
+      "traces_preserved_for_phase3": true,
+      "uncapped_preservation": true
+    },
+    "effective_sha256": "175ba9a2bfbf70caae5607f978c873f9d77206ca98bfbadd6574d7d6c8ea756b",
+    "roadmap": "Commit 4 is one Git commit with Steps 4A and 4B, made after Step 4B",
+    "statement": "pr48-decision-contract 1.1.0 is in force for PR 48 Commit 4-6 steps from this record (amendment registration)",
+    "summary": {
+      "additions": 25,
+      "amendment": {
+        "canonical_sha256": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+        "id": "pr48-decision-contract",
+        "path": "research_logs\\pr48\\decision_contract_amendment_v1_1.json",
+        "pinned": true,
+        "version": "1.1.0"
+      },
+      "base": {
+        "canonical_sha256": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+        "file_sha256_lf": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+        "full_authentication": "passed",
+        "path": "research_logs/pr48/decision_contract_v1.json",
+        "pinned": true,
+        "version": "1.0.0"
+      },
+      "changes": 10,
+      "contradictions": [],
+      "decisions": {
+        "checked": 53,
+        "failed": []
+      },
+      "effective_sha256": "175ba9a2bfbf70caae5607f978c873f9d77206ca98bfbadd6574d7d6c8ea756b",
+      "external_evidence": {
+        "declared": 17,
+        "folders": [
+          "C:\\Users\\phill\\projects\\research_evidence\\pr48\\commit3",
+          "C:\\Users\\phill\\projects\\research_evidence\\pr48\\commit4"
+        ],
+        "items": [
+          {
+            "file": "pr48_step4a_methodology_supplement_r6a.md",
+            "found": [
+              "[1] step4a_final\\final_documentation\\pr48_step4a_methodology_supplement_r6a.md"
+            ],
+            "required": true,
+            "sha256": "a076b9ffc4ce1462e7f3e07148ce2fde6cecd0e3343f1c7fdc0d55defab31814"
+          },
+          {
+            "file": "pr48_step4a_documentation_r5a.patch",
+            "found": [
+              "[1] step4a_final\\final_documentation\\pr48_step4a_documentation_r5a.patch"
+            ],
+            "required": true,
+            "sha256": "ac9bfb0ae58bad3557aa03142da12a9cff04fbd4ef346e216d5fa95cfaec5bf8"
+          },
+          {
+            "file": "apply_step4a_docs.py",
+            "found": [
+              "[1] step4a_final\\final_documentation\\apply_step4a_docs.py"
+            ],
+            "required": false,
+            "sha256": "8dab31cd40d26c880de030d8a482e112d64972c0dff40133d623a8ed14c1df62"
+          },
+          {
+            "file": "pr48_ebm_reference_band_diagnostic.py",
+            "found": [
+              "[1] step4a_final\\pr48_ebm_reference_band_diagnostic.py"
+            ],
+            "required": true,
+            "sha256": "627fdb0eb7f2b9a9fa27294fb2ea00ae8663c7ed62404a77e4e0c7fb4775cfa2"
+          },
+          {
+            "file": "pr48_ebm_reference_band_diagnostic.json",
+            "found": [
+              "[1] step4a_final\\pr48_ebm_reference_band_diagnostic.json"
+            ],
+            "required": true,
+            "sha256": "deeda2953b0304c08855b541b325a25b26db638d53ae3e9b25e98169e4ff73a5"
+          },
+          {
+            "file": "band_selftest.json",
+            "found": [
+              "[1] step4a_final\\band_selftest.json"
+            ],
+            "required": false,
+            "sha256": "27d89b995f60399ab87181638560cac0c7968bd1deee0882daf38358fc385a29"
+          },
+          {
+            "file": "band_summary.json",
+            "found": [
+              "[1] step4a_final\\band_summary.json"
+            ],
+            "required": false,
+            "sha256": "a469fc7dcbe600894deed1c16193e628e7a1491bb5b7bb1f5fa7a23f426a1ec0"
+          },
+          {
+            "file": "pr48_preservation_audit.py",
+            "found": [
+              "[1] pr48_preservation_audit.py"
+            ],
+            "required": false,
+            "sha256": "2c93a8f56660cb41605fa43de6223810220710b51ae115999c01d055223c992d"
+          },
+          {
+            "file": "pr48_preservation_audit.json",
+            "found": [
+              "[1] pr48_preservation_audit.json"
+            ],
+            "required": false,
+            "sha256": "b8af5c313da036c939a2e7dbccee071a89cca3180312f708e93826d0e8da652c"
+          },
+          {
+            "file": "pr48_preservation_audit.py",
+            "found": [
+              "[1] step4a_final\\pr48_preservation_audit.py"
+            ],
+            "required": true,
+            "sha256": "e9f2ca3b12d1aa67c6e9e808598bc1badd2d78ae03c2c7f1b1396937c4dd1be3"
+          },
+          {
+            "file": "pr48_preservation_audit_r2.json",
+            "found": [
+              "[1] step4a_final\\pr48_preservation_audit_r2.json"
+            ],
+            "required": true,
+            "sha256": "8b0a776a6cbe5d5efd8a1379cb7f11a7e5132aaf68968b7f01bf9fc536e3ab94"
+          },
+          {
+            "file": "audit_r2_summary.json",
+            "found": [
+              "[1] step4a_final\\audit_r2_summary.json"
+            ],
+            "required": false,
+            "sha256": "5a3d92f7ba86c8d21b52e3b9405f183e742b48344727e4cb4d22a8c96a7834a7"
+          },
+          {
+            "file": "tools_r2_status_before.txt",
+            "found": [
+              "[1] tools_status_after.txt",
+              "[1] tools_status_before.txt",
+              "[1] documentation_v2\\status.txt",
+              "[1] step4a_final\\tools_r2_status_after.txt",
+              "[1] step4a_final\\tools_r2_status_before.txt"
+            ],
+            "required": false,
+            "sha256": "8d0ef2cb6cd9afc805ddbb3d5d3b2d37426d85ccf26e33d364a5fbbd4d76a575"
+          },
+          {
+            "file": "pr48_step4a_feasibility_diagnostic.py",
+            "found": [
+              "[1] pr48_step4a_feasibility_diagnostic.py"
+            ],
+            "required": false,
+            "sha256": "df3252d94e0e4d622a6fd589ebae1bf2f220fd9825d7b24bab71b0cc36c1dbe2"
+          },
+          {
+            "file": "pr48_step4a_feasibility_diagnostic.json",
+            "found": [
+              "[1] pr48_step4a_feasibility_diagnostic.json"
+            ],
+            "required": false,
+            "sha256": "fc49f31ce101de57e8dceff3243c5f299fae993c164555f1ad3d8e35c7905ca2"
+          },
+          {
+            "file": "pr48_step3b_comparator_diagnostic.py",
+            "found": [
+              "[0] pr48_step3b_comparator_diagnostic.py"
+            ],
+            "required": false,
+            "sha256": "8a49b0a33d244a40e17b799ebd7087bdc4c8c7b5f30862924c8433b641a41e95"
+          },
+          {
+            "file": "pr48_step3b_comparator_diagnostic.json",
+            "found": [
+              "[0] pr48_step3b_comparator_diagnostic.json"
+            ],
+            "required": false,
+            "sha256": "2e2b553b7d686edad109e609e173be79b23c140f8d7c8d4572a1b7a375e7ef22"
+          }
+        ],
+        "required_missing": [],
+        "skipped": [],
+        "verified": 17
+      },
+      "fits": 0,
+      "outer_labels": 0,
+      "sections": {
+        "added": 15,
+        "amended": 6,
+        "extended": 2,
+        "unchanged": 14
+      },
+      "tracked_evidence": {
+        "external_declared": 17,
+        "records": [
+          "c1_20261219_171459/reference_comparisons",
+          "c2_20261220_004101/node_comparator_curves",
+          "c2_20261220_005121/a0_locks",
+          "c2_20261220_005121/a0_evaluation",
+          "c3_20261220_132028/opaque_b0_locks",
+          "c3_20261220_132028/opaque_a0_locks",
+          "c3_20261220_132028/opaque_evaluation",
+          "c4_20261213_152316/step4a_locks"
+        ],
+        "registrations": [
+          "decision_contract_v1",
+          "step2a_glass_a0",
+          "step3a_opaque"
+        ]
+      },
+      "writes": 0
+    }
+  },
+  "content_sha256": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0",
+  "created_utc": "2026-12-23T03:44:08.384597+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "a4f8367cacb04727b423cf064cb8462f",
+  "inputs": {
+    "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+    "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+    "selective_cascade/amendment.py": "e752759b4f091f760f8372b0d5314800d1d9ec69e1fab0a704450de0455d6007",
+    "selective_cascade/amendment_pin.py": "179142c97111e9e258f4e3fc4b55f31a7093dd053db342b7e15fb86db3843915",
+    "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+    "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+    "selective_cascade/registry.py": "67a7b627eb87415cec94bb371be620cfa39d581daa42a1e6d1c8b955790d1367",
+    "selective_cascade/test_amendment.py": "99affe5a2c6c134ceb2e180a2a850a000d7e03513f71af38aa45d20ef1083153",
+    "selective_cascade/test_registry.py": "7f5a5074e37f968b23c2255584921ae4a9680d4630f873a9229f749e500b9077"
+  },
+  "kind": "methodology",
+  "previous": null,
+  "requires": [],
+  "scope": null,
+  "seq": 1,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

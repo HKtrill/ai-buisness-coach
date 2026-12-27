@@ -1,0 +1,142 @@
+{
+ "id": "pr48-decision-contract",
+ "version": "1.2.0",
+ "kind": "prospective amendment",
+ "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+ "amends": {
+  "id": "pr48-decision-contract",
+  "version": "1.1.0",
+  "canonical_sha256": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+  "effective_sha256": "175ba9a2bfbf70caae5607f978c873f9d77206ca98bfbadd6574d7d6c8ea756b",
+  "registered": "registry record 1 (methodology)"
+ },
+ "status": "prospective: in force for R-1 alone from its refinement-ledger record 1 (research_logs/pr48/step4a_refinement/0001_amendment.json), written after registry record 21 and before any R-1 computation; every 1.1.0 rule, registration, record, outcome and disposition stands unchanged",
+ "anchor": {
+  "registry_record": 21,
+  "kind": "iteration_outcome",
+  "scope": "glass.iteration2",
+  "content_sha256": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+  "meaning": "the correction cycle is complete: both arms' iteration-1 outcomes (records 15-16), the S4 records (18 GLASS opened, 19 OPAQUE not opened) and GLASS's iteration-2 outcome G-2 (record 21, no_op_S3)"
+ },
+ "rationale": [
+  "G-2 removed the displacement of admissible Pass 2 rules (7 admissible depth-2 rules in folds 0-2, against 0 eligible before) but no selection met the collective Pass 2 obligations, so both passes still could not be shown to issue decisions together.",
+  "The exhaustive frontier of the depth-3 rule language on the Commit 2 Pass 2 populations (fitting rows only, zero estimator fits) separates the binding constraints: (a) no union of >= 75 rows reaches precision 0.33 in any fold, over every admissible rule (CBC proof); (b) with a 25-row union support, single rules carry folds 0 and 4, so the two-rule minimum binds there; (c) G-2's depth-2 gate leaves 6, 62, 20, 24 and 15 of the 44, 102, 83, 24 and 15 admissible depth-3 rules unreachable (their depth-2 parents are below 0.20 precision), and the optimum in folds 1 and 4 uses only such rules, so the search breadth binds there; (d) fold 3 holds no rule set reaching 0.33 at any support (a ceiling of the language there).",
+  "The person then directed that the constraints be loosened as far as needed to establish functional feasibility and meaningful participation of both passes, with the GLASS floors kept as evaluation references rather than requirements of this diagnostic, and the precision-coverage frontier mapped rather than restricted.",
+  "The loosened frontier (per-rule precision 0.20-0.12 and support 25-10, union precision 0.33-0.15 and support 25-50, one rule) and the Pass 1 levels (union NPV 0.957-0.93, rule precision and leakage, union leakage, support), both at zero estimator fits on fitting rows, show where both passes begin to contribute. At per-rule floors 0.15 / 15, Pass 2 at union precision 0.20 / 50 rows selects 94-260 rows in every fold of the Commit 2 Pass 2 populations, 2.5-6.1 times its rows at 0.33 / 25 (fold 3 has no selection at 0.33), and deployed after the Commit 2 Pass 1 it meets every GLASS floor in-sample in every fold, fold 3 included (effective recall 0.6252 -> 0.6317). Pass 1 at union NPV 0.95 routes 1.1-3.4 times GLASS-A0's in-sample Pass 1 rows (more than three times in folds 0, 3 and 4), with an integrated fitting NPV of 0.9568-0.9573: just below the 0.957 reference in folds 2 and 4, where the fold lock would fall back to the filter alone; below 0.95 the integrated NPV falls below the reference in every fold.",
+  "R-1 takes per-rule 0.15 / 15, union 0.20 / 50, one rule, and Pass 1 union NPV 0.95: the middle of the person's suggested union-precision range, where Pass 2 selects about twice its rows at 0.25 / 50 (1.5-2.3 times by fold) and both passes issue a material share of the fitting decisions, short of union precision 0.15, where label permutations admit a selection in 12-20 of 20 permutations per fold and reach the real subscriber counts in four of the five folds. The permutation null shows R-1's level is itself partly chance: permuted labels reach comparable subscriber counts in folds 0, 1 and 3 (maxima 33, 54 and 30 against 32, 52 and 19 real), while folds 2 and 4 stay above every permutation. Measuring how much of R-1's Pass 2 survives on the outer folds is the diagnostic's question; the remaining loosened levels stay fitting-side frontier evidence, and a tightened configuration (union precision 0.25 or 0.33) is a later registration."
+ ],
+ "role": "diagnostic: R-1 measures both passes' participation and the precision-coverage trade-off; the GLASS floors (precision 0.33, NPV 0.957, effective recall 0.63) remain the fold lock's rule and the evaluation's references, and the descriptive evaluation reports every nested candidate (filter, filter+pass1, filter+pass1+pass2) in every fold whether or not its lock is feasible",
+ "authorization": {
+  "evaluations": 1,
+  "arm": "glass",
+  "id": "R-1",
+  "registration": {
+   "path": "research_logs/pr48/step4a_glass_r1_v1.json"
+  },
+  "not_an_iteration": "R-1 is outside continuation.correction_cycle, which stays complete; it opens no third iteration, reopens neither arm's cycle and changes no earlier outcome or disposition",
+  "no_further": "no further registered refinement, correction or configuration evaluation of either arm in PR 48 Step 4A; the loosened frontier stays fitting-side evidence, further fitting-side points are development evidence (the Stage 2 development notebook's ledgered experiments), and any tightened configuration chosen from them needs its own registration (PR 53 Stage 2 configuration study, Phase 3)"
+ },
+ "changes": {
+  "search": {
+   "name": "Pass 2 search breadth (candidate search; registered separately from the thresholds)",
+   "rule": "the Pass 2 generator keeps every structurally valid depth-2 SUBSCRIBE rule with support >= min_support_pass2 for depth-3 expansion, with no depth-2 beam pruning; the depth-3 constraints, the depth-3 beam (100), the beam score and the diversity weight are unchanged; the depth-2 rules reach the selector's per-rule gates as before",
+   "justification": "every admissible depth-3 rule becomes reachable; G-2's gate left the optimum unreachable in folds 1 and 4",
+   "not_a_ranking_change": "the beam score (recall^3 x precision x coverage) is not changed"
+  },
+  "thresholds": {
+   "min_precision_subscribe": {
+    "registered": 0.2,
+    "r1": 0.15,
+    "applies": "Pass 2 per-rule precision (generation and gate)"
+   },
+   "min_support_pass2": {
+    "registered": 25,
+    "r1": 15,
+    "applies": "Pass 2 per-rule support (generation; depth-2 search)"
+   },
+   "min_union_precision_pass2": {
+    "registered": 0.33,
+    "r1": 0.2,
+    "applies": "Pass 2 union precision (selector)"
+   },
+   "min_union_support_pass2": {
+    "registered": 75,
+    "r1": 50,
+    "applies": "Pass 2 union rows (selector)"
+   },
+   "min_pass2_rules": {
+    "registered": 2,
+    "r1": 1,
+    "applies": "Pass 2 cardinality (selector)"
+   },
+   "min_union_npv_pass1": {
+    "registered": 0.957,
+    "r1": 0.95,
+    "applies": "Pass 1 union NPV (selector)"
+   },
+   "unchanged": "the Pass 2 recall bounds 0.01-0.35, coverage cap 0.99, novelty 0.25 and at most 8 rules; the Pass 1 per-rule precision 0.93, leakage 0.05 / 800 and support 120, union support 125 and union leakage 0.15, novelty 0.20 and 1-8 rules; the rows objective; CBC 300 s per phase with gapRel 0"
+  }
+ },
+ "unchanged": [
+  "the EBM certainty filter (GLASS-A0's Commit 2 locks, reproduced at zero fits)",
+  "the OOF Pass 1 remainder procedure over 5 inner folds; feature construction; the upstream PR 47 streams",
+  "the fold lock rule, the GLASS floors as references (precision 0.33, NPV 0.957, effective recall 0.63), the comparators (C_ref, C_std) and the evaluation methodology",
+  "every PR 47 module (R-1 subclasses the Pass 2 generator's constraints and beam in selective_cascade.corrections)"
+ ],
+ "selection_basis": {
+  "rule": "fitting-side diagnostics and the person's direction only; no outer result was used to choose R-1",
+  "evidence": [
+   "G-2's zero-fit extraction pr48_g2_extract_20261223_123731 (Commit 2 Pass 2 populations, fitting rows; SHA-256 of its SHA256SUMS.txt 29908908972590bd703e75bfc968235339915c8422ee287c2bf89cbace9f697a)",
+   "the exhaustive and loosened Pass 2 frontiers (selective_cascade.corrections.pass2_frontier) with the label-permutation null and the integrated fitting effects against the Commit 2 locks",
+   "the Pass 1 levels replayed with the real generator and selector, with the Pass 2 optimum on their remainders",
+   "zero-estimator-fit replays of the real generator and selector under GLASS-A0, G-2 and R-1"
+  ]
+ },
+ "budget": {
+  "configurations": 1,
+  "two_pass_fits": 10,
+  "seconds": 16200,
+  "basis": "budgets.discretionary_per_iteration.glass (one configuration's ceilings), unchanged"
+ },
+ "stopping": {
+  "S0": "zero fits, a screen: if no fold of the Commit 2 Pass 2 population admits a selection under R-1's Pass 2 obligations, R-1 is recorded no_op_S0 with no fit",
+  "S1": "any ceiling (fits, seconds, the single retry): failed, never scored",
+  "S3": "every fold's lock equal to its Commit 2 lock: no outer scoring",
+  "S2": "otherwise any fold infeasible: a descriptive outer evaluation of every candidate",
+  "locked": "every fold locked: a descriptive evaluation (no exact comparator, so not qualifying)"
+ },
+ "dispositions": {
+  "statistical_qualification": "not assessable: no exact comparator (primary_claim.no_exact_comparator)",
+  "preservation": "experimentally preserved, as every Step 4A outcome",
+  "designation": "not designated by PR 48",
+  "economic": "not assessed",
+  "retirement": "none"
+ },
+ "multiplicity": {
+  "K_before": 2,
+  "K_if_outer_scored": 3,
+  "m": 4,
+  "rule": "the registered K rule: every GLASS candidate reaching outer scoring counts (GLASS-A0, G-1)"
+ },
+ "exposure": {
+  "seen_before_registration": [
+   "every outer result recorded before registry record 21 (Commit 2 GLASS-A0, Run B G-1 and A0-L, their dispositions)",
+   "G-2's outcome (no outer scoring)"
+  ],
+  "shaping": "none: R-1's changes follow from fitting-side diagnostics alone; the outer results above shaped neither the mechanism nor the thresholds"
+ },
+ "records": {
+  "mechanism": "authenticated write-once refinement records (selective_cascade.corrections.refinement, format pr48.refinement/1) under research_logs/pr48/step4a_refinement/, chained to registry record 21; the registry's sealed kinds are not changed",
+  "kinds": [
+   "amendment",
+   "refinement_implementation",
+   "refinement_outcome"
+  ],
+  "runs": "research_logs/pr48/step4a_corrections/refinement/ (r1_reservation.json, r1_publication.json, c4_<id>/)"
+ },
+ "reporting": [
+  "GLASS-A0, G-1, G-2 and R-1: effective configuration values; candidate generation and rejection counts by fold and depth; selected rules and firing counts; Pass 1 NPV, coverage and subscriber leakage; Pass 2 precision, coverage and subscribers recovered; combined precision, NPV, effective recall and coverage; fold stability; binding constraints and limitations",
+  "observed performance, fitting-side feasibility bounds and proven ceilings kept apart"
+ ],
+ "completion": "Step 4A concludes when R-1's outcome is recorded and documented, whatever it is; Step 4B follows"
+}

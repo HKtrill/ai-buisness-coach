@@ -1,0 +1,94 @@
+{
+  "anchor": {
+    "content_sha256": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+    "kind": "iteration_outcome",
+    "scope": "glass.iteration2",
+    "seq": 21
+  },
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "2d517a2bc4644920df09f2866e46a15182e6d9cf69fd8e23a2fb55fa8ff7b891",
+    "unstaged_diff_sha256": "1eaf9a10faed277393c6767bd871c3a2dce175f9d054c2a2a41af1ab62cfe03a"
+  },
+  "body": {
+    "amendment": {
+      "content_sha256": "ae3b8dd84e4394c3367c849c3ba979023fc11db36b774b7421a980d11bbcfc9c",
+      "seq": 1
+    },
+    "files": [
+      "research_logs/pr48/decision_contract_amendment_v1_2.json",
+      "research_logs/pr48/step4a_glass_r1_v1.json",
+      "selective_cascade/corrections/__init__.py",
+      "selective_cascade/corrections/glass_g1.py",
+      "selective_cascade/corrections/glass_g2.py",
+      "selective_cascade/corrections/glass_r1.py",
+      "selective_cascade/corrections/pass2_frontier.py",
+      "selective_cascade/corrections/pins.py",
+      "selective_cascade/corrections/r1_pin.py",
+      "selective_cascade/corrections/r1_report.py",
+      "selective_cascade/corrections/refinement.py",
+      "selective_cascade/corrections/runs.py",
+      "selective_cascade/corrections/stage2_dev.py",
+      "selective_cascade/corrections/test_glass_r1.py",
+      "selective_cascade/corrections/test_pass2_frontier.py",
+      "selective_cascade/corrections/test_refinement.py",
+      "selective_cascade/corrections/test_repairs.py",
+      "selective_cascade/corrections/test_runs.py",
+      "selective_cascade/corrections/test_stage2_dev.py"
+    ],
+    "reason": "R-1 (amendment 1.2.0, the final two-pass feasibility refinement, a diagnostic): GLASS-A0 with an unpruned depth-2 Pass 2 search (search breadth); Pass 2 rule precision 0.20 -> 0.15 and support 25 -> 15, union precision 0.33 -> 0.20 and support 75 -> 50, min_pass2_rules 2 -> 1; Pass 1 union NPV 0.957 -> 0.95; registration research_logs/pr48/step4a_glass_r1_v1.json",
+    "runner": "selective_cascade.corrections.glass_r1:run"
+  },
+  "content_sha256": "cda03e7c31e6904ed410aa5dd2ce4bb2e64b8637c141b47f1b645c24a3631fed",
+  "created_utc": "2026-12-24T05:34:58.399964+00:00",
+  "format": "pr48.refinement/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "amendment_1_2_0": {
+      "path": "research_logs/pr48/decision_contract_amendment_v1_2.json",
+      "sha256_lf": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c"
+    },
+    "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "93a26afd7b07457b868b1412facc0a5d",
+  "inputs": {
+    "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+    "research_logs/pr48/step4a_glass_r1_v1.json": "9764c5810defd7e72a6aa0d66c534cfa3adb5411263b39ece1e6d1168f768121",
+    "selective_cascade/corrections/__init__.py": "e9940d0d506ab2e9d4fc1a95e851942fc34bdff674b796851c3e49d60430d818",
+    "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+    "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+    "selective_cascade/corrections/glass_r1.py": "a267f709cec68f5b741516a3643d2cc4676400e4cfc8b96abc35e14064722a04",
+    "selective_cascade/corrections/pass2_frontier.py": "b066443a85a58988ab01354e26a1a2edd2a5a425ca720ea9f182e1166e410b83",
+    "selective_cascade/corrections/pins.py": "71367b306dbf26d5b68f884c49a78fd92d701fbd4f2602d966f3628e2014e9cd",
+    "selective_cascade/corrections/r1_pin.py": "6c949ee691599f9457c1d238bb2a3c881feaada327f8b6f7346defdd3dd4c3f1",
+    "selective_cascade/corrections/r1_report.py": "c715c8d4d7214e1574265cd296bf2e59c7ac20e095566b0324abb3efe08084e5",
+    "selective_cascade/corrections/refinement.py": "7c7bd93d400957209198ad506819e1e14a51e8462896ab388e28b7c8c54c1feb",
+    "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+    "selective_cascade/corrections/stage2_dev.py": "54581b46cf80b6b540f7ffccb93b4f1678f549767f90ec3af4a897d7973d29d8",
+    "selective_cascade/corrections/test_glass_r1.py": "818b47390bfb78fdb79c368bce62a89ad3cc099a95cc83875ef3f291e5866108",
+    "selective_cascade/corrections/test_pass2_frontier.py": "595e9a57c571e4d37774a3aad6c0d864097f59ec93c2252a30a8f362d2e59717",
+    "selective_cascade/corrections/test_refinement.py": "fee642767f9cbbdbe0d9943716ef9bc56ae38b76b0f863fccccb5329fd64888d",
+    "selective_cascade/corrections/test_repairs.py": "5c380394fcc6669f5ef2541e8f9e8a2091c89126ebe482ba4403161e0423c884",
+    "selective_cascade/corrections/test_runs.py": "56d6ac64fae16d520b1393ff4bfc5b5c3d646a4e620b4dc47a42be3eef1db31a",
+    "selective_cascade/corrections/test_stage2_dev.py": "eb475876e4367f4f39472adce16fd39235b559719a6d463946646262228cd010"
+  },
+  "kind": "refinement_implementation",
+  "previous": "ae3b8dd84e4394c3367c849c3ba979023fc11db36b774b7421a980d11bbcfc9c",
+  "seq": 2,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

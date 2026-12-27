@@ -1,0 +1,104 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "083094bb0c89bcf2459d2e69ec63fa8880f4a4fd0cffaf2eda595da4779fcb28",
+    "unstaged_diff_sha256": "f661f412c45279fcca300467034093c57d451ccd76faf48f3e4b287b51b8682e"
+  },
+  "body": {
+    "arm": "glass",
+    "charged": {
+      "fits": 5,
+      "seconds": 1364.9
+    },
+    "consumes_iteration": true,
+    "detail": {
+      "commit2": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+      "locks_equal_existing": true,
+      "run": {
+        "locks": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+        "plan": "be7f67d067d61c75b4de3cc7f6703e0a7084085366c45c0a2d62dd3db8120a84",
+        "run_id": "c4_20261223_123922"
+      },
+      "s0": {
+        "admissible": {
+          "0": 2,
+          "1": 2,
+          "2": 3,
+          "3": 0,
+          "4": 0
+        },
+        "admissible_total": 7
+      },
+      "via": "every fold's lock equals its Commit 2 lock"
+    },
+    "disposition": "no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring",
+    "exposure": null,
+    "iteration": 2,
+    "outcome": "no_op_S3",
+    "rule": "stopping.S3",
+    "scored": false
+  },
+  "content_sha256": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+  "created_utc": "2026-12-23T21:02:30.991508+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      },
+      {
+        "content_sha256": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+        "kind": "iteration_outcome",
+        "scope": "glass.iteration1",
+        "seq": 15,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible G-1 candidate"
+      },
+      {
+        "content_sha256": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+        "kind": "iteration_outcome",
+        "scope": "opaque.iteration1",
+        "seq": 16,
+        "what": "outer labels of the 32,033 common outer rows (released at the comparator release): the descriptive frontier of the infeasible A0-L candidate"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "b74980d049824b49a3d810f114fcfd22",
+  "inputs": {},
+  "kind": "iteration_outcome",
+  "previous": "f6a7840cfe1de10f9331fb8d255423c1098289bdd482d1e3a0469572b721b038",
+  "requires": [
+    {
+      "content_sha256": "f6a7840cfe1de10f9331fb8d255423c1098289bdd482d1e3a0469572b721b038",
+      "kind": "correction_implementation",
+      "scope": "glass.iteration2",
+      "seq": 20
+    }
+  ],
+  "scope": "glass.iteration2",
+  "seq": 21,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

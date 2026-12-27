@@ -1,0 +1,79 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "c8dc818d1e031fa499c2be6b10f317b5c180021c52498473511fd9d0165c0938",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "failure": "Run A record 3: C_std unavailable after fold evaluation with sealed fitting arrays",
+    "modifies": [
+      "selective_cascade/comparators.py"
+    ],
+    "reason": "Validate fitting evidence by fold while retaining overall unavailability; no change to selection or scores",
+    "replays": {
+      "comparator_locks:glass": {
+        "arrays": {
+          "differing": [],
+          "names": true,
+          "ok": true
+        },
+        "body": true,
+        "ok": true
+      }
+    },
+    "results_replaced": 0,
+    "selfcheck": {
+      "ablation_removes_proxies": true,
+      "e3_null_negative": true,
+      "e3_planted_positive": true,
+      "lock_equals_brute_force": true,
+      "passed": true,
+      "registry_detects_change": true,
+      "registry_refuses_second": true,
+      "whole_ties_kept": true
+    }
+  },
+  "content_sha256": "7575b905aaf0916ffa44a69df13f3a00bb88e7614666da29f91a560953eaa994",
+  "created_utc": "2026-12-23T04:15:53.586215+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "a3f5351d955f41cd87d21676890e9f24",
+  "inputs": {
+    "selective_cascade/comparators.py": "447d080afef01ed24d6cc8970bb3520d7a5237b0c91d8d07804df24a7f746387"
+  },
+  "kind": "implementation_revision",
+  "previous": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+  "requires": [
+    {
+      "content_sha256": "79ed652cfe0ca62a36f16e655a982588d0b54fce09839fb57ad31b0bcde687f4",
+      "kind": "comparator_implementation",
+      "scope": null,
+      "seq": 2
+    }
+  ],
+  "scope": "r1",
+  "seq": 4,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

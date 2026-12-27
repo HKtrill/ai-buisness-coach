@@ -1,0 +1,17 @@
+# Commit 2 (pr48-step2a-glass-a0): the node stores of the comparator-curve seal and of every A0 run (contracts, attempts, progress, failure records, outputs: curve arrays, serving copies, fitting decisions, outer traces) stay beside the tracked plan, node receipts and records that bind them by SHA-256.
+# Commit 3 (pr48-step3a-opaque): the same rule keeps each OPAQUE run's node store local (contracts, attempts, progress, per-attempt estimator counts, failure records, outputs: head models, serving forests, inner-OOF and nested scores, outer traces); its plan, node receipts and records are tracked.
+*/nodes/
+# Commit 3 sessions: the OS session lock and unpublished staging copies are local; opaque_reservation.json is tracked.
+.opaque_session.lock
+.opaque_staging/
+# Commit 4 (Step 4A local registration): the registry records in step4a_registry/ are tracked; their arrays (fitting-side calls, confidences and actions of the comparator locks, the comparator release's outer actions, the screens' actions and bands) stay local, bound by SHA-256 in the tracked records.
+step4a_registry/arrays/
+# Commit 4 (Step 4A corrections G-1 and A0-L, selective_cascade.corrections): each correction run's node store stays local beside its tracked plan, node receipts and records, as for Commits 2-3; the session lock and unpublished staging copies are local; the reservation and publication records in step4a_corrections/ are tracked.
+step4a_corrections/*/nodes/
+step4a_corrections/.corrections_session.lock
+step4a_corrections/.corrections_staging/
+# Commit 4 (Step 4A iteration 2 and refinement R-1, amendment 1.2.0): the same rule one folder down, for the runs under step4a_corrections/iteration2/ and step4a_corrections/refinement/ (node stores, session locks, unpublished staging copies); their reservation, publication, plan, node receipts and records are tracked. The refinement ledger's records in step4a_refinement/ are tracked; its arrays (R-1's outer actions) stay local, bound by SHA-256 in the tracked records.
+step4a_corrections/*/*/nodes/
+step4a_corrections/*/.corrections_session.lock
+step4a_corrections/*/.corrections_staging/
+step4a_refinement/arrays/

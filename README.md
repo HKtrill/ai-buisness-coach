@@ -202,6 +202,32 @@ Carefully designed interpretable cascade architectures can approach or match bla
 
 The working view is that much of the perceived interpretability–performance trade-off comes from architectural choices rather than a fundamental limitation. The matched comparison is designed to confirm or refute that view.
 
+### Research Question, Application Context and Phase Roles
+
+**Central question.** How far can careful architectural design, feature engineering, training procedures, routing, arbitration and selective prediction close the predictive gap between inherently interpretable glass-box architectures and black-box architectures? GLASS is the primary interpretable architecture. OPAQUE is a carefully engineered black-box counterpart, optimized independently and not weakened to make GLASS competitive. The research must be able to support or refute the working view above.
+
+**Two sub-questions, reported separately.**
+* **H1:** Can carefully engineered interpretable models achieve predictive performance competitive with black-box alternatives?
+* **H2:** Do cascade construction and complementary predictive components add value beyond the strongest individual component, under equivalent selection opportunities?
+
+Measuring and characterizing the gap, including whether one exists at a given level of comparison, is part of the answer. Positive, negative and inconclusive findings are all kept.
+
+**Two kinds of comparison.**
+* A *controlled* comparison isolates one interpretability constraint: the same inputs, splits, training opportunities and operating obligations, with only that constraint changed. Only this kind can estimate the predictive cost of interpretability.
+* A *broader* comparison between architectures that differ in information, structure, training opportunities or decision mechanism (for example a selective architecture with no structural counterpart, or a standalone model) is informative, but cannot establish that cost on its own.
+
+**Application context.** The data come from a bank term-deposit telemarketing campaign. A realistic campaign objective is to recover as many valuable subscribers as possible while limiting unnecessary outreach, acquisition cost and resource use. Two practical questions follow:
+* how much economic benefit each architecture provides compared with contacting every eligible customer;
+* what economic significance, if any, the remaining GLASS–OPAQUE gap has.
+
+The answers depend on trade-offs the predictive evidence cannot settle. Recovering more subscribers at the price of more false positives can be preferable when subscriber value is high relative to outreach cost; higher precision at lower recall can be preferable when outreach is expensive or capacity is limited.
+
+**What is and is not known.** The project has substantial predictive evidence but no evidence yet on the business value of the observed trade-offs. The dataset does not identify the causal effect of contacting a customer, the outcome without contact or the financial value of a subscription. Historical call duration may later support retrospective cost estimates, with stated limitations, but it stays excluded from pre-contact prediction.
+
+**Phase roles.**
+* **Phase 2 (current)** develops, optimizes and characterizes credible predictive architectures under registered predictive criteria. It keeps meaningful operating trade-offs available rather than eliminating them on criteria whose practical significance is not established. It introduces no cost assumptions and no economic optimization. Failing a PR 48 predictive criterion keeps its scientific disposition, but does not by itself establish economic inferiority or remove an architecture from preservation for Phase 3.
+* **Phase 3** is intended to run the controlled comparisons and a transparent, scenario-based economic evaluation: documented, research-backed assumptions, sensitivity analysis, and contact-all, contact-none and random-targeting baselines alongside the standalone models, corrected cascades and selective architectures. Simulated savings will be reported as simulations, not as observed financial outcomes. The economic study complements the central interpretability–performance question; it does not replace it.
+
 ---
 
 ## 🗣️ Planned Optional NLP Interface
@@ -251,7 +277,7 @@ Cloud-hosted black-box systems, by contrast, typically externalize both the mode
 ## 💼 Intended Real-World Impact
 
 ### Business
-- More precise targeting, with the potential to reduce acquisition and marketing spend
+- More precise targeting, with the potential to reduce acquisition and marketing spend (a hypothesis: its size has not been measured and is the subject of the Phase 3 economic evaluation)
 - Decision-making supported by transparent intervention logic
 - No recurring cloud API costs
 - Full organizational data control
@@ -279,7 +305,7 @@ Phase 1 implemented, regenerated, and validated both cascades under frozen, pre-
 
 ## 🗺️ Research Roadmap
 
-Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. PR 45 froze the Phase 2 research baseline on the training rows: the six retained Stage 1–3 producers, with the original GLASS Arbiter formula and searched Meta-XGB, each issuing native full-coverage decisions. The **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) and the registered abstention policies were evaluated but not adopted, and neither baseline is deployment-validated. PR 46 froze full-coverage experimental references for GLASS and OPAQUE. Neither arm promoted review. PR 47 builds selective multi-model cascades, PR 48 prepares comparison-ready notebooks, and PR 49 consolidates the repository and assesses Phase 2 completion. PRs 50–52 cover controlled comparisons, standalone baselines and robustness. PR 53 prepares the publication exports.
+Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. PR 45 froze the Phase 2 research baseline on the training rows: the six retained Stage 1–3 producers, with the original GLASS Arbiter formula and searched Meta-XGB, each issuing native full-coverage decisions. The **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) and the registered abstention policies were evaluated but not adopted, and neither baseline is deployment-validated. PR 46 froze full-coverage experimental references for GLASS and OPAQUE. Neither arm promoted review. PR 47 integrated and evaluated the corrected four-stage cascades. PR 48 built and evaluated selective cascade architectures: none met the registered criteria, so the corrected four-stage cascades stay the references in both arms ([PR 48 log](prototype/bank_pipeline/research_logs/pr48/README.md)). PR 49 prepares comparison-ready notebooks and developer configuration, and PR 50 consolidates the repository and assesses Phase 2 completion. In Phase 3, PRs 51–53 cover controlled comparisons, standalone baselines and robustness, and Phase 3 is also intended to carry out the scenario-based economic evaluation. PR 54 prepares the publication exports.
 
 See the detailed implementation and research roadmap: **[Research Roadmap](prototype/bank_pipeline/documentation/research_roadmap.md)**
 
@@ -304,7 +330,7 @@ See the detailed implementation and research roadmap: **[Research Roadmap](proto
 
 ### **1) Bank Marketing – Term Deposit Subscription**
 
-This project uses the **Bank Marketing** dataset for primary empirical evaluation.
+This project uses the **Bank Marketing** dataset for primary empirical evaluation, in its `bank-additional-full.csv` version: 41,188 contacts, 4,640 subscribers (11.27%) and 20 inputs, including five social and economic indicators. It does not use the older 45,211-row `bank-full.csv`.
 The dataset is publicly available for research use via the UCI Machine Learning Repository.
 
 **Dataset Source:**  
@@ -313,7 +339,11 @@ Moro, S., Rita, P., & Cortez, P. (2014).
 UCI Machine Learning Repository.  
 DOI: https://doi.org/10.24432/C5K306
 
-**Required Citation (Academic):**  
+**Citation requested for `bank-additional-full.csv`:**
+
+Moro, S., Cortez, P., & Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*, 62, 22–31. https://doi.org/10.1016/j.dss.2014.03.001
+
+**Citation for the original `bank-full.csv` release:**\
 Moro, S., Laureano, R., & Cortez, P. (2011).  
 *Using Data Mining for Bank Direct Marketing: An Application of the CRISP-DM Methodology.*  
 In P. Novais et al. (Eds.), *Proceedings of the European Simulation and Modelling Conference – ESM’2011*,  

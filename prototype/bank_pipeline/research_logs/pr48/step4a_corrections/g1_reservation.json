@@ -1,0 +1,12 @@
+{
+ "content_sha256": "431f3a3fc6e13a2a2bf2389beb8c0a948b019447cacfb02294145f9dc998c857",
+ "kind": "pr48_step4a_correction_reservation",
+ "pid": 42516,
+ "registration": {
+  "canonical_sha256": "1441d801d2e082f16c0208b9c0d371a2c6cf2075bbb09d50d1a63f829da90f35",
+  "id": "pr48-step4a-glass-g1",
+  "version": "1.0.0"
+ },
+ "reserved_utc": "2026-12-23T08:34:17+00:00",
+ "run_id": "c4_20261223_003417"
+}

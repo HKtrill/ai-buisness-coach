@@ -1,0 +1,446 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "174908ae8d579ef6c1e45799fa686e1525a99efaad3494118ea71b2c2e27c501",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "definitions": {
+      "comparators": {
+        "C_env": {
+          "definition": "the outer-selected class-specific envelope at the candidate's matched point",
+          "role": "descriptive",
+          "substitutes_for_unavailable_comparator": false,
+          "verdict": false
+        },
+        "C_ref": {
+          "definition": "the arm's corrected PR 47 native calls (references.corrected_native) with abstention by a class-specific two-cut policy on the PR 47 Step 4A fitting-side confidence streams (R.inner.score, R.inner.u and R.inner.decision of step4a_inner.npz, bound by research_logs/pr47/c4_20261213_152316/step4a_locks.json), with the reliability and margin orderings of references.corrected_selective and the lock choosing between them",
+          "family": "class-specific two cuts",
+          "name": "corrected cascade reference comparator",
+          "not": "the corrected reference policy of continuation.otherwise and retention.designation, which it neither replaces nor redefines",
+          "orderings": [
+            "reliability",
+            "margin"
+          ]
+        },
+        "C_std": {
+          "alignment": "fails closed: every PR 48 Stage 4 fitting row of every fold must be present by row id with a finite raw score, otherwise C_std is unavailable for that arm before any candidate runs",
+          "definition": "the arm's designated standalone (references.standalone: GLASS ebm_engineered, OPAQUE xgb_engineered) scored through its frozen Step 5A isotonic map and cut, with abstention by a class-specific two-cut policy on its own confidence |p - cut|, from the Step 5A inner archives and lock records of the designated cells (parents.standalone_cells)",
+          "family": "class-specific two cuts",
+          "known_differences": "its own inner plan and a larger pool; an isotonic map fitted on its own out-of-fold scores (monotone: it changes ties, not order); reported, not corrected",
+          "name": "designated standalone comparator under equivalent selection opportunities",
+          "orderings": [
+            "own Step 5A confidence"
+          ]
+        },
+        "implementation": "a subsequent locally registered step (registration); this amendment registers specifications and requirements only",
+        "lock": "constraints.fitting_lock under the arm's floors on each fold's Stage 4 fitting rows (populations.fitting); the same floors and rows as the candidates",
+        "order": [
+          "specification registered by this amendment",
+          "implementation registered locally with results excluded (registration.kinds.comparator_implementation)",
+          "streams aligned, failing closed",
+          "locked on fitting rows with zero fits",
+          "sealed write-once with digests as local registration records (registration.kinds.comparator_locks), before any Commit 4 candidate is fitted",
+          "outer-scored only after both arms' iteration-1 hypothesis records are sealed, in one write-once release record (registration.kinds.comparator_release)",
+          "status fixed from the sealed comparator alone"
+        ],
+        "rules": {
+          "correction_iteration": false,
+          "counted_in_k": false,
+          "estimator_fits": 0,
+          "outer_results_always_reported": true,
+          "replaced_or_re_chosen": false
+        },
+        "status_rule": {
+          "levels": {
+            "exact": "locked in every fold; pooled outer precision, NPV and effective recall all meet their floors exactly",
+            "materially_infeasible": "locked in every fold; a floor not met beyond tolerance, or recall below its floor (recall has no tolerance)",
+            "near_feasible": "locked in every fold; recall met; every precision or NPV shortfall within the registered tolerance",
+            "unavailable": "cannot lock in some fold, or its stream fails the alignment check"
+          },
+          "source": "constraints.outer_achievement applied to the sealed comparator's pooled outer point alone, fixed before any candidate result exists"
+        }
+      },
+      "gate_rejections": {
+        "aggregate": "per-gate rejection counts per pass, fold and nested call",
+        "applies_to": "every correction candidate whose procedure applies candidate quality gates: GLASS candidate rules (Pass 1 and Pass 2, every fold and nested call; G-1 first) and OPAQUE candidate bands (Pass 1 and Pass 2, every fold and nested call; A0-L first)",
+        "implementation": "recorded by PR 48 code without modifying any module under the PR 47 code roots (corrected_cascade.graph.CODE_ROOTS), whose change would invalidate PR 47 node identities",
+        "per_candidate": "each candidate's predicates (or band bounds) and its rejection reason",
+        "role": "reporting only: selection and decisions are unchanged, and a test shows identical decisions on the Commit 2-3 inputs"
+      },
+      "iteration_records": {
+        "contents": [
+          "the named limitation",
+          "its evidence",
+          "the exact change",
+          "the numeric expected effect",
+          "potential adverse effects",
+          "configurations",
+          "estimators",
+          "reused artifacts",
+          "runtime and charging",
+          "stopping rules",
+          "remaining resources",
+          "the exposure record"
+        ],
+        "sealing": "write-once with its digest, under timing"
+      },
+      "lock": {
+        "c_ref_orderings": [
+          "reliability",
+          "margin"
+        ],
+        "coverage_min": "1/2",
+        "retained_per_class_min": 20,
+        "rule": "per outer fold, a prototype's candidate operating points are evaluated on the fold's fitting rows (honest out-of-fit streams); the lock takes the largest fitting coverage whose fitting precision, NPV and effective recall (over the pool's eligible positives) all meet the floors exactly and that keeps >= 20 retained rows of each class; ties to fewer fitting FP + 2 FN, then more fitting TP, then the simpler candidate (fewer rules, thresholds or heads)",
+        "seal": {
+          "content": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+          "run": "c2_20261220_004101"
+        },
+        "standalone": {
+          "glass": "ebm_engineered",
+          "opaque": "xgb_engineered"
+        },
+        "ties": [
+          "largest fitting coverage",
+          "fewer fitting FP + 2 FN",
+          "more fitting TP",
+          "the ordering listed first (C_ref: reliability, then margin)"
+        ]
+      },
+      "outcomes": {
+        "allowance_exhausted": {
+          "needs": [
+            "allowance"
+          ],
+          "rule": "budgets.discretionary_per_iteration",
+          "scored": false
+        },
+        "ceiling_S1": {
+          "needs": [
+            "ceiling"
+          ],
+          "rule": "stopping.S1",
+          "scored": false
+        },
+        "computational_failure": {
+          "needs": [
+            "error",
+            "retried"
+          ],
+          "rule": "budgets.measurement",
+          "scored": false
+        },
+        "infeasible_S2": {
+          "needs": [
+            "folds_infeasible",
+            "exposure"
+          ],
+          "rule": "stopping.S2",
+          "scored": "descriptive"
+        },
+        "no_op_S0": {
+          "needs": [
+            "positive_cuts_changed"
+          ],
+          "rule": "stopping.S0",
+          "scored": false
+        },
+        "no_op_S3": {
+          "needs": [
+            "locks_equal_existing"
+          ],
+          "rule": "stopping.S3",
+          "scored": false
+        },
+        "scored": {
+          "needs": [
+            "evaluation",
+            "exposure"
+          ],
+          "rule": "continuation.qualifies",
+          "scored": true
+        }
+      },
+      "primary_claim": {
+        "candidate_floor_attainment": "met",
+        "candidate_not_met_exactly": "verdicts against exact comparators are computed and labelled with the candidate's shortfall; the candidate does not qualify and the contract's disposition applies ('inconclusive: near-feasible' or failed)",
+        "candidate_unavailable": "no verdict; the contract's disposition ('infeasible', 'unresolved: incomplete')",
+        "comparators": [
+          "C_ref",
+          "C_std"
+        ],
+        "decision": "intersection-union over the exact comparators; no further adjustment",
+        "descriptive_only": [
+          "R1 and R2 (computed as registered)",
+          "pooled, within-class and Mantel-Haenszel error enrichment",
+          "precision, NPV and effective recall at the locked points",
+          "every outer-matched comparison (R1, R2, C_env)"
+        ],
+        "endpoint": "comparisons.endpoints.constrained_coverage",
+        "historical": "Commit 2-3 candidates keep the dispositions decided under 1.0.0; the primary claim applies to candidates registered after this amendment",
+        "improved_requires": {
+          "folds": 5,
+          "lower_bound_above_margin": true,
+          "pooled_benefit_above_fold_sd": true,
+          "positive_folds_min": 4
+        },
+        "interval": "two-sided candidate-level Bonferroni at 1 - 0.05/m (comparisons.multiplicity.candidate) from comparisons.uncertainty; conditional on the locks, the upstream producers and the fixed splits",
+        "margin": 0.01,
+        "min_exact_comparators": 1,
+        "name": "improved constrained coverage",
+        "no_exact_comparator": {
+          "designation_eligible": true,
+          "disposition": "inconclusive: no exact comparator",
+          "primary_claim": "not assessable",
+          "qualification_route": false,
+          "reported": "contrasts against near-feasible comparators and attainment findings"
+        },
+        "pairings": {
+          "exact": {
+            "qualifying": true,
+            "verdict_computed": true,
+            "wording": "improved (or comparable, noninferior, worse, inconclusive) constrained coverage against C_x: both policies meet every floor exactly"
+          },
+          "materially_infeasible": {
+            "blocks_qualification": false,
+            "qualifying": false,
+            "verdict_computed": false,
+            "wording": "constraint-attainment finding: the candidate meets every floor and C_x misses one beyond tolerance; the coverage difference is descriptive"
+          },
+          "near_feasible": {
+            "blocks_qualification": false,
+            "qualifying": false,
+            "verdict_computed": true,
+            "wording": "coverage improved (etc.) against near-feasible C_x, with its shortfall: not a comparison under identical achieved constraints; scope-limited"
+          },
+          "unavailable": {
+            "blocks_qualification": false,
+            "qualifying": false,
+            "verdict_computed": false,
+            "wording": "C_x unavailable (reason fixed before any candidate result): not assessable"
+          }
+        },
+        "required_against": "every_exact_comparator",
+        "required_verdict": "improved",
+        "safeguards": {
+          "basis": "pooled point estimates at the same two locked points, against every exact comparator (protocol 1.0.1)",
+          "class_retention_drop_max": 0.02,
+          "effective_recall_drop_max": 0.02,
+          "selective_risk_increase_max": 0.005
+        },
+        "scope_record": "the qualification record names its scope, for example 'improved against C_ref (exact); C_std near-feasible, coverage +0.0xx (scope-limited, non-qualifying)'",
+        "status": "the only formal primary claim for every Commit 4-5 iteration of both arms; frozen at registration",
+        "verdicts": "protocol 1.0.1 (research_logs/pr45/stage4_comparison_v1.json, margins.training_side): improved, comparable, noninferior, worse, inconclusive; 'comparable' needs the whole interval inside the margin, and a non-significant difference is never 'no difference'"
+      },
+      "screens": {
+        "abstentions": "excluded from the error response; counted and reported",
+        "bands": {
+          "band_0": "highest",
+          "basis": "the issued class's own decision score; pooled bands (the PR 46 default for full-coverage streams) would leave most cells single-class, because an abstaining policy's issued classes occupy disjoint score ranges",
+          "construction": "stage_value.groups_by_count: equal-count, tie-preserving groups of a descending score (band 0 holds the highest scores)",
+          "count": 10,
+          "order": "descending",
+          "score": {
+            "GLASS-A0": "the calibrated EBM probability",
+            "OPAQUE-A0": "p2 for issued positives, p1 for issued negatives",
+            "OPAQUE-B0": "hp for issued positives, hn for issued negatives"
+          }
+        },
+        "decisions": {
+          "GLASS-A0": "honest out-of-fit actions at the locks: nested filter and rule decisions",
+          "OPAQUE-A0": "out-of-fold p1 and p2 at the locked thresholds",
+          "OPAQUE-B0": "inner out-of-fold heads at the locked cuts"
+        },
+        "e3_router_evidence": {
+          "applies_to": [
+            "GLASS-B",
+            "OPAQUE-C"
+          ],
+          "candidate_regions": "one item: router state",
+          "cross_fold": "positive with the same sign in >= 4 of 5 outer folds",
+          "selection": "none",
+          "strata": {
+            "first": "rows the corrected PR 47 router left uncertain",
+            "second": "rows it routed (the sealed route column)"
+          },
+          "strong_cell": "supported, |delta| >= 0.05 and 95% Wilson intervals apart (registered S9)",
+          "support": {
+            "correct_min": 5,
+            "errors_min": 5,
+            "rows_min": 30,
+            "rule": "stage_value.supported_cell for both strata"
+          },
+          "tier": "screening, descriptive (as registered)",
+          "within_fold": ">= 3 strong cells and the registered block-consistency rule (the four fitting blocks present)"
+        },
+        "estimator_fits": 0,
+        "feature_abstention": {
+          "candidate_regions": "pre-declared only: each of the 29 stage2-router-bins 2.0.0 at their locked thresholds and each level of the permitted categorical decision-time fields (job, marital, education, default, housing, loan, contact, month, day_of_week); no new cut points",
+          "cross_fold": "same sign in >= 4 of 5 outer folds",
+          "region_count": "R, fixed per fold before any screen statistic is computed: the 29 bins plus every level of the nine categorical fields present in that fold's fitting rows; recorded with the screen",
+          "selection": "every passing region is reported; a hypothesis names the regions it uses; the registered F1 comparison on outer rows controls the efficacy claim",
+          "strata": {
+            "first": "rows inside the region",
+            "second": "the other rows of the same band x class cell"
+          },
+          "support": {
+            "correct_min": 5,
+            "errors_min": 5,
+            "rows_min": 30,
+            "rule": "feature_abstention.support (unchanged): on every fold's fitting rows"
+          },
+          "tier": "gate only; opens nothing by itself",
+          "uncertainty": "Wilson intervals at 1 - 0.05/R (Bonferroni over the pre-declared regions), then the registered rule: non-overlapping intervals and a positive pooled weighted difference",
+          "within_fold": "positive pooled weighted difference with the registered block-consistency rule"
+        },
+        "feature_construction": "budgets.deterministic_feature_construction",
+        "issued_classes": "issued positives and issued negatives screened separately",
+        "issuing_evidence": "not part of either screen and not removed: GLASS-A0's router-bin rule predicates and OPAQUE-A0's router-bin inputs",
+        "opening_basis": "the four-stage alternatives' 'fails a continuation criterion' clause is read on the prototypes' registered Commit 2-3 dispositions, decided under 1.0.0, which stand: GLASS-A0 infeasible; OPAQUE-B0 and OPAQUE-A0 failed R1, R2 and error enrichment. The reclassification neither removes nor creates those failures",
+        "opening_conditions": [
+          "prototypes.four_stage_alternatives",
+          "feature_abstention.gate",
+          "feature_abstention.support",
+          "feature_abstention.construction"
+        ],
+        "order": "computed once per prototype after registration and before any GLASS-B, OPAQUE-C or feature-conditioned hypothesis is written; opening still requires the full registered conditions",
+        "population": "each outer fold's Stage 4 fitting rows (populations.fitting); never an outer row or outer label",
+        "response": "e = 1[issued call != y]",
+        "separate_from": "diagnostics.ebm_reference_band_screen, which is neither of these screens",
+        "status": "selective-call definitions (supplement 6a section 4, approved) for screening abstaining policies; they complete, and do not change, the registered opening conditions"
+      },
+      "status_rule": {
+        "levels": {
+          "exact": "locked in every fold; pooled outer precision, NPV and effective recall all meet their floors exactly",
+          "materially_infeasible": "locked in every fold; a floor not met beyond tolerance, or recall below its floor (recall has no tolerance)",
+          "near_feasible": "locked in every fold; recall met; every precision or NPV shortfall within the registered tolerance",
+          "unavailable": "cannot lock in some fold, or its stream fails the alignment check"
+        },
+        "source": "constraints.outer_achievement applied to the sealed comparator's pooled outer point alone, fixed before any candidate result exists"
+      },
+      "stopping": {
+        "S0": {
+          "applies_to": "G-1",
+          "consumes_iteration": true,
+          "estimator_fits": 0,
+          "rule": "zero-fit precondition: the extended filter lock is run in every fold before any ILP fit; it stops the iteration only as a no-op, when no positive cut changes in any fold (nested or deployment), and then no ILP fit runs"
+        },
+        "S1": "any ceiling: the configuration is failed and never scored",
+        "S2": "any fold infeasible: the candidate is infeasible, descriptive frontier only",
+        "S3": "no-op: if every fold's lock equals an existing lock, there is no outer scoring",
+        "S4": "a second iteration only with a newly observed, named limitation written as a hypothesis",
+        "coverage_futility_rule": false
+      },
+      "traces": {
+        "decisions": [
+          "action (1 issue positive, 0 issue negative, -1 abstain)",
+          "abstention reason code",
+          "path"
+        ],
+        "derived": [
+          "derived voter evidence with the upstream models it depends on"
+        ],
+        "identities": [
+          "row id",
+          "outer fold",
+          "fitting block",
+          "population and split digests"
+        ],
+        "replay": [
+          "the zero-fit command and inputs that rebuild the decisions"
+        ],
+        "resources": [
+          "fits, CBC phases, forests, boosters and seconds charged"
+        ],
+        "routing": [
+          "the corrected PR 47 router state of every row (sealed route column)"
+        ],
+        "rules": [
+          "fired rules or bands per row (bit masks with the rule records)"
+        ],
+        "seals": [
+          "record content digests, array digests and the registry chain position"
+        ],
+        "selection": [
+          "candidate operating points, the lock, its tie-break and every candidate's rejection reason"
+        ],
+        "streams": [
+          "fitting-side and outer scores and probabilities of every upstream model and of the final stage"
+        ]
+      }
+    },
+    "results": "none: no lock, screen statistic or outer value exists yet",
+    "selfcheck": {
+      "ablation_removes_proxies": true,
+      "e3_null_negative": true,
+      "e3_planted_positive": true,
+      "lock_equals_brute_force": true,
+      "passed": true,
+      "registry_detects_change": true,
+      "registry_refuses_second": true,
+      "whole_ties_kept": true
+    }
+  },
+  "content_sha256": "79ed652cfe0ca62a36f16e655a982588d0b54fce09839fb57ad31b0bcde687f4",
+  "created_utc": "2026-12-23T03:44:08.798598+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "28b83b6dd0b143188f1959297b4ddc4f",
+  "inputs": {
+    "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+    "feature_research/metrics.py": "e2b8e2c48bee84d498c027bbfdce21f7b1a8b6cd7054ee33477574cae0db1a37",
+    "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+    "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+    "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+    "selective_cascade/comparators.py": "0a1edc1865dbb26177c2c874d648b73ba0ab056120c9ea165f9120f479377785",
+    "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+    "selective_cascade/evaluation.py": "076f4232e97fdc803eefa0fd5bbe8f24fd700f2c31ea9f84bd151f4817ed57ad",
+    "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+    "selective_cascade/opaque.py": "f48094193dc76a4a505d3a147fcd80c631159a3c4188dc03c37f9de21d3c1c8b",
+    "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f",
+    "selective_cascade/screens.py": "13afe522e9f94049eca27a4d3b081ef2391d626d61494208c460a832ffd48a0a",
+    "selective_cascade/step4a.py": "857327f93bf37887f510cdc8eae79475e3ebe50e459aeb933917cbbe58c17ce9",
+    "selective_cascade/test_comparators.py": "ac11969dff1decb2fd8a16dfc2ccd22b0d7025bf52bfe03530725d099f47a3a7",
+    "selective_cascade/test_evaluation.py": "7d30e0652cc128c5c238745631c1bdbf888cc617a79e12e492c83639cbd31bd2",
+    "selective_cascade/test_screens.py": "02b5ee100a48159512215dc37464d6a645bcd2837a6087e4c38a2568cef2f642",
+    "selective_cascade/test_step4a.py": "d51ff6989190030154bdbcf7470239e116f3ab7b58ea407d3b2c446f227341c7",
+    "selective_cascade/traces.py": "78c3a2cbe64acbb9a7192a4d378f511ad09309dc7c3fac7a84e179810fe5d159",
+    "standalone5a/cells.py": "18ccfa985b43e99cf906f34d65bb323162ae073c8ccf7522da81862011d08ba8"
+  },
+  "kind": "comparator_implementation",
+  "previous": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0",
+  "requires": [
+    {
+      "content_sha256": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0",
+      "kind": "methodology",
+      "scope": null,
+      "seq": 1
+    }
+  ],
+  "scope": null,
+  "seq": 2,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

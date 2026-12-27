@@ -1,0 +1,4341 @@
+{
+  "candidates_counted": {
+    "glass": [
+      "GLASS-A0",
+      "G-1",
+      "R-1"
+    ],
+    "opaque": [
+      "OPAQUE-B0",
+      "OPAQUE-A0",
+      "A0-L"
+    ]
+  },
+  "candidates_scored": {
+    "glass": 3,
+    "opaque": 3
+  },
+  "checks": [
+    {
+      "check": "rows, folds and labels: the release, the sealed curves and every row-level array describe the contract's common rows",
+      "passed": true
+    },
+    {
+      "check": "GLASS-A0: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "GLASS-A0: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "GLASS-A0: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "G-1: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "G-1: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "G-1: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "G-1: the recall concession equals the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "R-1: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "R-1: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "R-1: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "R-1: the recall concession equals the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "R-1: the matched-risk comparators are the committed ones",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-B0: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-B0: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-B0: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-B0: the recall concession equals the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-B0: the matched-risk comparators are the committed ones",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-A0: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-A0: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-A0: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-A0: the recall concession equals the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "OPAQUE-A0: the matched-risk comparators are the committed ones",
+      "passed": true
+    },
+    {
+      "check": "A0-L: pooled and fold counts equal the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "A0-L: pooled enrichment equals the committed evaluation",
+      "passed": true
+    },
+    {
+      "check": "A0-L: the native calls equal the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "A0-L: the recall concession equals the committed evaluation's",
+      "passed": true
+    },
+    {
+      "check": "R-1: every field of the committed coverage contrast against C_ref is reproduced (verdict, benefit, interval, the five fold benefits, their SD, positive folds, level, margin, m and replicates)",
+      "differences": [],
+      "passed": true
+    },
+    {
+      "check": "no comparator is exact, as R-1's committed assessment states",
+      "passed": true
+    }
+  ],
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+      "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/amendment.py": "e752759b4f091f760f8372b0d5314800d1d9ec69e1fab0a704450de0455d6007",
+      "selective_cascade/closeout/__init__.py": "82708ef8c9b0513962e3cd96c94d525ed05f0f3df98856415988753b4355f752",
+      "selective_cascade/closeout/__main__.py": "7029b7160130a8756ce7f26b17ed8fabbf4fad41738a11238c970496cb046cb1",
+      "selective_cascade/closeout/accounting.py": "4a38e829d32a462c6ae9c9538d209ec19114a4197a92304429c7e7491a71bdc9",
+      "selective_cascade/closeout/measures.py": "00429d44e619210b51d5ab39398e210d0b957d7922561653b85012376dd122b0",
+      "selective_cascade/closeout/qualification.py": "18a8e461d9db0797cafb3391e1baea3dc60ec4e6c9d8709371fc724ccb47b40e",
+      "selective_cascade/closeout/record.py": "e516c409a246e41551191410619e77b017538bd8e156efab9e3a1d71024f3c6e",
+      "selective_cascade/comparators.py": "447d080afef01ed24d6cc8970bb3520d7a5237b0c91d8d07804df24a7f746387",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/corrections/refinement.py": "7c7bd93d400957209198ad506819e1e14a51e8462896ab388e28b7c8c54c1feb",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/evaluation.py": "076f4232e97fdc803eefa0fd5bbe8f24fd700f2c31ea9f84bd151f4817ed57ad",
+      "selective_cascade/model_evidence/dependencies.py": "3043fd0d8d925c638be829ab78b8691a9f0ac73256c9747afdc9dd7e1c7af419",
+      "selective_cascade/model_evidence/error_review.py": "f5b70b9fe3734af9b86d53d1fa3cfea30fd1b4822cbaf885e9dc8e9e5fd1095b",
+      "selective_cascade/registry.py": "67a7b627eb87415cec94bb371be620cfa39d581daa42a1e6d1c8b955790d1367",
+      "selective_cascade/step4a.py": "857327f93bf37887f510cdc8eae79475e3ebe50e459aeb933917cbbe58c17ce9"
+    },
+    "head": "377e518d9cf464986418de0533ac0f86549c319f",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "comparators": {
+    "glass": {
+      "C_ref": {
+        "intervals": {
+          "coverage": [
+            0.6394404913956102,
+            0.6499535416647695
+          ],
+          "effective_recall": [
+            0.6280843467221323,
+            0.6592184653137452
+          ],
+          "npv": [
+            0.9546558656835551,
+            0.9615005278240423
+          ],
+          "precision": [
+            0.31906537035946475,
+            0.3409003466115314
+          ]
+        },
+        "pooled": {
+          "coverage": 0.6447101426653763,
+          "effective_recall": 0.643765215039221,
+          "fn": 562,
+          "fp": 4834,
+          "kept": 20652,
+          "npv": 0.9581783003423129,
+          "positives": 3697,
+          "precision": 0.3299140560022179,
+          "retention_negative": 0.625,
+          "retention_positive": 0.7957803624560454,
+          "rows": 32033,
+          "selective_risk": 0.2884950610110401,
+          "tn": 12876,
+          "tp": 2380
+        },
+        "status": "near_feasible"
+      },
+      "C_std": {
+        "intervals": null,
+        "pooled": null,
+        "status": "unavailable"
+      }
+    },
+    "opaque": {
+      "C_ref": {
+        "intervals": {
+          "coverage": [
+            0.7812805374615607,
+            0.7902968355518579
+          ],
+          "effective_recall": [
+            0.5093148976674731,
+            0.5417671827979685
+          ],
+          "npv": [
+            0.9484757015835134,
+            0.9543450677757306
+          ],
+          "precision": [
+            0.4437028675500065,
+            0.47394551811379987
+          ]
+        },
+        "pooled": {
+          "coverage": 0.78581462866419,
+          "effective_recall": 0.5255612658912632,
+          "fn": 1016,
+          "fp": 2292,
+          "kept": 25172,
+          "npv": 0.9514734680231169,
+          "positives": 3697,
+          "precision": 0.4587957497048406,
+          "retention_negative": 0.7839144551101073,
+          "retention_positive": 0.8003786854206113,
+          "rows": 32033,
+          "selective_risk": 0.17177816621643097,
+          "tn": 19921,
+          "tp": 1943
+        },
+        "status": "near_feasible"
+      },
+      "C_std": {
+        "intervals": {
+          "coverage": [
+            0.7994356222524306,
+            0.8081638214011079
+          ],
+          "effective_recall": [
+            0.5456342874793672,
+            0.5778816356866058
+          ],
+          "npv": [
+            0.9491884858001598,
+            0.9550003387685748
+          ],
+          "precision": [
+            0.42950113924721717,
+            0.45817587497856277
+          ]
+        },
+        "pooled": {
+          "coverage": 0.8038273030936847,
+          "effective_recall": 0.5618068704354883,
+          "fn": 1008,
+          "fp": 2603,
+          "kept": 25749,
+          "npv": 0.9521571977787271,
+          "positives": 3697,
+          "precision": 0.4438034188034188,
+          "retention_negative": 0.7998306041784302,
+          "retention_positive": 0.8344603732756289,
+          "rows": 32033,
+          "selective_risk": 0.17938560720804692,
+          "tn": 20061,
+          "tp": 2077
+        },
+        "status": "near_feasible"
+      }
+    }
+  },
+  "content_sha256": "33679be1f0d480da98f491b5a7d1c48ad8818964576222739bad74769899f701",
+  "contract": {
+    "id": "pr48-decision-contract",
+    "version": "1.1.0"
+  },
+  "designation": {
+    "arms": {
+      "glass": {
+        "designated": {},
+        "not_designated": {
+          "G-1": "not eligible: retention label unproductive",
+          "G-2": "not eligible: retention label unproductive",
+          "GLASS-A0": "not eligible: retention label unproductive",
+          "R-1": "not designated by PR 48 (decision-contract amendment 1.2.0, dispositions.designation); Phase 3 can add it by its own registration"
+        },
+        "reference": "F.grid.margin@0.60x0.70",
+        "reference_note": "always designated; PR 47 locked it per outer fold, and no full-population lock of it exists"
+      },
+      "opaque": {
+        "designated": {
+          "OPAQUE-A0": {
+            "axes": [
+              "npv against C_ref",
+              "effective_recall against C_ref",
+              "npv against C_std"
+            ],
+            "inherited": "the PR 37 forest profile was tuned on all training rows, the outer rows included",
+            "label": "demonstrated_axis_advantage",
+            "rationale": "two-pass forest that defers more: the highest NPV of the executed policies and about half as many subscribers issued as negatives as OPAQUE-B0, at much lower coverage"
+          },
+          "OPAQUE-B0": {
+            "axes": [
+              "coverage against C_ref",
+              "effective_recall against C_ref",
+              "coverage against C_std",
+              "selective_risk_fp1_fn2 against C_std"
+            ],
+            "inherited": null,
+            "label": "demonstrated_axis_advantage",
+            "rationale": "dual one-sided heads that answer more rows: the largest automatic coverage of the executed OPAQUE policies, at an NPV just under its floor"
+          }
+        },
+        "not_designated": {
+          "A0-L": "not eligible: retention label unproductive"
+        },
+        "reference": "F.grid.margin@0.80x0.70",
+        "reference_note": "always designated; PR 47 locked it per outer fold, and no full-population lock of it exists"
+      }
+    },
+    "cap": 2,
+    "decided": "the repository owner on 2026-12-24",
+    "frozen": "before any Phase 3 economic scenario",
+    "meaning": "designation keeps a predictive trade-off available to the economic evaluation. It is not a qualification: neither OPAQUE policy improved on its reference under the registered criteria, and failing them does not establish economic inferiority",
+    "rule": "retention.designation (contract 1.1.0)"
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "floors": {
+    "glass": {
+      "effective_recall": 0.63,
+      "npv": 0.957,
+      "precision": 0.33
+    },
+    "opaque": {
+      "effective_recall": 0.52,
+      "npv": 0.952,
+      "precision": 0.45
+    }
+  },
+  "format": "pr42.research_record/1",
+  "frontiers": {
+    "glass": {
+      "margin": {
+        "any_coverage": {
+          "coverage": [
+            0.21328005494333968,
+            0.2407829425904536
+          ],
+          "largest_coverage": {
+            "coverage": 0.2407829425904536,
+            "effective_recall": 0.643765215039221,
+            "npv": 0.9608610567514677,
+            "precision": 0.3304637600666481,
+            "selective_risk": 0.6303643199792558
+          },
+          "lowest_risk": {
+            "coverage": 0.24068928917054289,
+            "effective_recall": 0.643765215039221,
+            "npv": 0.9625984251968503,
+            "precision": 0.3304637600666481,
+            "selective_risk": 0.6303501945525292
+          },
+          "sets": 279
+        },
+        "eligible_coverage": {
+          "sets": 0
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5003277869696875,
+            "effective_recall": 0.6613470381390316,
+            "floors_met": false,
+            "npv": 0.9648819092370471,
+            "precision": 0.3079345088161209,
+            "selective_risk": 0.3782991202346041
+          },
+          "0.55": {
+            "coverage": 0.5503699310086473,
+            "effective_recall": 0.6645929131728429,
+            "floors_met": false,
+            "npv": 0.9637597911227154,
+            "precision": 0.30502793296089387,
+            "selective_risk": 0.3568916619398752
+          },
+          "0.60": {
+            "coverage": 0.6000062435613274,
+            "effective_recall": 0.6672978090343522,
+            "floors_met": false,
+            "npv": 0.9625011377082006,
+            "precision": 0.29964775901858376,
+            "selective_risk": 0.3428720083246618
+          },
+          "0.65": {
+            "coverage": 0.6501732588268349,
+            "effective_recall": 0.6732485799296727,
+            "floors_met": false,
+            "npv": 0.959928906123768,
+            "precision": 0.2945910758669665,
+            "selective_risk": 0.3337974744322274
+          },
+          "0.70": {
+            "coverage": 0.7009646302250804,
+            "effective_recall": 0.6810927779280498,
+            "floors_met": false,
+            "npv": 0.958601521357519,
+            "precision": 0.2867228421771806,
+            "selective_risk": 0.32938451946201125
+          },
+          "0.75": {
+            "coverage": 0.7501014578715699,
+            "effective_recall": 0.6902894238571815,
+            "floors_met": false,
+            "npv": 0.9566161993346459,
+            "precision": 0.2744381116249059,
+            "selective_risk": 0.3339853504245047
+          },
+          "0.80": {
+            "coverage": 0.8005494333968095,
+            "effective_recall": 0.6997565593724642,
+            "floors_met": false,
+            "npv": 0.9546866087838266,
+            "precision": 0.2622402432843386,
+            "selective_risk": 0.339572609577289
+          },
+          "0.85": {
+            "coverage": 0.8504042705959479,
+            "effective_recall": 0.7108466324046524,
+            "floors_met": false,
+            "npv": 0.9542141765604796,
+            "precision": 0.25696685244939865,
+            "selective_risk": 0.3361477185125363
+          },
+          "0.90": {
+            "coverage": 0.9004151968282709,
+            "effective_recall": 0.7159859345415202,
+            "floors_met": false,
+            "npv": 0.9533052654601126,
+            "precision": 0.2508053818457457,
+            "selective_risk": 0.33335644697153555
+          },
+          "0.95": {
+            "coverage": 0.9513626572597009,
+            "effective_recall": 0.7216662158506898,
+            "floors_met": false,
+            "npv": 0.9524994919731762,
+            "precision": 0.24724307293114633,
+            "selective_risk": 0.3279081214109926
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.7289694346767649,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          }
+        },
+        "sets": 8033
+      },
+      "reliability": {
+        "any_coverage": {
+          "sets": 0
+        },
+        "eligible_coverage": {
+          "sets": 0
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5006087472294196,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9554128211524071,
+            "precision": null,
+            "selective_risk": 0.08917435769518584
+          },
+          "0.55": {
+            "coverage": 0.5504011488152842,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9534910101525722,
+            "precision": null,
+            "selective_risk": 0.09301797969485565
+          },
+          "0.60": {
+            "coverage": 0.6001623325945119,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.952145643693108,
+            "precision": null,
+            "selective_risk": 0.09570871261378414
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.0008114687584527996,
+            "floors_met": false,
+            "npv": 0.9519119907763259,
+            "precision": 0.5,
+            "selective_risk": 0.09629238305638267
+          },
+          "0.70": {
+            "coverage": 0.7000280960259733,
+            "effective_recall": 0.24235866919123614,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.5607008760951189,
+            "selective_risk": 0.1206742775597574
+          },
+          "0.75": {
+            "coverage": 0.7501014578715699,
+            "effective_recall": 0.4222342439816067,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.4875078076202374,
+            "selective_risk": 0.15169801897785917
+          },
+          "0.80": {
+            "coverage": 0.8000499484906191,
+            "effective_recall": 0.5593724641601299,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.4306538942107455,
+            "selective_risk": 0.18487591696581865
+          },
+          "0.85": {
+            "coverage": 0.8502793993694003,
+            "effective_recall": 0.6291587773870706,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.362813913586024,
+            "selective_risk": 0.223556191944781
+          },
+          "0.90": {
+            "coverage": 0.9005712858614554,
+            "effective_recall": 0.659724100622126,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.3040388930441286,
+            "selective_risk": 0.2629991680532446
+          },
+          "0.95": {
+            "coverage": 0.9501139449942247,
+            "effective_recall": 0.6935352988909927,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.26683317722968053,
+            "selective_risk": 0.29732216198455724
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.7289694346767649,
+            "floors_met": false,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          }
+        },
+        "sets": 8033
+      },
+      "standalone": {
+        "any_coverage": {
+          "sets": 0
+        },
+        "eligible_coverage": {
+          "sets": 0
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5000780445165922,
+            "effective_recall": 0.47930754665945363,
+            "floors_met": false,
+            "npv": 0.9609202904462756,
+            "precision": 0.4710260499734184,
+            "selective_risk": 0.18403146263811723
+          },
+          "0.55": {
+            "coverage": 0.5500265351356414,
+            "effective_recall": 0.4998647552069245,
+            "floors_met": false,
+            "npv": 0.9591702096466793,
+            "precision": 0.4646718632134775,
+            "selective_risk": 0.1840626596288098
+          },
+          "0.60": {
+            "coverage": 0.6000062435613274,
+            "effective_recall": 0.5131187449283202,
+            "floors_met": false,
+            "npv": 0.9583913995620147,
+            "precision": 0.45699831365935917,
+            "selective_risk": 0.18251821019771072
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.5244793075466595,
+            "floors_met": false,
+            "npv": 0.9574506718314973,
+            "precision": 0.4509302325581395,
+            "selective_risk": 0.18091441744308903
+          },
+          "0.70": {
+            "coverage": 0.7000280960259733,
+            "effective_recall": 0.5336759534757912,
+            "floors_met": false,
+            "npv": 0.9560579967779568,
+            "precision": 0.4460773230838797,
+            "selective_risk": 0.17980734926864075
+          },
+          "0.75": {
+            "coverage": 0.7500078044516593,
+            "effective_recall": 0.5431430889910739,
+            "floors_met": false,
+            "npv": 0.9545267912133032,
+            "precision": 0.44219334948249284,
+            "selective_risk": 0.17918834547346513
+          },
+          "0.80": {
+            "coverage": 0.8000187306839821,
+            "effective_recall": 0.5563970787124696,
+            "floors_met": false,
+            "npv": 0.9525763358778626,
+            "precision": 0.4407542318405828,
+            "selective_risk": 0.17942014281812152
+          },
+          "0.85": {
+            "coverage": 0.850029656916305,
+            "effective_recall": 0.5691100892615635,
+            "floors_met": false,
+            "npv": 0.9507750033501585,
+            "precision": 0.43453118546055347,
+            "selective_risk": 0.1814976679275772
+          },
+          "0.90": {
+            "coverage": 0.900009365341991,
+            "effective_recall": 0.5810116310522044,
+            "floors_met": false,
+            "npv": 0.9493319889084951,
+            "precision": 0.42720763723150357,
+            "selective_risk": 0.18355879292403746
+          },
+          "0.95": {
+            "coverage": 0.950020291574314,
+            "effective_recall": 0.5969705166351096,
+            "floors_met": false,
+            "npv": 0.9481984666110516,
+            "precision": 0.4196615326107625,
+            "selective_risk": 0.18598843322818087
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6161752772518259,
+            "floors_met": false,
+            "npv": 0.9460845776815229,
+            "precision": 0.39866993349667484,
+            "selective_risk": 0.19586051883994632
+          }
+        },
+        "sets": 27844
+      }
+    },
+    "opaque": {
+      "margin": {
+        "any_coverage": {
+          "coverage": [
+            0.3794836574782256,
+            0.44678924858739427
+          ],
+          "largest_coverage": {
+            "coverage": 0.44678924858739427,
+            "effective_recall": 0.5407086827157155,
+            "npv": 0.958890238963143,
+            "precision": 0.4506311992786294,
+            "selective_risk": 0.227012297372834
+          },
+          "lowest_risk": {
+            "coverage": 0.44669559516748353,
+            "effective_recall": 0.5407086827157155,
+            "npv": 0.95897903372835,
+            "precision": 0.4506311992786294,
+            "selective_risk": 0.22692012020406738
+          },
+          "sets": 268
+        },
+        "eligible_coverage": {
+          "sets": 0
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5000156089033184,
+            "effective_recall": 0.5493643494725453,
+            "floors_met": false,
+            "npv": 0.9587296047465317,
+            "precision": 0.4457857769973661,
+            "selective_risk": 0.2167072485484173
+          },
+          "0.55": {
+            "coverage": 0.5500265351356414,
+            "effective_recall": 0.5553151203678658,
+            "floors_met": false,
+            "npv": 0.9594365763546798,
+            "precision": 0.4437000216122758,
+            "selective_risk": 0.20591407003802714
+          },
+          "0.60": {
+            "coverage": 0.6000374613679643,
+            "effective_recall": 0.5712740059507709,
+            "floors_met": false,
+            "npv": 0.9577924331829226,
+            "precision": 0.43853820598006643,
+            "selective_risk": 0.20394360335050205
+          },
+          "0.65": {
+            "coverage": 0.6507351793462991,
+            "effective_recall": 0.583175547741412,
+            "floors_met": false,
+            "npv": 0.9562476358592863,
+            "precision": 0.4326710816777042,
+            "selective_risk": 0.20220676421204126
+          },
+          "0.70": {
+            "coverage": 0.7003714918989792,
+            "effective_recall": 0.5847984852583176,
+            "floors_met": false,
+            "npv": 0.9545167403663929,
+            "precision": 0.4305057745917961,
+            "selective_risk": 0.1980833519055048
+          },
+          "0.75": {
+            "coverage": 0.7519433084631474,
+            "effective_recall": 0.5864214227752231,
+            "floors_met": false,
+            "npv": 0.9526434609124796,
+            "precision": 0.4301587301587302,
+            "selective_risk": 0.1941296134844522
+          },
+          "0.80": {
+            "coverage": 0.8005494333968095,
+            "effective_recall": 0.5885853394644306,
+            "floors_met": false,
+            "npv": 0.9516473904169501,
+            "precision": 0.42953020134228187,
+            "selective_risk": 0.19029792544064889
+          },
+          "0.85": {
+            "coverage": 0.8503418349826741,
+            "effective_recall": 0.5934541520151474,
+            "floors_met": false,
+            "npv": 0.950246505947804,
+            "precision": 0.4276803118908382,
+            "selective_risk": 0.18855317742942104
+          },
+          "0.90": {
+            "coverage": 0.900040583148628,
+            "effective_recall": 0.6002163916689207,
+            "floors_met": false,
+            "npv": 0.9488633958430344,
+            "precision": 0.4260752688172043,
+            "selective_risk": 0.18747181852866707
+          },
+          "0.95": {
+            "coverage": 0.9500515093809508,
+            "effective_recall": 0.6050852042196375,
+            "floors_met": false,
+            "npv": 0.94750656167979,
+            "precision": 0.4231132967656516,
+            "selective_risk": 0.18696809384549667
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6137408709764675,
+            "floors_met": false,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          }
+        },
+        "sets": 3712
+      },
+      "reliability": {
+        "any_coverage": {
+          "sets": 0
+        },
+        "eligible_coverage": {
+          "sets": 0
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5001404801298661,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9557455839211035,
+            "precision": null,
+            "selective_risk": 0.0885088321577929
+          },
+          "0.55": {
+            "coverage": 0.5503699310086473,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9542824730572887,
+            "precision": null,
+            "selective_risk": 0.09143505388542257
+          },
+          "0.60": {
+            "coverage": 0.6005369462741548,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9524354109268597,
+            "precision": null,
+            "selective_risk": 0.09512917814628061
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9516376909038516,
+            "precision": null,
+            "selective_risk": 0.09672461819229661
+          },
+          "0.70": {
+            "coverage": 0.7024943027502888,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9500066657778963,
+            "precision": null,
+            "selective_risk": 0.09998666844420744
+          },
+          "0.75": {
+            "coverage": 0.7500078044516593,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.948720083246618,
+            "precision": null,
+            "selective_risk": 0.10255983350676379
+          },
+          "0.80": {
+            "coverage": 0.8000499484906191,
+            "effective_recall": 0.0,
+            "floors_met": false,
+            "npv": 0.9471671609177462,
+            "precision": null,
+            "selective_risk": 0.10566567816450757
+          },
+          "0.85": {
+            "coverage": 0.8502793993694003,
+            "effective_recall": 0.11685150121720314,
+            "floors_met": false,
+            "npv": 0.9461761712713429,
+            "precision": 0.6118980169971672,
+            "selective_risk": 0.11491720820942102
+          },
+          "0.90": {
+            "coverage": 0.900009365341991,
+            "effective_recall": 0.3375710035163646,
+            "floors_met": false,
+            "npv": 0.9461761712713429,
+            "precision": 0.542844715093519,
+            "selective_risk": 0.13551855705861948
+          },
+          "0.95": {
+            "coverage": 0.9500827271875878,
+            "effective_recall": 0.4949959426562077,
+            "floors_met": false,
+            "npv": 0.9461761712713429,
+            "precision": 0.46887009992313605,
+            "selective_risk": 0.1619570217519879
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6137408709764675,
+            "floors_met": false,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          }
+        },
+        "sets": 3712
+      },
+      "standalone": {
+        "any_coverage": {
+          "coverage": [
+            0.6670620922174008,
+            0.7482283894733556
+          ],
+          "largest_coverage": {
+            "coverage": 0.7482283894733556,
+            "effective_recall": 0.542331620232621,
+            "npv": 0.9535694152616204,
+            "precision": 0.4500561167227834,
+            "selective_risk": 0.17782042723631508
+          },
+          "lowest_risk": {
+            "coverage": 0.6733368713514188,
+            "effective_recall": 0.5217744116851502,
+            "npv": 0.9557333640340778,
+            "precision": 0.45961401000714797,
+            "selective_risk": 0.17645695210719087
+          },
+          "sets": 2211
+        },
+        "eligible_coverage": {
+          "coverage": [
+            0.6670620922174008,
+            0.7482283894733556
+          ],
+          "largest_coverage": {
+            "coverage": 0.7482283894733556,
+            "effective_recall": 0.542331620232621,
+            "npv": 0.9535694152616204,
+            "precision": 0.4500561167227834,
+            "selective_risk": 0.17782042723631508
+          },
+          "lowest_risk": {
+            "coverage": 0.6733368713514188,
+            "effective_recall": 0.5217744116851502,
+            "npv": 0.9557333640340778,
+            "precision": 0.45961401000714797,
+            "selective_risk": 0.17645695210719087
+          },
+          "sets": 2211
+        },
+        "grid": {
+          "0.50": {
+            "coverage": 0.5000156089033184,
+            "effective_recall": 0.4506356505274547,
+            "floors_met": false,
+            "npv": 0.9602779752033483,
+            "precision": 0.49672033392963627,
+            "selective_risk": 0.16819629144034465
+          },
+          "0.55": {
+            "coverage": 0.5500265351356414,
+            "effective_recall": 0.4733567757641331,
+            "floors_met": false,
+            "npv": 0.9584048027444254,
+            "precision": 0.48249241797628895,
+            "selective_risk": 0.17259776377773994
+          },
+          "0.60": {
+            "coverage": 0.6000062435613274,
+            "effective_recall": 0.4955369218285096,
+            "floors_met": false,
+            "npv": 0.9576464455593927,
+            "precision": 0.47301833204234445,
+            "selective_risk": 0.17382934443288242
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.5131187449283202,
+            "floors_met": false,
+            "npv": 0.9560380405526646,
+            "precision": 0.4623446258834999,
+            "selective_risk": 0.17654403995773701
+          },
+          "0.70": {
+            "coverage": 0.7000280960259733,
+            "effective_recall": 0.5282661617527725,
+            "floors_met": true,
+            "npv": 0.9549867608120035,
+            "precision": 0.454608938547486,
+            "selective_risk": 0.17726542989653943
+          },
+          "0.75": {
+            "coverage": 0.7500078044516593,
+            "effective_recall": 0.542331620232621,
+            "floors_met": false,
+            "npv": 0.9535347339365128,
+            "precision": 0.449350067234424,
+            "selective_risk": 0.17793964620187305
+          },
+          "0.80": {
+            "coverage": 0.8000187306839821,
+            "effective_recall": 0.5563970787124696,
+            "floors_met": false,
+            "npv": 0.9521428571428572,
+            "precision": 0.4445645126431813,
+            "selective_risk": 0.17871775861396183
+          },
+          "0.85": {
+            "coverage": 0.850060874722942,
+            "effective_recall": 0.57100351636462,
+            "floors_met": false,
+            "npv": 0.9515489190996211,
+            "precision": 0.4402502606882169,
+            "selective_risk": 0.17840616966580977
+          },
+          "0.90": {
+            "coverage": 0.900009365341991,
+            "effective_recall": 0.5856099540167704,
+            "floors_met": false,
+            "npv": 0.9500524218913818,
+            "precision": 0.43430290872617855,
+            "selective_risk": 0.18043704474505723
+          },
+          "0.95": {
+            "coverage": 0.950020291574314,
+            "effective_recall": 0.5977819853935623,
+            "floors_met": false,
+            "npv": 0.9483079358796754,
+            "precision": 0.4277143410102574,
+            "selective_risk": 0.18299815983175605
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6164457668379767,
+            "floors_met": false,
+            "npv": 0.9463894139886578,
+            "precision": 0.40820347483431846,
+            "selective_risk": 0.19167733275060095
+          }
+        },
+        "sets": 27833
+      }
+    }
+  },
+  "kind": "pr48.commit5_operating_policies/1",
+  "ledger": {
+    "arms": {
+      "glass": {
+        "allocations": {
+          "amendment 1.2.0, outside the cycle": {
+            "configuration_ceiling": 1,
+            "configurations": 1,
+            "policies": [
+              "R-1"
+            ],
+            "seconds": 2356.1,
+            "seconds_ceiling": 16200
+          },
+          "first evaluation": {
+            "configuration_ceiling": 1,
+            "configurations": 1,
+            "policies": [
+              "GLASS-A0"
+            ],
+            "seconds": 1363.4,
+            "seconds_ceiling": 16200
+          },
+          "iteration 1": {
+            "configuration_ceiling": 2,
+            "configurations": 1,
+            "policies": [
+              "G-1"
+            ],
+            "seconds": 1416.1,
+            "seconds_ceiling": 16200
+          },
+          "iteration 2": {
+            "configuration_ceiling": 2,
+            "configurations": 1,
+            "policies": [
+              "G-2"
+            ],
+            "seconds": 1364.9,
+            "seconds_ceiling": 16200
+          }
+        },
+        "configurations": 4,
+        "fold_fits": 20,
+        "policies": [
+          "GLASS-A0",
+          "G-1",
+          "G-2",
+          "R-1"
+        ],
+        "seconds": 6500.5
+      },
+      "opaque": {
+        "allocations": {
+          "first evaluation": {
+            "configuration_ceiling": 2,
+            "configurations": 2,
+            "policies": [
+              "OPAQUE-B0",
+              "OPAQUE-A0"
+            ],
+            "seconds": 1121.3,
+            "seconds_ceiling": 3600
+          },
+          "iteration 1": {
+            "configuration_ceiling": 4,
+            "configurations": 1,
+            "policies": [
+              "A0-L"
+            ],
+            "seconds": 1147.1,
+            "seconds_ceiling": 3600
+          }
+        },
+        "configurations": 3,
+        "fold_fits": 15,
+        "policies": [
+          "OPAQUE-B0",
+          "OPAQUE-A0",
+          "A0-L"
+        ],
+        "seconds": 2268.4
+      }
+    },
+    "attempts": {
+      "failed": 0,
+      "repeated": 0,
+      "total": 35
+    },
+    "basis": {
+      "changes": "GLASS: a five-fold configuration costs 5 x 1,145 = 5,725 s at the median and 5 x 1,510 = 7,550 s at the observed maximum, so 2 h per iteration cannot be relied on for one configuration and 30 fits per configuration has no use: 10 fits per configuration (5 + 5 conditional repeats), 2 configurations and 4.5 h. OPAQUE: counting constituent forests, one A0 configuration needs 185 forests, so RF-type configurations get 200 forests; booster configurations keep 60; 1 h kept.",
+      "measurement": "summed elapsed seconds of PR 48 trainer nodes on the accepted Windows machine (PR 47 environment), independent of parallel workers; failed and repeated fits count; cut selections are recorded separately and are not fits; identical parents are reused by digest with zero routine upstream refits",
+      "units": {
+        "booster": "one XGBoost fit (each Meta head and each inner fit counts); about 3-4 s in PR 47 locks",
+        "ebm_fit": "about 7-24 s in PR 47",
+        "glass_two_pass_fit": "one two-pass ILP fit (7 selections, 14 CBC phases at 300 s); PR 47 router nodes observed 844-1,508 s per fit (median 1,145 s); budget unit 1,510 s; theoretical ceiling 4,200 s",
+        "rf_two_pass_fit": "37 forests; PR 47 observed 134-206 s per router node"
+      }
+    },
+    "closed": {
+      "glass": {
+        "iterations_allowed": 2,
+        "iterations_used": 2,
+        "second_iteration": "opened: iteration-2 hypothesis sealed"
+      },
+      "opaque": {
+        "iterations_allowed": 2,
+        "iterations_used": 1,
+        "second_iteration": "not opened: no newly observed, named limitation (the person's decision)"
+      }
+    },
+    "commit5": {
+      "cut_selections": 0,
+      "estimator_fits": 0
+    },
+    "comparability": "the arms used the same rows, the same fitting-lock rule and their own registered ceilings, but not the same search effort; no result here is either architecture's ceiling",
+    "no_further": "no further registered refinement, correction or configuration evaluation of either arm in PR 48 Step 4A; the loosened frontier stays fitting-side evidence, further fitting-side points are development evidence (the Stage 2 development notebook's ledgered experiments), and any tightened configuration chosen from them needs its own registration (PR 53 Stage 2 configuration study, Phase 3)",
+    "optuna": {
+      "basis": "one trial is one configuration (budgets.optuna), and every attempt charged above is a fold fit of a registered policy's single configuration",
+      "ceiling_per_arm": 50,
+      "trials": 0,
+      "used": false
+    },
+    "policies": {
+      "A0-L": {
+        "allocation": "iteration 1",
+        "cbc": null,
+        "completed": 5,
+        "estimator_ceiling": 200,
+        "estimators": 185,
+        "failed": 0,
+        "fits": 5,
+        "per_fold": "5 Pass 1 + 25 nested eligibility + 5 Pass 2 + 2 deployment forests",
+        "repeated": 0,
+        "seconds": 1147.1,
+        "seconds_ceiling": 3600,
+        "unit": "forest"
+      },
+      "G-1": {
+        "allocation": "iteration 1",
+        "cbc": {
+          "phases": 58,
+          "seconds": 551.7,
+          "states": {
+            "infeasible": 2,
+            "proven_optimal": 56
+          }
+        },
+        "completed": 5,
+        "failed": 0,
+        "fit_ceiling": 10,
+        "fits": 5,
+        "repeated": 0,
+        "seconds": 1416.1,
+        "seconds_ceiling": 16200,
+        "unit": "two-pass fit"
+      },
+      "G-2": {
+        "allocation": "iteration 2",
+        "cbc": {
+          "phases": 59,
+          "seconds": 550.6,
+          "states": {
+            "infeasible": 7,
+            "proven_optimal": 52
+          }
+        },
+        "completed": 5,
+        "failed": 0,
+        "fit_ceiling": 10,
+        "fits": 5,
+        "repeated": 0,
+        "seconds": 1364.9,
+        "seconds_ceiling": 16200,
+        "unit": "two-pass fit"
+      },
+      "GLASS-A0": {
+        "allocation": "first evaluation",
+        "cbc": {
+          "phases": 56,
+          "seconds": 536.7,
+          "states": {
+            "infeasible": 4,
+            "proven_optimal": 52
+          }
+        },
+        "completed": 5,
+        "failed": 0,
+        "fit_ceiling": 10,
+        "fits": 5,
+        "repeated": 0,
+        "seconds": 1363.4,
+        "seconds_ceiling": 16200,
+        "unit": "two-pass fit"
+      },
+      "OPAQUE-A0": {
+        "allocation": "first evaluation",
+        "cbc": null,
+        "completed": 5,
+        "estimator_ceiling": 200,
+        "estimators": 185,
+        "failed": 0,
+        "fits": 5,
+        "per_fold": "5 Pass 1 + 25 nested eligibility + 5 Pass 2 + 2 deployment forests",
+        "repeated": 0,
+        "seconds": 1089.9,
+        "seconds_ceiling": 3600,
+        "unit": "forest"
+      },
+      "OPAQUE-B0": {
+        "allocation": "first evaluation",
+        "cbc": null,
+        "completed": 5,
+        "estimator_ceiling": 60,
+        "estimators": 40,
+        "failed": 0,
+        "fits": 5,
+        "per_fold": "2 Meta heads x (3 inner fits + 1 deployment fit)",
+        "repeated": 0,
+        "seconds": 31.4,
+        "seconds_ceiling": 3600,
+        "unit": "booster"
+      },
+      "R-1": {
+        "allocation": "amendment 1.2.0, outside the cycle",
+        "cbc": {
+          "phases": 70,
+          "seconds": 995.6,
+          "states": {
+            "proven_optimal": 70
+          }
+        },
+        "completed": 5,
+        "failed": 0,
+        "fit_ceiling": 10,
+        "fits": 5,
+        "repeated": 0,
+        "seconds": 2356.1,
+        "seconds_ceiling": 16200,
+        "unit": "two-pass fit"
+      }
+    },
+    "unspent": {
+      "ablations": {
+        "charged": 0,
+        "reserve": {
+          "glass": 32400,
+          "opaque": 3600
+        }
+      },
+      "full_training": {
+        "charged": 0,
+        "reserve": {
+          "glass": 5400,
+          "opaque": 900
+        }
+      },
+      "glass_contribution_refits": {
+        "ceiling": 5,
+        "used": 0
+      }
+    }
+  },
+  "policies": {
+    "A0-L": {
+      "arm": "opaque",
+      "commit": "Commit 4",
+      "contrasts": null,
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "not designated",
+        "retention_label": "unproductive",
+        "statistical_qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.4172912842422385,
+        "pooled": {
+          "deferred_errors": 1199,
+          "deferred_rows": 6609,
+          "issued_errors": 3462,
+          "issued_rows": 25424,
+          "ratio": 1.332294538398394
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 426,
+            "deferred_rows": 5560,
+            "issued_errors": 1002,
+            "issued_rows": 20971,
+            "ratio": 1.603563735837677
+          },
+          "native_positive": {
+            "deferred_errors": 773,
+            "deferred_rows": 1049,
+            "issued_errors": 2460,
+            "issued_rows": 4453,
+            "ratio": 1.3338948437148817
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "met",
+        "precision": "near-feasible"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "pass1": 0.3558650190304765,
+            "pass2": 0.5477013990121404
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "pass1": 0.37042825144473124,
+            "pass2": 0.5639254091850473
+          },
+          "status": "infeasible"
+        },
+        "2": {
+          "cuts": {
+            "pass1": 0.35407938167289615,
+            "pass2": 0.5756961048875007
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "pass1": 0.3695854497189194,
+            "pass2": 0.5221157645710286
+          },
+          "status": "locked"
+        },
+        "4": {
+          "cuts": {
+            "pass1": 0.35460265091257287,
+            "pass2": 0.5272049524671384
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.8370277864502029,
+          "effective_recall": 0.5332428765264586,
+          "npv": 0.9491298527443106,
+          "precision": 0.4465909090909091,
+          "selective_risk": 0.17586721372622155,
+          "support": {
+            "non_subscribers": 4741,
+            "retention_negative": 0.8363026988886929,
+            "retention_positive": 0.8426051560379919,
+            "subscribers": 621,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.8317480118509278,
+          "effective_recall": 0.5418918918918919,
+          "npv": 0.9492020678804226,
+          "precision": 0.45310734463276836,
+          "selective_risk": 0.17547806524184478,
+          "support": {
+            "non_subscribers": 4707,
+            "retention_negative": 0.8297197250132206,
+            "retention_positive": 0.8472972972972973,
+            "subscribers": 627,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.7868416940146898,
+          "effective_recall": 0.5594594594594594,
+          "npv": 0.9557997557997558,
+          "precision": 0.44042553191489364,
+          "selective_risk": 0.17636544190665343,
+          "support": {
+            "non_subscribers": 4440,
+            "retention_negative": 0.7845909171231666,
+            "retention_positive": 0.8040540540540541,
+            "subscribers": 595,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.7898595943837754,
+          "effective_recall": 0.5377358490566038,
+          "npv": 0.9533045977011494,
+          "precision": 0.44983089064261556,
+          "selective_risk": 0.17341497136085324,
+          "support": {
+            "non_subscribers": 4469,
+            "retention_negative": 0.7884615384615384,
+            "retention_positive": 0.8005390835579514,
+            "subscribers": 594,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.7228727556596409,
+          "effective_recall": 0.5271002710027101,
+          "npv": 0.9550292708887707,
+          "precision": 0.4461009174311927,
+          "selective_risk": 0.1773218142548596,
+          "support": {
+            "non_subscribers": 4072,
+            "retention_negative": 0.7185459678842421,
+            "retention_positive": 0.7560975609756098,
+            "subscribers": 558,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "joint": {
+          "coverage": 0.7936815159366903,
+          "effective_recall": 0.5398972139572626,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "near-feasible"
+          },
+          "npv": 0.952337786259542,
+          "precision": 0.44713261648745517,
+          "selective_risk": 0.17566079295154186
+        },
+        "pass1": {
+          "coverage": 0.6543252271095433,
+          "effective_recall": 0.0,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "not met",
+            "npv": "met",
+            "precision": "not met"
+          },
+          "npv": 0.952337786259542,
+          "precision": null,
+          "selective_risk": 0.09532442748091603
+        },
+        "pass2": {
+          "coverage": 0.139356288827147,
+          "effective_recall": 0.5398972139572626,
+          "eligible_coverage": false,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "not met",
+            "precision": "near-feasible"
+          },
+          "npv": null,
+          "precision": 0.44713261648745517,
+          "selective_risk": 0.5528673835125448
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.7892079652681229,
+          0.7981017508338957
+        ],
+        "effective_recall": [
+          0.5236697984899066,
+          0.5560614898242393
+        ],
+        "npv": [
+          0.9493662940973121,
+          0.9551829980989422
+        ],
+        "precision": [
+          0.4324739498519064,
+          0.4618605114619343
+        ]
+      },
+      "label": "unproductive",
+      "locked": false,
+      "matched": {
+        "reason": "no locked operating point in every fold",
+        "status": "undefined"
+      },
+      "outcome": "infeasible_S2",
+      "pooled": {
+        "coverage": 0.7936815159366903,
+        "effective_recall": 0.5398972139572626,
+        "fn": 999,
+        "fp": 2468,
+        "kept": 25424,
+        "npv": 0.952337786259542,
+        "positives": 3697,
+        "precision": 0.44713261648745517,
+        "retention_negative": 0.7915372670807453,
+        "retention_positive": 0.8101163105220449,
+        "rows": 32033,
+        "selective_risk": 0.17566079295154186,
+        "tn": 19961,
+        "tp": 1996
+      },
+      "qualification": {
+        "code": "infeasible_S2",
+        "evidence": [
+          "registry outcome",
+          "run records it binds",
+          "fold locks",
+          "arm stopping decision"
+        ],
+        "qualified": false,
+        "statement": "infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "recall_concession": {
+        "points": 7.384365701920476,
+        "subscribers": 273
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "0a3ea3649039920e3b3b501ccbf66a400613b605dcc8966bad23f9e3f90ff122",
+        "locks": "ea416b647dbdf159ce9fa6904398939c1bd022691d4478471951ad44ed87aaad",
+        "outcome": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957"
+      },
+      "stability": {
+        "fold_coverage_sd": 0.0458345595379554,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.963
+      },
+      "support": {
+        "non_subscribers": 22429,
+        "retention_negative": 0.7915372670807453,
+        "retention_positive": 0.8101163105220449,
+        "subscribers": 2995,
+        "supported": true
+      }
+    },
+    "G-1": {
+      "arm": "glass",
+      "commit": "Commit 4",
+      "contrasts": null,
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "not designated",
+        "retention_label": "unproductive",
+        "statistical_qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.3702929476947199,
+        "pooled": {
+          "deferred_errors": 3467,
+          "deferred_rows": 9930,
+          "issued_errors": 6047,
+          "issued_rows": 22103,
+          "ratio": 1.2761915015826846
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 419,
+            "deferred_rows": 6656,
+            "issued_errors": 583,
+            "issued_rows": 14170,
+            "ratio": 1.5300372534305318
+          },
+          "native_positive": {
+            "deferred_errors": 3048,
+            "deferred_rows": 3274,
+            "issued_errors": 5464,
+            "issued_rows": 7933,
+            "ratio": 1.3516462729111123
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "met",
+        "precision": "met"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "negative": 0.05217391304347826,
+            "positive": 0.09016393442622951
+          },
+          "issues_through": null,
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & dow_mid=1 & jed_hot=0 (403/21)",
+              "behav_hot=1 & dow_mid=0 & lr_vote=0 (350/11)",
+              "behav_hot=0 & dow_mid=1 & nsd_elevated=0 (405/23)"
+            ],
+            "pass2": []
+          },
+          "status": "infeasible"
+        },
+        "1": {
+          "cuts": {
+            "negative": 0.0625,
+            "positive": 0.07422586520947176
+          },
+          "issues_through": null,
+          "rules": {
+            "pass1": [],
+            "pass2": []
+          },
+          "status": "infeasible"
+        },
+        "2": {
+          "cuts": {
+            "negative": 0.054386502043083575,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & campaign_heavy=0 & dow_mid=1 (547/24)",
+              "behav_warm=0 & campaign_heavy=1 & dow_hot=0 (501/20)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "negative": 0.0518762118089019,
+            "positive": 0.08960573476702509
+          },
+          "issues_through": null,
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (381/16)"
+            ],
+            "pass2": []
+          },
+          "status": "infeasible"
+        },
+        "4": {
+          "cuts": {
+            "negative": 0.05100639464348823,
+            "positive": 0.08960573476702509
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (401/16)",
+              "campaign_heavy=1 & dow_hot=0 & lr_vote=0 (407/18)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.6820168591945052,
+          "effective_recall": 0.6336499321573948,
+          "npv": 0.9580374435119432,
+          "precision": 0.36742722265932337,
+          "selective_risk": 0.2435339894712749,
+          "support": {
+            "non_subscribers": 3772,
+            "retention_negative": 0.6653730816722526,
+            "retention_positive": 0.8100407055630936,
+            "subscribers": 597,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.7450491189770778,
+          "effective_recall": 0.6824324324324325,
+          "npv": 0.9550273048506264,
+          "precision": 0.3033033033033033,
+          "selective_risk": 0.301381331100879,
+          "support": {
+            "non_subscribers": 4133,
+            "retention_negative": 0.7285386920500617,
+            "retention_positive": 0.8716216216216216,
+            "subscribers": 645,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.6726050945460228,
+          "effective_recall": 0.6594594594594595,
+          "npv": 0.9589993050729674,
+          "precision": 0.34221598877980364,
+          "selective_risk": 0.27276951672862454,
+          "support": {
+            "non_subscribers": 3698,
+            "retention_negative": 0.653472344937268,
+            "retention_positive": 0.8189189189189189,
+            "subscribers": 606,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.6424336973478939,
+          "effective_recall": 0.6428571428571429,
+          "npv": 0.9581869290231905,
+          "precision": 0.375,
+          "selective_risk": 0.2508499271491015,
+          "support": {
+            "non_subscribers": 3522,
+            "retention_negative": 0.6213832039520113,
+            "retention_positive": 0.8032345013477089,
+            "subscribers": 596,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.7078844652615145,
+          "effective_recall": 0.6598915989159891,
+          "npv": 0.9598673300165838,
+          "precision": 0.3206056616194865,
+          "selective_risk": 0.28098808998676666,
+          "support": {
+            "non_subscribers": 3926,
+            "retention_negative": 0.6927827774836774,
+            "retention_positive": 0.8238482384823849,
+            "subscribers": 608,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "filter": {
+          "coverage": 0.6690288140355258,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9587477237708363,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.27562876207363163
+        },
+        "filter+pass1": {
+          "coverage": 0.6900071800955265,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9579933110367893,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.27077772248111115
+        },
+        "filter+pass1+pass2": {
+          "coverage": 0.6900071800955265,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9579933110367893,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.27077772248111115
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.6849098306398247,
+          0.6950700551074056
+        ],
+        "effective_recall": [
+          0.64009678139087,
+          0.67099024892015
+        ],
+        "npv": [
+          0.9546538864571911,
+          0.9611529852749504
+        ],
+        "precision": [
+          0.3279073987521036,
+          0.3499816464362643
+        ]
+      },
+      "label": "unproductive",
+      "locked": false,
+      "matched": {
+        "reason": "no locked operating point in every fold",
+        "status": "undefined"
+      },
+      "outcome": "infeasible_S2",
+      "pooled": {
+        "coverage": 0.6900071800955265,
+        "effective_recall": 0.6556667568298621,
+        "fn": 628,
+        "fp": 4729,
+        "kept": 22103,
+        "npv": 0.9579933110367893,
+        "positives": 3697,
+        "precision": 0.33887879211519645,
+        "retention_negative": 0.6723249576510446,
+        "retention_positive": 0.8255342169326481,
+        "rows": 32033,
+        "selective_risk": 0.27077772248111115,
+        "tn": 14322,
+        "tp": 2424
+      },
+      "qualification": {
+        "code": "infeasible_S2",
+        "evidence": [
+          "registry outcome",
+          "run records it binds",
+          "fold locks",
+          "arm stopping decision"
+        ],
+        "qualified": false,
+        "statement": "infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "recall_concession": {
+        "points": 7.33026778469029,
+        "subscribers": 271
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "1ddd128d7a94f6cb269bec8b52c1f73a2c404218334b7230be8373a2cff587b3",
+        "locks": "4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+        "outcome": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79"
+      },
+      "stability": {
+        "fold_coverage_sd": 0.03866240420464068,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.967
+      },
+      "support": {
+        "non_subscribers": 19051,
+        "retention_negative": 0.6723249576510446,
+        "retention_positive": 0.8255342169326481,
+        "subscribers": 3052,
+        "supported": true
+      }
+    },
+    "G-2": {
+      "arm": "glass",
+      "commit": "Commit 4",
+      "contrasts": null,
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "not designated",
+        "retention_label": "unproductive",
+        "statistical_qualification": "not qualified: no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "negative": 0.05217391304347826,
+            "positive": 0.09016393442622951
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_hot=1 & disagree=0 & jed_hot=0 (404/15)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "negative": 0.0625,
+            "positive": 0.07462686567164178
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & campaign_heavy=1 & dow_mid=0 (300/12)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "2": {
+          "cuts": {
+            "negative": 0.054386502043083575,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & campaign_heavy=0 & dow_mid=1 (547/24)",
+              "behav_warm=0 & campaign_heavy=1 & dow_hot=0 (501/20)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "negative": 0.0518762118089019,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": null,
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (381/16)"
+            ],
+            "pass2": []
+          },
+          "status": "infeasible"
+        },
+        "4": {
+          "cuts": {
+            "negative": 0.05100639464348823,
+            "positive": 0.09027169149868536
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (401/16)",
+              "campaign_heavy=1 & dow_hot=0 & lr_vote=0 (407/18)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        }
+      },
+      "label": "unproductive",
+      "locked": false,
+      "matched": {
+        "reason": "never scored on outer rows",
+        "status": "undefined"
+      },
+      "outcome": "no_op_S3",
+      "qualification": {
+        "code": "no_op_S3",
+        "evidence": [
+          "registry outcome",
+          "run records it binds",
+          "fold locks",
+          "arm stopping decision"
+        ],
+        "qualified": false,
+        "statement": "no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+      },
+      "scored": false,
+      "source": {
+        "evaluation": null,
+        "locks": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+        "outcome": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e"
+      }
+    },
+    "GLASS-A0": {
+      "arm": "glass",
+      "commit": "Commit 2",
+      "contrasts": null,
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "not designated",
+        "retention_label": "unproductive",
+        "statistical_qualification": "not qualified: infeasible"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.3734833121502013,
+        "pooled": {
+          "deferred_errors": 3502,
+          "deferred_rows": 9969,
+          "issued_errors": 6012,
+          "issued_rows": 22064,
+          "ratio": 1.2892282776540744
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 421,
+            "deferred_rows": 6660,
+            "issued_errors": 581,
+            "issued_rows": 14166,
+            "ratio": 1.5412708750058148
+          },
+          "native_positive": {
+            "deferred_errors": 3081,
+            "deferred_rows": 3309,
+            "issued_errors": 5431,
+            "issued_rows": 7898,
+            "ratio": 1.3540423808588185
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "met",
+        "precision": "met"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "negative": 0.05217391304347826,
+            "positive": 0.09016393442622951
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_hot=1 & disagree=0 & jed_hot=0 (404/15)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "negative": 0.0625,
+            "positive": 0.07462686567164178
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & campaign_heavy=1 & dow_mid=0 (300/12)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "2": {
+          "cuts": {
+            "negative": 0.054386502043083575,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "behav_warm=0 & campaign_heavy=0 & dow_mid=1 (547/24)",
+              "behav_warm=0 & campaign_heavy=1 & dow_hot=0 (501/20)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "negative": 0.0518762118089019,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": null,
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (381/16)"
+            ],
+            "pass2": []
+          },
+          "status": "infeasible"
+        },
+        "4": {
+          "cuts": {
+            "negative": 0.05100639464348823,
+            "positive": 0.09027169149868536
+          },
+          "issues_through": "filter+pass1",
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (401/16)",
+              "campaign_heavy=1 & dow_hot=0 & lr_vote=0 (407/18)"
+            ],
+            "pass2": []
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.6648454573837028,
+          "effective_recall": 0.6336499321573948,
+          "npv": 0.9585006693440429,
+          "precision": 0.36742722265932337,
+          "selective_risk": 0.2470063395163184,
+          "support": {
+            "non_subscribers": 3668,
+            "retention_negative": 0.6470276944787441,
+            "retention_positive": 0.8018995929443691,
+            "subscribers": 591,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.7561203804771558,
+          "effective_recall": 0.6824324324324325,
+          "npv": 0.9554020100502513,
+          "precision": 0.3033033033033033,
+          "selective_risk": 0.29779335945555785,
+          "support": {
+            "non_subscribers": 4202,
+            "retention_negative": 0.7407015688348316,
+            "retention_positive": 0.8743243243243243,
+            "subscribers": 647,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.6726050945460228,
+          "effective_recall": 0.6594594594594595,
+          "npv": 0.9589993050729674,
+          "precision": 0.34221598877980364,
+          "selective_risk": 0.27276951672862454,
+          "support": {
+            "non_subscribers": 3698,
+            "retention_negative": 0.653472344937268,
+            "retention_positive": 0.8189189189189189,
+            "subscribers": 606,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.6424336973478939,
+          "effective_recall": 0.6428571428571429,
+          "npv": 0.9581869290231905,
+          "precision": 0.375,
+          "selective_risk": 0.2508499271491015,
+          "support": {
+            "non_subscribers": 3522,
+            "retention_negative": 0.6213832039520113,
+            "retention_positive": 0.8032345013477089,
+            "subscribers": 596,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.7078844652615145,
+          "effective_recall": 0.6598915989159891,
+          "npv": 0.9598673300165838,
+          "precision": 0.3206056616194865,
+          "selective_risk": 0.28098808998676666,
+          "support": {
+            "non_subscribers": 3926,
+            "retention_negative": 0.6927827774836774,
+            "retention_positive": 0.8238482384823849,
+            "subscribers": 608,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "filter": {
+          "coverage": 0.6690288140355258,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9587477237708363,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.27562876207363163
+        },
+        "filter+pass1": {
+          "coverage": 0.6887896856366872,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.958151700087184,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.2708937635968093
+        },
+        "filter+pass1+pass2": {
+          "coverage": 0.6887896856366872,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.958151700087184,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.2708937635968093
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.6836869901239342,
+          0.6938581277545456
+        ],
+        "effective_recall": [
+          0.64009678139087,
+          0.67099024892015
+        ],
+        "npv": [
+          0.9548135217978562,
+          0.9613095880546436
+        ],
+        "precision": [
+          0.3279073987521036,
+          0.3499816464362643
+        ]
+      },
+      "label": "unproductive",
+      "locked": false,
+      "matched": {
+        "reason": "no locked operating point in every fold",
+        "status": "undefined"
+      },
+      "outcome": "infeasible",
+      "pooled": {
+        "coverage": 0.6887896856366872,
+        "effective_recall": 0.6556667568298621,
+        "fn": 624,
+        "fp": 4729,
+        "kept": 22064,
+        "npv": 0.958151700087184,
+        "positives": 3697,
+        "precision": 0.33887879211519645,
+        "retention_negative": 0.6710897797854319,
+        "retention_positive": 0.8244522585880444,
+        "rows": 32033,
+        "selective_risk": 0.2708937635968093,
+        "tn": 14287,
+        "tp": 2424
+      },
+      "qualification": {
+        "code": "infeasible",
+        "evidence": [
+          "evaluation disposition (derived again)",
+          "fold locks",
+          "contract 1.1.0 history"
+        ],
+        "qualified": false,
+        "statement": "infeasible"
+      },
+      "recall_concession": {
+        "points": 7.33026778469029,
+        "subscribers": 271
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+        "locks": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+        "outcome": null
+      },
+      "stability": {
+        "fold_coverage_sd": 0.04439081289571596,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.967
+      },
+      "support": {
+        "non_subscribers": 19016,
+        "retention_negative": 0.6710897797854319,
+        "retention_positive": 0.8244522585880444,
+        "subscribers": 3048,
+        "supported": true
+      }
+    },
+    "OPAQUE-A0": {
+      "arm": "opaque",
+      "commit": "Commit 3",
+      "contrasts": {
+        "comparators": {
+          "C_ref": {
+            "axes": {
+              "coverage": {
+                "benefit": -0.1937064901819998,
+                "comparator": 0.78581462866419,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.13534186699968775,
+                  "1": -0.22968969281147666,
+                  "2": -0.23425535239881234,
+                  "3": -0.14539781591263645,
+                  "4": -0.223887587822014
+                },
+                "interval": [
+                  -0.20082415009521437,
+                  -0.18658875222426877
+                ],
+                "policy": 0.5921081384821902,
+                "positive_folds": 0
+              },
+              "effective_recall": {
+                "benefit": 0.016770354341357874,
+                "comparator": 0.5255612658912632,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.05970149253731338,
+                  "1": 0.01216216216216226,
+                  "2": 0.004054054054054013,
+                  "3": -0.0121293800539084,
+                  "4": 0.020325203252032575
+                },
+                "interval": [
+                  0.0059507708953204785,
+                  0.027320124425209837
+                ],
+                "policy": 0.542331620232621,
+                "positive_folds": 4
+              },
+              "npv": {
+                "benefit": 0.00849611162290076,
+                "comparator": 0.9514734680231169,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.006888413335517707,
+                  "1": 0.010218705655222426,
+                  "2": 0.006737550627753497,
+                  "3": 0.0054775089160852275,
+                  "4": 0.01332596146149223
+                },
+                "interval": [
+                  0.005461492824878072,
+                  0.011674993536290776
+                ],
+                "policy": 0.9599695796460177,
+                "positive_folds": 5
+              },
+              "precision": {
+                "benefit": -0.013537033293559264,
+                "comparator": 0.4587957497048406,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.04656080362134574,
+                  "1": -0.010472923516401778,
+                  "2": -0.00974937549110444,
+                  "3": 0.00883974215668959,
+                  "4": -0.015482834606750817
+                },
+                "interval": [
+                  -0.02196490709644943,
+                  -0.005337933582014548
+                ],
+                "policy": 0.44525871641128134,
+                "positive_folds": 1
+              },
+              "selective_risk_fp1_fn2": {
+                "benefit": -0.02097767287251298,
+                "comparator": 0.17177816621643097,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.0323586304497015,
+                  "1": -0.020049883810840663,
+                  "2": -0.025301631463839458,
+                  "3": -0.006264664982196577,
+                  "4": -0.021361001640328503
+                },
+                "interval": [
+                  -0.02675624780419859,
+                  -0.015324012563267946
+                ],
+                "policy": 0.19275583908894395,
+                "positive_folds": 0
+              }
+            },
+            "status": "near_feasible"
+          },
+          "C_std": {
+            "axes": {
+              "coverage": {
+                "benefit": -0.21171916461149443,
+                "comparator": 0.8038273030936847,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.22978457695910082,
+                  "1": -0.22516762825510683,
+                  "2": -0.20190654789810913,
+                  "3": -0.17254290171606856,
+                  "4": -0.22919594067135052
+                },
+                "interval": [
+                  -0.21839993132082539,
+                  -0.2048200293447383
+                ],
+                "policy": 0.5921081384821902,
+                "positive_folds": 0
+              },
+              "effective_recall": {
+                "benefit": -0.019475250202867223,
+                "comparator": 0.5618068704354883,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.02578018995929443,
+                  "1": -0.018918918918918837,
+                  "2": -0.013513513513513487,
+                  "3": -0.03369272237196774,
+                  "4": -0.005420054200541924
+                },
+                "interval": [
+                  -0.03002434406275356,
+                  -0.008655666756829827
+                ],
+                "policy": 0.542331620232621,
+                "positive_folds": 0
+              },
+              "npv": {
+                "benefit": 0.007812381867290608,
+                "comparator": 0.9521571977787271,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.010257477717627861,
+                  "1": 0.009181844269411044,
+                  "2": 0.005305246780497264,
+                  "3": 0.006335848960199564,
+                  "4": 0.0078567904487431
+                },
+                "interval": [
+                  0.004704119430395135,
+                  0.010969253006542699
+                ],
+                "policy": 0.9599695796460177,
+                "positive_folds": 5
+              },
+              "precision": {
+                "benefit": 0.0014552976078625601,
+                "comparator": 0.4438034188034188,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.0009611487464535884,
+                  "1": 0.006100217864923763,
+                  "2": -0.0017214201828144038,
+                  "3": 0.0059456815167169275,
+                  "4": -0.0019805751285469353
+                },
+                "interval": [
+                  -0.006037401842530968,
+                  0.008963956604179037
+                ],
+                "policy": 0.44525871641128134,
+                "positive_folds": 2
+              },
+              "selective_risk_fp1_fn2": {
+                "benefit": -0.013370231880897032,
+                "comparator": 0.17938560720804692,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.009188334652331986,
+                  "1": -0.011192105308523381,
+                  "2": -0.018981443121410452,
+                  "3": -0.005715365270976602,
+                  "4": -0.022562689112532563
+                },
+                "interval": [
+                  -0.0186665142864536,
+                  -0.007946611147907349
+                ],
+                "policy": 0.19275583908894395,
+                "positive_folds": 0
+              }
+            },
+            "status": "near_feasible"
+          }
+        },
+        "level": 0.995,
+        "orientation": "benefit positive favours the policy (selective risk: comparator minus policy)",
+        "replicates": 12000,
+        "tests": 10
+      },
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "designated",
+        "retention_label": "demonstrated_axis_advantage",
+        "statistical_qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.4803776326665974,
+        "pooled": {
+          "deferred_errors": 1589,
+          "deferred_rows": 13066,
+          "issued_errors": 3072,
+          "issued_rows": 18967,
+          "ratio": 0.7508594935886397
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 846,
+            "deferred_rows": 12056,
+            "issued_errors": 582,
+            "issued_rows": 14475,
+            "ratio": 1.745270353470745
+          },
+          "native_positive": {
+            "deferred_errors": 743,
+            "deferred_rows": 1010,
+            "issued_errors": 2490,
+            "issued_rows": 4492,
+            "ratio": 1.3271128076663088
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "met",
+        "precision": "near-feasible"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "pass1": 0.2981975332408692,
+            "pass2": 0.6506625172016888
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "pass1": 0.28673547688088785,
+            "pass2": 0.6636558029959406
+          },
+          "status": "locked"
+        },
+        "2": {
+          "cuts": {
+            "pass1": 0.3023302371672306,
+            "pass2": 0.66900616166453
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "pass1": 0.29788746484187945,
+            "pass2": 0.6136926319787357
+          },
+          "status": "locked"
+        },
+        "4": {
+          "cuts": {
+            "pass1": 0.2947680544042926,
+            "pass2": 0.6298749131073735
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.6183265688417109,
+          "effective_recall": 0.5440976933514247,
+          "npv": 0.9580602883355177,
+          "precision": 0.44114411441144114,
+          "selective_risk": 0.19288058571067912,
+          "support": {
+            "non_subscribers": 3432,
+            "retention_negative": 0.6053977773857824,
+            "retention_positive": 0.7177747625508819,
+            "subscribers": 529,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.5839700608139716,
+          "effective_recall": 0.5391891891891892,
+          "npv": 0.9607568325157674,
+          "precision": 0.4478114478114478,
+          "selective_risk": 0.1911882510013351,
+          "support": {
+            "non_subscribers": 3234,
+            "retention_negative": 0.5700687466948704,
+            "retention_positive": 0.6905405405405406,
+            "subscribers": 511,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.6043131739334271,
+          "effective_recall": 0.5567567567567567,
+          "npv": 0.9593856655290103,
+          "precision": 0.439701173959445,
+          "selective_risk": 0.19731057667442461,
+          "support": {
+            "non_subscribers": 3336,
+            "retention_negative": 0.5895034458384873,
+            "retention_positive": 0.7175675675675676,
+            "subscribers": 531,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.6076443057722309,
+          "effective_recall": 0.5350404312668463,
+          "npv": 0.960185799601858,
+          "precision": 0.45062429057888764,
+          "selective_risk": 0.1858793324775353,
+          "support": {
+            "non_subscribers": 3378,
+            "retention_negative": 0.5959774170783345,
+            "retention_positive": 0.6967654986522911,
+            "subscribers": 517,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.5462919594067135,
+          "effective_recall": 0.5365853658536586,
+          "npv": 0.9617444529456771,
+          "precision": 0.44745762711864406,
+          "selective_risk": 0.19691340382966563,
+          "support": {
+            "non_subscribers": 3003,
+            "retention_negative": 0.5299100052938063,
+            "retention_positive": 0.6720867208672087,
+            "subscribers": 496,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "joint": {
+          "coverage": 0.5921081384821902,
+          "effective_recall": 0.542331620232621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "near-feasible"
+          },
+          "npv": 0.9599695796460177,
+          "precision": 0.44525871641128134,
+          "selective_risk": 0.19275583908894395
+        },
+        "pass1": {
+          "coverage": 0.45153435519620394,
+          "effective_recall": 0.0,
+          "eligible_coverage": false,
+          "floors": {
+            "effective_recall": "not met",
+            "npv": "met",
+            "precision": "not met"
+          },
+          "npv": 0.9599695796460177,
+          "precision": null,
+          "selective_risk": 0.0800608407079646
+        },
+        "pass2": {
+          "coverage": 0.14057378328598633,
+          "effective_recall": 0.542331620232621,
+          "eligible_coverage": false,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "not met",
+            "precision": "near-feasible"
+          },
+          "npv": null,
+          "precision": 0.44525871641128134,
+          "selective_risk": 0.5547412835887187
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.5867026414329622,
+          0.5974969276507509
+        ],
+        "effective_recall": [
+          0.5261087485579898,
+          0.5584874994255677
+        ],
+        "npv": [
+          0.9566464676298606,
+          0.9631059991638881
+        ],
+        "precision": [
+          0.43067110173915213,
+          0.4599173898119189
+        ]
+      },
+      "label": "demonstrated_axis_advantage",
+      "locked": true,
+      "matched": {
+        "corrected_cascade": {
+          "margin": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.44531590413943356,
+              "comparator": 0.5528807140925074,
+              "difference": -0.010549093859886338,
+              "issued_positive": 4590,
+              "policy": 0.542331620232621,
+              "status": "matched",
+              "target": 0.44525871641128134
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 14468,
+              "comparator": 0.9579762233895494,
+              "difference": 0.0019933562564683482,
+              "policy": 0.9599695796460177,
+              "status": "matched",
+              "target": 14464
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.5439545577495266,
+              "comparator": 0.44858353780950255,
+              "difference": -0.0033248213982212116,
+              "issued_positive": 4483,
+              "policy": 0.44525871641128134,
+              "status": "matched",
+              "target": 0.542331620232621
+            }
+          },
+          "reliability": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.4455856643356643,
+              "comparator": 0.5515282661617528,
+              "difference": -0.00919664592913172,
+              "issued_positive": 4576,
+              "policy": 0.542331620232621,
+              "status": "matched",
+              "target": 0.44525871641128134
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 14467,
+              "comparator": 0.9583189327434851,
+              "difference": 0.001650646902532582,
+              "policy": 0.9599695796460177,
+              "status": "matched",
+              "target": 14464
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.5434135785772248,
+              "comparator": 0.4486377847253238,
+              "difference": -0.003379068314042444,
+              "issued_positive": 4478,
+              "policy": 0.44525871641128134,
+              "status": "matched",
+              "target": 0.542331620232621
+            }
+          }
+        },
+        "envelope": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.44531590413943356,
+            "comparator": 0.5528807140925074,
+            "difference": -0.010549093859886338,
+            "issued_positive": 4590,
+            "ordering": "margin",
+            "policy": 0.542331620232621,
+            "status": "matched",
+            "target": 0.44525871641128134
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 14467,
+            "comparator": 0.9583189327434851,
+            "difference": 0.001650646902532582,
+            "ordering": "reliability",
+            "policy": 0.9599695796460177,
+            "status": "matched",
+            "target": 14464
+          },
+          "precision_at_matched_effective_recall": {
+            "achieved": 0.5434135785772248,
+            "comparator": 0.4486377847253238,
+            "difference": -0.003379068314042444,
+            "issued_positive": 4478,
+            "ordering": "reliability",
+            "policy": 0.44525871641128134,
+            "status": "matched",
+            "target": 0.542331620232621
+          }
+        },
+        "risk_at_matched_coverage": {
+          "R1": {
+            "comparator": "reliability",
+            "coverage": 0.5921081384821902,
+            "policy": 0.19275583908894395,
+            "reference": 0.0944798861179944,
+            "reference_effective_recall": 0.0,
+            "reference_npv": 0.9527600569410027,
+            "reference_precision": null,
+            "relative_reduction": -1.0401785714285714,
+            "same_risk": true,
+            "status": "matched"
+          },
+          "R2": {
+            "comparator": "standalone",
+            "coverage": 0.5921081384821902,
+            "policy": 0.19275583908894395,
+            "reference": 0.1737227816734328,
+            "reference_effective_recall": 0.4925615363808493,
+            "reference_npv": 0.9577632361689471,
+            "reference_precision": 0.4744658676393955,
+            "relative_reduction": -0.10955993930197265,
+            "same_risk": true,
+            "status": "matched"
+          }
+        },
+        "standalone": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.4452871072589382,
+            "comparator": 0.5558560995401677,
+            "difference": -0.013524479307546633,
+            "issued_positive": 4615,
+            "policy": 0.542331620232621,
+            "status": "matched",
+            "target": 0.44525871641128134
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 14464,
+            "comparator": 0.9584485619469026,
+            "difference": 0.001521017699115057,
+            "policy": 0.9599695796460177,
+            "status": "matched",
+            "target": 14464
+          },
+          "precision_at_matched_effective_recall": {
+            "achieved": 0.542331620232621,
+            "comparator": 0.4502582528632383,
+            "difference": -0.004999536451956943,
+            "issued_positive": 4453,
+            "policy": 0.44525871641128134,
+            "status": "matched",
+            "target": 0.542331620232621
+          }
+        },
+        "status": "descriptive"
+      },
+      "outcome": "locked",
+      "pooled": {
+        "coverage": 0.5921081384821902,
+        "effective_recall": 0.542331620232621,
+        "fn": 579,
+        "fp": 2498,
+        "kept": 18967,
+        "npv": 0.9599695796460177,
+        "positives": 3697,
+        "precision": 0.44525871641128134,
+        "retention_negative": 0.5781691134952005,
+        "retention_positive": 0.6989450906140113,
+        "rows": 32033,
+        "selective_risk": 0.19275583908894395,
+        "tn": 13885,
+        "tp": 2005
+      },
+      "qualification": {
+        "code": "failed",
+        "evidence": [
+          "evaluation disposition (derived again)",
+          "fold locks",
+          "contract 1.1.0 history"
+        ],
+        "qualified": false,
+        "statement": "failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "recall_concession": {
+        "points": 7.140925074384636,
+        "subscribers": 264
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+        "locks": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+        "outcome": null
+      },
+      "stability": {
+        "fold_coverage_sd": 0.028474076114846036,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.963
+      },
+      "support": {
+        "non_subscribers": 16383,
+        "retention_negative": 0.5781691134952005,
+        "retention_positive": 0.6989450906140113,
+        "subscribers": 2584,
+        "supported": true
+      }
+    },
+    "OPAQUE-B0": {
+      "arm": "opaque",
+      "commit": "Commit 3",
+      "contrasts": {
+        "comparators": {
+          "C_ref": {
+            "axes": {
+              "coverage": {
+                "benefit": 0.03330939968157842,
+                "comparator": 0.78581462866419,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.024352169840774374,
+                  "1": 0.0073288632465304815,
+                  "2": 0.003906860446944771,
+                  "3": 0.0475819032761311,
+                  "4": 0.08337236533957848
+                },
+                "interval": [
+                  0.029344660194174733,
+                  0.037461367964286896
+                ],
+                "policy": 0.8191240283457685,
+                "positive_folds": 5
+              },
+              "effective_recall": {
+                "benefit": 0.016229375169055982,
+                "comparator": 0.5255612658912632,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.02985074626865669,
+                  "1": 0.02432432432432441,
+                  "2": 0.006756756756756688,
+                  "3": 0.009433962264150941,
+                  "4": 0.01084010840108407
+                },
+                "interval": [
+                  0.010549093859886338,
+                  0.022450635650527517
+                ],
+                "policy": 0.5417906410603192,
+                "positive_folds": 5
+              },
+              "npv": {
+                "benefit": -0.00036704987969571334,
+                "comparator": 0.9514734680231169,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.0003089795062319878,
+                  "1": 8.19925698638535e-05,
+                  "2": 0.0002666833050212203,
+                  "3": -0.002372733011797523,
+                  "4": 0.0004945519940759979
+                },
+                "interval": [
+                  -0.0017915763596338108,
+                  0.0010541286228199203
+                ],
+                "policy": 0.9511064181434212,
+                "positive_folds": 3
+              },
+              "precision": {
+                "benefit": -0.009390320043633493,
+                "comparator": 0.4587957497048406,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.020956149559880455,
+                  "1": -0.010424876267476402,
+                  "2": -0.004767413038089752,
+                  "3": -0.0005452321828818274,
+                  "4": -0.014266874643503291
+                },
+                "interval": [
+                  -0.014336313499602744,
+                  -0.0043142717908281536
+                ],
+                "policy": 0.4494054296612071,
+                "positive_folds": 0
+              },
+              "selective_risk_fp1_fn2": {
+                "benefit": -0.0029236135770062954,
+                "comparator": 0.17177816621643097,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.008619296745442928,
+                  "1": -0.006069610017482768,
+                  "2": -0.001799253639349907,
+                  "3": -0.00023724209156697484,
+                  "4": 0.002148341461332748
+                },
+                "interval": [
+                  -0.0056030368398719685,
+                  -0.00021019217129168778
+                ],
+                "policy": 0.17470177979343726,
+                "positive_folds": 1
+              }
+            },
+            "status": "near_feasible"
+          },
+          "C_std": {
+            "axes": {
+              "coverage": {
+                "benefit": 0.01529672525208381,
+                "comparator": 0.8038273030936847,
+                "demonstrated": true,
+                "folds": {
+                  "0": -0.07009054011863869,
+                  "1": 0.011850927802900313,
+                  "2": 0.03625566494764798,
+                  "3": 0.020436817472698987,
+                  "4": 0.07806401249024197
+                },
+                "interval": [
+                  0.009677442012924121,
+                  0.021103315331064892
+                ],
+                "policy": 0.8191240283457685,
+                "positive_folds": 4
+              },
+              "effective_recall": {
+                "benefit": -0.020016229375169114,
+                "comparator": 0.5618068704354883,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.05563093622795112,
+                  "1": -0.006756756756756688,
+                  "2": -0.010810810810810811,
+                  "3": -0.0121293800539084,
+                  "4": -0.01490514905149043
+                },
+                "interval": [
+                  -0.028401406545847996,
+                  -0.0121713551528265
+                ],
+                "policy": 0.5417906410603192,
+                "positive_folds": 0
+              },
+              "npv": {
+                "benefit": -0.0010507796353058652,
+                "comparator": 0.9521571977787271,
+                "demonstrated": false,
+                "folds": {
+                  "0": 0.0030600848758781662,
+                  "1": -0.0009548688159475294,
+                  "2": -0.001165620542235013,
+                  "3": -0.0015143929676831869,
+                  "4": -0.004974619018673132
+                },
+                "interval": [
+                  -0.003048549418780035,
+                  0.0009871453985999088
+                ],
+                "policy": 0.9511064181434212,
+                "positive_folds": 1
+              },
+              "precision": {
+                "benefit": 0.005602010857788331,
+                "comparator": 0.4438034188034188,
+                "demonstrated": false,
+                "folds": {
+                  "0": 0.024643505315011693,
+                  "1": 0.006148265113849138,
+                  "2": 0.003260542270200284,
+                  "3": -0.0034392928228544895,
+                  "4": -0.0007646151652994093
+                },
+                "interval": [
+                  -0.00017454893404490689,
+                  0.011402108605423995
+                ],
+                "policy": 0.4494054296612071,
+                "positive_folds": 3
+              },
+              "selective_risk_fp1_fn2": {
+                "benefit": 0.004683827414609654,
+                "comparator": 0.17938560720804692,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.014550999051926583,
+                  "1": 0.0027881684848345134,
+                  "2": 0.004520934703079099,
+                  "3": 0.00031205761965300005,
+                  "4": 0.0009466539891286874
+                },
+                "interval": [
+                  0.001023444202845768,
+                  0.00837182482313118
+                ],
+                "policy": 0.17470177979343726,
+                "positive_folds": 5
+              }
+            },
+            "status": "near_feasible"
+          }
+        },
+        "level": 0.995,
+        "orientation": "benefit positive favours the policy (selective risk: comparator minus policy)",
+        "replicates": 12000,
+        "tests": 10
+      },
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "designated",
+        "retention_label": "demonstrated_axis_advantage",
+        "statistical_qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.4147010243603242,
+        "pooled": {
+          "deferred_errors": 1142,
+          "deferred_rows": 5794,
+          "issued_errors": 3519,
+          "issued_rows": 26239,
+          "ratio": 1.469655775643891
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 363,
+            "deferred_rows": 4749,
+            "issued_errors": 1065,
+            "issued_rows": 21782,
+            "ratio": 1.5633369812473492
+          },
+          "native_positive": {
+            "deferred_errors": 779,
+            "deferred_rows": 1045,
+            "issued_errors": 2454,
+            "issued_rows": 4457,
+            "ratio": 1.353908275913166
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "near-feasible",
+        "precision": "near-feasible"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "negative": 0.4190293848514557,
+            "positive": 0.3359306752681732
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "negative": 0.3993169665336609,
+            "positive": 0.35100114345550537
+          },
+          "status": "locked"
+        },
+        "2": {
+          "cuts": {
+            "negative": 0.41063976287841797,
+            "positive": 0.3031560182571411
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "negative": 0.40537694096565247,
+            "positive": 0.33674976229667664
+          },
+          "status": "locked"
+        },
+        "4": {
+          "cuts": {
+            "negative": 0.4139086902141571,
+            "positive": 0.3178196847438812
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.778020605682173,
+          "effective_recall": 0.514246947082768,
+          "npv": 0.950862895493768,
+          "precision": 0.4667487684729064,
+          "selective_risk": 0.16914125200642055,
+          "support": {
+            "non_subscribers": 4400,
+            "retention_negative": 0.7761509966484389,
+            "retention_positive": 0.7924016282225237,
+            "subscribers": 584,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.8209886168719788,
+          "effective_recall": 0.5513513513513514,
+          "npv": 0.9506201194304088,
+          "precision": 0.4478594950603732,
+          "selective_risk": 0.1772079772079772,
+          "support": {
+            "non_subscribers": 4642,
+            "retention_negative": 0.818261942534814,
+            "retention_positive": 0.8418918918918918,
+            "subscribers": 623,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.8424753867791842,
+          "effective_recall": 0.5594594594594594,
+          "npv": 0.952914798206278,
+          "precision": 0.4446831364124597,
+          "selective_risk": 0.17380819884993506,
+          "support": {
+            "non_subscribers": 4767,
+            "retention_negative": 0.8423749779112918,
+            "retention_positive": 0.8432432432432433,
+            "subscribers": 624,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.8006240249609985,
+          "effective_recall": 0.5566037735849056,
+          "npv": 0.9523355576739753,
+          "precision": 0.4412393162393162,
+          "selective_risk": 0.1798519095869057,
+          "support": {
+            "non_subscribers": 4519,
+            "retention_negative": 0.7972829922371206,
+            "retention_positive": 0.8261455525606469,
+            "subscribers": 613,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.853551912568306,
+          "effective_recall": 0.5271002710027101,
+          "npv": 0.9489130434782609,
+          "precision": 0.4486735870818916,
+          "selective_risk": 0.17340406072800438,
+          "support": {
+            "non_subscribers": 4843,
+            "retention_negative": 0.8545967884242104,
+            "retention_positive": 0.8455284552845529,
+            "subscribers": 624,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "joint": {
+          "coverage": 0.8191240283457685,
+          "effective_recall": 0.5417906410603192,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "near-feasible",
+            "precision": "near-feasible"
+          },
+          "npv": 0.9511064181434212,
+          "precision": 0.4494054296612071,
+          "selective_risk": 0.17470177979343726
+        },
+        "negative_head": {
+          "coverage": 0.6799862641650798,
+          "effective_recall": 0.0,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "not met",
+            "npv": "near-feasible",
+            "precision": "not met"
+          },
+          "npv": 0.9511064181434212,
+          "precision": null,
+          "selective_risk": 0.09778716371315765
+        },
+        "positive_head": {
+          "coverage": 0.13913776418068866,
+          "effective_recall": 0.5417906410603192,
+          "eligible_coverage": false,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "not met",
+            "precision": "near-feasible"
+          },
+          "npv": null,
+          "precision": 0.4494054296612071,
+          "selective_risk": 0.5505945703387929
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.8148643824237163,
+          0.8233257258169075
+        ],
+        "effective_recall": [
+          0.5255667263192783,
+          0.5579484195199822
+        ],
+        "npv": [
+          0.9481588998950937,
+          0.9539327922823375
+        ],
+        "precision": [
+          0.43472677468538584,
+          0.464150441016606
+        ]
+      },
+      "label": "demonstrated_axis_advantage",
+      "locked": true,
+      "matched": {
+        "corrected_cascade": {
+          "margin": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.44960718294051627,
+              "comparator": 0.5417906410603192,
+              "difference": 0.0,
+              "issued_positive": 4455,
+              "policy": 0.5417906410603192,
+              "status": "matched",
+              "target": 0.4494054296612071
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 21806,
+              "comparator": 0.9509767953774191,
+              "difference": 0.0001296227660021465,
+              "policy": 0.9511064181434212,
+              "status": "matched",
+              "target": 21782
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.5417906410603192,
+              "comparator": 0.44960718294051627,
+              "difference": -0.0002017532793091581,
+              "issued_positive": 4455,
+              "policy": 0.4494054296612071,
+              "status": "matched",
+              "target": 0.5417906410603192
+            }
+          },
+          "reliability": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.44948361023798833,
+              "comparator": 0.5415201514741682,
+              "difference": 0.000270489586150946,
+              "issued_positive": 4454,
+              "policy": 0.5417906410603192,
+              "status": "matched",
+              "target": 0.4494054296612071
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 21861,
+              "comparator": 0.9506426970403916,
+              "difference": 0.0004637211030296129,
+              "policy": 0.9511064181434212,
+              "status": "matched",
+              "target": 21782
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.5434135785772248,
+              "comparator": 0.4486377847253238,
+              "difference": 0.000767644935883327,
+              "issued_positive": 4478,
+              "policy": 0.4494054296612071,
+              "status": "matched",
+              "target": 0.5417906410603192
+            }
+          }
+        },
+        "envelope": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.44960718294051627,
+            "comparator": 0.5417906410603192,
+            "difference": 0.0,
+            "issued_positive": 4455,
+            "ordering": "margin",
+            "policy": 0.5417906410603192,
+            "status": "matched",
+            "target": 0.4494054296612071
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 21806,
+            "comparator": 0.9509767953774191,
+            "difference": 0.0001296227660021465,
+            "ordering": "margin",
+            "policy": 0.9511064181434212,
+            "status": "matched",
+            "target": 21782
+          },
+          "precision_at_matched_effective_recall": {
+            "achieved": 0.5417906410603192,
+            "comparator": 0.44960718294051627,
+            "difference": -0.0002017532793091581,
+            "issued_positive": 4455,
+            "ordering": "margin",
+            "policy": 0.4494054296612071,
+            "status": "matched",
+            "target": 0.5417906410603192
+          }
+        },
+        "risk_at_matched_coverage": {
+          "R1": {
+            "comparator": "reliability",
+            "coverage": 0.8192176817656791,
+            "policy": 0.17470177979343726,
+            "reference": 0.10662297081015167,
+            "reference_effective_recall": 0.0,
+            "reference_npv": 0.9466885145949242,
+            "reference_precision": null,
+            "relative_reduction": -0.6385003950462403,
+            "same_risk": true,
+            "status": "matched"
+          },
+          "R2": {
+            "comparator": "standalone",
+            "coverage": 0.8191240283457685,
+            "policy": 0.17470177979343726,
+            "reference": 0.17908456877167575,
+            "reference_effective_recall": 0.5612658912631864,
+            "reference_npv": 0.951603173866642,
+            "reference_precision": 0.4426194539249147,
+            "relative_reduction": 0.02447329218982756,
+            "same_risk": true,
+            "status": "matched"
+          }
+        },
+        "standalone": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.4494407158836689,
+            "comparator": 0.5434135785772248,
+            "difference": -0.001622937516905676,
+            "issued_positive": 4470,
+            "policy": 0.5417906410603192,
+            "status": "matched",
+            "target": 0.4494054296612071
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 21782,
+            "comparator": 0.9514736938756772,
+            "difference": -0.0003672757322559228,
+            "policy": 0.9511064181434212,
+            "status": "matched",
+            "target": 21782
+          },
+          "precision_at_matched_effective_recall": {
+            "achieved": 0.5417906410603192,
+            "comparator": 0.45031474820143885,
+            "difference": -0.0009093185402317405,
+            "issued_positive": 4448,
+            "policy": 0.4494054296612071,
+            "status": "matched",
+            "target": 0.5417906410603192
+          }
+        },
+        "status": "descriptive"
+      },
+      "outcome": "locked",
+      "pooled": {
+        "coverage": 0.8191240283457685,
+        "effective_recall": 0.5417906410603192,
+        "fn": 1065,
+        "fp": 2454,
+        "kept": 26239,
+        "npv": 0.9511064181434212,
+        "positives": 3697,
+        "precision": 0.4494054296612071,
+        "retention_negative": 0.8177230378317335,
+        "retention_positive": 0.829862050311063,
+        "rows": 32033,
+        "selective_risk": 0.17470177979343726,
+        "tn": 20717,
+        "tp": 2003
+      },
+      "qualification": {
+        "code": "failed",
+        "evidence": [
+          "evaluation disposition (derived again)",
+          "fold locks",
+          "contract 1.1.0 history"
+        ],
+        "qualified": false,
+        "statement": "failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "recall_concession": {
+        "points": 7.195022991614823,
+        "subscribers": 266
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+        "locks": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+        "outcome": null
+      },
+      "stability": {
+        "fold_coverage_sd": 0.030682987943166828,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.963
+      },
+      "support": {
+        "non_subscribers": 23171,
+        "retention_negative": 0.8177230378317335,
+        "retention_positive": 0.829862050311063,
+        "subscribers": 3068,
+        "supported": true
+      }
+    },
+    "R-1": {
+      "arm": "glass",
+      "commit": "Commit 4",
+      "contrasts": {
+        "comparators": {
+          "C_ref": {
+            "axes": {
+              "coverage": {
+                "benefit": 0.05029188649205507,
+                "comparator": 0.6447101426653763,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.07430533874492662,
+                  "1": 0.04179011383128017,
+                  "2": 0.00937646507266765,
+                  "3": 0.034789391575663076,
+                  "4": 0.09117876658860269
+                },
+                "interval": [
+                  0.04432928542440606,
+                  0.056004823151125406
+                ],
+                "policy": 0.6950020291574314,
+                "positive_folds": 5
+              },
+              "effective_recall": {
+                "benefit": 0.014065458479848525,
+                "comparator": 0.643765215039221,
+                "demonstrated": true,
+                "folds": {
+                  "0": -0.01085481682496614,
+                  "1": 0.032432432432432434,
+                  "2": 0.008108108108108136,
+                  "3": 0.0121293800539084,
+                  "4": 0.028455284552845517
+                },
+                "interval": [
+                  0.005139302136867641,
+                  0.022991614822829298
+                ],
+                "policy": 0.6578306735190695,
+                "positive_folds": 4
+              },
+              "npv": {
+                "benefit": -9.446800698353908e-05,
+                "comparator": 0.9581783003423129,
+                "demonstrated": false,
+                "folds": {
+                  "0": -0.0008822779896113797,
+                  "1": -0.0006993852425641878,
+                  "2": 0.0005125538794216178,
+                  "3": 0.0013541269320611615,
+                  "4": -0.000977741538637611
+                },
+                "interval": [
+                  -0.0026501070776207567,
+                  0.002463829399944662
+                ],
+                "policy": 0.9580838323353293,
+                "positive_folds": 2
+              },
+              "precision": {
+                "benefit": 0.006322636932940384,
+                "comparator": 0.3299140560022179,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.02631154294581134,
+                  "1": 0.0020986003504586126,
+                  "2": 0.020238700870651993,
+                  "3": 0.01007692353526507,
+                  "4": -0.022041397204042912
+                },
+                "interval": [
+                  0.00010251718569559644,
+                  0.012256190318496413
+                ],
+                "policy": 0.3362366929351583,
+                "positive_folds": 4
+              },
+              "selective_risk_fp1_fn2": {
+                "benefit": 0.016249631374423312,
+                "comparator": 0.2884950610110401,
+                "demonstrated": true,
+                "folds": {
+                  "0": 0.0444667366053596,
+                  "1": 0.002978758829822681,
+                  "2": 0.0212908116253841,
+                  "3": 0.015037930085328888,
+                  "4": -0.0022858240491740456
+                },
+                "interval": [
+                  0.010771845931547844,
+                  0.02172744614577759
+                ],
+                "policy": 0.2722454296366168,
+                "positive_folds": 4
+              }
+            },
+            "status": "near_feasible"
+          },
+          "C_std": {
+            "axes": null,
+            "status": "unavailable"
+          }
+        },
+        "level": 0.995,
+        "orientation": "benefit positive favours the policy (selective risk: comparator minus policy)",
+        "replicates": 12000,
+        "tests": 10
+      },
+      "dispositions": {
+        "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+        "experimental_preservation": "preserved (automatic, uncapped)",
+        "full_training": "not eligible (qualifying architectures only)",
+        "phase3_designation": "not designated",
+        "retention_label": "demonstrated_axis_advantage",
+        "statistical_qualification": "not qualified: inconclusive: no exact comparator (primary claim not assessable)"
+      },
+      "enrichment": {
+        "mantel_haenszel": 1.359655195737302,
+        "pooled": {
+          "deferred_errors": 3276,
+          "deferred_rows": 9770,
+          "issued_errors": 6238,
+          "issued_rows": 22263,
+          "ratio": 1.1967064871000632
+        },
+        "within_class": {
+          "native_negative": {
+            "deferred_errors": 422,
+            "deferred_rows": 6703,
+            "issued_errors": 580,
+            "issued_rows": 14123,
+            "ratio": 1.5330001491869314
+          },
+          "native_positive": {
+            "deferred_errors": 2854,
+            "deferred_rows": 3067,
+            "issued_errors": 5658,
+            "issued_rows": 8140,
+            "ratio": 1.3387566914611038
+          }
+        }
+      },
+      "floors": {
+        "effective_recall": "met",
+        "npv": "met",
+        "precision": "met"
+      },
+      "fold_choices": {
+        "0": {
+          "cuts": {
+            "negative": 0.05217391304347826,
+            "positive": 0.09016393442622951
+          },
+          "issues_through": "filter+pass1+pass2",
+          "rules": {
+            "pass1": [
+              "behav_hot=1 & dow_cold=1 & nsd_elevated=0 (491/28)",
+              "behav_hot=1 & disagree=0 & dow_mid=0 (391/15)",
+              "behav_warm=0 & campaign_heavy=0 & dow_mid=1 (420/21)",
+              "behav_hot=0 & dow_mid=1 & nsd_elevated=0 (414/23)",
+              "campaign_heavy=1 & dow_low=0 & jed_transition=0 (317/16)"
+            ],
+            "pass2": [
+              "behav_warm=1 & ebmprob_mid=0 & jed_warm=1 (127/19)",
+              "behav_hot=0 & jed_transition=0 & nsd_hot=1 (43/11)",
+              "ebmprob_low=0 & lrprob_high=0 & nsd_hot=1 (19/9)"
+            ]
+          },
+          "status": "locked"
+        },
+        "1": {
+          "cuts": {
+            "negative": 0.0625,
+            "positive": 0.07462686567164178
+          },
+          "issues_through": "filter+pass1+pass2",
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_mid=0 & nsd_elevated=0 (349/17)"
+            ],
+            "pass2": [
+              "jed_cold=1 & nsd_hot=1 (20/10)",
+              "behav_hot=0 & ebmprob_mid=1 & nsd_hot=1 (89/18)",
+              "dow_cold=1 & ebmprob_low=0 & nsd_hot=1 (47/15)",
+              "dow_mid=1 & ebmprob_high=0 & jed_cold=1 (93/15)"
+            ]
+          },
+          "status": "locked"
+        },
+        "2": {
+          "cuts": {
+            "negative": 0.054386502043083575,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": "filter",
+          "rules": {
+            "pass1": [
+              "campaign_heavy=1 & dow_mid=0 & nsd_hot=0 (533/24)",
+              "campaign_moderate=0 & cci_hot2=0 & dow_mid=1 (530/27)",
+              "behav_hot=0 & dow_mid=1 & lr_vote=0 (525/27)"
+            ],
+            "pass2": [
+              "disagree=0 & ebmprob_low=0 & nsd_hot=1 (47/18)",
+              "cci_dead_mid=0 & ebmprob_high=1 & lrprob_mid=1 (82/13)",
+              "ebmprob_high=0 & lrprob_mid=0 & nsd_hot=1 (54/12)",
+              "behav_cold=1 & ebmprob_high=0 & nsd_hot=1 (47/11)"
+            ]
+          },
+          "status": "locked"
+        },
+        "3": {
+          "cuts": {
+            "negative": 0.0518762118089019,
+            "positive": 0.09055118110236221
+          },
+          "issues_through": "filter+pass1+pass2",
+          "rules": {
+            "pass1": [
+              "behav_hot=1 & disagree=0 & dow_hot=0 (488/26)",
+              "campaign_heavy=1 & dow_low=0 & jed_hot=0 (381/16)",
+              "dow_low=0 & jed_transition=1 & nsd_hot=0 (400/20)"
+            ],
+            "pass2": [
+              "ebmprob_low=0 & jed_transition=0 & nsd_hot=1 (72/15)"
+            ]
+          },
+          "status": "locked"
+        },
+        "4": {
+          "cuts": {
+            "negative": 0.05100639464348823,
+            "positive": 0.09027169149868536
+          },
+          "issues_through": "filter",
+          "rules": {
+            "pass1": [
+              "behav_hot=1 & ebmprob_high=0 & nsd_elevated=0 (605/31)",
+              "dow_low=0 & eci_warm=0 & jed_transition=1 (511/28)",
+              "behav_hot=1 & campaign_heavy=0 & disagree=0 (450/24)",
+              "campaign_heavy=1 & dow_low=0 & eci_warm=0 (401/16)",
+              "campaign_heavy=1 & disagree=0 & dow_hot=0 (407/18)"
+            ],
+            "pass2": [
+              "behav_warm=1 & disagree=0 & lrprob_high=1 (98/17)",
+              "dow_low=0 & ebmprob_high=1 & nsd_hot=1 (95/15)",
+              "ebmprob_low=0 & lrprob_high=0 & nsd_hot=1 (22/9)"
+            ]
+          },
+          "status": "locked"
+        }
+      },
+      "folds": {
+        "0": {
+          "coverage": 0.7057446144239775,
+          "effective_recall": 0.6377204884667571,
+          "npv": 0.9573872472783825,
+          "precision": 0.35987748851454826,
+          "selective_risk": 0.24552090245520902,
+          "support": {
+            "non_subscribers": 3914,
+            "retention_negative": 0.6904215911095432,
+            "retention_positive": 0.8236092265943012,
+            "subscribers": 607,
+            "supported": true
+          }
+        },
+        "1": {
+          "coverage": 0.7622017776391704,
+          "effective_recall": 0.6824324324324325,
+          "npv": 0.9552565707133918,
+          "precision": 0.2984633569739953,
+          "selective_risk": 0.30135024549918166,
+          "support": {
+            "non_subscribers": 4240,
+            "retention_negative": 0.7473999647452847,
+            "retention_positive": 0.8756756756756757,
+            "subscribers": 648,
+            "supported": true
+          }
+        },
+        "2": {
+          "coverage": 0.639943741209564,
+          "effective_recall": 0.6594594594594595,
+          "npv": 0.9595354065192956,
+          "precision": 0.34221598877980364,
+          "selective_risk": 0.2818070818070818,
+          "support": {
+            "non_subscribers": 3499,
+            "retention_negative": 0.6183071213995406,
+            "retention_positive": 0.8054054054054054,
+            "subscribers": 596,
+            "supported": true
+          }
+        },
+        "3": {
+          "coverage": 0.6825273010920437,
+          "effective_recall": 0.6495956873315364,
+          "npv": 0.9578606158833063,
+          "precision": 0.3736434108527132,
+          "selective_risk": 0.24411428571428573,
+          "support": {
+            "non_subscribers": 3763,
+            "retention_negative": 0.6639026111503176,
+            "retention_positive": 0.8247978436657682,
+            "subscribers": 612,
+            "supported": true
+          }
+        },
+        "4": {
+          "coverage": 0.6844652615144419,
+          "effective_recall": 0.6598915989159891,
+          "npv": 0.9609075043630018,
+          "precision": 0.3206056616194865,
+          "selective_risk": 0.2864963503649635,
+          "support": {
+            "non_subscribers": 3785,
+            "retention_negative": 0.667901888124228,
+            "retention_positive": 0.8116531165311653,
+            "subscribers": 599,
+            "supported": true
+          }
+        }
+      },
+      "frontier": {
+        "as locked": {
+          "coverage": 0.6950020291574314,
+          "effective_recall": 0.6578306735190695,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9580838323353293,
+          "precision": 0.3362366929351583,
+          "selective_risk": 0.2722454296366168
+        },
+        "filter": {
+          "coverage": 0.6690288140355258,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9587477237708363,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.27562876207363163
+        },
+        "filter+pass1": {
+          "coverage": 0.7102363187962414,
+          "effective_recall": 0.6556667568298621,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9576227721502757,
+          "precision": 0.33887879211519645,
+          "selective_risk": 0.2659663311502791
+        },
+        "filter+pass1+pass2": {
+          "coverage": 0.7135766241063903,
+          "effective_recall": 0.6583716526913714,
+          "eligible_coverage": true,
+          "floors": {
+            "effective_recall": "met",
+            "npv": "met",
+            "precision": "met"
+          },
+          "npv": 0.9576227721502757,
+          "precision": 0.3352617079889807,
+          "selective_risk": 0.2689649138157319
+        }
+      },
+      "intervals": {
+        "coverage": [
+          0.6899270430145761,
+          0.7000416339530348
+        ],
+        "effective_recall": [
+          0.6422819950705076,
+          0.6731294379504222
+        ],
+        "npv": [
+          0.9547569261287783,
+          0.9612319134608925
+        ],
+        "precision": [
+          0.3253481189633189,
+          0.3472574020260522
+        ]
+      },
+      "label": "demonstrated_axis_advantage",
+      "locked": true,
+      "matched": {
+        "corrected_cascade": {
+          "margin": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.33631586422383186,
+              "comparator": 0.6405193400054098,
+              "difference": 0.017311333513659766,
+              "issued_positive": 7041,
+              "policy": 0.6578306735190695,
+              "status": "matched",
+              "target": 0.3362366929351583
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 15069,
+              "comparator": 0.9562014732231734,
+              "difference": 0.0018823591121559513,
+              "policy": 0.9580838323353293,
+              "status": "matched",
+              "target": 15030
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.6581011631052205,
+              "comparator": 0.3116034836065574,
+              "difference": 0.024633209328600914,
+              "issued_positive": 7808,
+              "policy": 0.3362366929351583,
+              "status": "matched",
+              "target": 0.6578306735190695
+            }
+          },
+          "reliability": {
+            "effective_recall_at_matched_precision": {
+              "achieved": 0.3363209560392659,
+              "comparator": 0.6394373816608061,
+              "difference": 0.01839329185826344,
+              "issued_positive": 7029,
+              "policy": 0.6578306735190695,
+              "status": "matched",
+              "target": 0.3362366929351583
+            },
+            "npv_at_matched_negative_issuance": {
+              "achieved": 15030,
+              "comparator": 0.9574850299401197,
+              "difference": 0.0005988023952095967,
+              "policy": 0.9580838323353293,
+              "status": "matched",
+              "target": 15030
+            },
+            "precision_at_matched_effective_recall": {
+              "achieved": 0.6578306735190695,
+              "comparator": 0.30816016218955905,
+              "difference": 0.028076530745599237,
+              "issued_positive": 7892,
+              "policy": 0.3362366929351583,
+              "status": "matched",
+              "target": 0.6578306735190695
+            }
+          }
+        },
+        "envelope": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.33631586422383186,
+            "comparator": 0.6405193400054098,
+            "difference": 0.017311333513659766,
+            "issued_positive": 7041,
+            "ordering": "margin",
+            "policy": 0.6578306735190695,
+            "status": "matched",
+            "target": 0.3362366929351583
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 15030,
+            "comparator": 0.9574850299401197,
+            "difference": 0.0005988023952095967,
+            "ordering": "reliability",
+            "policy": 0.9580838323353293,
+            "status": "matched",
+            "target": 15030
+          },
+          "precision_at_matched_effective_recall": {
+            "achieved": 0.6581011631052205,
+            "comparator": 0.3116034836065574,
+            "difference": 0.024633209328600914,
+            "issued_positive": 7808,
+            "ordering": "margin",
+            "policy": 0.3362366929351583,
+            "status": "matched",
+            "target": 0.6578306735190695
+          }
+        },
+        "risk_at_matched_coverage": {
+          "R1": {
+            "comparator": "reliability",
+            "coverage": 0.6950644647707052,
+            "policy": 0.2722454296366168,
+            "reference": 0.11767347855378396,
+            "reference_effective_recall": 0.22261292940221802,
+            "reference_npv": 0.9518870642466148,
+            "reference_precision": 0.5719249478804725,
+            "relative_reduction": -1.3135665995646082,
+            "same_risk": true,
+            "status": "matched"
+          },
+          "R2": {
+            "comparator": "standalone",
+            "coverage": 0.6950020291574314,
+            "policy": 0.2722454296366168,
+            "reference": 0.1797601401428379,
+            "reference_effective_recall": 0.5325939951311874,
+            "reference_npv": 0.9563074165359624,
+            "reference_precision": 0.4463840399002494,
+            "relative_reduction": -0.5144927536231884,
+            "same_risk": true,
+            "status": "matched"
+          }
+        },
+        "standalone": {
+          "effective_recall_at_matched_precision": {
+            "achieved": 0.39866993349667484,
+            "comparator": 0.6161752772518259,
+            "difference": 0.04165539626724368,
+            "issued_positive": 5714,
+            "policy": 0.6578306735190695,
+            "status": "matched",
+            "target": 0.3362366929351583
+          },
+          "npv_at_matched_negative_issuance": {
+            "achieved": 15030,
+            "comparator": 0.9584830339321357,
+            "difference": -0.0003992015968063978,
+            "policy": 0.9580838323353293,
+            "status": "matched",
+            "target": 15030
+          },
+          "precision_at_matched_effective_recall": {
+            "policy": 0.3362366929351583,
+            "reason": "the comparator's positive calls reach an effective recall of at most 0.6162",
+            "status": "unavailable",
+            "target": 0.6578306735190695
+          }
+        },
+        "status": "descriptive"
+      },
+      "outcome": "scored",
+      "pooled": {
+        "coverage": 0.6950020291574314,
+        "effective_recall": 0.6578306735190695,
+        "fn": 630,
+        "fp": 4801,
+        "kept": 22263,
+        "npv": 0.9580838323353293,
+        "positives": 3697,
+        "precision": 0.3362366929351583,
+        "retention_negative": 0.6776185770750988,
+        "retention_positive": 0.8282391127941574,
+        "rows": 32033,
+        "selective_risk": 0.2722454296366168,
+        "tn": 14400,
+        "tp": 2432
+      },
+      "qualification": {
+        "code": "scored",
+        "evidence": [
+          "ledger outcome",
+          "evaluation qualification and level (derived again)",
+          "fold locks",
+          "amendment 1.2.0"
+        ],
+        "qualified": false,
+        "statement": "inconclusive: no exact comparator (primary claim not assessable)"
+      },
+      "recall_concession": {
+        "points": 7.113876115769543,
+        "subscribers": 263
+      },
+      "scored": true,
+      "source": {
+        "evaluation": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+        "locks": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+        "outcome": "040962b9c4ee1a1dc92f13f4a22f509d70b9d6224da7293c68c2fbb0ec20fe1d"
+      },
+      "stability": {
+        "fold_coverage_sd": 0.04452320594347456,
+        "met": true
+      },
+      "starting_npv": {
+        "attained": false,
+        "target": 0.967
+      },
+      "support": {
+        "non_subscribers": 19201,
+        "retention_negative": 0.6776185770750988,
+        "retention_positive": 0.8282391127941574,
+        "subscribers": 3062,
+        "supported": true
+      }
+    }
+  },
+  "population": {
+    "folds": {
+      "0": {
+        "rows": 6406,
+        "subscribers": 737
+      },
+      "1": {
+        "rows": 6413,
+        "subscribers": 740
+      },
+      "2": {
+        "rows": 6399,
+        "subscribers": 740
+      },
+      "3": {
+        "rows": 6410,
+        "subscribers": 742
+      },
+      "4": {
+        "rows": 6405,
+        "subscribers": 738
+      }
+    },
+    "rows": 32033,
+    "subscribers": 3697
+  },
+  "references": {
+    "glass": {
+      "kept": {
+        "coverage": 0.6559485530546624,
+        "effective_recall": 0.6410603191777117,
+        "npv": 0.9577394169472101,
+        "policy": "F.grid.margin@0.60x0.70",
+        "precision": 0.3361225358105233,
+        "role": "the arm's fallback; always designated",
+        "selective_risk": 0.27893584618313344
+      },
+      "native": {
+        "pooled": {
+          "coverage": 1.0,
+          "effective_recall": 0.7289694346767649,
+          "fn": 1002,
+          "fp": 8512,
+          "kept": 32033,
+          "npv": 0.9518870642466148,
+          "positives": 3697,
+          "precision": 0.24047470331043097,
+          "retention_negative": 1.0,
+          "retention_positive": 1.0,
+          "rows": 32033,
+          "selective_risk": 0.32828645459370026,
+          "tn": 19824,
+          "tp": 2695
+        },
+        "role": "full-coverage corrected calls: the base of the recall concession and of error enrichment"
+      },
+      "standalone": {
+        "cell": "ebm_engineered",
+        "pooled": {
+          "coverage": 1.0,
+          "effective_recall": 0.6161752772518259,
+          "fn": 1419,
+          "fp": 3436,
+          "kept": 32033,
+          "npv": 0.9460845776815229,
+          "positives": 3697,
+          "precision": 0.39866993349667484,
+          "retention_negative": 1.0,
+          "retention_positive": 1.0,
+          "rows": 32033,
+          "selective_risk": 0.19586051883994632,
+          "tn": 24900,
+          "tp": 2278
+        },
+        "role": "full-coverage calls of the designated standalone"
+      }
+    },
+    "opaque": {
+      "kept": {
+        "coverage": 0.7335248025473731,
+        "effective_recall": 0.5374628076819042,
+        "npv": 0.9530840925751387,
+        "policy": "F.grid.margin@0.80x0.70",
+        "precision": 0.451693566719709,
+        "role": "the arm's fallback; always designated",
+        "selective_risk": 0.17891645742009618
+      },
+      "native": {
+        "pooled": {
+          "coverage": 1.0,
+          "effective_recall": 0.6137408709764675,
+          "fn": 1428,
+          "fp": 3233,
+          "kept": 32033,
+          "npv": 0.9461761712713429,
+          "positives": 3697,
+          "precision": 0.4123954925481643,
+          "retention_negative": 1.0,
+          "retention_positive": 1.0,
+          "rows": 32033,
+          "selective_risk": 0.19008522461211874,
+          "tn": 25103,
+          "tp": 2269
+        },
+        "role": "full-coverage corrected calls: the base of the recall concession and of error enrichment"
+      },
+      "standalone": {
+        "cell": "xgb_engineered",
+        "pooled": {
+          "coverage": 1.0,
+          "effective_recall": 0.6164457668379767,
+          "fn": 1418,
+          "fp": 3304,
+          "kept": 32033,
+          "npv": 0.9463894139886578,
+          "positives": 3697,
+          "precision": 0.40820347483431846,
+          "retention_negative": 1.0,
+          "retention_positive": 1.0,
+          "rows": 32033,
+          "selective_risk": 0.19167733275060095,
+          "tn": 25032,
+          "tp": 2279
+        },
+        "role": "full-coverage calls of the designated standalone"
+      }
+    }
+  },
+  "run": {
+    "commit": 5,
+    "finished_utc": "2026-12-26T06:59:58+00:00",
+    "notebook": "selective_cascade.closeout (PR 48 Commit 5)",
+    "run_id": "c5_20261225_225958",
+    "started_utc": "2026-12-26T06:59:58+00:00"
+  },
+  "scope": "zero estimator fits; no new cut, rule or policy; labels released by earlier records only; development evidence on exposed rows",
+  "seeds": {
+    "bootstrap": 4506
+  },
+  "selection": {
+    "glass": {
+      "kept": "F.grid.margin@0.60x0.70",
+      "policies_checked": [
+        "G-1",
+        "G-2",
+        "GLASS-A0",
+        "R-1"
+      ],
+      "qualified": [],
+      "reason": "no executed policy qualifies, so the corrected PR 47 reference stays (continuation.otherwise)"
+    },
+    "opaque": {
+      "kept": "F.grid.margin@0.80x0.70",
+      "policies_checked": [
+        "A0-L",
+        "OPAQUE-A0",
+        "OPAQUE-B0"
+      ],
+      "qualified": [],
+      "reason": "no executed policy qualifies, so the corrected PR 47 reference stays (continuation.otherwise)"
+    }
+  },
+  "source": {
+    "comparator_curves": "f53555d95a863960967f03327913c692a6ec65f3e57e11211ce9c6aab55cd270",
+    "comparator_release": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4"
+  },
+  "unopened": {
+    "GLASS-B": {
+      "screens": {
+        "GLASS-A0": {
+          "gate": "negative",
+          "record": 10
+        }
+      },
+      "status": "unopened"
+    },
+    "OPAQUE-C": {
+      "screens": {
+        "OPAQUE-A0": {
+          "gate": "negative",
+          "record": 12
+        },
+        "OPAQUE-B0": {
+          "gate": "negative",
+          "record": 11
+        }
+      },
+      "status": "unopened"
+    },
+    "feature-conditioned abstention": {
+      "not_assessable": {
+        "GLASS-A0": [
+          "3"
+        ]
+      },
+      "screens": {
+        "GLASS-A0": {
+          "gate": "negative",
+          "record": 10
+        },
+        "OPAQUE-A0": {
+          "gate": "negative",
+          "record": 12
+        },
+        "OPAQUE-B0": {
+          "gate": "negative",
+          "record": 11
+        }
+      },
+      "status": "unopened"
+    }
+  }
+}

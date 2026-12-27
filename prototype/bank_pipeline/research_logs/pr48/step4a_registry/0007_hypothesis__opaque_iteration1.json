@@ -1,0 +1,183 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "ebc7e7865e793758864e6b819951f19d8ea52f37b91ce1ed2b0ef61a760938af",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "adverse_effects": [
+      "outer NPV at or just below 0.952 (near-feasible within the 0.002 tolerance gives 'inconclusive: near-feasible')",
+      "fitting FN rises from about 440 to 777-832 per fold, raising selective risk under the FP 1 / FN 2 loss",
+      "a smaller Pass 2 remainder may lower positive coverage or recall after the refit"
+    ],
+    "bindings": {
+      "comparator_locks": {
+        "glass": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+        "opaque": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea"
+      },
+      "methodology": "64a8ddf5447126a742c2116c30f17b4ccea02bce2d41177b331039d3143843c0"
+    },
+    "change": "correction_mechanisms.recommended_first_iterations.opaque.change, verbatim: OPAQUE-A0 with max_subscriber_leakage_rate made non-binding for the global t1 and every nested t1_j, with a full nested refit; unchanged: Pass 1 NPV >= 0.952, Pass 2 precision >= 0.45, band supports 125 / 75, remainder >= 500 with both classes, nested_t1, 5 OOF and 5 eligibility folds, the PR 37 forest profile and the system-level recall floor at the fold lock. Band rejection reporting is recorded (reporting.gate_rejections). Implemented after this record is sealed, as a Step 3A registration revision with a new id, reservation and publication records (correction_mechanisms.authorization), sealed as registry kind correction_implementation.",
+    "configurations": "1 of the 4 OPAQUE configurations of this iteration (budgets.discretionary_per_iteration.opaque)",
+    "estimators": "5 folds x 37 forests = 185 of the 200 forests per configuration; no booster",
+    "evidence": {
+      "largest_npv_feasible_band_locked_pass2": {
+        "fold_0": {
+          "coverage": 0.8044,
+          "fn": 804,
+          "npv": 0.952
+        },
+        "fold_1": {
+          "coverage": 0.8164,
+          "fn": 832,
+          "npv": 0.952
+        },
+        "fold_2": {
+          "coverage": 0.7927,
+          "fn": 799,
+          "npv": 0.952
+        },
+        "fold_3": {
+          "coverage": 0.7916,
+          "fn": 795,
+          "npv": 0.952
+        },
+        "fold_4": {
+          "coverage": 0.7847,
+          "fn": 777,
+          "npv": 0.952
+        }
+      },
+      "pass2_positives_displaced": 0,
+      "records": [
+        "history.dispositions_under_1_0_0.OPAQUE-A0 of the amendment",
+        "research_logs/pr48/README.md, Commit 4 Step 4A, Part C (fitting rows, in-sample, no refit)"
+      ],
+      "registered_fitting": {
+        "fold_0": {
+          "coverage": 0.5794,
+          "fn": 443,
+          "npv": 0.96
+        },
+        "fold_1": {
+          "coverage": 0.5806,
+          "fn": 441,
+          "npv": 0.9611
+        },
+        "fold_2": {
+          "coverage": 0.5686,
+          "fn": 442,
+          "npv": 0.9596
+        },
+        "fold_3": {
+          "coverage": 0.582,
+          "fn": 441,
+          "npv": 0.9607
+        },
+        "fold_4": {
+          "coverage": 0.5785,
+          "fn": 442,
+          "npv": 0.9598
+        }
+      },
+      "why_refit": "the router refuses a t1 re-solve that moves rows across the Pass 2 remainder and any re-solve under nested_t1, so the cap can only be removed by the full nested refit (all 37 forests per fold); the zero-refit points are not policies and are not reused"
+    },
+    "expected_effect": {
+      "claim": "no expectation about the primary claim is registered here: the comparators' outer statuses are not yet known",
+      "fitting": "mean fitting coverage rises from 0.5778 toward, and not above about, the in-sample reference 0.7980 (per fold 0.7847-0.8164); the refit may land lower because Pass 2 is refitted on a smaller remainder; NPV at or just above 0.952; effective recall within about 0.02 of the registered value",
+      "locks": "all five folds lock",
+      "outer": "outer coverage rises by about 0.08 to 0.20 from OPAQUE-A0's 0.5921; outer NPV close to the floor"
+    },
+    "exposure": {
+      "chain": [],
+      "comparators_outer": "not released: this record is sealed before the comparator release",
+      "entries_at_registration": [
+        "pr47",
+        "commit1_reference_comparisons",
+        "commit2_comparator_curves",
+        "commit2_glass_a0",
+        "commit3_opaque",
+        "step3b_comparator_diagnostic",
+        "step4a_feasibility_diagnostic",
+        "step4a_ebm_reference_band_diagnostic",
+        "step4a_preservation_audits",
+        "step4a_economic_illustrations"
+      ],
+      "rule": "every outer result exposed before a hypothesis record is sealed is listed in that record's exposure record; each Commit 4-6 step that releases outer labels or reads outer results extends the ledger write-once (registration: the exposing records) before the next hypothesis record is sealed; entries are historical facts, not requirements"
+    },
+    "id": "A0-L",
+    "iteration": 1,
+    "limitation": "OPAQUE-A0 failed R1, R2 and error enrichment under 1.0.0 with constraints near-feasible; its negative coverage is limited by the inherited Pass 1 subscriber-leakage cap (0.15), which binds in every fold while the NPV floor does not.",
+    "mechanism": "the A0 leakage cap and band allocation",
+    "remaining_resources": {
+      "K_before": 2,
+      "K_if_outer_scored": 3,
+      "iterations_after": 1,
+      "iterations_before": 2,
+      "m": 4,
+      "reserve": "budgets.reserved unchanged and unspent; no ablation is run or charged in PR 48 (ablations: Phase 3)"
+    },
+    "reused_artifacts": [
+      "the PR 47 Step 3B stream seal and Step 4A site tables (fitting rows and labels)",
+      "the Step 3A OPAQUE inputs: 29 ordered router bins of each fold pool and the 21 binary score predicates",
+      "the sealed comparator locks C_ref and C_std (registry kind comparator_locks)"
+    ],
+    "runtime_and_charging": "within 3,600 seconds per configuration (budgets.discretionary_per_iteration.opaque); Commit 3's A0 took about 1,050-1,750 s for the same graph; charged to OPAQUE iteration 1 of the correction cycle",
+    "stopping_rules": [
+      "stopping.S1",
+      "stopping.S2",
+      "stopping.S3",
+      "stopping.S4 for any second iteration"
+    ],
+    "timing": "each arm's hypothesis record is sealed write-once, with its digest, before the comparators' outer results are released and before any code change or fit for that iteration; the seal is a local registration record (registration.kinds.hypothesis), and the iteration's code is sealed afterwards (registration.kinds.correction_implementation)"
+  },
+  "content_sha256": "348949cd5b677f2b8b8fdba138de7a98ce491c701f495c5b88d8e806932f939e",
+  "created_utc": "2026-12-23T04:16:02.664284+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "7c4dc6dddebf4489ac27e0f7fdb449c7",
+  "inputs": {
+    "research_logs/pr48/step4a_iteration1_hypotheses.json": "4a2835cc4c26ceee57b1b717a8da32c3253612c973956c1afa66e9fcd71bfd3d"
+  },
+  "kind": "hypothesis",
+  "previous": "1d3b03fa74ee5bd7bae6ffe99444b22032bca8c52c7ddd617e689b19757376fc",
+  "requires": [
+    {
+      "content_sha256": "3f40ff5c94ea35352df27b4c3b0a53339b9dd9dcdf053802adea61462e5c471a",
+      "kind": "comparator_locks",
+      "scope": "glass",
+      "seq": 3
+    },
+    {
+      "content_sha256": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+      "kind": "comparator_locks",
+      "scope": "opaque",
+      "seq": 5
+    }
+  ],
+  "scope": "opaque.iteration1",
+  "seq": 7,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

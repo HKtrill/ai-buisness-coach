@@ -1,0 +1,842 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+      "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+      "research_logs/pr48/comparison_amendment_v1_2.json": "950d21fa846b1bc68a5af78e636e2ec7eb5ec65f8d819015fa06d4d5ee759b58",
+      "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+      "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/closeout/measures.py": "00429d44e619210b51d5ab39398e210d0b957d7922561653b85012376dd122b0",
+      "selective_cascade/closeout/record.py": "e516c409a246e41551191410619e77b017538bd8e156efab9e3a1d71024f3c6e",
+      "selective_cascade/completion/__init__.py": "f1d6e8412dc806ea658aeb48bc2551fb9ddc027d85bea37634666c369b34b48e",
+      "selective_cascade/completion/__main__.py": "39b81da8a8d9b7408cd658b14e75e41d70530b22fcf910b3314beb31baf4df1c",
+      "selective_cascade/completion/comparison.py": "3e1a10ab82a635388066406e807b2c8bea492e4c0707454a02fe63a84590d1f5",
+      "selective_cascade/completion/eligibility.py": "4a10471d36ac8fa5e98c84eedb55ad4bcb262aa738d26c3dc352d551da9d09f2",
+      "selective_cascade/completion/exits.py": "c2a7f666452928b4bd36cbcc6cf0b4172107503e6274e1a5345ead5bece7941e",
+      "selective_cascade/completion/handoff.py": "3baab15ed77a152ad006863c050306ad2b0ca229c81eae80f06491e14496e7ee",
+      "selective_cascade/completion/notebook.py": "740c57db80c9f8d9ab465a4149b6ff3cf813af1b1383c956f60d09a37c4c7bf4",
+      "selective_cascade/completion/panel.py": "36aadcc94a8bec02aa77e9b627c7a992f4ec99e724cba804b0e2906e9dee1aa2",
+      "selective_cascade/completion/reconcile.py": "4d204978632b79df4665a75855d1fda1b1ed8ba34314dcbffc5ce4a57d9b6924",
+      "selective_cascade/completion/record.py": "bf3ddc927003531744c62a2627e17e075dad285a803ddc496057ca08b7b181fc",
+      "selective_cascade/completion/regression.py": "4fc6b728f7585d3708a4fbe36a41063f21c5b4eee0321ea3e427e3e912d5127e",
+      "selective_cascade/completion/replay.py": "e60796f45b1fde6f0e5945444ed22905108ee338d2ee92c7bbd65b35dc7b6f57",
+      "selective_cascade/completion/reuse.py": "a3a688a5018d010ff1811b934f959e542e43881a0868cfdd937fc7020ef3c40e",
+      "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+      "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+      "selective_cascade/corrections/glass_r1.py": "a267f709cec68f5b741516a3643d2cc4676400e4cfc8b96abc35e14064722a04",
+      "selective_cascade/corrections/opaque_a0l.py": "49b841af70f400428f6e9072f4fbc2603f13ce67504dd15ab36f63eeba7e66b8",
+      "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+      "selective_cascade/model_evidence/replay.py": "a9907fb76d872b1950075794fcc3786335d83be10da0b063fdf1c21654b433ee",
+      "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f"
+    },
+    "head": "d61c3676f78c00c5852a56ccd41230791aca6339",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "ee570eb7e2da3b35c5a629304c4f4c4b20b697aaf00efdb98b4b1c14e47a5192",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "evidence_of_the_run": {
+    "audit": {
+      "digest": "c44cc833326db7f99b01c6b83986a060e65561b425a4c247b4ce55aa2f77014f",
+      "exceptions": [],
+      "output": "audit_20261226_143046_068.json",
+      "records": 523,
+      "status": "clean",
+      "tool": "revision 3, 1.2.0"
+    },
+    "backup": {
+      "added": 0,
+      "bytes": 584723376,
+      "changed": 0,
+      "commit5_files": 1626,
+      "commit5_manifest": "fcb6ffe8c63aa1f84ed9d1c5b874747786a472c6d188c929908755a21393850d",
+      "complete": true,
+      "files": 1626,
+      "left_out": {
+        "caches": 0,
+        "session_locks": 4
+      },
+      "manifest_digest": "fcb6ffe8c63aa1f84ed9d1c5b874747786a472c6d188c929908755a21393850d",
+      "missing": 0,
+      "names": {
+        "added": [],
+        "changed": [],
+        "missing": []
+      },
+      "reason": null,
+      "reconciled": true,
+      "tracked_records": "not in the backup: Git keeps them, and the review package holds the new ones"
+    },
+    "dependencies": {
+      "bindings": 3543,
+      "passed": true,
+      "records": 147
+    },
+    "later_records": [],
+    "node_store": {
+      "nodes": 242,
+      "passed": true,
+      "stored_files": 306
+    },
+    "notebook": {
+      "code_cells": 13,
+      "deterministic": true,
+      "fits": 0,
+      "guard": "pr47_validation.guard.no_fits in the first cell",
+      "images": 4,
+      "passed": true,
+      "source": "final_evidence.ipynb",
+      "source_lf_digest": "f64f443d7b0baedbca30cce27afbf76a2f7f622d4f6c290f7b6658e43967d081"
+    },
+    "records_expected": 523,
+    "regression": {
+      "counts": {
+        "distinct": 2558,
+        "error": 0,
+        "failed": 1,
+        "failures": [
+          "tests.notebook_packaging.test_notebook_packaging::test_the_repository_manifest_lists_every_tracked_notebook"
+        ],
+        "invocations": 2558,
+        "missing_checks": [],
+        "passed": 2551,
+        "repeated": {},
+        "runs": [
+          {
+            "invocations": 295,
+            "report": "tests_commit6.xml"
+          },
+          {
+            "invocations": 75,
+            "report": "tests_packaging.xml"
+          },
+          {
+            "invocations": 8,
+            "report": "tests_realdata.xml"
+          },
+          {
+            "invocations": 755,
+            "report": "tests_selective_cascade.xml"
+          },
+          {
+            "invocations": 1374,
+            "report": "tests_stage2.xml"
+          },
+          {
+            "invocations": 51,
+            "report": "tests_upstream.xml"
+          }
+        ],
+        "skipped": 6,
+        "skips": {
+          "selective_cascade.closeout.test_backup::test_a_manifest_or_checksum_list_of_something_else_is_refused_before_anything_is_copied[symbolic link-MANIFEST.json]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          },
+          "selective_cascade.closeout.test_backup::test_a_manifest_or_checksum_list_of_something_else_is_refused_before_anything_is_copied[symbolic link-SHA256SUMS.txt]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          },
+          "selective_cascade.closeout.test_backup::test_a_temporary_name_linked_to_an_original_cannot_destroy_it[MANIFEST.json.partial-symbolic link]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          },
+          "selective_cascade.closeout.test_backup::test_a_temporary_name_linked_to_an_original_cannot_destroy_it[SHA256SUMS.txt.partial-symbolic link]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          },
+          "selective_cascade.closeout.test_backup::test_a_temporary_name_linked_to_an_original_cannot_destroy_it[pr47/c3_20261211_013655/nodes/a/outputs/streams.npz.partial-symbolic link]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          },
+          "selective_cascade.closeout.test_backup::test_replacing_an_own_file_never_writes_through_a_link[symbolic link]": {
+            "implication": "the account may not create symbolic links; no research value depends on it",
+            "kind": "platform",
+            "reason": "this Windows account may not create symbolic links"
+          }
+        }
+      },
+      "diagnostics": {
+        "base": "d61c3676f78c00c5852a56ccd41230791aca6339",
+        "base_failures": [
+          "tests.notebook_packaging.test_notebook_packaging::test_the_repository_manifest_lists_every_tracked_notebook"
+        ],
+        "cause": "tests/corrected_cascade/test_step3b_recovery.py removes PR 47's recovery hook before the monkeypatch that saved the hooked method is undone, so the hook returns to ILPRuleSelector and stays. It adds a fingerprint of the call to each report and changes no selection. The Stage 2 test compares two reports whose calls differ on purpose. It is a teardown order in test code, and no suite here runs both files in one process",
+        "complete": true,
+        "gate": "diagnostic",
+        "owner": "PR 50",
+        "scenarios": {
+          "base_manifest": {
+            "after": null,
+            "message": "AssertionError: assert ['tracked not...the manifest'] == [] Left contains one more item: 'tracked notebook prototype/bank_pipeline/research_logs/pr48/glass_stage2_development.ipynb is not listed in the manifest' Use -v to get more diff def test_the_repository_manifest_lists_every_tracked_notebook():",
+            "outcome": "failed",
+            "test": "tests.notebook_packaging.test_notebook_packaging::test_the_repository_manifest_lists_every_tracked_notebook",
+            "tree": "Commit 5, unmodified"
+          },
+          "base_stage2_after_leak": {
+            "after": "PR 47's recovery hook left on the class",
+            "message": "AssertionError: assert {'source': 'i...ules': 1, ...} == {'source': 'i...ules': 1, ...} Omitting 16 identical items, use -vv to show Differing items: {'problem': {'format': 'pr47.step3b.recovery_problem/1', 'rows': 200, 'positives': 9, 'index_sha256': None, ...}} != {'problem': {'format': 'pr47.step",
+            "outcome": "failed",
+            "test": "tests.stage2.test_glass_union_obligations::test_explicit_none_arguments_equal_the_historical_call",
+            "tree": "Commit 5, unmodified"
+          },
+          "base_stage2_alone": {
+            "after": null,
+            "message": "",
+            "outcome": "passed",
+            "test": "tests.stage2.test_glass_union_obligations::test_explicit_none_arguments_equal_the_historical_call",
+            "tree": "Commit 5, unmodified"
+          },
+          "now_stage2_after_fixture": {
+            "after": "tests/corrected_cascade/test_step3b_recovery.py::test_a_real_cbc_proof_omits_exactly_phase_2_in_the_fit_and_its_repeat",
+            "message": "AssertionError: assert {'source': 'i...ules': 1, ...} == {'source': 'i...ules': 1, ...} Omitting 16 identical items, use -vv to show Differing items: {'problem': {'format': 'pr47.step3b.recovery_problem/1', 'rows': 200, 'positives': 9, 'index_sha256': None, ...}} != {'problem': {'format': 'pr47.step",
+            "outcome": "failed",
+            "test": "tests.stage2.test_glass_union_obligations::test_explicit_none_arguments_equal_the_historical_call",
+            "tree": "this tree"
+          },
+          "now_stage2_after_leak": {
+            "after": "PR 47's recovery hook left on the class",
+            "message": "AssertionError: assert {'source': 'i...ules': 1, ...} == {'source': 'i...ules': 1, ...} Omitting 16 identical items, use -vv to show Differing items: {'problem': {'format': 'pr47.step3b.recovery_problem/1', 'rows': 200, 'positives': 9, 'index_sha256': None, ...}} != {'problem': {'format': 'pr47.step",
+            "outcome": "failed",
+            "test": "tests.stage2.test_glass_union_obligations::test_explicit_none_arguments_equal_the_historical_call",
+            "tree": "this tree"
+          }
+        },
+        "worse": []
+      },
+      "known_failures": {
+        "tests.notebook_packaging.test_notebook_packaging::test_the_repository_manifest_lists_every_tracked_notebook": {
+          "cause": "the pinned test allows exactly two notebooks without an accepted execution, and PR 48 has two more. PR 47's identity check pins every file under tests/, so the test and that check have to change together",
+          "fails_at_commit5": true,
+          "owner": "PR 50"
+        }
+      },
+      "other_failures": [],
+      "required": [
+        "commit6",
+        "upstream",
+        "stage2",
+        "packaging",
+        "realdata",
+        "selective_cascade"
+      ],
+      "store_tests": {
+        "pr47_validation.test_replay::test_independent_thresholds_reject_a_changed_fold_count": "passed",
+        "selective_cascade.corrections.test_repairs::test_r1_the_run_a_lock_records_pass_with_their_sealed_arrays[glass]": "passed",
+        "selective_cascade.corrections.test_repairs::test_r1_the_run_a_lock_records_pass_with_their_sealed_arrays[opaque]": "passed",
+        "selective_cascade.corrections.test_runs::test_run_b_registers_both_implementations_and_stage_8_consumes_each_iteration_once": "passed",
+        "tests.corrected_stage4.test_step4a::test_the_check_is_fit_free_and_passes": "passed",
+        "tests.corrected_stage4.test_step4a::test_the_real_seal_preflight_reads_no_outer_label_and_fits_nothing": "passed"
+      },
+      "suites": {
+        "commit6": {
+          "about": "the Commit 6 code",
+          "deselected": 0,
+          "gate": "required",
+          "inventory_digest": "1d38d2a08678ed581e78018f6738b85d0a5887b67706979bf028c48bea7f6a39",
+          "known_failures": [],
+          "problems": [],
+          "report_digest": "77d632395d359fae80eecc1ffd4bd08b210294d5bb7df5690bed410b2c8cedb3",
+          "reports": [
+            "tests_commit6.xml"
+          ],
+          "seconds": 463.6,
+          "tests": 295
+        },
+        "packaging": {
+          "about": "the notebook manifest and its packaging tool",
+          "deselected": 0,
+          "gate": "required",
+          "inventory_digest": "a2f0a9932dcbb99a98c714f46596020356a4b1ac8228485a20a39c871b90c8f2",
+          "known_failures": [
+            "tests.notebook_packaging.test_notebook_packaging::test_the_repository_manifest_lists_every_tracked_notebook"
+          ],
+          "problems": [],
+          "report_digest": "c8c7b3347976dfe9ab12a84dbac710dd83b7b0c43a3e6397c73d5a78dcfb659c",
+          "reports": [
+            "tests_packaging.xml"
+          ],
+          "seconds": 39.6,
+          "tests": 75
+        },
+        "realdata": {
+          "about": "PR 47's checks on the real training rows",
+          "deselected": 24,
+          "gate": "required",
+          "inventory_digest": "498d7d521ef275beb27714f205773a05ccc0bb4e6a4c040be482f23de732336d",
+          "known_failures": [],
+          "problems": [],
+          "report_digest": "8c0786563281194b4f8588bda93de0851e7649e7e3728ff63187d315360437f3",
+          "reports": [
+            "tests_realdata.xml"
+          ],
+          "seconds": 184.4,
+          "tests": 8
+        },
+        "selective_cascade": {
+          "about": "PR 48 Commits 1 to 5, and the replay of their seven policies",
+          "deselected": 0,
+          "gate": "required",
+          "inventory_digest": "63c825b94de132cbcb86158388ecbb89615cffda299ffdae7720c3a64bc50c09",
+          "known_failures": [],
+          "problems": [],
+          "report_digest": "7213143c326233cd65a56388dd4aa4fc950c0359944bd620afbb71c2e31f9b1b",
+          "reports": [
+            "tests_selective_cascade.xml"
+          ],
+          "seconds": 1968.5,
+          "tests": 755
+        },
+        "stage2": {
+          "about": "the Stage 2 routers",
+          "deselected": 8,
+          "gate": "required",
+          "inventory_digest": "d3ad45884652145cea1cd9b83e4c5f0033f850e4f49c6a50aa58a7c33555b68c",
+          "known_failures": [],
+          "problems": [],
+          "report_digest": "29a4d1bbee0b7f26b414efb998c4f8183acb5f7e9f96b29c9c24eac43aafbe01",
+          "reports": [
+            "tests_stage2.xml"
+          ],
+          "seconds": 204.2,
+          "tests": 1374
+        },
+        "upstream": {
+          "about": "the PR 46 and PR 47 code that the replay and the comparison amendment rest on",
+          "deselected": 2,
+          "gate": "required",
+          "inventory_digest": "9701196d767fa8e985793c292d5846203a0b36858102d4621b2e8d9117f3caaf",
+          "known_failures": [],
+          "problems": [],
+          "report_digest": "e04b0ca3646ba1c07d5c7f508646928b6e60256b380ba0d41b101ed60be9d3c4",
+          "reports": [
+            "tests_upstream.xml"
+          ],
+          "seconds": 187.9,
+          "tests": 51
+        }
+      }
+    }
+  },
+  "exceptions": [],
+  "format": "pr42.research_record/1",
+  "kind": "pr48.exit_matrix/1",
+  "not_met": [],
+  "phase2_complete": false,
+  "phase2_note": "PR 48 closing does not complete Phase 2: that gate belongs to PR 50",
+  "pr48_closes": true,
+  "replay_scope": {
+    "PR 48 decisions": {
+      "ends_at": "actions, reasons and traces",
+      "policies": [
+        "A0-L",
+        "G-1",
+        "GLASS-A0",
+        "OPAQUE-A0",
+        "OPAQUE-B0",
+        "R-1"
+      ],
+      "raw_input_fidelity": true,
+      "reproduced": true,
+      "starts_from": "raw rows, through the corrected producers"
+    },
+    "corrected cascade producers": {
+      "ends_at": "PR 47 Stage 4 calls, the kept selective references and C_ref",
+      "raw_input_fidelity": true,
+      "reproduced": true,
+      "starts_from": "raw rows"
+    },
+    "deployment validation": {
+      "ends_at": null,
+      "limitation": "not done: no evidence on unexposed or later rows exists for any system",
+      "raw_input_fidelity": null,
+      "reproduced": null,
+      "starts_from": null
+    },
+    "full-training artifacts": {
+      "ends_at": "scores of the two PR 47 bundles after reload",
+      "limitation": "PR 48 froze no artifact",
+      "raw_input_fidelity": null,
+      "reproduced": true,
+      "starts_from": "fixture rows from the CSV"
+    },
+    "standalone comparators": {
+      "ends_at": "full-coverage calls (R2) and C_std",
+      "limitation": "PR 47 Step 5A kept each cell's raw scores, locks and fit journal, but never the fitted models. Scoring the raw rows again would need refits, which this commit may not run",
+      "raw_input_fidelity": false,
+      "reproduced": true,
+      "starts_from": "archived raw scores"
+    },
+    "unscored policies": {
+      "ends_at": "locks only: no outer action exists",
+      "policies": [
+        "G-2"
+      ],
+      "raw_input_fidelity": null,
+      "reproduced": true,
+      "starts_from": "stored fitting-side tables"
+    }
+  },
+  "rows": [
+    {
+      "facts": [
+        {
+          "fact": "G-1 is resolved: evaluated descriptively and infeasible (S2)",
+          "holds": true
+        },
+        {
+          "fact": "A0-L is resolved: evaluated descriptively and infeasible (S2)",
+          "holds": true
+        },
+        {
+          "fact": "G-2, the one second iteration, is resolved: a no-op (S3)",
+          "holds": true
+        },
+        {
+          "fact": "OPAQUE's second iteration was considered and not opened",
+          "holds": true
+        },
+        {
+          "fact": "each arm's stopping decision matches the iterations that ran",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 1",
+      "requirement": "G-1 and A0-L, and any second iteration each justifies under timing, are resolved: evaluated, stopped or consumed as a no-op",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "the comparator locks and their release are sealed in the verified registry",
+          "holds": true
+        },
+        {
+          "fact": "each arm has a registered status for C_ref and C_std",
+          "holds": true
+        },
+        {
+          "fact": "every locked candidate was compared with both, or its comparator is recorded as unavailable",
+          "holds": true
+        },
+        {
+          "fact": "every candidate has a verdict",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 2",
+      "requirement": "C_ref and C_std are sealed and every candidate has comparator statuses and verdicts",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "no model-removal ablation ran in PR 48",
+          "holds": true
+        },
+        {
+          "fact": "the contract assigns them to Phase 3",
+          "holds": true
+        },
+        {
+          "fact": "every stored array names the upstream models it carries",
+          "holds": true
+        },
+        {
+          "fact": "the PR 47 producers they need are intact, node by node",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 3",
+      "requirement": "experimental model-removal ablations are not a Phase 2 exit item: they belong to Phase 3 (ablations), and the traces they need are preserved (preservation)",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "A0-L: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "G-1: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "G-2: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "GLASS-A0: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "OPAQUE-A0: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "OPAQUE-B0: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        },
+        {
+          "fact": "R-1: all five levels are recorded and no level is inferred from another",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 4",
+      "requirement": "every executed policy has its disposition at each of the five levels (dispositions)",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "the preservation audit completed and covers every record",
+          "holds": true
+        },
+        {
+          "fact": "its exceptions are recorded, or there are none",
+          "holds": true
+        },
+        {
+          "fact": "every Git-ignored store file has a verified second copy",
+          "holds": true
+        },
+        {
+          "fact": "nothing the Commit 5 manifest held was lost or altered",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 5",
+      "requirement": "the preservation audit reports every PR 47 and PR 48 binding present and intact, or records each exception (preservation.audit)",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "G-1, G-2 and A0-L used permitted mechanism families",
+          "holds": true
+        },
+        {
+          "fact": "R-1 had its own amendment, 1.2.0, registered before it ran",
+          "holds": true
+        },
+        {
+          "fact": "GLASS-B, OPAQUE-C and feature-conditioned abstention stayed unopened",
+          "holds": true
+        }
+      ],
+      "id": "phase2_exit 6",
+      "requirement": "no correction mechanism outside correction_mechanisms.permitted_families was opened without its own amendment",
+      "source": "decision contract 1.1.0",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "the qualifying set is empty in both arms",
+          "holds": true
+        },
+        {
+          "fact": "no full-training fit ran and the reserves are unspent",
+          "holds": true
+        },
+        {
+          "fact": "both PR 47 bundles reload and reproduce their fixture rows",
+          "holds": true
+        }
+      ],
+      "id": "full training",
+      "note": "artifact reload is not development scoring and not deployment validation",
+      "requirement": "the registered full-training procedure is applied once per qualifying architecture",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "rows, folds, labels and as-of eligibility come from the CSV",
+          "holds": true
+        },
+        {
+          "fact": "the corrected producers and PR 47 Stage 4 reproduce every outer row",
+          "holds": true
+        },
+        {
+          "fact": "every fitting-side request is replayed",
+          "holds": true
+        },
+        {
+          "fact": "the full-coverage calls, every selective policy of PR 47, the kept references and C_ref are reproduced from those scores",
+          "holds": true
+        },
+        {
+          "fact": "no estimator was fitted",
+          "holds": true
+        }
+      ],
+      "id": "raw-input replay of the corrected cascade",
+      "requirement": "the development scoring path is replayed from the raw rows through the corrected producers and PR 47 Stage 4",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "all seven policies' locks are derived again",
+          "holds": true
+        },
+        {
+          "fact": "six policies' actions, reasons and traces are reproduced row by row",
+          "holds": true
+        },
+        {
+          "fact": "G-2 has no outer actions to replay, and the record says so",
+          "holds": true
+        },
+        {
+          "fact": "each path states where it starts, and none claims more",
+          "holds": true
+        }
+      ],
+      "id": "raw-input replay of the PR 48 decisions",
+      "requirement": "the replayed scores reach the recorded actions of every scored policy",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "the archived scores give the recorded calls, curves and C_std actions",
+          "holds": true
+        },
+        {
+          "fact": "the limitation is recorded: the step from raw rows to those scores is not verified",
+          "holds": true
+        }
+      ],
+      "id": "archived-score replay of the standalone comparators",
+      "note": "raw-input fidelity is not shown for the standalone scores. PR 47 Step 5A kept each cell's raw scores, locks and fit journal, but never the fitted models. Scoring the raw rows again would need refits, which this commit may not run",
+      "requirement": "R2 and C_std are reproduced from the archived raw scores of their cells",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met with a documented limitation"
+    },
+    {
+      "facts": [
+        {
+          "fact": "every scored policy has the full panel",
+          "holds": true
+        },
+        {
+          "fact": "G-2 is reported as unscored, not as zero",
+          "holds": true
+        },
+        {
+          "fact": "the outstanding Commit 5 items are computed and marked post-registration",
+          "holds": true
+        }
+      ],
+      "id": "system metrics",
+      "requirement": "complete prediction and abstention metrics are reported for every executed architecture",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "glass: the corrected reference is kept and every executed policy is listed",
+          "holds": true
+        },
+        {
+          "fact": "opaque: the corrected reference is kept and every executed policy is listed",
+          "holds": true
+        }
+      ],
+      "id": "selection tables",
+      "requirement": "a per-arm selection table with reference, tried and skipped architectures and fallback",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "its digest, bindings and identities hold",
+          "holds": true
+        },
+        {
+          "fact": "it is distinct from the decision-contract amendment 1.2.0",
+          "holds": true
+        },
+        {
+          "fact": "contrasts.pr49 keeps its name and belongs to PR 51",
+          "holds": true
+        }
+      ],
+      "id": "comparison amendment",
+      "requirement": "comparison amendment 1.2.0 is registered before any downstream test-side use",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "the amendment is registered as not executed",
+          "holds": true
+        },
+        {
+          "fact": "no pull request after PR 48 has a record in this repository",
+          "holds": true
+        },
+        {
+          "fact": "every row the replay scored is a member of the registered training population, by row id",
+          "holds": true
+        }
+      ],
+      "id": "no test-side comparison is recorded",
+      "note": "a scan of the repository's records; it says nothing about work outside the repository",
+      "requirement": "PR 48 ran no downstream test-side comparison, as far as the repository can show",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "it ran from start to end without an error",
+          "holds": true
+        },
+        {
+          "fact": "two executions gave the same outputs",
+          "holds": true
+        },
+        {
+          "fact": "it fitted nothing",
+          "holds": true
+        }
+      ],
+      "id": "notebook",
+      "requirement": "fit-free notebook evidence executes in a clean kernel",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "every required suite ran to its end, with an outcome for each test it collects: commit6, upstream, stage2, packaging, realdata, selective_cascade",
+          "holds": true
+        },
+        {
+          "fact": "the checks that need the local stores ran and passed",
+          "holds": true
+        },
+        {
+          "fact": "nothing failed but a registered historical failure, which the unmodified Commit 5 tree has too",
+          "holds": true
+        },
+        {
+          "fact": "no skip stands for a missing research check",
+          "holds": true
+        },
+        {
+          "fact": "the diagnostics ran, and no historical failure got worse",
+          "holds": true
+        }
+      ],
+      "id": "regression",
+      "requirement": "comprehensive Windows regression with distinct counts",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met with a documented historical exception"
+    },
+    {
+      "facts": [
+        {
+          "fact": "this audit is clean, as the Commit 5 audit of 2026-12-25 was",
+          "holds": true
+        }
+      ],
+      "id": "bindings since Commit 5",
+      "requirement": "nothing that the accepted Commit 5 audit found intact is missing or altered now",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "loss FP 1 and FN 2, both floors and the nine scenarios are in the record",
+          "holds": true
+        },
+        {
+          "fact": "the inherited PR 38 router configuration is stated",
+          "holds": true
+        }
+      ],
+      "id": "disclosure",
+      "requirement": "the statistical loss, floors, reviewer scenarios and inherited GLASS router configuration are disclosed",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    },
+    {
+      "facts": [
+        {
+          "fact": "each one has both",
+          "holds": true
+        },
+        {
+          "fact": "the temporal handoff and past_density stay with PR 53",
+          "holds": true
+        }
+      ],
+      "id": "limitations",
+      "requirement": "every unresolved limitation has a reading and an owner",
+      "source": "roadmap Commit 6 and owner's instructions",
+      "status": "met"
+    }
+  ],
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-12-26T22:31:04+00:00",
+    "notebook": "selective_cascade.completion (PR 48 Commit 6)",
+    "run_id": "c6_20261226_134034",
+    "started_utc": "2026-12-26T22:31:03+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506
+  },
+  "sources": {
+    "commit5": "33679be1f0d480da98f491b5a7d1c48ad8818964576222739bad74769899f701",
+    "final_validation": "df0bb631d016ae499b8d62e24a88b19216e5d1072d54d66eaf124c4e6698ab22",
+    "replay": "94ff5ee731df00879ec968456774bd0160fc881c513c46386aa9d8a3ffcd58e8"
+  }
+}

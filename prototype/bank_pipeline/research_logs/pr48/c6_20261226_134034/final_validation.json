@@ -1,0 +1,3972 @@
+{
+  "code": {
+    "files_sha256_lf": {
+      "corrected_stage4/inference.py": "7dc3dfff79a04c7c1876d717902af4360fc824e24fd9fe8e534c70e5ed66ee19",
+      "corrected_stage4/step4b.py": "fbab1fc36c648e093bccdb772bf2d7ed6e5b1384db36d6b7fa9120bc95a1e1e3",
+      "research_logs/pr48/comparison_amendment_v1_2.json": "950d21fa846b1bc68a5af78e636e2ec7eb5ec65f8d819015fa06d4d5ee759b58",
+      "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+      "research_logs/pr48/decision_contract_amendment_v1_2.json": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/closeout/measures.py": "00429d44e619210b51d5ab39398e210d0b957d7922561653b85012376dd122b0",
+      "selective_cascade/closeout/record.py": "e516c409a246e41551191410619e77b017538bd8e156efab9e3a1d71024f3c6e",
+      "selective_cascade/completion/__init__.py": "f1d6e8412dc806ea658aeb48bc2551fb9ddc027d85bea37634666c369b34b48e",
+      "selective_cascade/completion/__main__.py": "39b81da8a8d9b7408cd658b14e75e41d70530b22fcf910b3314beb31baf4df1c",
+      "selective_cascade/completion/comparison.py": "3e1a10ab82a635388066406e807b2c8bea492e4c0707454a02fe63a84590d1f5",
+      "selective_cascade/completion/eligibility.py": "4a10471d36ac8fa5e98c84eedb55ad4bcb262aa738d26c3dc352d551da9d09f2",
+      "selective_cascade/completion/exits.py": "c2a7f666452928b4bd36cbcc6cf0b4172107503e6274e1a5345ead5bece7941e",
+      "selective_cascade/completion/handoff.py": "3baab15ed77a152ad006863c050306ad2b0ca229c81eae80f06491e14496e7ee",
+      "selective_cascade/completion/notebook.py": "740c57db80c9f8d9ab465a4149b6ff3cf813af1b1383c956f60d09a37c4c7bf4",
+      "selective_cascade/completion/panel.py": "36aadcc94a8bec02aa77e9b627c7a992f4ec99e724cba804b0e2906e9dee1aa2",
+      "selective_cascade/completion/reconcile.py": "4d204978632b79df4665a75855d1fda1b1ed8ba34314dcbffc5ce4a57d9b6924",
+      "selective_cascade/completion/record.py": "bf3ddc927003531744c62a2627e17e075dad285a803ddc496057ca08b7b181fc",
+      "selective_cascade/completion/regression.py": "4fc6b728f7585d3708a4fbe36a41063f21c5b4eee0321ea3e427e3e912d5127e",
+      "selective_cascade/completion/replay.py": "e60796f45b1fde6f0e5945444ed22905108ee338d2ee92c7bbd65b35dc7b6f57",
+      "selective_cascade/completion/reuse.py": "a3a688a5018d010ff1811b934f959e542e43881a0868cfdd937fc7020ef3c40e",
+      "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+      "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+      "selective_cascade/corrections/glass_r1.py": "a267f709cec68f5b741516a3643d2cc4676400e4cfc8b96abc35e14064722a04",
+      "selective_cascade/corrections/opaque_a0l.py": "49b841af70f400428f6e9072f4fbc2603f13ce67504dd15ab36f63eeba7e66b8",
+      "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+      "selective_cascade/model_evidence/replay.py": "a9907fb76d872b1950075794fcc3786335d83be10da0b063fdf1c21654b433ee",
+      "selective_cascade/opaque_run.py": "f7bfd20ff3bbf7f0f816511c90b480c45448ea74da502f0d2561be00581b258f"
+    },
+    "head": "d61c3676f78c00c5852a56ccd41230791aca6339",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "comparison_amendment": {
+    "added": [
+      "roles.corrected_cascades",
+      "roles.corrected_selective",
+      "roles.pr48_policies"
+    ],
+    "amends": "1.1.0",
+    "canonical_digest": "868abc748be19fc6c2122da906f3da182f557bd0fbe7be7ee24cb4096d02681b",
+    "changed": [
+      "contrasts.pr49",
+      "roles.pr46"
+    ],
+    "contrasts_pr49_kept": true,
+    "distinct_from": "pr48-decision-contract 1.2.0",
+    "executed_in_pr48": false,
+    "id": "pr45.stage4.comparison",
+    "identities": {
+      "checked": [
+        "Commit 5 record",
+        "PR 47 handoff",
+        "PR 48 policies",
+        "corrected glass",
+        "corrected opaque",
+        "empty qualifying set",
+        "historical_crossover",
+        "kept selective reference",
+        "linear arbiter predictive_seal",
+        "linear arbiter refinement_locks",
+        "pr45_baseline",
+        "pr46_glass_b",
+        "pr46_opaque_meta",
+        "test-side eligibility follows qualification"
+      ],
+      "systems": 15
+    },
+    "owner": "PR 51",
+    "primary_family": {
+      "id": "contrasts.pr49.primary",
+      "m": 6,
+      "slots": [
+        "T1.ap",
+        "T1.loss",
+        "T2.ap",
+        "T2.loss",
+        "T3.ap",
+        "T3.loss"
+      ]
+    },
+    "registered_as": "research_logs/pr48/comparison_amendment_v1_2.json",
+    "unavailable": [
+      "linear_arbiter on test rows",
+      "pr47_selective_reference on test rows",
+      "every pr48 policy on test rows",
+      "historical_crossover: searched Meta on the GLASS upstream, until PR 51 fits it"
+    ],
+    "version": "1.2.0"
+  },
+  "content_sha256": "df0bb631d016ae499b8d62e24a88b19216e5d1072d54d66eaf124c4e6698ab22",
+  "contract": {
+    "id": "pr48-decision-contract",
+    "version": "1.1.0"
+  },
+  "disclosed": {
+    "economic": "none: failing a criterion shows neither economic inferiority nor grounds for removal",
+    "floors": {
+      "glass": {
+        "effective_recall": 0.63,
+        "npv": 0.957,
+        "precision": 0.33
+      },
+      "opaque": {
+        "effective_recall": 0.52,
+        "npv": 0.952,
+        "precision": 0.45
+      }
+    },
+    "glass_configuration": "GLASS verdicts hold under the inherited PR 38 primary router configuration (amended min_pass1_rules = 1) and the A0 union floors",
+    "loss": {
+      "false_negative": 2,
+      "false_positive": 1
+    },
+    "reviewer_scenarios": [
+      "c0.1.perfect",
+      "c0.1.equal_90",
+      "c0.1.specific_95",
+      "c0.25.perfect",
+      "c0.25.equal_90",
+      "c0.25.specific_95",
+      "c0.5.perfect",
+      "c0.5.equal_90",
+      "c0.5.specific_95"
+    ],
+    "tolerance": {
+      "glass": {
+        "npv": 0.002,
+        "precision": 0.006
+      },
+      "opaque": {
+        "npv": 0.002,
+        "precision": 0.008
+      }
+    }
+  },
+  "eligibility": {
+    "artifacts": {
+      "arms": {
+        "glass": {
+          "bundle": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859",
+          "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+          "policy": "native full coverage",
+          "upstream": {
+            "full.ebm_producer": "9600447c2237f84d596e9f61eaf3eadf5cd675d1536e842e185c92cfaa42334c",
+            "full.glass_router": "0d0961a2f8595411662c51f2e33b7aa2f6cc635987433cca383e2155d3a98c27",
+            "full.lr": "deaeee3624c1f3ab836bbdef2228801b04cf886f787fad523dc1d6cac846375d"
+          }
+        },
+        "opaque": {
+          "bundle": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657",
+          "locks": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+          "policy": "native full coverage",
+          "upstream": {
+            "full.mlp": "d187241470f27a49123e3af0dfdc8f1a648c2c6be88b90479e78dda388b5c0be",
+            "full.rf_router": "5fd4c754494bcaec055a7761ee931a9e681b9dc68f2bc79e43ecb302a6fc59be",
+            "full.xgb_producer": "6cd712eff719eed76f2414ae080b2425df1d317b939a4bf6d28f3bf77f9ab303"
+          }
+        }
+      },
+      "deployment": "not cleared",
+      "frozen_record": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10",
+      "handoff": "c53a421ad6839709dcce8d859660aa26bf287274011b01a54d97bcb3062dff44",
+      "run": "c4_20261213_173854",
+      "selective_reference": "locked per outer fold only: no full-population lock of either arm's kept selective reference exists"
+    },
+    "derived_from": "33679be1f0d480da98f491b5a7d1c48ad8818964576222739bad74769899f701",
+    "designated_not_trained": [
+      "OPAQUE-A0",
+      "OPAQUE-B0"
+    ],
+    "fits": 0,
+    "gate": "closed: the qualifying set is empty in both arms",
+    "inapplicable": {
+      "an artifact manifest binding decision stage, upstream parents, score contracts, locks and traces": "there is no full-training artifact to bind; the development stores keep each fold's models, locks and traces",
+      "an operating point re-locked on the full-training population": "the re-lock belongs to that fit",
+      "feature contracts and predicates of a feature-conditioned policy": "feature-conditioned abstention was never opened",
+      "one full-training fit of the decision stage": "only a qualifying architecture is fitted on the full-training population",
+      "reload and raw-input replay of a PR 48 artifact": "no PR 48 artifact exists; the development scoring path is replayed from the raw rows instead, and the PR 47 artifacts are reloaded"
+    },
+    "kept": {
+      "glass": "F.grid.margin@0.60x0.70",
+      "opaque": "F.grid.margin@0.80x0.70"
+    },
+    "later": "Phase 3 may fully train a designated policy only under its own registration (contract 1.1.0, retention.full_training)",
+    "policies": {
+      "A0-L": {
+        "arm": "opaque",
+        "eligible": false,
+        "phase3_designation": "not designated",
+        "qualified": false,
+        "reason": "infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "G-1": {
+        "arm": "glass",
+        "eligible": false,
+        "phase3_designation": "not designated",
+        "qualified": false,
+        "reason": "infeasible (stopping.S2): descriptive frontier only; no claim"
+      },
+      "G-2": {
+        "arm": "glass",
+        "eligible": false,
+        "phase3_designation": "not designated",
+        "qualified": false,
+        "reason": "no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+      },
+      "GLASS-A0": {
+        "arm": "glass",
+        "eligible": false,
+        "phase3_designation": "not designated",
+        "qualified": false,
+        "reason": "infeasible"
+      },
+      "OPAQUE-A0": {
+        "arm": "opaque",
+        "eligible": false,
+        "phase3_designation": "designated",
+        "qualified": false,
+        "reason": "failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "OPAQUE-B0": {
+        "arm": "opaque",
+        "eligible": false,
+        "phase3_designation": "designated",
+        "qualified": false,
+        "reason": "failed: R1, R2, enrichment; constraints: near-feasible"
+      },
+      "R-1": {
+        "arm": "glass",
+        "eligible": false,
+        "phase3_designation": "not designated",
+        "qualified": false,
+        "reason": "inconclusive: no exact comparator (primary claim not assessable)"
+      }
+    },
+    "qualifying": {
+      "glass": [],
+      "opaque": []
+    },
+    "reserves": {
+      "glass": {
+        "charged_fits": 0,
+        "charged_seconds": 0,
+        "registered": {
+          "seconds": 5400,
+          "two_pass_fits": 2
+        }
+      },
+      "opaque": {
+        "charged_fits": 0,
+        "charged_seconds": 0,
+        "registered": {
+          "boosters": 8,
+          "forests": 40,
+          "seconds": 900
+        }
+      }
+    },
+    "rule": "once per qualifying architecture: the identical procedure and configuration selected in development, fitted on the full-training population (populations.full_training), with the operating point re-locked by constraints.fitting_lock on those rows; serving binds the PR 47 full-training producers by digest",
+    "stages": {
+      "artifact freeze": "a full-population fit bound in a manifest; it has no outer evaluation (none was made in PR 48)",
+      "deployment validation": "evidence on unexposed or forward-in-time rows for the exact policy; none exists for any system",
+      "development scoring": "each outer block scored by models fitted on the other four; the source of every PR 48 number",
+      "ordinary inference": "a reloaded artifact scoring new rows; checked here for the two PR 47 bundles on their fixture rows"
+    }
+  },
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "format": "pr42.research_record/1",
+  "handoff": {
+    "framing": {
+      "architecture-specific operating points": "each policy keeps the point its own fitting rows locked; no common threshold was imposed and none was matched on outer rows",
+      "comparable selection opportunities": "both arms used the same rows, folds, fitting-lock rule and tie rules, and their own registered floors and ceilings",
+      "deployment readiness": "conferred on no system: no evidence on unexposed or later rows exists",
+      "economic utility": "not assessed: no value, cost or business threshold was computed",
+      "individual-axis advantages": "a paired lower bound above zero on one axis against one comparator; it supports a retention label, not a replacement",
+      "statistical qualification": "the contract's criteria, met by no executed policy",
+      "unequal realized search effort": "the arms ran different numbers of configurations and fits; the ledger states them"
+    },
+    "limitations": [
+      {
+        "id": "exposed rows",
+        "owner": "PR 53",
+        "reading": "Development evidence. It supports no claim of independent or chronological generalization.",
+        "what": "Every PR 47 and PR 48 number describes 32,033 training-side outer rows that earlier work had already used."
+      },
+      {
+        "id": "no exact comparator",
+        "owner": "PR 50",
+        "reading": "The registered primary claim could not be assessed for any policy. R-1 is inconclusive for this reason, not because it lost.",
+        "what": "No comparator met every floor exactly on the outer rows, and GLASS C_std has no feasible lock in any fold."
+      },
+      {
+        "id": "reference chosen on outer rows",
+        "owner": "PR 51 (not eligible on test rows); Phase 3 registers a lock before using it",
+        "reading": "Its values are flattered, which makes the PR 48 comparison conservative. No full-population lock of it exists.",
+        "what": "PR 47 chose each arm's kept selective reference on the outer rows it describes."
+      },
+      {
+        "id": "search effort",
+        "owner": "PR 53",
+        "reading": "No result is either architecture's ceiling.",
+        "what": "The arms used different numbers of configurations, fits and seconds."
+      },
+      {
+        "id": "inherited tuning",
+        "owner": "PR 53 (Stage 2 configuration study)",
+        "reading": "OPAQUE-A0, A0-L and every GLASS policy carry that exposure. GLASS verdicts hold under the inherited PR 38 router configuration only.",
+        "what": "The PR 37 forest profile was tuned on all training rows. The GLASS rule gates and router configuration come from PRs 33-38, set with historical out-of-fold results visible."
+      },
+      {
+        "id": "three candidates per arm",
+        "owner": "PR 50",
+        "reading": "Each axis advantage had three chances to appear.",
+        "what": "Three policies per arm reached outer scoring, and the axis intervals are not adjusted for that."
+      },
+      {
+        "id": "folds without a lock",
+        "owner": "PR 50",
+        "reading": "Their outer values are descriptive traces. Meeting a floor on the outer rows does not repair the missing lock.",
+        "what": "GLASS-A0, G-1 and A0-L each have a fold with no feasible lock."
+      },
+      {
+        "id": "unassessable screen",
+        "owner": "PR 53",
+        "reading": "The screen is negative where it could be read. Feature-conditioned abstention stays unopened, not refuted.",
+        "what": "GLASS-A0's fold 3 could not be screened for feature regions."
+      },
+      {
+        "id": "standalone models not stored",
+        "owner": "PR 52",
+        "reading": "R2 and C_std rest on authenticated stored scores. The step from raw rows to those scores is not replayed.",
+        "what": "PR 47 kept the standalone cells' raw scores but not their fitted models."
+      },
+      {
+        "id": "no PR 48 artifact",
+        "owner": "Phase 3, by its own registration",
+        "reading": "New rows cannot be scored with any of them. The designated policies exist as five fold models each.",
+        "what": "No PR 48 architecture has a full-population fit."
+      },
+      {
+        "id": "conditional intervals",
+        "owner": "PR 53",
+        "reading": "Refit and temporal variability are not covered.",
+        "what": "Every interval takes the fitted upstream models and the fixed folds as given."
+      },
+      {
+        "id": "missing crossover cell",
+        "owner": "PR 51",
+        "reading": "The 2 x 2 crossover is incomplete on test rows until PR 51 registers and fits it.",
+        "what": "Searched Meta-XGBoost on the historical GLASS upstream has no full-population fit."
+      },
+      {
+        "id": "temporal validity",
+        "owner": "PR 53",
+        "reading": "As-of features remove leakage. They do not show stability over time.",
+        "what": "PR 42's temporal handoff and the deferred past_density comparison are open."
+      },
+      {
+        "id": "abstention is predictive",
+        "owner": "Phase 3",
+        "reading": "It is not a decision not to contact a customer, and no policy used contact outcomes or duration.",
+        "what": "An abstention says the evidence did not support an automatic call."
+      },
+      {
+        "id": "never-written evidence",
+        "owner": "disclosed; nothing is owed",
+        "reading": "They cannot be recovered. Every value a decision used is preserved.",
+        "what": "GLASS-A0's pre-gate candidate pools and per-candidate rejection reasons were never stored, nor was a full package lock."
+      },
+      {
+        "id": "two historical tests",
+        "owner": "PR 50, which may change the pinned tests together with PR 47's identity check",
+        "reading": "Neither touches a result. The first is a registered exception of the regression and fails at Commit 5 too. The second passes in its own process; a test fixture leaves a recording hook behind.",
+        "what": "Two tests older than Commit 6 are not green: the pinned notebook-manifest test allows two notebooks without an accepted execution and PR 48 has two more, and one Stage 2 test fails after PR 47's recovery tests in the same process."
+      },
+      {
+        "id": "backup on the same drive",
+        "owner": "repository owner",
+        "reading": "It protects against deletion and corruption, not against losing the drive.",
+        "what": "The second copy of the stores is on the drive that holds the originals."
+      }
+    ],
+    "owners": {
+      "PR 49": {
+        "owns": "Comparison-ready notebooks and developer configuration for the corrected references",
+        "receives": "the corrected PR 47 bundles, the corrected execution paths replayed here, the evidence notebook as a record reader, and the GLASS Stage 2 development notebook. No qualifying PR 48 architecture exists"
+      },
+      "PR 50": {
+        "owns": "Repository and configuration consolidation, historical replay and the Phase 2 completion gate",
+        "receives": "the exit matrix, the limitations and the unstable findings below, the sealed module names it may alias but not move, and the two historical tests with their causes: each correction has to change the pinned test and PR 47's identity check together"
+      },
+      "PR 51": {
+        "owns": "Controlled cascade comparisons, contrasts.pr49 included, under comparison amendment 1.2.0",
+        "receives": "the registered amendment, the two eligible corrected artifacts and the missing crossover fit"
+      },
+      "PR 52": {
+        "owns": "Comprehensive standalone baselines, reusing compatible PR 47 cells",
+        "receives": "the eight Step 5A cells' scores and locks, and the fact that their fitted models were not kept"
+      },
+      "PR 53": {
+        "owns": "Chronological and repeated-split robustness, deeper stacking, binning and remaining numerical sensitivity",
+        "receives": "PR 42's temporal handoff, the deferred past_density comparison and the Stage 2 configuration study"
+      },
+      "PR 54": {
+        "owns": "Publication-ready research exports and the final research freeze",
+        "receives": "the rendered tables, the figures and their records"
+      },
+      "Phase 3": {
+        "owns": "Economic evaluation, model-removal ablations and any cost-sensitive policy, each under its own registration",
+        "receives": "the designated linear-arbiter reference (global Linear Arbiter L0), both PR 46 references, both corrected four-stage cascades, both arms' kept selective references, OPAQUE-A0 and OPAQUE-B0 as designated policies, and every other executed policy, each with its scores, routes, traces, reasons, locks and fold models. The PR 45 and PR 46 reviewer scenarios stay as they are. No contact outcome and no duration may enter as a pre-contact predictor"
+      }
+    },
+    "phase2": "PR 48 closing does not complete Phase 2: that gate belongs to PR 50",
+    "principle": "Equal opportunity to perform is more important than identical configuration.",
+    "promising_but_unstable": [
+      {
+        "finding": "more coverage than C_ref with better precision, recall and selective risk, each with a paired lower bound above zero",
+        "gap": "no exact comparator exists, most of Pass 2's few outer positive calls were wrong, and folds 2 and 4 issued through the filter only",
+        "policy": "R-1"
+      },
+      {
+        "finding": "the most automatic coverage of any OPAQUE policy",
+        "gap": "precision and NPV stop just under their floors, and it failed R1, R2 and enrichment",
+        "policy": "OPAQUE-B0"
+      },
+      {
+        "finding": "the highest NPV of any executed policy",
+        "gap": "precision stops just under its floor, coverage is much lower, it failed R1, R2 and enrichment, and its forest profile saw every training row",
+        "policy": "OPAQUE-A0"
+      },
+      {
+        "finding": "every pooled floor met on the outer rows",
+        "gap": "one and three folds have no feasible lock, so there is no locked policy to claim anything for",
+        "policy": "GLASS-A0 and G-1"
+      },
+      {
+        "finding": "more coverage than OPAQUE-A0 with recall and NPV above their floors",
+        "gap": "fold 1 has no feasible lock and precision stops just under its floor",
+        "policy": "A0-L"
+      }
+    ]
+  },
+  "kind": "pr48.commit6_final_validation/1",
+  "panel": {
+    "deferral": {
+      "glass": {
+        "oracle": {
+          "0.50": {
+            "coverage": 0.5000156089033184,
+            "effective_recall": 0.5293481200973762,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.55": {
+            "coverage": 0.5500265351356414,
+            "effective_recall": 0.5802001622937517,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.60": {
+            "coverage": 0.6000062435613274,
+            "effective_recall": 0.6280768190424668,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.6781173924803895,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.70": {
+            "coverage": 0.7000280960259733,
+            "effective_recall": 0.7257235596429538,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.75": {
+            "coverage": 0.7500078044516593,
+            "effective_recall": 0.7289694346767649,
+            "npv": 1.0,
+            "precision": 0.6415139252558915,
+            "selective_risk": 0.062684703433923
+          },
+          "0.80": {
+            "coverage": 0.8000187306839821,
+            "effective_recall": 0.7289694346767649,
+            "npv": 1.0,
+            "precision": 0.4644149577804584,
+            "selective_risk": 0.12127833925157061
+          },
+          "0.85": {
+            "coverage": 0.850029656916305,
+            "effective_recall": 0.7289694346767649,
+            "npv": 1.0,
+            "precision": 0.3639432815665091,
+            "selective_risk": 0.17297734033567153
+          },
+          "0.90": {
+            "coverage": 0.900009365341991,
+            "effective_recall": 0.7289694346767649,
+            "npv": 1.0,
+            "precision": 0.2992449478125694,
+            "selective_risk": 0.21890391952826915
+          },
+          "0.95": {
+            "coverage": 0.950020291574314,
+            "effective_recall": 0.7289694346767649,
+            "npv": 1.0,
+            "precision": 0.25405354449472095,
+            "selective_risk": 0.2600223449001052
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.7289694346767649,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          }
+        },
+        "random": {
+          "0.50": {
+            "coverage": 0.4999843910966815,
+            "effective_recall": 0.36434947254530703,
+            "npv": 0.9518870642466148,
+            "precision": 0.24040692486168125,
+            "selective_risk": 0.3282967032967033
+          },
+          "0.55": {
+            "coverage": 0.5499640995223676,
+            "effective_recall": 0.40086556667568296,
+            "npv": 0.9518945346603807,
+            "precision": 0.24046730488398507,
+            "selective_risk": 0.32826247374694895
+          },
+          "0.60": {
+            "coverage": 0.5999750257546905,
+            "effective_recall": 0.43738166080605895,
+            "npv": 0.9519007603041216,
+            "precision": 0.24048185603807257,
+            "selective_risk": 0.3282689005671471
+          },
+          "0.65": {
+            "coverage": 0.6499235163737396,
+            "effective_recall": 0.473627265350284,
+            "npv": 0.9519060283687943,
+            "precision": 0.24042290265000688,
+            "selective_risk": 0.3282578413948797
+          },
+          "0.70": {
+            "coverage": 0.6999656604126994,
+            "effective_recall": 0.51014335948066,
+            "npv": 0.9519138427767869,
+            "precision": 0.24043855175930648,
+            "selective_risk": 0.32824904112032827
+          },
+          "0.75": {
+            "coverage": 0.7499765866450223,
+            "effective_recall": 0.546659453611036,
+            "npv": 0.9519175363339523,
+            "precision": 0.24045211183819154,
+            "selective_risk": 0.32825507825507827
+          },
+          "0.80": {
+            "coverage": 0.7999562950707083,
+            "effective_recall": 0.583175547741412,
+            "npv": 0.951920768307323,
+            "precision": 0.24049079754601227,
+            "selective_risk": 0.3282341463414634
+          },
+          "0.85": {
+            "coverage": 0.8499360034963943,
+            "effective_recall": 0.619421152285637,
+            "npv": 0.9519236201344556,
+            "precision": 0.24041994750656168,
+            "selective_risk": 0.32825240578858444
+          },
+          "0.90": {
+            "coverage": 0.8999157119220803,
+            "effective_recall": 0.655937246416013,
+            "npv": 0.9519261551595347,
+            "precision": 0.2404561229548835,
+            "selective_risk": 0.32823394734103445
+          },
+          "0.95": {
+            "coverage": 0.9499578559610402,
+            "effective_recall": 0.692453340546389,
+            "npv": 0.9519308532147189,
+            "precision": 0.240465902686455,
+            "selective_risk": 0.32822872165626027
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.7289694346767649,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          }
+        }
+      },
+      "opaque": {
+        "oracle": {
+          "0.50": {
+            "coverage": 0.5000156089033184,
+            "effective_recall": 0.36056261833919395,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.55": {
+            "coverage": 0.5500265351356414,
+            "effective_recall": 0.3976196916418718,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.60": {
+            "coverage": 0.6000062435613274,
+            "effective_recall": 0.4357587232891534,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.65": {
+            "coverage": 0.6500171697936503,
+            "effective_recall": 0.47011090073032186,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.70": {
+            "coverage": 0.7000280960259733,
+            "effective_recall": 0.5031106302407358,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.75": {
+            "coverage": 0.7500078044516593,
+            "effective_recall": 0.5374628076819042,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.80": {
+            "coverage": 0.8000187306839821,
+            "effective_recall": 0.5739789018122802,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.85": {
+            "coverage": 0.850029656916305,
+            "effective_recall": 0.6110359751149581,
+            "npv": 1.0,
+            "precision": 1.0,
+            "selective_risk": 0.0
+          },
+          "0.90": {
+            "coverage": 0.900009365341991,
+            "effective_recall": 0.6137408709764675,
+            "npv": 1.0,
+            "precision": 0.6088006439495572,
+            "selective_risk": 0.05057232049947971
+          },
+          "0.95": {
+            "coverage": 0.950020291574314,
+            "effective_recall": 0.6137408709764675,
+            "npv": 1.0,
+            "precision": 0.42578344905235505,
+            "selective_risk": 0.10055205047318612
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6137408709764675,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          }
+        },
+        "random": {
+          "0.50": {
+            "coverage": 0.49995317329004463,
+            "effective_recall": 0.30673519069515826,
+            "npv": 0.946174142480211,
+            "precision": 0.4123636363636364,
+            "selective_risk": 0.19007180768029971
+          },
+          "0.55": {
+            "coverage": 0.5499953173290044,
+            "effective_recall": 0.3375710035163646,
+            "npv": 0.946203399122807,
+            "precision": 0.4124256444150694,
+            "selective_risk": 0.19003292087637644
+          },
+          "0.60": {
+            "coverage": 0.5999125901414166,
+            "effective_recall": 0.36813632675142005,
+            "npv": 0.9462210215492869,
+            "precision": 0.4124242424242424,
+            "selective_risk": 0.18998803143050425
+          },
+          "0.65": {
+            "coverage": 0.6499547341803765,
+            "effective_recall": 0.3987016499864755,
+            "npv": 0.94618730066686,
+            "precision": 0.4123076923076923,
+            "selective_risk": 0.19005763688760807
+          },
+          "0.70": {
+            "coverage": 0.6999656604126994,
+            "effective_recall": 0.4295374628076819,
+            "npv": 0.9462064509180981,
+            "precision": 0.4123604258634121,
+            "selective_risk": 0.19003657122469003
+          },
+          "0.75": {
+            "coverage": 0.7499453688383854,
+            "effective_recall": 0.46010278604273736,
+            "npv": 0.9461754950246256,
+            "precision": 0.4123636363636364,
+            "selective_risk": 0.19006785164217624
+          },
+          "0.80": {
+            "coverage": 0.7999562950707083,
+            "effective_recall": 0.49093859886394375,
+            "npv": 0.9461929890689785,
+            "precision": 0.4124062713019768,
+            "selective_risk": 0.19004878048780488
+          },
+          "0.85": {
+            "coverage": 0.8499672213030313,
+            "effective_recall": 0.5215039220989992,
+            "npv": 0.9462108110505077,
+            "precision": 0.41231822070145424,
+            "selective_risk": 0.1900319535754949
+          },
+          "0.90": {
+            "coverage": 0.8999469297287173,
+            "effective_recall": 0.5523397349202056,
+            "npv": 0.9461825187418855,
+            "precision": 0.4124419309230459,
+            "selective_risk": 0.1900582766754544
+          },
+          "0.95": {
+            "coverage": 0.9499578559610402,
+            "effective_recall": 0.5829050581552611,
+            "npv": 0.9461990160292018,
+            "precision": 0.4123612705702258,
+            "selective_risk": 0.19004272099901412
+          },
+          "1.00": {
+            "coverage": 1.0,
+            "effective_recall": 0.6137408709764675,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          }
+        }
+      }
+    },
+    "denominators": {
+      "of_all_rows": "all common rows, or all rows of the class",
+      "of_issued_rows": "rows with an automatic call"
+    },
+    "nadeau_bengio": {
+      "level": 0.9875,
+      "m": 4,
+      "quantity": "fold coverage, policy minus comparator",
+      "test_to_train": {
+        "glass": 0.2523860880067784,
+        "opaque": 0.2523860880067784
+      }
+    },
+    "not_scored": {
+      "G-2": "no outer actions exist; it is reported by its locks and outcome only"
+    },
+    "policies": {
+      "A0-L": {
+        "action": "joint",
+        "answered": 25424,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 2162,
+            "issued_positive": 461,
+            "npv": 0.9315448658649399,
+            "precision": 0.26898047722342733
+          },
+          "comparator": {
+            "issued_negative": 2139,
+            "issued_positive": 232,
+            "npv": 0.9228611500701263,
+            "precision": 0.30603448275862066
+          },
+          "negatives": 4486,
+          "pairs": {
+            "-1->0": {
+              "positives": 148,
+              "rows": 2162
+            },
+            "-1->1": {
+              "positives": 124,
+              "rows": 461
+            },
+            "0->-1": {
+              "positives": 165,
+              "rows": 2139
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 0
+            },
+            "1->-1": {
+              "positives": 71,
+              "rows": 232
+            },
+            "1->0": {
+              "positives": 0,
+              "rows": 0
+            }
+          },
+          "positives": 508,
+          "rows": 4994,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": null,
+        "counts": {
+          "abstained": 6609,
+          "abstained_negative": 5907,
+          "abstained_positive": 702,
+          "fn": 999,
+          "fp": 2468,
+          "issued_negative": 20960,
+          "issued_positive": 4464,
+          "tn": 19961,
+          "tp": 1996
+        },
+        "equal_to_committed": [
+          "changed_vs_C_ref",
+          "deferral",
+          "f1_f2",
+          "fitting_to_outer",
+          "nadeau_bengio",
+          "reviewer"
+        ],
+        "fitting_to_outer": {
+          "0": {
+            "coverage": 0.0336652423366377,
+            "effective_recall": 0.0005863621440559408,
+            "npv": -0.0029073720961118044,
+            "precision": -0.0035091766969090332
+          },
+          "1": {
+            "coverage": 0.017800012008265642,
+            "effective_recall": 0.029688502061383404,
+            "npv": -0.0028053155990420686,
+            "precision": 0.003003084877034101
+          },
+          "2": {
+            "coverage": -0.006946054043981409,
+            "effective_recall": 0.013912558003313147,
+            "npv": 0.0037589394732252535,
+            "precision": -0.009574468085106369
+          },
+          "3": {
+            "coverage": -0.002622847645494475,
+            "effective_recall": -0.01631362569771677,
+            "npv": 0.0012973535115931023,
+            "precision": -0.0002103975489616272
+          },
+          "4": {
+            "coverage": -0.05962250050734197,
+            "effective_recall": -0.02122119390064703,
+            "npv": 0.0029892733577540076,
+            "precision": -0.003940830411835405
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.8370277864502029,
+            "effective_f1": 0.48608534322820035,
+            "effective_f2": 0.5133228840125392,
+            "effective_recall": 0.5332428765264586,
+            "f1": 0.5236508994003998,
+            "f2": 0.5841260404280618,
+            "negative_retention": 0.8363026988886929,
+            "npv": 0.9491298527443106,
+            "positive_retention": 0.8426051560379919,
+            "precision": 0.4465909090909091,
+            "selective_risk": 0.17586721372622155
+          },
+          "1": {
+            "coverage": 0.8317480118509278,
+            "effective_f1": 0.49353846153846154,
+            "effective_f2": 0.5214564369310793,
+            "effective_recall": 0.5418918918918919,
+            "f1": 0.5304232804232805,
+            "f2": 0.5909224874742116,
+            "negative_retention": 0.8297197250132206,
+            "npv": 0.9492020678804226,
+            "positive_retention": 0.8472972972972973,
+            "precision": 0.45310734463276836,
+            "selective_risk": 0.17547806524184478
+          },
+          "2": {
+            "coverage": 0.7868416940146898,
+            "effective_f1": 0.4928571428571429,
+            "effective_f2": 0.5307692307692308,
+            "effective_recall": 0.5594594594594594,
+            "f1": 0.539413680781759,
+            "f2": 0.6234939759036144,
+            "negative_retention": 0.7845909171231666,
+            "npv": 0.9557997557997558,
+            "positive_retention": 0.8040540540540541,
+            "precision": 0.44042553191489364,
+            "selective_risk": 0.17636544190665343
+          },
+          "3": {
+            "coverage": 0.7898595943837754,
+            "effective_f1": 0.48987108655616945,
+            "effective_f2": 0.5175097276264592,
+            "effective_recall": 0.5377358490566038,
+            "f1": 0.5388251181634031,
+            "f2": 0.6114005516395955,
+            "negative_retention": 0.7884615384615384,
+            "npv": 0.9533045977011494,
+            "positive_retention": 0.8005390835579514,
+            "precision": 0.44983089064261556,
+            "selective_risk": 0.17341497136085324
+          },
+          "4": {
+            "coverage": 0.7228727556596409,
+            "effective_f1": 0.4832298136645963,
+            "effective_f2": 0.5086297071129707,
+            "effective_recall": 0.5271002710027101,
+            "f1": 0.544055944055944,
+            "f2": 0.626610824742268,
+            "negative_retention": 0.7185459678842421,
+            "npv": 0.9550292708887707,
+            "positive_retention": 0.7560975609756098,
+            "precision": 0.4461009174311927,
+            "selective_risk": 0.1773218142548596
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.15909739605490777,
+              0.17478997911353003
+            ],
+            "level": 0.9875,
+            "mean": 0.007846291529311133,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          },
+          "C_std": {
+            "folds": 5,
+            "interval": [
+              -0.094210799278776,
+              0.07389327051535481
+            ],
+            "level": 0.9875,
+            "mean": -0.010158764381710594,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.20631848406330972,
+          "automatic_loss": 0.1394187244404208,
+          "coverage": 0.7936815159366903,
+          "effective_f1": 0.48915574071804924,
+          "effective_f2": 0.518387699979223,
+          "effective_recall": 0.5398972139572626,
+          "effective_specificity": 0.7044395821569734,
+          "negative_retention": 0.7915372670807453,
+          "positive_retention": 0.8101163105220449
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.7782039797480769,
+          "f1": 0.5351923850382089,
+          "f2": 0.6069082948187788,
+          "npv": 0.952337786259542,
+          "precision": 0.44713261648745517,
+          "retained_prevalence": 0.11780207677784771,
+          "retained_recall": 0.6664440734557596,
+          "selective_accuracy": 0.8636327879169289,
+          "selective_error": 0.13636721208307112,
+          "selective_risk": 0.17566079295154186,
+          "specificity": 0.8899638860403941
+        },
+        "oracle": {
+          "coverage": 0.7936815159366903,
+          "effective_recall": 0.5701920476061672,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.7935878625167796,
+          "effective_recall": 0.48688125507167973,
+          "npv": 0.9461911094224924,
+          "precision": 0.41237113402061853,
+          "selective_risk": 0.19003973093111995
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.18287391127899355,
+          "c0.1.perfect": 0.16005057284675178,
+          "c0.1.specific_95": 0.178036712140605,
+          "c0.25.equal_90": 0.21382168388849002,
+          "c0.25.perfect": 0.19099834545624825,
+          "c0.25.specific_95": 0.20898448475010148,
+          "c0.5.equal_90": 0.26540130490431746,
+          "c0.5.perfect": 0.24257796647207566,
+          "c0.5.specific_95": 0.2605641057659289
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      },
+      "G-1": {
+        "action": "filter+pass1+pass2",
+        "answered": 22103,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 2516,
+            "issued_positive": 810,
+            "npv": 0.9507154213036566,
+            "precision": 0.10864197530864197
+          },
+          "comparator": {
+            "issued_negative": 1004,
+            "issued_positive": 871,
+            "npv": 0.9422310756972112,
+            "precision": 0.0505166475315729
+          },
+          "negatives": 4620,
+          "pairs": {
+            "-1->0": {
+              "positives": 104,
+              "rows": 2231
+            },
+            "-1->1": {
+              "positives": 88,
+              "rows": 808
+            },
+            "0->-1": {
+              "positives": 58,
+              "rows": 1002
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 2
+            },
+            "1->-1": {
+              "positives": 24,
+              "rows": 586
+            },
+            "1->0": {
+              "positives": 20,
+              "rows": 285
+            }
+          },
+          "positives": 294,
+          "rows": 4914,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": null,
+        "counts": {
+          "abstained": 9930,
+          "abstained_negative": 9285,
+          "abstained_positive": 645,
+          "fn": 628,
+          "fp": 4729,
+          "issued_negative": 14950,
+          "issued_positive": 7153,
+          "tn": 14322,
+          "tp": 2424
+        },
+        "equal_to_committed": [
+          "changed_vs_C_ref",
+          "deferral",
+          "f1_f2",
+          "fitting_to_outer",
+          "nadeau_bengio",
+          "reviewer"
+        ],
+        "fitting_to_outer": {
+          "0": null,
+          "1": null,
+          "2": {
+            "coverage": 0.02886833087828411,
+            "effective_recall": 0.025527864471311834,
+            "npv": 0.0016109280354054123,
+            "precision": -0.022981045945128065
+          },
+          "3": null,
+          "4": {
+            "coverage": 0.07351539505278581,
+            "effective_recall": 0.02510014418557205,
+            "npv": 0.002074528993378899,
+            "precision": -0.046381203701038876
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.6820168591945052,
+            "effective_f1": 0.4651394422310757,
+            "effective_f2": 0.5534486845223987,
+            "effective_recall": 0.6336499321573948,
+            "f1": 0.5,
+            "f2": 0.6381525006832468,
+            "negative_retention": 0.6653730816722526,
+            "npv": 0.9580374435119432,
+            "positive_retention": 0.8100407055630936,
+            "precision": 0.36742722265932337,
+            "selective_risk": 0.2435339894712749
+          },
+          "1": {
+            "coverage": 0.7450491189770778,
+            "effective_f1": 0.41995841995842,
+            "effective_f2": 0.5459459459459459,
+            "effective_recall": 0.6824324324324325,
+            "f1": 0.43722943722943725,
+            "f2": 0.5948174322732627,
+            "negative_retention": 0.7285386920500617,
+            "npv": 0.9550273048506264,
+            "positive_retention": 0.8716216216216216,
+            "precision": 0.3033033033033033,
+            "selective_risk": 0.301381331100879
+          },
+          "2": {
+            "coverage": 0.6726050945460228,
+            "effective_f1": 0.45060018467220686,
+            "effective_f2": 0.5563155494756042,
+            "effective_recall": 0.6594594594594595,
+            "f1": 0.48031496062992124,
+            "f2": 0.6337662337662338,
+            "negative_retention": 0.653472344937268,
+            "npv": 0.9589993050729674,
+            "positive_retention": 0.8189189189189189,
+            "precision": 0.34221598877980364,
+            "selective_risk": 0.27276951672862454
+          },
+          "3": {
+            "coverage": 0.6424336973478939,
+            "effective_f1": 0.47368421052631576,
+            "effective_f2": 0.5625,
+            "effective_recall": 0.6428571428571429,
+            "f1": 0.5107066381156317,
+            "f2": 0.6523522975929978,
+            "negative_retention": 0.6213832039520113,
+            "npv": 0.9581869290231905,
+            "positive_retention": 0.8032345013477089,
+            "precision": 0.375,
+            "selective_risk": 0.2508499271491015
+          },
+          "4": {
+            "coverage": 0.7078844652615145,
+            "effective_f1": 0.4315463003987594,
+            "effective_f2": 0.5446208901811675,
+            "effective_recall": 0.6598915989159891,
+            "f1": 0.45792195580629996,
+            "f2": 0.6162996709693749,
+            "negative_retention": 0.6927827774836774,
+            "npv": 0.9598673300165838,
+            "positive_retention": 0.8238482384823849,
+            "precision": 0.3206056616194865,
+            "selective_risk": 0.28098808998676666
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.08307386099463171,
+              0.17369250709901446
+            ],
+            "level": 0.9875,
+            "mean": 0.045309323052191375,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.3099928199044735,
+          "automatic_loss": 0.18683857272188056,
+          "coverage": 0.6900071800955265,
+          "effective_f1": 0.44682027649769585,
+          "effective_f2": 0.5523905018002826,
+          "effective_recall": 0.6556667568298621,
+          "effective_specificity": 0.5054347826086957,
+          "negative_retention": 0.6723249576510446,
+          "positive_retention": 0.8255342169326481
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.7730024250970682,
+          "f1": 0.4750612444879961,
+          "f2": 0.6260007231031455,
+          "npv": 0.9579933110367893,
+          "precision": 0.33887879211519645,
+          "retained_prevalence": 0.13808080351083563,
+          "retained_recall": 0.7942332896461337,
+          "selective_accuracy": 0.7576347102203321,
+          "selective_error": 0.24236528977966793,
+          "selective_risk": 0.27077772248111115,
+          "specificity": 0.7517715605480028
+        },
+        "oracle": {
+          "coverage": 0.6900071800955265,
+          "effective_recall": 0.7157154449553692,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.6899447444822526,
+          "effective_recall": 0.5028401406545848,
+          "npv": 0.9519103625861229,
+          "precision": 0.24042938437661665,
+          "selective_risk": 0.3282656893353242
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.2508506852308557,
+          "c0.1.perfect": 0.21783785471232792,
+          "c0.1.specific_95": 0.24038491555583305,
+          "c0.25.equal_90": 0.29734960821652673,
+          "c0.25.perfect": 0.26433677769799896,
+          "c0.25.specific_95": 0.28688383854150407,
+          "c0.5.equal_90": 0.3748478131926451,
+          "c0.5.perfect": 0.3418349826741173,
+          "c0.5.specific_95": 0.36438204351762243
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      },
+      "GLASS-A0": {
+        "action": "filter+pass1+pass2",
+        "answered": 22064,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 2427,
+            "issued_positive": 810,
+            "npv": 0.9513803049031726,
+            "precision": 0.10864197530864197
+          },
+          "comparator": {
+            "issued_negative": 954,
+            "issued_positive": 871,
+            "npv": 0.9412997903563941,
+            "precision": 0.0505166475315729
+          },
+          "negatives": 4541,
+          "pairs": {
+            "-1->0": {
+              "positives": 100,
+              "rows": 2196
+            },
+            "-1->1": {
+              "positives": 88,
+              "rows": 808
+            },
+            "0->-1": {
+              "positives": 56,
+              "rows": 952
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 2
+            },
+            "1->-1": {
+              "positives": 26,
+              "rows": 640
+            },
+            "1->0": {
+              "positives": 18,
+              "rows": 231
+            }
+          },
+          "positives": 288,
+          "rows": 4829,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": {
+          "items": [
+            "f1_f2",
+            "deferral",
+            "reviewer",
+            "fitting_to_outer",
+            "changed_vs_C_ref",
+            "nadeau_bengio"
+          ],
+          "status": "post-registration, descriptive: qualifies, ranks and changes nothing"
+        },
+        "counts": {
+          "abstained": 9969,
+          "abstained_negative": 9320,
+          "abstained_positive": 649,
+          "fn": 624,
+          "fp": 4729,
+          "issued_negative": 14911,
+          "issued_positive": 7153,
+          "tn": 14287,
+          "tp": 2424
+        },
+        "equal_to_committed": [],
+        "fitting_to_outer": {
+          "0": {
+            "coverage": -0.007940933829271524,
+            "effective_recall": -0.020833993392520567,
+            "npv": 0.00032980794737502706,
+            "precision": 0.02711400780801243
+          },
+          "1": {
+            "coverage": 0.010535673715561966,
+            "effective_recall": 0.04446633073751716,
+            "npv": -0.0020541624723042773,
+            "precision": -0.05032315291616307
+          },
+          "2": {
+            "coverage": 0.02886833087828411,
+            "effective_recall": 0.025527864471311834,
+            "npv": 0.0016109280354054123,
+            "precision": -0.022981045945128065
+          },
+          "3": null,
+          "4": {
+            "coverage": 0.07351539505278581,
+            "effective_recall": 0.02510014418557205,
+            "npv": 0.002074528993378899,
+            "precision": -0.046381203701038876
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.6648454573837028,
+            "effective_f1": 0.4651394422310757,
+            "effective_f2": 0.5534486845223987,
+            "effective_recall": 0.6336499321573948,
+            "f1": 0.5016111707841031,
+            "f2": 0.6423658872077029,
+            "negative_retention": 0.6470276944787441,
+            "npv": 0.9585006693440429,
+            "positive_retention": 0.8018995929443691,
+            "precision": 0.36742722265932337,
+            "selective_risk": 0.2470063395163184
+          },
+          "1": {
+            "coverage": 0.7561203804771558,
+            "effective_f1": 0.41995841995842,
+            "effective_f2": 0.5459459459459459,
+            "effective_recall": 0.6824324324324325,
+            "f1": 0.43685121107266434,
+            "f2": 0.5936985657183165,
+            "negative_retention": 0.7407015688348316,
+            "npv": 0.9554020100502513,
+            "positive_retention": 0.8743243243243243,
+            "precision": 0.3033033033033033,
+            "selective_risk": 0.29779335945555785
+          },
+          "2": {
+            "coverage": 0.6726050945460228,
+            "effective_f1": 0.45060018467220686,
+            "effective_f2": 0.5563155494756042,
+            "effective_recall": 0.6594594594594595,
+            "f1": 0.48031496062992124,
+            "f2": 0.6337662337662338,
+            "negative_retention": 0.653472344937268,
+            "npv": 0.9589993050729674,
+            "positive_retention": 0.8189189189189189,
+            "precision": 0.34221598877980364,
+            "selective_risk": 0.27276951672862454
+          },
+          "3": {
+            "coverage": 0.6424336973478939,
+            "effective_f1": 0.47368421052631576,
+            "effective_f2": 0.5625,
+            "effective_recall": 0.6428571428571429,
+            "f1": 0.5107066381156317,
+            "f2": 0.6523522975929978,
+            "negative_retention": 0.6213832039520113,
+            "npv": 0.9581869290231905,
+            "positive_retention": 0.8032345013477089,
+            "precision": 0.375,
+            "selective_risk": 0.2508499271491015
+          },
+          "4": {
+            "coverage": 0.7078844652615145,
+            "effective_f1": 0.4315463003987594,
+            "effective_f2": 0.5446208901811675,
+            "effective_recall": 0.6598915989159891,
+            "f1": 0.45792195580629996,
+            "f2": 0.6162996709693749,
+            "negative_retention": 0.6927827774836774,
+            "npv": 0.9598673300165838,
+            "positive_retention": 0.8238482384823849,
+            "precision": 0.3206056616194865,
+            "selective_risk": 0.28098808998676666
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.08240497168622678,
+              0.17058356166631977
+            ],
+            "level": 0.9875,
+            "mean": 0.044089294990046504,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.3112103143633128,
+          "automatic_loss": 0.1865888302687853,
+          "coverage": 0.6887896856366872,
+          "effective_f1": 0.44682027649769585,
+          "effective_f2": 0.5523905018002826,
+          "effective_recall": 0.6556667568298621,
+          "effective_specificity": 0.504199604743083,
+          "negative_retention": 0.6710897797854319,
+          "positive_retention": 0.8244522585880444
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.77329513646196,
+          "f1": 0.4752475247524752,
+          "f2": 0.6265184802274489,
+          "npv": 0.958151700087184,
+          "precision": 0.33887879211519645,
+          "retained_prevalence": 0.13814358230601886,
+          "retained_recall": 0.7952755905511811,
+          "selective_accuracy": 0.7573875997099347,
+          "selective_error": 0.24261240029006526,
+          "selective_risk": 0.2708937635968093,
+          "specificity": 0.7513146823727388
+        },
+        "oracle": {
+          "coverage": 0.6887896856366872,
+          "effective_recall": 0.7146334866107655,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.6887272500234134,
+          "effective_recall": 0.502028671896132,
+          "npv": 0.9518962632459564,
+          "precision": 0.24047680746307334,
+          "selective_risk": 0.32825673103073155
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.2508569287921831,
+          "c0.1.perfect": 0.21770986170511658,
+          "c0.1.specific_95": 0.24036150220085536,
+          "c0.25.equal_90": 0.29753847594668,
+          "c0.25.perfect": 0.26439140885961354,
+          "c0.25.specific_95": 0.2870430493553523,
+          "c0.5.equal_90": 0.37534105453750816,
+          "c0.5.perfect": 0.3421939874504417,
+          "c0.5.specific_95": 0.36484562794618053
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      },
+      "OPAQUE-A0": {
+        "action": "locked",
+        "answered": 18967,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 409,
+            "issued_positive": 493,
+            "npv": 0.9657701711491442,
+            "precision": 0.2657200811359026
+          },
+          "comparator": {
+            "issued_negative": 6882,
+            "issued_positive": 225,
+            "npv": 0.9344667247893055,
+            "precision": 0.30666666666666664
+          },
+          "negatives": 7344,
+          "pairs": {
+            "-1->0": {
+              "positives": 14,
+              "rows": 409
+            },
+            "-1->1": {
+              "positives": 131,
+              "rows": 493
+            },
+            "0->-1": {
+              "positives": 451,
+              "rows": 6882
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 0
+            },
+            "1->-1": {
+              "positives": 69,
+              "rows": 225
+            },
+            "1->0": {
+              "positives": 0,
+              "rows": 0
+            }
+          },
+          "positives": 665,
+          "rows": 8009,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": {
+          "items": [
+            "fitting_to_outer",
+            "changed_vs_C_ref",
+            "nadeau_bengio"
+          ],
+          "status": "post-registration, descriptive: qualifies, ranks and changes nothing"
+        },
+        "counts": {
+          "abstained": 13066,
+          "abstained_negative": 11953,
+          "abstained_positive": 1113,
+          "fn": 579,
+          "fp": 2498,
+          "issued_negative": 14464,
+          "issued_positive": 4503,
+          "tn": 13885,
+          "tp": 2005
+        },
+        "equal_to_committed": [
+          "deferral",
+          "f1_f2",
+          "reviewer"
+        ],
+        "fitting_to_outer": {
+          "0": {
+            "coverage": 0.0389221515372975,
+            "effective_recall": 0.007380265263438157,
+            "npv": -0.0019866092113798306,
+            "precision": -0.00891263927754865
+          },
+          "1": {
+            "coverage": 0.003393417616866623,
+            "effective_recall": 0.0171552908841045,
+            "npv": -0.00035427859534375994,
+            "precision": -0.0024809498493708615
+          },
+          "2": {
+            "coverage": 0.0357587775101782,
+            "effective_recall": 0.015273519371047262,
+            "npv": -0.00023059760484078762,
+            "precision": -0.01046774495947389
+          },
+          "3": {
+            "coverage": 0.025622098372380053,
+            "effective_recall": -0.016298098045251286,
+            "npv": -0.0005233949811783711,
+            "precision": -6.823019673563024e-05
+          },
+          "4": {
+            "coverage": -0.03225800896773301,
+            "effective_recall": -0.02021354903274364,
+            "npv": 0.0019738149189182375,
+            "precision": -0.0026520220041629794
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.6183265688417109,
+            "effective_f1": 0.48724179829890646,
+            "effective_f2": 0.5198340679284418,
+            "effective_recall": 0.5440976933514247,
+            "f1": 0.5577190542420027,
+            "f2": 0.6628099173553719,
+            "negative_retention": 0.6053977773857824,
+            "npv": 0.9580602883355177,
+            "positive_retention": 0.7177747625508819,
+            "precision": 0.44114411441144114,
+            "selective_risk": 0.19288058571067912
+          },
+          "1": {
+            "coverage": 0.5839700608139716,
+            "effective_f1": 0.4892703862660944,
+            "effective_f2": 0.5180472604518307,
+            "effective_recall": 0.5391891891891892,
+            "f1": 0.5691868758915835,
+            "f2": 0.6797274275979557,
+            "negative_retention": 0.5700687466948704,
+            "npv": 0.9607568325157674,
+            "positive_retention": 0.6905405405405406,
+            "precision": 0.4478114478114478,
+            "selective_risk": 0.1911882510013351
+          },
+          "2": {
+            "coverage": 0.6043131739334271,
+            "effective_f1": 0.4913536076326774,
+            "effective_f2": 0.5286117526302284,
+            "effective_recall": 0.5567567567567567,
+            "f1": 0.5613079019073569,
+            "f2": 0.6729826853969291,
+            "negative_retention": 0.5895034458384873,
+            "npv": 0.9593856655290103,
+            "positive_retention": 0.7175675675675676,
+            "precision": 0.439701173959445,
+            "selective_risk": 0.19731057667442461
+          },
+          "3": {
+            "coverage": 0.6076443057722309,
+            "effective_f1": 0.48921749845964263,
+            "effective_f2": 0.5157183684073785,
+            "effective_recall": 0.5350404312668463,
+            "f1": 0.5679542203147353,
+            "f2": 0.6731095286537809,
+            "negative_retention": 0.5959774170783345,
+            "npv": 0.960185799601858,
+            "positive_retention": 0.6967654986522911,
+            "precision": 0.45062429057888764,
+            "selective_risk": 0.1858793324775353
+          },
+          "4": {
+            "coverage": 0.5462919594067135,
+            "effective_f1": 0.4879852125693161,
+            "effective_f2": 0.5160281469898358,
+            "effective_recall": 0.5365853658536586,
+            "f1": 0.5734974656046343,
+            "f2": 0.6901359358661554,
+            "negative_retention": 0.5299100052938063,
+            "npv": 0.9617444529456771,
+            "positive_retention": 0.6720867208672087,
+            "precision": 0.44745762711864406,
+            "selective_risk": 0.19691340382966563
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.3358103126605543,
+              -0.05161861371729662
+            ],
+            "level": 0.9875,
+            "mean": -0.19371446318892543,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          },
+          "C_std": {
+            "folds": 5,
+            "interval": [
+              -0.2834488819608793,
+              -0.13999015623901506
+            ],
+            "level": 0.9875,
+            "mean": -0.21171951909994718,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.40789186151780976,
+          "automatic_loss": 0.11413230106452721,
+          "coverage": 0.5921081384821902,
+          "effective_f1": 0.48902439024390243,
+          "effective_f2": 0.5196723860867762,
+          "effective_recall": 0.542331620232621,
+          "effective_specificity": 0.49001270468661773,
+          "negative_retention": 0.5781691134952005,
+          "positive_retention": 0.6989450906140113
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.8117268329569899,
+          "f1": 0.5658247495414138,
+          "f2": 0.6755846081272323,
+          "npv": 0.9599695796460177,
+          "precision": 0.44525871641128134,
+          "retained_prevalence": 0.13623662150050087,
+          "retained_recall": 0.7759287925696594,
+          "selective_accuracy": 0.8377708651869036,
+          "selective_error": 0.16222913481309642,
+          "selective_risk": 0.19275583908894395,
+          "specificity": 0.8475248733443204
+        },
+        "oracle": {
+          "coverage": 0.5921081384821902,
+          "effective_recall": 0.42926697322153096,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.5920457028689164,
+          "effective_recall": 0.36326751420070325,
+          "npv": 0.9462057550292844,
+          "precision": 0.41234264660730735,
+          "selective_risk": 0.19003427366200895
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.19918521524677676,
+          "c0.1.perfect": 0.1549214872163082,
+          "c0.1.specific_95": 0.1874769768676053,
+          "c0.25.equal_90": 0.2603689944744483,
+          "c0.25.perfect": 0.21610526644397965,
+          "c0.25.specific_95": 0.24866075609527677,
+          "c0.5.equal_90": 0.36234195985390066,
+          "c0.5.perfect": 0.3180782318234321,
+          "c0.5.specific_95": 0.3506337214747292
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      },
+      "OPAQUE-B0": {
+        "action": "locked",
+        "answered": 26239,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 1421,
+            "issued_positive": 241,
+            "npv": 0.9387755102040817,
+            "precision": 0.2572614107883817
+          },
+          "comparator": {
+            "issued_negative": 576,
+            "issued_positive": 19,
+            "npv": 0.9340277777777778,
+            "precision": 0.10526315789473684
+          },
+          "negatives": 2068,
+          "pairs": {
+            "-1->0": {
+              "positives": 87,
+              "rows": 1421
+            },
+            "-1->1": {
+              "positives": 62,
+              "rows": 241
+            },
+            "0->-1": {
+              "positives": 38,
+              "rows": 576
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 0
+            },
+            "1->-1": {
+              "positives": 2,
+              "rows": 19
+            },
+            "1->0": {
+              "positives": 0,
+              "rows": 0
+            }
+          },
+          "positives": 189,
+          "rows": 2257,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": {
+          "items": [
+            "fitting_to_outer",
+            "changed_vs_C_ref",
+            "nadeau_bengio"
+          ],
+          "status": "post-registration, descriptive: qualifies, ranks and changes nothing"
+        },
+        "counts": {
+          "abstained": 5794,
+          "abstained_negative": 5165,
+          "abstained_positive": 629,
+          "fn": 1065,
+          "fp": 2454,
+          "issued_negative": 21782,
+          "issued_positive": 4457,
+          "tn": 20717,
+          "tp": 2003
+        },
+        "equal_to_committed": [
+          "deferral",
+          "f1_f2",
+          "reviewer"
+        ],
+        "fitting_to_outer": {
+          "0": {
+            "coverage": 0.0034458802767247665,
+            "effective_recall": -0.02077843362789189,
+            "npv": -0.0011405997003400836,
+            "precision": 0.01657792564830507
+          },
+          "1": {
+            "coverage": 0.025488479201365544,
+            "effective_recall": 0.02660558863948692,
+            "npv": -0.0014175354790287864,
+            "precision": -0.0021405049396268083
+          },
+          "2": {
+            "coverage": 0.03256872743335315,
+            "effective_recall": 0.0007056497743933576,
+            "npv": 0.0008394375939729803,
+            "precision": -0.005398696648096779
+          },
+          "3": {
+            "coverage": 0.04341446714721109,
+            "effective_recall": 0.008315057895308953,
+            "npv": 0.0002183975338925226,
+            "precision": -0.008955452820227472
+          },
+          "4": {
+            "coverage": 0.09821510042409343,
+            "effective_recall": -0.010030959923027494,
+            "npv": -0.003101326549965977,
+            "precision": -0.0014542901559600474
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.778020605682173,
+            "effective_f1": 0.4893479664299548,
+            "effective_f2": 0.5039893617021277,
+            "effective_recall": 0.514246947082768,
+            "f1": 0.5429799426934098,
+            "f2": 0.6019695044472682,
+            "negative_retention": 0.7761509966484389,
+            "npv": 0.950862895493768,
+            "positive_retention": 0.7924016282225237,
+            "precision": 0.4667487684729064,
+            "selective_risk": 0.16914125200642055
+          },
+          "1": {
+            "coverage": 0.8209886168719788,
+            "effective_f1": 0.4942459115687462,
+            "effective_f2": 0.5269956083699302,
+            "effective_recall": 0.5513513513513514,
+            "f1": 0.5319426336375489,
+            "f2": 0.5994710549515133,
+            "negative_retention": 0.818261942534814,
+            "npv": 0.9506201194304088,
+            "positive_retention": 0.8418918918918918,
+            "precision": 0.4478594950603732,
+            "selective_risk": 0.1772079772079772
+          },
+          "2": {
+            "coverage": 0.8424753867791842,
+            "effective_f1": 0.4955116696588869,
+            "effective_f2": 0.5319969159599075,
+            "effective_recall": 0.5594594594594594,
+            "f1": 0.532475884244373,
+            "f2": 0.6040268456375839,
+            "negative_retention": 0.8423749779112918,
+            "npv": 0.952914798206278,
+            "positive_retention": 0.8432432432432433,
+            "precision": 0.4446831364124597,
+            "selective_risk": 0.17380819884993506
+          },
+          "3": {
+            "coverage": 0.8006240249609985,
+            "effective_f1": 0.4922526817640048,
+            "effective_f2": 0.5289446721311475,
+            "effective_recall": 0.5566037735849056,
+            "f1": 0.5332472562943835,
+            "f2": 0.609504132231405,
+            "negative_retention": 0.7972829922371206,
+            "npv": 0.9523355576739753,
+            "positive_retention": 0.8261455525606469,
+            "precision": 0.4412393162393162,
+            "selective_risk": 0.1798519095869057
+          },
+          "4": {
+            "coverage": 0.853551912568306,
+            "effective_f1": 0.48473520249221186,
+            "effective_f2": 0.5092956271275203,
+            "effective_recall": 0.5271002710027101,
+            "f1": 0.5217974513749162,
+            "f2": 0.5783526613143027,
+            "negative_retention": 0.8545967884242104,
+            "npv": 0.9489130434782609,
+            "positive_retention": 0.8455284552845529,
+            "precision": 0.4486735870818916,
+            "selective_risk": 0.17340406072800438
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.06216915478086495,
+              0.12878601964084863
+            ],
+            "level": 0.9875,
+            "mean": 0.03330843242999184,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          },
+          "C_std": {
+            "folds": 5,
+            "interval": [
+              -0.14170307994226597,
+              0.17230983298020622
+            ],
+            "level": 0.9875,
+            "mean": 0.015303376518970114,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.18087597165423158,
+          "automatic_loss": 0.1431024256235757,
+          "coverage": 0.8191240283457685,
+          "effective_f1": 0.4912926171204317,
+          "effective_f2": 0.5203949077682515,
+          "effective_recall": 0.5417906410603192,
+          "effective_specificity": 0.7311194240542067,
+          "negative_retention": 0.8177230378317335,
+          "positive_retention": 0.829862050311063
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.7734800353721836,
+          "f1": 0.532358803986711,
+          "f2": 0.5986610078307132,
+          "npv": 0.9511064181434212,
+          "precision": 0.4494054296612071,
+          "retained_prevalence": 0.1169251876977019,
+          "retained_recall": 0.6528683181225554,
+          "selective_accuracy": 0.8658866572659019,
+          "selective_error": 0.13411334273409808,
+          "selective_risk": 0.17470177979343726,
+          "specificity": 0.8940917526218117
+        },
+        "oracle": {
+          "coverage": 0.8191240283457685,
+          "effective_recall": 0.5902082769813363,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.8190615927324946,
+          "effective_recall": 0.5025696510684339,
+          "npv": 0.9462058809994938,
+          "precision": 0.41233910341766533,
+          "selective_risk": 0.1900369706902466
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.18124121999188336,
+          "c0.1.perfect": 0.16119002278899883,
+          "c0.1.specific_95": 0.1771064215028252,
+          "c0.25.equal_90": 0.20837261574001809,
+          "c0.25.perfect": 0.18832141853713358,
+          "c0.25.specific_95": 0.20423781725095996,
+          "c0.5.equal_90": 0.253591608653576,
+          "c0.5.perfect": 0.2335404114506915,
+          "c0.5.specific_95": 0.24945681016451784
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      },
+      "R-1": {
+        "action": "locked",
+        "answered": 22263,
+        "changed_vs_C_ref": {
+          "candidate": {
+            "issued_negative": 2440,
+            "issued_positive": 871,
+            "npv": 0.9512295081967214,
+            "precision": 0.10907003444316878
+          },
+          "comparator": {
+            "issued_negative": 848,
+            "issued_positive": 852,
+            "npv": 0.9398584905660378,
+            "precision": 0.05046948356807512
+          },
+          "negatives": 4402,
+          "pairs": {
+            "-1->0": {
+              "positives": 94,
+              "rows": 2116
+            },
+            "-1->1": {
+              "positives": 95,
+              "rows": 869
+            },
+            "0->-1": {
+              "positives": 51,
+              "rows": 846
+            },
+            "0->1": {
+              "positives": 0,
+              "rows": 2
+            },
+            "1->-1": {
+              "positives": 18,
+              "rows": 528
+            },
+            "1->0": {
+              "positives": 25,
+              "rows": 324
+            }
+          },
+          "positives": 283,
+          "rows": 4685,
+          "rule": "rows whose action differs from the comparator's (comparator action -> candidate action)"
+        },
+        "completed_here": null,
+        "counts": {
+          "abstained": 9770,
+          "abstained_negative": 9135,
+          "abstained_positive": 635,
+          "fn": 630,
+          "fp": 4801,
+          "issued_negative": 15030,
+          "issued_positive": 7233,
+          "tn": 14400,
+          "tp": 2432
+        },
+        "equal_to_committed": [
+          "changed_vs_C_ref",
+          "deferral",
+          "f1_f2",
+          "fitting_to_outer",
+          "nadeau_bengio",
+          "reviewer"
+        ],
+        "fitting_to_outer": {
+          "0": {
+            "coverage": -0.010699336565355932,
+            "effective_recall": -0.02623890239618709,
+            "npv": 0.0002875001125722809,
+            "precision": 0.02200939827862608
+          },
+          "1": {
+            "coverage": 0.006311442116218702,
+            "effective_recall": 0.03022904260192394,
+            "npv": -0.0019865224016498706,
+            "precision": -0.04914278575409864
+          },
+          "2": {
+            "coverage": 0.037308240385970026,
+            "effective_recall": 0.025527864471311834,
+            "npv": 0.0022111877692956305,
+            "precision": -0.022981045945128065
+          },
+          "3": {
+            "coverage": -0.016260316124576457,
+            "effective_recall": 0.01930087201469466,
+            "npv": 0.0005963375450744879,
+            "precision": 0.017389819586672184
+          },
+          "4": {
+            "coverage": 0.07002028997743992,
+            "effective_recall": 0.02510014418557205,
+            "npv": 0.003140793005024345,
+            "precision": -0.046381203701038876
+          }
+        },
+        "folds": {
+          "0": {
+            "coverage": 0.7057446144239775,
+            "effective_f1": 0.4601076847772883,
+            "effective_f2": 0.5524212505876822,
+            "effective_recall": 0.6377204884667571,
+            "f1": 0.4913748039728176,
+            "f2": 0.6293519014461704,
+            "negative_retention": 0.6904215911095432,
+            "npv": 0.9573872472783825,
+            "positive_retention": 0.8236092265943012,
+            "precision": 0.35987748851454826,
+            "selective_risk": 0.24552090245520902
+          },
+          "1": {
+            "coverage": 0.7622017776391704,
+            "effective_f1": 0.4152960526315789,
+            "effective_f2": 0.5427773000859846,
+            "effective_recall": 0.6824324324324325,
+            "f1": 0.43162393162393164,
+            "f2": 0.5894024276377218,
+            "negative_retention": 0.7473999647452847,
+            "npv": 0.9552565707133918,
+            "positive_retention": 0.8756756756756757,
+            "precision": 0.2984633569739953,
+            "selective_risk": 0.30135024549918166
+          },
+          "2": {
+            "coverage": 0.639943741209564,
+            "effective_f1": 0.45060018467220686,
+            "effective_f2": 0.5563155494756042,
+            "effective_recall": 0.6594594594594595,
+            "f1": 0.4826904055390702,
+            "f2": 0.6404199475065617,
+            "negative_retention": 0.6183071213995406,
+            "npv": 0.9595354065192956,
+            "positive_retention": 0.8054054054054054,
+            "precision": 0.34221598877980364,
+            "selective_risk": 0.2818070818070818
+          },
+          "3": {
+            "coverage": 0.6825273010920437,
+            "effective_f1": 0.4744094488188976,
+            "effective_f2": 0.5659934241427901,
+            "effective_recall": 0.6495956873315364,
+            "f1": 0.5068349106203995,
+            "f2": 0.6447298020331729,
+            "negative_retention": 0.6639026111503176,
+            "npv": 0.9578606158833063,
+            "positive_retention": 0.8247978436657682,
+            "precision": 0.3736434108527132,
+            "selective_risk": 0.24411428571428573
+          },
+          "4": {
+            "coverage": 0.6844652615144419,
+            "effective_f1": 0.4315463003987594,
+            "effective_f2": 0.5446208901811675,
+            "effective_recall": 0.6598915989159891,
+            "f1": 0.45986779981114256,
+            "f2": 0.6219667943805874,
+            "negative_retention": 0.667901888124228,
+            "npv": 0.9609075043630018,
+            "positive_retention": 0.8116531165311653,
+            "precision": 0.3206056616194865,
+            "selective_risk": 0.2864963503649635
+          }
+        },
+        "nadeau_bengio": {
+          "C_ref": {
+            "folds": 5,
+            "interval": [
+              -0.044139962931961596,
+              0.14471599325721768
+            ],
+            "level": 0.9875,
+            "mean": 0.05028801516262804,
+            "role": "sensitivity check only: fold-level differences with the corrected variance",
+            "test_to_train": 0.2523860880067784
+          }
+        },
+        "of_all_rows": {
+          "abstention_rate": 0.3049979708425686,
+          "automatic_loss": 0.1892111260262854,
+          "coverage": 0.6950020291574314,
+          "effective_f1": 0.44501372369624886,
+          "effective_f2": 0.5522001725625539,
+          "effective_recall": 0.6578306735190695,
+          "effective_specificity": 0.5081874647092038,
+          "negative_retention": 0.6776185770750988,
+          "positive_retention": 0.8282391127941574
+        },
+        "of_issued_rows": {
+          "balanced_accuracy": 0.7721065311649788,
+          "f1": 0.4724623603691112,
+          "f2": 0.6241979364509008,
+          "npv": 0.9580838323353293,
+          "precision": 0.3362366929351583,
+          "retained_prevalence": 0.13753761847010734,
+          "retained_recall": 0.7942521227955585,
+          "selective_accuracy": 0.7560526433993622,
+          "selective_error": 0.24394735660063782,
+          "selective_risk": 0.2722454296366168,
+          "specificity": 0.7499609395343992
+        },
+        "oracle": {
+          "coverage": 0.6950020291574314,
+          "effective_recall": 0.720584257506086,
+          "npv": 1.0,
+          "precision": 1.0,
+          "rule": "D5: native FN deferred first, then FP, then correct calls (row order); exactly the candidate's kept count",
+          "selective_risk": 0.0
+        },
+        "prevalence": 0.11541223113664034,
+        "random": {
+          "coverage": 0.6949395935441576,
+          "effective_recall": 0.5066269948606978,
+          "npv": 0.9519104539487321,
+          "precision": 0.24049820236260913,
+          "selective_risk": 0.3282422173307578
+        },
+        "reviewer": {
+          "c0.1.equal_90": 0.2521930509162426,
+          "c0.1.perfect": 0.21971092311054224,
+          "c0.1.specific_95": 0.24189897917772296,
+          "c0.25.equal_90": 0.2979427465426279,
+          "c0.25.perfect": 0.26546061873692756,
+          "c0.25.specific_95": 0.2876486748041083,
+          "c0.5.equal_90": 0.37419223925327005,
+          "c0.5.perfect": 0.3417101114475697,
+          "c0.5.specific_95": 0.3638981675147504
+        },
+        "rows": 32033,
+        "subscribers": 3697,
+        "supported": true
+      }
+    },
+    "references": {
+      "glass": {
+        "C_ref": {
+          "answered": 20652,
+          "counts": {
+            "abstained": 11381,
+            "abstained_negative": 10626,
+            "abstained_positive": 755,
+            "fn": 562,
+            "fp": 4834,
+            "issued_negative": 13438,
+            "issued_positive": 7214,
+            "tn": 12876,
+            "tp": 2380
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.35528985733462365,
+            "automatic_loss": 0.18599569194268412,
+            "coverage": 0.6447101426653763,
+            "effective_f1": 0.43625698836037025,
+            "effective_f2": 0.5408599218252886,
+            "effective_recall": 0.643765215039221,
+            "effective_specificity": 0.4544042913608131,
+            "negative_retention": 0.625,
+            "positive_retention": 0.7957803624560454
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7680101768004112,
+            "f1": 0.46868846002363135,
+            "f2": 0.626909703930039,
+            "npv": 0.9581783003423129,
+            "precision": 0.3299140560022179,
+            "retained_prevalence": 0.14245593647104396,
+            "retained_recall": 0.8089734874235214,
+            "selective_accuracy": 0.7387177997288398,
+            "selective_error": 0.26128220027116017,
+            "selective_risk": 0.2884950610110401,
+            "specificity": 0.727046866177301
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "corrected cascade, every row answered": {
+          "answered": 32033,
+          "counts": {
+            "abstained": 0,
+            "abstained_negative": 0,
+            "abstained_positive": 0,
+            "fn": 1002,
+            "fp": 8512,
+            "issued_negative": 20826,
+            "issued_positive": 11207,
+            "tn": 19824,
+            "tp": 2695
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.0,
+            "automatic_loss": 0.32828645459370026,
+            "coverage": 1.0,
+            "effective_f1": 0.3616478797638218,
+            "effective_f2": 0.5183689170994422,
+            "effective_recall": 0.7289694346767649,
+            "effective_specificity": 0.6996047430830039,
+            "negative_retention": 1.0,
+            "positive_retention": 1.0
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7142870888798845,
+            "f1": 0.3616478797638218,
+            "f2": 0.5183689170994422,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "retained_prevalence": 0.11541223113664034,
+            "retained_recall": 0.7289694346767649,
+            "selective_accuracy": 0.7029937876564792,
+            "selective_error": 0.29700621234352076,
+            "selective_risk": 0.32828645459370026,
+            "specificity": 0.6996047430830039
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "kept selective reference": {
+          "answered": 21012,
+          "counts": {
+            "abstained": 11021,
+            "abstained_negative": 10284,
+            "abstained_positive": 737,
+            "fn": 590,
+            "fp": 4681,
+            "issued_negative": 13961,
+            "issued_positive": 7051,
+            "tn": 13371,
+            "tp": 2370
+          },
+          "folds": {
+            "0": {
+              "coverage": 0.6949734623790197,
+              "effective_f1": 0.4455861746847268,
+              "effective_f2": 0.5480238970588235,
+              "effective_recall": 0.6472184531886025,
+              "f1": 0.47368421052631576,
+              "f2": 0.6204474505723205,
+              "negative_retention": 0.6777209384371141,
+              "npv": 0.9563648293963255,
+              "positive_retention": 0.8276797829036635,
+              "precision": 0.33974358974358976,
+              "selective_risk": 0.26796945193171606
+            },
+            "1": {
+              "coverage": 0.6937470762513644,
+              "effective_f1": 0.4072819644369179,
+              "effective_f2": 0.5248799650807507,
+              "effective_recall": 0.65,
+              "f1": 0.43235955056179776,
+              "f2": 0.5961824491819534,
+              "negative_retention": 0.6779481755684823,
+              "npv": 0.9568447117085249,
+              "positive_retention": 0.8148648648648649,
+              "precision": 0.2965474722564735,
+              "selective_risk": 0.3113059114407732
+            },
+            "2": {
+              "coverage": 0.6555711829973433,
+              "effective_f1": 0.4319712617871576,
+              "effective_f2": 0.5408140319316393,
+              "effective_recall": 0.65,
+              "f1": 0.4616122840690979,
+              "f2": 0.6206451612903225,
+              "negative_retention": 0.635801378335395,
+              "npv": 0.9571639586410635,
+              "positive_retention": 0.8067567567567567,
+              "precision": 0.3234700739744452,
+              "selective_risk": 0.29511323003575685
+            },
+            "3": {
+              "coverage": 0.6351014040561622,
+              "effective_f1": 0.4645669291338583,
+              "effective_f2": 0.5542508219821513,
+              "effective_recall": 0.6361185983827493,
+              "f1": 0.5005302226935313,
+              "f2": 0.6423516603157322,
+              "negative_retention": 0.613091037402964,
+              "npv": 0.9554117224020137,
+              "positive_retention": 0.8032345013477089,
+              "precision": 0.36589147286821705,
+              "selective_risk": 0.2618521247850651
+            },
+            "4": {
+              "coverage": 0.600312256049961,
+              "effective_f1": 0.4622356495468278,
+              "effective_f2": 0.5464285714285714,
+              "effective_recall": 0.6219512195121951,
+              "f1": 0.5094339622641509,
+              "f2": 0.6625288683602771,
+              "negative_retention": 0.5807305452620434,
+              "npv": 0.9634193299961494,
+              "positive_retention": 0.7506775067750677,
+              "precision": 0.36778846153846156,
+              "selective_risk": 0.25461638491547467
+            }
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.3440514469453376,
+            "automatic_loss": 0.18296756469890427,
+            "coverage": 0.6559485530546624,
+            "effective_f1": 0.44101228135467063,
+            "effective_f2": 0.542607262237282,
+            "effective_recall": 0.6410603191777117,
+            "effective_specificity": 0.471873235460192,
+            "negative_retention": 0.6370694522868436,
+            "positive_retention": 0.8006491750067622
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7706846138183385,
+            "f1": 0.47347917290979924,
+            "f2": 0.6272828330951247,
+            "npv": 0.9577394169472101,
+            "precision": 0.3361225358105233,
+            "retained_prevalence": 0.14087188273367598,
+            "retained_recall": 0.8006756756756757,
+            "selective_accuracy": 0.749143346659052,
+            "selective_error": 0.25085665334094803,
+            "selective_risk": 0.27893584618313344,
+            "specificity": 0.7406935519610015
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "standalone, every row answered": {
+          "answered": 32033,
+          "counts": {
+            "abstained": 0,
+            "abstained_negative": 0,
+            "abstained_positive": 0,
+            "fn": 1419,
+            "fp": 3436,
+            "issued_negative": 26319,
+            "issued_positive": 5714,
+            "tn": 24900,
+            "tp": 2278
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.0,
+            "automatic_loss": 0.19586051883994632,
+            "coverage": 1.0,
+            "effective_f1": 0.48411433428966105,
+            "effective_f2": 0.5555555555555556,
+            "effective_recall": 0.6161752772518259,
+            "effective_specificity": 0.8787408243929983,
+            "negative_retention": 1.0,
+            "positive_retention": 1.0
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.747458050822412,
+            "f1": 0.48411433428966105,
+            "f2": 0.5555555555555556,
+            "npv": 0.9460845776815229,
+            "precision": 0.39866993349667484,
+            "retained_prevalence": 0.11541223113664034,
+            "retained_recall": 0.6161752772518259,
+            "selective_accuracy": 0.8484375487778228,
+            "selective_error": 0.15156245122217712,
+            "selective_risk": 0.19586051883994632,
+            "specificity": 0.8787408243929983
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        }
+      },
+      "opaque": {
+        "C_ref": {
+          "answered": 25172,
+          "counts": {
+            "abstained": 6861,
+            "abstained_negative": 6123,
+            "abstained_positive": 738,
+            "fn": 1016,
+            "fp": 2292,
+            "issued_negative": 20937,
+            "issued_positive": 4235,
+            "tn": 19921,
+            "tp": 1943
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.21418537133580995,
+            "automatic_loss": 0.1349857958979802,
+            "coverage": 0.78581462866419,
+            "effective_f1": 0.4899142713061019,
+            "effective_f2": 0.5106975766177785,
+            "effective_recall": 0.5255612658912632,
+            "effective_specificity": 0.703027950310559,
+            "negative_retention": 0.7839144551101073,
+            "positive_retention": 0.8003786854206113
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7767289680709215,
+            "f1": 0.5401723658604393,
+            "f2": 0.6045050090224628,
+            "npv": 0.9514734680231169,
+            "precision": 0.4587957497048406,
+            "retained_prevalence": 0.11755124741776578,
+            "retained_recall": 0.6566407570125042,
+            "selective_accuracy": 0.8685841411091689,
+            "selective_error": 0.13141585889083107,
+            "selective_risk": 0.17177816621643097,
+            "specificity": 0.8968171791293387
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "C_std": {
+          "answered": 25749,
+          "counts": {
+            "abstained": 6284,
+            "abstained_negative": 5672,
+            "abstained_positive": 612,
+            "fn": 1008,
+            "fp": 2603,
+            "issued_negative": 21069,
+            "issued_positive": 4680,
+            "tn": 20061,
+            "tp": 2077
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.19617269690631536,
+            "automatic_loss": 0.1441950488558674,
+            "coverage": 0.8038273030936847,
+            "effective_f1": 0.49588158051808523,
+            "effective_f2": 0.5334394904458599,
+            "effective_recall": 0.5618068704354883,
+            "effective_specificity": 0.7079686617730095,
+            "negative_retention": 0.7998306041784302,
+            "positive_retention": 0.8344603732756289
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7792029756384724,
+            "f1": 0.5349645846748229,
+            "f2": 0.6101645123384254,
+            "npv": 0.9521571977787271,
+            "precision": 0.4438034188034188,
+            "retained_prevalence": 0.11981047807681852,
+            "retained_recall": 0.673257698541329,
+            "selective_accuracy": 0.8597615441376364,
+            "selective_error": 0.14023845586236358,
+            "selective_risk": 0.17938560720804692,
+            "specificity": 0.8851482527356159
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "corrected cascade, every row answered": {
+          "answered": 32033,
+          "counts": {
+            "abstained": 0,
+            "abstained_negative": 0,
+            "abstained_positive": 0,
+            "fn": 1428,
+            "fp": 3233,
+            "issued_negative": 26531,
+            "issued_positive": 5502,
+            "tn": 25103,
+            "tp": 2269
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.0,
+            "automatic_loss": 0.19008522461211874,
+            "coverage": 1.0,
+            "effective_f1": 0.4933144907055115,
+            "effective_f2": 0.5591424346968951,
+            "effective_recall": 0.6137408709764675,
+            "effective_specificity": 0.8859048560135516,
+            "negative_retention": 1.0,
+            "positive_retention": 1.0
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7498228634950095,
+            "f1": 0.4933144907055115,
+            "f2": 0.5591424346968951,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "retained_prevalence": 0.11541223113664034,
+            "retained_recall": 0.6137408709764675,
+            "selective_accuracy": 0.8544938032653826,
+            "selective_error": 0.14550619673461743,
+            "selective_risk": 0.19008522461211874,
+            "specificity": 0.8859048560135516
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "kept selective reference": {
+          "answered": 23497,
+          "counts": {
+            "abstained": 8536,
+            "abstained_negative": 7722,
+            "abstained_positive": 814,
+            "fn": 896,
+            "fp": 2412,
+            "issued_negative": 19098,
+            "issued_positive": 4399,
+            "tn": 18202,
+            "tp": 1987
+          },
+          "folds": {
+            "0": {
+              "coverage": 0.7101155167030908,
+              "effective_f1": 0.4860449285228046,
+              "effective_f2": 0.485054347826087,
+              "effective_recall": 0.4843962008141113,
+              "f1": 0.5617623918174666,
+              "f2": 0.6180747922437673,
+              "negative_retention": 0.7073557946727818,
+              "npv": 0.9523185747969609,
+              "positive_retention": 0.7313432835820896,
+              "precision": 0.48770491803278687,
+              "selective_risk": 0.16245328643657947
+            },
+            "1": {
+              "coverage": 0.7455169187587712,
+              "effective_f1": 0.49318316538233553,
+              "effective_f2": 0.5323777834655746,
+              "effective_recall": 0.5621621621621622,
+              "f1": 0.5423728813559322,
+              "f2": 0.6312594840667678,
+              "negative_retention": 0.7392913802221047,
+              "npv": 0.9553990610328639,
+              "positive_retention": 0.7932432432432432,
+              "precision": 0.4392819429778247,
+              "selective_risk": 0.18259778289060866
+            },
+            "2": {
+              "coverage": 0.7294889826535396,
+              "effective_f1": 0.49421789409616557,
+              "effective_f2": 0.5254983173699197,
+              "effective_recall": 0.5486486486486486,
+              "f1": 0.5486486486486486,
+              "f2": 0.6322018062908751,
+              "negative_retention": 0.7229192436826294,
+              "npv": 0.9545816733067729,
+              "positive_retention": 0.7797297297297298,
+              "precision": 0.4496124031007752,
+              "selective_risk": 0.17973436161096829
+            },
+            "3": {
+              "coverage": 0.6898595943837753,
+              "effective_f1": 0.48886213124623723,
+              "effective_f2": 0.5222536660663751,
+              "effective_recall": 0.5471698113207547,
+              "f1": 0.5490196078431373,
+              "f2": 0.6426084203861981,
+              "negative_retention": 0.6813690896259703,
+              "npv": 0.9560376819868684,
+              "positive_retention": 0.7547169811320755,
+              "precision": 0.44178454842219805,
+              "selective_risk": 0.1856625961103573
+            },
+            "4": {
+              "coverage": 0.7926619828259173,
+              "effective_f1": 0.49144254278728605,
+              "effective_f2": 0.522077922077922,
+              "effective_recall": 0.5447154471544715,
+              "f1": 0.5296442687747036,
+              "f2": 0.5950266429840142,
+              "negative_retention": 0.7864831480501147,
+              "npv": 0.9478344101459679,
+              "positive_retention": 0.8401084010840109,
+              "precision": 0.44766146993318484,
+              "selective_risk": 0.18357297616702778
+            }
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.266475197452627,
+            "automatic_loss": 0.13123965910155153,
+            "coverage": 0.7335248025473731,
+            "effective_f1": 0.49085968379446643,
+            "effective_f2": 0.5177985094074112,
+            "effective_recall": 0.5374628076819042,
+            "effective_specificity": 0.6423630717108978,
+            "negative_retention": 0.7274844720496895,
+            "positive_retention": 0.7798214768731404
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7861023835001493,
+            "f1": 0.545729195276023,
+            "f2": 0.6236268909672965,
+            "npv": 0.9530840925751387,
+            "precision": 0.451693566719709,
+            "retained_prevalence": 0.12269651444865302,
+            "retained_recall": 0.6892126257370794,
+            "selective_accuracy": 0.8592160701366132,
+            "selective_error": 0.1407839298633868,
+            "selective_risk": 0.17891645742009618,
+            "specificity": 0.8829921412632191
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        },
+        "standalone, every row answered": {
+          "answered": 32033,
+          "counts": {
+            "abstained": 0,
+            "abstained_negative": 0,
+            "abstained_positive": 0,
+            "fn": 1418,
+            "fp": 3304,
+            "issued_negative": 26450,
+            "issued_positive": 5583,
+            "tn": 25032,
+            "tp": 2279
+          },
+          "of_all_rows": {
+            "abstention_rate": 0.0,
+            "automatic_loss": 0.19167733275060095,
+            "coverage": 1.0,
+            "effective_f1": 0.49116379310344827,
+            "effective_f2": 0.5593736193608562,
+            "effective_recall": 0.6164457668379767,
+            "effective_specificity": 0.883399209486166,
+            "negative_retention": 1.0,
+            "positive_retention": 1.0
+          },
+          "of_issued_rows": {
+            "balanced_accuracy": 0.7499224881620714,
+            "f1": 0.49116379310344827,
+            "f2": 0.5593736193608562,
+            "npv": 0.9463894139886578,
+            "precision": 0.40820347483431846,
+            "retained_prevalence": 0.11541223113664034,
+            "retained_recall": 0.6164457668379767,
+            "selective_accuracy": 0.8525895170605313,
+            "selective_error": 0.14741048293946868,
+            "selective_risk": 0.19167733275060095,
+            "specificity": 0.883399209486166
+          },
+          "prevalence": 0.11541223113664034,
+          "rows": 32033,
+          "subscribers": 3697,
+          "supported": true
+        }
+      }
+    }
+  },
+  "population": {
+    "folds": {
+      "0": {
+        "rows": 6406,
+        "subscribers": 737
+      },
+      "1": {
+        "rows": 6413,
+        "subscribers": 740
+      },
+      "2": {
+        "rows": 6399,
+        "subscribers": 740
+      },
+      "3": {
+        "rows": 6410,
+        "subscribers": 742
+      },
+      "4": {
+        "rows": 6405,
+        "subscribers": 738
+      }
+    },
+    "rows": 32033,
+    "subscribers": 3697
+  },
+  "run": {
+    "commit": 6,
+    "finished_utc": "2026-12-26T21:40:41+00:00",
+    "notebook": "selective_cascade.completion (PR 48 Commit 6)",
+    "run_id": "c6_20261226_134034",
+    "started_utc": "2026-12-26T21:40:40+00:00"
+  },
+  "scope": "zero estimator fits; no new cut, rule or policy; no label released; development evidence on exposed rows",
+  "seeds": {
+    "bootstrap": 4506
+  },
+  "selection": {
+    "glass": {
+      "candidates_scored": 3,
+      "compute": {
+        "configurations": 4,
+        "fold_fits": 20,
+        "seconds": 6500.5
+      },
+      "kept": "F.grid.margin@0.60x0.70",
+      "qualified": [],
+      "reason": "no executed policy qualifies, so the corrected PR 47 reference stays (continuation.otherwise)",
+      "rows": {
+        "C_ref": {
+          "family": "fitting-locked comparator",
+          "metrics": {
+            "coverage": 0.6447101426653763,
+            "effective_recall": 0.643765215039221,
+            "npv": 0.9581783003423129,
+            "precision": 0.3299140560022179,
+            "selective_risk": 0.2884950610110401
+          },
+          "role": "comparator",
+          "status": "near_feasible"
+        },
+        "C_std": {
+          "family": "fitting-locked comparator",
+          "metrics": null,
+          "role": "comparator",
+          "status": "unavailable"
+        },
+        "F.grid.margin@0.60x0.70": {
+          "dispositions": "always designated; nothing replaced it",
+          "family": "PR 47 corrected four-stage cascade, class-specific margin cuts",
+          "limitations": [
+            "PR 47 chose it on these outer rows",
+            "no full-population lock of it exists"
+          ],
+          "metrics": {
+            "coverage": 0.6559485530546624,
+            "effective_f2": 0.542607262237282,
+            "effective_recall": 0.6410603191777117,
+            "npv": 0.9577394169472101,
+            "precision": 0.3361225358105233,
+            "selective_risk": 0.27893584618313344
+          },
+          "operating_range": {
+            "folds": [
+              0.600312256049961,
+              0.6949734623790197
+            ]
+          },
+          "role": "corrected reference (kept)",
+          "stability": {
+            "fold_coverage_sd": 0.0402548605700023,
+            "folds_locked": 5
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": true,
+            "scored": true
+          }
+        },
+        "G-1": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "unavailable"
+          },
+          "complementary": {
+            "changed_rows": 4914,
+            "mantel_haenszel_enrichment": 1.3702929476947199,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 1004,
+                "issued_positive": 871,
+                "npv": 0.9422310756972112,
+                "precision": 0.0505166475315729
+              },
+              "policy": {
+                "issued_negative": 2516,
+                "issued_positive": 810,
+                "npv": 0.9507154213036566,
+                "precision": 0.10864197530864197
+              }
+            }
+          },
+          "compute": {
+            "allocation": "iteration 1",
+            "estimators": null,
+            "fits": 5,
+            "seconds": 1416.1,
+            "seconds_ceiling": 16200
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.60x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; not eligible: retention label unproductive"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "not designated",
+            "retention_label": "unproductive",
+            "statistical_qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+          },
+          "family": "GLASS-A0 with a finer positive filter grid",
+          "limitations": [
+            "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim",
+            "no feasible lock in fold 0, 1, 3: outer values are descriptive",
+            "the inherited rule gates were set by hand in PRs 33-36 with historical out-of-fold results visible"
+          ],
+          "metrics": {
+            "abstention_rate": 0.3099928199044735,
+            "coverage": 0.6900071800955265,
+            "effective_f2": 0.5523905018002826,
+            "effective_recall": 0.6556667568298621,
+            "npv": 0.9579933110367893,
+            "precision": 0.33887879211519645,
+            "selective_risk": 0.27077772248111115
+          },
+          "operating_range": {
+            "folds": [
+              0.6424336973478939,
+              0.7450491189770778
+            ],
+            "nested_candidates": [
+              0.6690288140355258,
+              0.6900071800955265
+            ]
+          },
+          "role": "correction iteration 1",
+          "stability": {
+            "fold_coverage_sd": 0.03866240420464068,
+            "folds_locked": 2,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": false,
+            "scored": true
+          },
+          "strengths": [],
+          "uncertainty": {
+            "axis_contrasts": null,
+            "exact_95": {
+              "coverage": [
+                0.6849098306398247,
+                0.6950700551074056
+              ],
+              "effective_recall": [
+                0.64009678139087,
+                0.67099024892015
+              ],
+              "npv": [
+                0.9546538864571911,
+                0.9611529852749504
+              ],
+              "precision": [
+                0.3279073987521036,
+                0.3499816464362643
+              ]
+            }
+          },
+          "verdict": "infeasible (stopping.S2): descriptive frontier only; no claim"
+        },
+        "G-2": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "unavailable"
+          },
+          "complementary": null,
+          "compute": {
+            "allocation": "iteration 2",
+            "estimators": null,
+            "fits": 5,
+            "seconds": 1364.9,
+            "seconds_ceiling": 16200
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.60x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; not eligible: retention label unproductive"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "not designated",
+            "retention_label": "unproductive",
+            "statistical_qualification": "not qualified: no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+          },
+          "family": "GLASS-A0 with calibrated Pass 2 candidate gates",
+          "limitations": [
+            "not qualified: no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring",
+            "no feasible lock in fold 3",
+            "the inherited rule gates were set by hand in PRs 33-36 with historical out-of-fold results visible"
+          ],
+          "metrics": null,
+          "operating_range": null,
+          "role": "correction iteration 2",
+          "stability": null,
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": false,
+            "scored": false
+          },
+          "strengths": [],
+          "uncertainty": null,
+          "verdict": "no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+        },
+        "GLASS-A0": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "unavailable"
+          },
+          "complementary": {
+            "changed_rows": 4829,
+            "mantel_haenszel_enrichment": 1.3734833121502013,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 954,
+                "issued_positive": 871,
+                "npv": 0.9412997903563941,
+                "precision": 0.0505166475315729
+              },
+              "policy": {
+                "issued_negative": 2427,
+                "issued_positive": 810,
+                "npv": 0.9513803049031726,
+                "precision": 0.10864197530864197
+              }
+            }
+          },
+          "compute": {
+            "allocation": "first evaluation",
+            "estimators": null,
+            "fits": 5,
+            "seconds": 1363.4,
+            "seconds_ceiling": 16200
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.60x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; not eligible: retention label unproductive"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "not designated",
+            "retention_label": "unproductive",
+            "statistical_qualification": "not qualified: infeasible"
+          },
+          "family": "symbolic arbiter: score filter, then two ILP rule passes",
+          "limitations": [
+            "not qualified: infeasible",
+            "no feasible lock in fold 3: outer values are descriptive",
+            "the inherited rule gates were set by hand in PRs 33-36 with historical out-of-fold results visible"
+          ],
+          "metrics": {
+            "abstention_rate": 0.3112103143633128,
+            "coverage": 0.6887896856366872,
+            "effective_f2": 0.5523905018002826,
+            "effective_recall": 0.6556667568298621,
+            "npv": 0.958151700087184,
+            "precision": 0.33887879211519645,
+            "selective_risk": 0.2708937635968093
+          },
+          "operating_range": {
+            "folds": [
+              0.6424336973478939,
+              0.7561203804771558
+            ],
+            "nested_candidates": [
+              0.6690288140355258,
+              0.6887896856366872
+            ]
+          },
+          "role": "initial prototype (Commit 2)",
+          "stability": {
+            "fold_coverage_sd": 0.04439081289571596,
+            "folds_locked": 4,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": false,
+            "scored": true
+          },
+          "strengths": [],
+          "uncertainty": {
+            "axis_contrasts": null,
+            "exact_95": {
+              "coverage": [
+                0.6836869901239342,
+                0.6938581277545456
+              ],
+              "effective_recall": [
+                0.64009678139087,
+                0.67099024892015
+              ],
+              "npv": [
+                0.9548135217978562,
+                0.9613095880546436
+              ],
+              "precision": [
+                0.3279073987521036,
+                0.3499816464362643
+              ]
+            }
+          },
+          "verdict": "infeasible"
+        },
+        "GLASS-B": {
+          "family": "conditional branch",
+          "metrics": null,
+          "not_assessable": {},
+          "reason": "its registered screen was negative, so it never opened",
+          "role": "skipped",
+          "screens": {
+            "GLASS-A0": {
+              "gate": "negative",
+              "record": 10
+            }
+          },
+          "status": {
+            "attempted": false,
+            "executed": false,
+            "scored": false
+          }
+        },
+        "R-1": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "unavailable"
+          },
+          "complementary": {
+            "changed_rows": 4685,
+            "mantel_haenszel_enrichment": 1.359655195737302,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 848,
+                "issued_positive": 852,
+                "npv": 0.9398584905660378,
+                "precision": 0.05046948356807512
+              },
+              "policy": {
+                "issued_negative": 2440,
+                "issued_positive": 871,
+                "npv": 0.9512295081967214,
+                "precision": 0.10907003444316878
+              }
+            }
+          },
+          "compute": {
+            "allocation": "amendment 1.2.0, outside the cycle",
+            "estimators": null,
+            "fits": 5,
+            "seconds": 2356.1,
+            "seconds_ceiling": 16200
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.60x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; not designated by PR 48 (decision-contract amendment 1.2.0, dispositions.designation); Phase 3 can add it by its own registration"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "not designated",
+            "retention_label": "demonstrated_axis_advantage",
+            "statistical_qualification": "not qualified: inconclusive: no exact comparator (primary claim not assessable)"
+          },
+          "family": "GLASS-A0 with a wider, looser Pass 2 search",
+          "limitations": [
+            "not qualified: inconclusive: no exact comparator (primary claim not assessable)",
+            "the inherited rule gates were set by hand in PRs 33-36 with historical out-of-fold results visible"
+          ],
+          "metrics": {
+            "abstention_rate": 0.3049979708425686,
+            "coverage": 0.6950020291574314,
+            "effective_f2": 0.5522001725625539,
+            "effective_recall": 0.6578306735190695,
+            "npv": 0.9580838323353293,
+            "precision": 0.3362366929351583,
+            "selective_risk": 0.2722454296366168
+          },
+          "operating_range": {
+            "folds": [
+              0.639943741209564,
+              0.7622017776391704
+            ],
+            "nested_candidates": [
+              0.6690288140355258,
+              0.7135766241063903
+            ]
+          },
+          "role": "diagnostic refinement outside the cycle (amendment 1.2.0)",
+          "stability": {
+            "fold_coverage_sd": 0.04452320594347456,
+            "folds_locked": 5,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": true,
+            "scored": true
+          },
+          "strengths": [
+            "coverage against C_ref",
+            "effective_recall against C_ref",
+            "precision against C_ref",
+            "selective_risk_fp1_fn2 against C_ref"
+          ],
+          "uncertainty": {
+            "axis_contrasts": {
+              "comparators": {
+                "C_ref": {
+                  "coverage": {
+                    "benefit": 0.05029188649205507,
+                    "demonstrated": true,
+                    "interval": [
+                      0.04432928542440606,
+                      0.056004823151125406
+                    ]
+                  },
+                  "effective_recall": {
+                    "benefit": 0.014065458479848525,
+                    "demonstrated": true,
+                    "interval": [
+                      0.005139302136867641,
+                      0.022991614822829298
+                    ]
+                  },
+                  "npv": {
+                    "benefit": -9.446800698353908e-05,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.0026501070776207567,
+                      0.002463829399944662
+                    ]
+                  },
+                  "precision": {
+                    "benefit": 0.006322636932940384,
+                    "demonstrated": true,
+                    "interval": [
+                      0.00010251718569559644,
+                      0.012256190318496413
+                    ]
+                  },
+                  "selective_risk_fp1_fn2": {
+                    "benefit": 0.016249631374423312,
+                    "demonstrated": true,
+                    "interval": [
+                      0.010771845931547844,
+                      0.02172744614577759
+                    ]
+                  }
+                },
+                "C_std": null
+              },
+              "level": 0.995
+            },
+            "exact_95": {
+              "coverage": [
+                0.6899270430145761,
+                0.7000416339530348
+              ],
+              "effective_recall": [
+                0.6422819950705076,
+                0.6731294379504222
+              ],
+              "npv": [
+                0.9547569261287783,
+                0.9612319134608925
+              ],
+              "precision": [
+                0.3253481189633189,
+                0.3472574020260522
+              ]
+            }
+          },
+          "verdict": "inconclusive: no exact comparator (primary claim not assessable)"
+        },
+        "corrected cascade": {
+          "family": "PR 47 corrected four-stage cascade",
+          "metrics": {
+            "coverage": 1.0,
+            "effective_recall": 0.7289694346767649,
+            "npv": 0.9518870642466148,
+            "precision": 0.24047470331043097,
+            "selective_risk": 0.32828645459370026
+          },
+          "role": "full-coverage reference"
+        },
+        "ebm_engineered": {
+          "family": "PR 47 standalone model",
+          "metrics": {
+            "coverage": 1.0,
+            "effective_recall": 0.6161752772518259,
+            "npv": 0.9460845776815229,
+            "precision": 0.39866993349667484,
+            "selective_risk": 0.19586051883994632
+          },
+          "role": "full-coverage standalone comparator"
+        },
+        "feature-conditioned abstention": {
+          "family": "conditional branch",
+          "metrics": null,
+          "not_assessable": {
+            "GLASS-A0": [
+              "3"
+            ]
+          },
+          "reason": "its registered screen was negative, so it never opened",
+          "role": "skipped",
+          "screens": {
+            "GLASS-A0": {
+              "gate": "negative",
+              "record": 10
+            }
+          },
+          "status": {
+            "attempted": false,
+            "executed": false,
+            "scored": false
+          }
+        }
+      }
+    },
+    "opaque": {
+      "candidates_scored": 3,
+      "compute": {
+        "configurations": 3,
+        "fold_fits": 15,
+        "seconds": 2268.4
+      },
+      "kept": "F.grid.margin@0.80x0.70",
+      "qualified": [],
+      "reason": "no executed policy qualifies, so the corrected PR 47 reference stays (continuation.otherwise)",
+      "rows": {
+        "A0-L": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "near_feasible"
+          },
+          "complementary": {
+            "changed_rows": 4994,
+            "mantel_haenszel_enrichment": 1.4172912842422385,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 2139,
+                "issued_positive": 232,
+                "npv": 0.9228611500701263,
+                "precision": 0.30603448275862066
+              },
+              "policy": {
+                "issued_negative": 2162,
+                "issued_positive": 461,
+                "npv": 0.9315448658649399,
+                "precision": 0.26898047722342733
+              }
+            }
+          },
+          "compute": {
+            "allocation": "iteration 1",
+            "estimators": 185,
+            "fits": 5,
+            "seconds": 1147.1,
+            "seconds_ceiling": 3600
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.80x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; not eligible: retention label unproductive"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "not designated",
+            "retention_label": "unproductive",
+            "statistical_qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+          },
+          "family": "OPAQUE-A0 without the subscriber-leakage cap",
+          "limitations": [
+            "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim",
+            "no feasible lock in fold 1: outer values are descriptive",
+            "precision floor near-feasible",
+            "the PR 37 forest profile was tuned on all training rows, the outer rows included"
+          ],
+          "metrics": {
+            "abstention_rate": 0.20631848406330972,
+            "coverage": 0.7936815159366903,
+            "effective_f2": 0.518387699979223,
+            "effective_recall": 0.5398972139572626,
+            "npv": 0.952337786259542,
+            "precision": 0.44713261648745517,
+            "selective_risk": 0.17566079295154186
+          },
+          "operating_range": {
+            "folds": [
+              0.7228727556596409,
+              0.8370277864502029
+            ],
+            "nested_candidates": [
+              0.139356288827147,
+              0.7936815159366903
+            ]
+          },
+          "role": "correction iteration 1",
+          "stability": {
+            "fold_coverage_sd": 0.0458345595379554,
+            "folds_locked": 4,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": false,
+            "scored": true
+          },
+          "strengths": [],
+          "uncertainty": {
+            "axis_contrasts": null,
+            "exact_95": {
+              "coverage": [
+                0.7892079652681229,
+                0.7981017508338957
+              ],
+              "effective_recall": [
+                0.5236697984899066,
+                0.5560614898242393
+              ],
+              "npv": [
+                0.9493662940973121,
+                0.9551829980989422
+              ],
+              "precision": [
+                0.4324739498519064,
+                0.4618605114619343
+              ]
+            }
+          },
+          "verdict": "infeasible (stopping.S2): descriptive frontier only; no claim"
+        },
+        "C_ref": {
+          "family": "fitting-locked comparator",
+          "metrics": {
+            "coverage": 0.78581462866419,
+            "effective_recall": 0.5255612658912632,
+            "npv": 0.9514734680231169,
+            "precision": 0.4587957497048406,
+            "selective_risk": 0.17177816621643097
+          },
+          "role": "comparator",
+          "status": "near_feasible"
+        },
+        "C_std": {
+          "family": "fitting-locked comparator",
+          "metrics": {
+            "coverage": 0.8038273030936847,
+            "effective_recall": 0.5618068704354883,
+            "npv": 0.9521571977787271,
+            "precision": 0.4438034188034188,
+            "selective_risk": 0.17938560720804692
+          },
+          "role": "comparator",
+          "status": "near_feasible"
+        },
+        "F.grid.margin@0.80x0.70": {
+          "dispositions": "always designated; nothing replaced it",
+          "family": "PR 47 corrected four-stage cascade, class-specific margin cuts",
+          "limitations": [
+            "PR 47 chose it on these outer rows",
+            "no full-population lock of it exists"
+          ],
+          "metrics": {
+            "coverage": 0.7335248025473731,
+            "effective_f2": 0.5177985094074112,
+            "effective_recall": 0.5374628076819042,
+            "npv": 0.9530840925751387,
+            "precision": 0.451693566719709,
+            "selective_risk": 0.17891645742009618
+          },
+          "operating_range": {
+            "folds": [
+              0.6898595943837753,
+              0.7926619828259173
+            ]
+          },
+          "role": "corrected reference (kept)",
+          "stability": {
+            "fold_coverage_sd": 0.039089479979855464,
+            "folds_locked": 5
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": true,
+            "scored": true
+          }
+        },
+        "OPAQUE-A0": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "near_feasible"
+          },
+          "complementary": {
+            "changed_rows": 8009,
+            "mantel_haenszel_enrichment": 1.4803776326665974,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 6882,
+                "issued_positive": 225,
+                "npv": 0.9344667247893055,
+                "precision": 0.30666666666666664
+              },
+              "policy": {
+                "issued_negative": 409,
+                "issued_positive": 493,
+                "npv": 0.9657701711491442,
+                "precision": 0.2657200811359026
+              }
+            }
+          },
+          "compute": {
+            "allocation": "first evaluation",
+            "estimators": 185,
+            "fits": 5,
+            "seconds": 1089.9,
+            "seconds_ceiling": 3600
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.80x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; two-pass forest that defers more: the highest NPV of the executed policies and about half as many subscribers issued as negatives as OPAQUE-B0, at much lower coverage"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "designated",
+            "retention_label": "demonstrated_axis_advantage",
+            "statistical_qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+          },
+          "family": "two-pass random forest over scores and router bins",
+          "limitations": [
+            "not qualified: failed: R1, R2, enrichment; constraints: near-feasible",
+            "precision floor near-feasible",
+            "the PR 37 forest profile was tuned on all training rows, the outer rows included"
+          ],
+          "metrics": {
+            "abstention_rate": 0.40789186151780976,
+            "coverage": 0.5921081384821902,
+            "effective_f2": 0.5196723860867762,
+            "effective_recall": 0.542331620232621,
+            "npv": 0.9599695796460177,
+            "precision": 0.44525871641128134,
+            "selective_risk": 0.19275583908894395
+          },
+          "operating_range": {
+            "folds": [
+              0.5462919594067135,
+              0.6183265688417109
+            ],
+            "nested_candidates": [
+              0.14057378328598633,
+              0.5921081384821902
+            ]
+          },
+          "role": "initial prototype (Commit 3)",
+          "stability": {
+            "fold_coverage_sd": 0.028474076114846036,
+            "folds_locked": 5,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": true,
+            "scored": true
+          },
+          "strengths": [
+            "effective_recall against C_ref",
+            "npv against C_ref",
+            "npv against C_std"
+          ],
+          "uncertainty": {
+            "axis_contrasts": {
+              "comparators": {
+                "C_ref": {
+                  "coverage": {
+                    "benefit": -0.1937064901819998,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.20082415009521437,
+                      -0.18658875222426877
+                    ]
+                  },
+                  "effective_recall": {
+                    "benefit": 0.016770354341357874,
+                    "demonstrated": true,
+                    "interval": [
+                      0.0059507708953204785,
+                      0.027320124425209837
+                    ]
+                  },
+                  "npv": {
+                    "benefit": 0.00849611162290076,
+                    "demonstrated": true,
+                    "interval": [
+                      0.005461492824878072,
+                      0.011674993536290776
+                    ]
+                  },
+                  "precision": {
+                    "benefit": -0.013537033293559264,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.02196490709644943,
+                      -0.005337933582014548
+                    ]
+                  },
+                  "selective_risk_fp1_fn2": {
+                    "benefit": -0.02097767287251298,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.02675624780419859,
+                      -0.015324012563267946
+                    ]
+                  }
+                },
+                "C_std": {
+                  "coverage": {
+                    "benefit": -0.21171916461149443,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.21839993132082539,
+                      -0.2048200293447383
+                    ]
+                  },
+                  "effective_recall": {
+                    "benefit": -0.019475250202867223,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.03002434406275356,
+                      -0.008655666756829827
+                    ]
+                  },
+                  "npv": {
+                    "benefit": 0.007812381867290608,
+                    "demonstrated": true,
+                    "interval": [
+                      0.004704119430395135,
+                      0.010969253006542699
+                    ]
+                  },
+                  "precision": {
+                    "benefit": 0.0014552976078625601,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.006037401842530968,
+                      0.008963956604179037
+                    ]
+                  },
+                  "selective_risk_fp1_fn2": {
+                    "benefit": -0.013370231880897032,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.0186665142864536,
+                      -0.007946611147907349
+                    ]
+                  }
+                }
+              },
+              "level": 0.995
+            },
+            "exact_95": {
+              "coverage": [
+                0.5867026414329622,
+                0.5974969276507509
+              ],
+              "effective_recall": [
+                0.5261087485579898,
+                0.5584874994255677
+              ],
+              "npv": [
+                0.9566464676298606,
+                0.9631059991638881
+              ],
+              "precision": [
+                0.43067110173915213,
+                0.4599173898119189
+              ]
+            }
+          },
+          "verdict": "failed: R1, R2, enrichment; constraints: near-feasible"
+        },
+        "OPAQUE-B0": {
+          "comparators": {
+            "C_ref": "near_feasible",
+            "C_std": "near_feasible"
+          },
+          "complementary": {
+            "changed_rows": 2257,
+            "mantel_haenszel_enrichment": 1.4147010243603242,
+            "on_changed_rows": {
+              "C_ref": {
+                "issued_negative": 576,
+                "issued_positive": 19,
+                "npv": 0.9340277777777778,
+                "precision": 0.10526315789473684
+              },
+              "policy": {
+                "issued_negative": 1421,
+                "issued_positive": 241,
+                "npv": 0.9387755102040817,
+                "precision": 0.2572614107883817
+              }
+            }
+          },
+          "compute": {
+            "allocation": "first evaluation",
+            "estimators": 40,
+            "fits": 5,
+            "seconds": 31.4,
+            "seconds_ceiling": 3600
+          },
+          "decision": {
+            "fallback": "F.grid.margin@0.80x0.70",
+            "rationale": "the contract keeps the corrected reference unless a policy qualifies; dual one-sided heads that answer more rows: the largest automatic coverage of the executed OPAQUE policies, at an NPV just under its floor"
+          },
+          "dispositions": {
+            "deployment_eligibility": "not conferred by PR 48 (Phase 3 only)",
+            "experimental_preservation": "preserved (automatic, uncapped)",
+            "full_training": "not eligible (qualifying architectures only)",
+            "phase3_designation": "designated",
+            "retention_label": "demonstrated_axis_advantage",
+            "statistical_qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+          },
+          "family": "two one-sided Meta-XGBoost heads",
+          "limitations": [
+            "not qualified: failed: R1, R2, enrichment; constraints: near-feasible",
+            "NPV floor near-feasible",
+            "precision floor near-feasible"
+          ],
+          "metrics": {
+            "abstention_rate": 0.18087597165423158,
+            "coverage": 0.8191240283457685,
+            "effective_f2": 0.5203949077682515,
+            "effective_recall": 0.5417906410603192,
+            "npv": 0.9511064181434212,
+            "precision": 0.4494054296612071,
+            "selective_risk": 0.17470177979343726
+          },
+          "operating_range": {
+            "folds": [
+              0.778020605682173,
+              0.853551912568306
+            ],
+            "nested_candidates": [
+              0.13913776418068866,
+              0.8191240283457685
+            ]
+          },
+          "role": "initial prototype (Commit 3)",
+          "stability": {
+            "fold_coverage_sd": 0.030682987943166828,
+            "folds_locked": 5,
+            "support": true,
+            "within_0_05": true
+          },
+          "status": {
+            "attempted": true,
+            "executed": true,
+            "locked_in_every_fold": true,
+            "scored": true
+          },
+          "strengths": [
+            "coverage against C_ref",
+            "effective_recall against C_ref",
+            "coverage against C_std",
+            "selective_risk_fp1_fn2 against C_std"
+          ],
+          "uncertainty": {
+            "axis_contrasts": {
+              "comparators": {
+                "C_ref": {
+                  "coverage": {
+                    "benefit": 0.03330939968157842,
+                    "demonstrated": true,
+                    "interval": [
+                      0.029344660194174733,
+                      0.037461367964286896
+                    ]
+                  },
+                  "effective_recall": {
+                    "benefit": 0.016229375169055982,
+                    "demonstrated": true,
+                    "interval": [
+                      0.010549093859886338,
+                      0.022450635650527517
+                    ]
+                  },
+                  "npv": {
+                    "benefit": -0.00036704987969571334,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.0017915763596338108,
+                      0.0010541286228199203
+                    ]
+                  },
+                  "precision": {
+                    "benefit": -0.009390320043633493,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.014336313499602744,
+                      -0.0043142717908281536
+                    ]
+                  },
+                  "selective_risk_fp1_fn2": {
+                    "benefit": -0.0029236135770062954,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.0056030368398719685,
+                      -0.00021019217129168778
+                    ]
+                  }
+                },
+                "C_std": {
+                  "coverage": {
+                    "benefit": 0.01529672525208381,
+                    "demonstrated": true,
+                    "interval": [
+                      0.009677442012924121,
+                      0.021103315331064892
+                    ]
+                  },
+                  "effective_recall": {
+                    "benefit": -0.020016229375169114,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.028401406545847996,
+                      -0.0121713551528265
+                    ]
+                  },
+                  "npv": {
+                    "benefit": -0.0010507796353058652,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.003048549418780035,
+                      0.0009871453985999088
+                    ]
+                  },
+                  "precision": {
+                    "benefit": 0.005602010857788331,
+                    "demonstrated": false,
+                    "interval": [
+                      -0.00017454893404490689,
+                      0.011402108605423995
+                    ]
+                  },
+                  "selective_risk_fp1_fn2": {
+                    "benefit": 0.004683827414609654,
+                    "demonstrated": true,
+                    "interval": [
+                      0.001023444202845768,
+                      0.00837182482313118
+                    ]
+                  }
+                }
+              },
+              "level": 0.995
+            },
+            "exact_95": {
+              "coverage": [
+                0.8148643824237163,
+                0.8233257258169075
+              ],
+              "effective_recall": [
+                0.5255667263192783,
+                0.5579484195199822
+              ],
+              "npv": [
+                0.9481588998950937,
+                0.9539327922823375
+              ],
+              "precision": [
+                0.43472677468538584,
+                0.464150441016606
+              ]
+            }
+          },
+          "verdict": "failed: R1, R2, enrichment; constraints: near-feasible"
+        },
+        "OPAQUE-C": {
+          "family": "conditional branch",
+          "metrics": null,
+          "not_assessable": {},
+          "reason": "its registered screen was negative, so it never opened",
+          "role": "skipped",
+          "screens": {
+            "OPAQUE-A0": {
+              "gate": "negative",
+              "record": 12
+            },
+            "OPAQUE-B0": {
+              "gate": "negative",
+              "record": 11
+            }
+          },
+          "status": {
+            "attempted": false,
+            "executed": false,
+            "scored": false
+          }
+        },
+        "corrected cascade": {
+          "family": "PR 47 corrected four-stage cascade",
+          "metrics": {
+            "coverage": 1.0,
+            "effective_recall": 0.6137408709764675,
+            "npv": 0.9461761712713429,
+            "precision": 0.4123954925481643,
+            "selective_risk": 0.19008522461211874
+          },
+          "role": "full-coverage reference"
+        },
+        "feature-conditioned abstention": {
+          "family": "conditional branch",
+          "metrics": null,
+          "not_assessable": {},
+          "reason": "its registered screen was negative, so it never opened",
+          "role": "skipped",
+          "screens": {
+            "OPAQUE-A0": {
+              "gate": "negative",
+              "record": 12
+            },
+            "OPAQUE-B0": {
+              "gate": "negative",
+              "record": 11
+            }
+          },
+          "status": {
+            "attempted": false,
+            "executed": false,
+            "scored": false
+          }
+        },
+        "xgb_engineered": {
+          "family": "PR 47 standalone model",
+          "metrics": {
+            "coverage": 1.0,
+            "effective_recall": 0.6164457668379767,
+            "npv": 0.9463894139886578,
+            "precision": 0.40820347483431846,
+            "selective_risk": 0.19167733275060095
+          },
+          "role": "full-coverage standalone comparator"
+        }
+      }
+    }
+  },
+  "sources": {
+    "commit5": "33679be1f0d480da98f491b5a7d1c48ad8818964576222739bad74769899f701",
+    "comparison_amendment": "868abc748be19fc6c2122da906f3da182f557bd0fbe7be7ee24cb4096d02681b",
+    "replay": "94ff5ee731df00879ec968456774bd0160fc881c513c46386aa9d8a3ffcd58e8"
+  }
+}

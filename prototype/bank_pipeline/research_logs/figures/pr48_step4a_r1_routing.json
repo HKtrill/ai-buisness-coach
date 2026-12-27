@@ -1,0 +1,265 @@
+{
+ "estimator_fits": 0,
+ "kind": "pr48_step4a_closure_figures",
+ "outer_labels_read": "released at registry record 8; read from the sealed evaluation records only",
+ "routing": {
+  "folds": {
+   "0": {
+    "fitting": {
+     "pass1": {
+      "leaked": 69,
+      "npv": 0.9500362056480811,
+      "rows": 1381
+     },
+     "pass2": {
+      "precision": 0.2,
+      "rows": 145,
+      "tp": 29
+     },
+     "remainder": {
+      "positives": 564,
+      "rate": 0.06515711645101664,
+      "rows": 8656
+     }
+    },
+    "lock": "filter+pass1+pass2",
+    "outer": {
+     "pass1": {
+      "leaked": 22,
+      "npv": 0.936046511627907,
+      "rows": 344,
+      "wilson95_npv": [
+       0.9050717383929738,
+       0.9573901458720773
+      ]
+     },
+     "pass2": {
+      "fp": 32,
+      "precision": 0.08571428571428572,
+      "rows": 35,
+      "tp": 3,
+      "wilson95": [
+       0.02958236826696982,
+       0.22379273965896496
+      ]
+     }
+    },
+    "rules": {
+     "pass1": 5,
+     "pass2": 3
+    }
+   },
+   "1": {
+    "fitting": {
+     "pass1": {
+      "leaked": 17,
+      "npv": 0.9512893982808023,
+      "rows": 349
+     },
+     "pass2": {
+      "precision": 0.2,
+      "rows": 210,
+      "tp": 42
+     },
+     "remainder": {
+      "positives": 500,
+      "rate": 0.07387706855791962,
+      "rows": 6768
+     }
+    },
+    "lock": "filter+pass1+pass2",
+    "outer": {
+     "pass1": {
+      "leaked": 3,
+      "npv": 0.963855421686747,
+      "rows": 83,
+      "wilson95_npv": [
+       0.8990410702303961,
+       0.9876321967282546
+      ]
+     },
+     "pass2": {
+      "fp": 27,
+      "precision": 0.0,
+      "rows": 27,
+      "tp": 0,
+      "wilson95": [
+       0.0,
+       0.12455502974186705
+      ]
+     }
+    },
+    "rules": {
+     "pass1": 1,
+     "pass2": 4
+    }
+   },
+   "2": {
+    "fitting": {
+     "pass1": {
+      "leaked": 55,
+      "npv": 0.9529512403763901,
+      "rows": 1169
+     },
+     "pass2": {
+      "precision": 0.20754716981132076,
+      "rows": 159,
+      "tp": 33
+     },
+     "remainder": {
+      "positives": 644,
+      "rate": 0.06356099486774576,
+      "rows": 10132
+     }
+    },
+    "lock": "filter",
+    "outer": {
+     "pass1": {
+      "leaked": 12,
+      "npv": 0.952755905511811,
+      "rows": 254,
+      "wilson95_npv": [
+       0.9192501943073006,
+       0.9727708214438731
+      ]
+     },
+     "pass2": {
+      "fp": 25,
+      "precision": 0.07407407407407407,
+      "rows": 27,
+      "tp": 2,
+      "wilson95": [
+       0.020554654060988622,
+       0.23369592683023144
+      ]
+     }
+    },
+    "rules": {
+     "pass1": 3,
+     "pass2": 4
+    }
+   },
+   "3": {
+    "fitting": {
+     "pass1": {
+      "leaked": 59,
+      "npv": 0.9504617968094039,
+      "rows": 1191
+     },
+     "pass2": {
+      "precision": 0.20833333333333334,
+      "rows": 72,
+      "tp": 15
+     },
+     "remainder": {
+      "positives": 627,
+      "rate": 0.07013422818791946,
+      "rows": 8940
+     }
+    },
+    "lock": "filter+pass1+pass2",
+    "outer": {
+     "pass1": {
+      "leaked": 16,
+      "npv": 0.9507692307692308,
+      "rows": 325,
+      "wilson95_npv": [
+       0.9215342983926753,
+       0.9694725748001687
+      ]
+     },
+     "pass2": {
+      "fp": 13,
+      "precision": 0.2777777777777778,
+      "rows": 18,
+      "tp": 5,
+      "wilson95": [
+       0.12499753379553993,
+       0.5087265656029746
+      ]
+     }
+    },
+    "rules": {
+     "pass1": 3,
+     "pass2": 1
+    }
+   },
+   "4": {
+    "fitting": {
+     "pass1": {
+      "leaked": 81,
+      "npv": 0.9502762430939227,
+      "rows": 1629
+     },
+     "pass2": {
+      "precision": 0.2,
+      "rows": 185,
+      "tp": 37
+     },
+     "remainder": {
+      "positives": 636,
+      "rate": 0.06521070439864657,
+      "rows": 9753
+     }
+    },
+    "lock": "filter",
+    "outer": {
+     "pass1": {
+      "leaked": 19,
+      "npv": 0.9394904458598726,
+      "rows": 314,
+      "wilson95_npv": [
+       0.9074338977854544,
+       0.9609235563492551
+      ]
+     },
+     "pass2": {
+      "fp": 0,
+      "precision": null,
+      "rows": 0,
+      "tp": 0,
+      "wilson95": null
+     }
+    },
+    "rules": {
+     "pass1": 5,
+     "pass2": 3
+    }
+   }
+  },
+  "outer_complete": {
+   "pass1": {
+    "leaked": 72,
+    "rows": 1320
+   },
+   "pass2": {
+    "rows": 107,
+    "tp": 10
+   }
+  },
+  "outer_locked": {
+   "pass1": {
+    "leaked": 41,
+    "new_errors": 22,
+    "recovered": 366,
+    "rows": 752
+   },
+   "pass2": {
+    "fp": 72,
+    "new_errors": 4,
+    "recovered": 3,
+    "rows": 80,
+    "tp": 8
+   }
+  }
+ },
+ "script_sha256_lf": "23f084c41818eb9633c003e8f98b4a2a53d904f7f062d02dc1818d03c5605cbe",
+ "sources": {
+  "r1_evaluation": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+  "r1_locks": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+  "r1_run": "c4_20261223_213927",
+  "refinement_records": 3,
+  "registry_records": 21
+ },
+ "version": "1.0.0"
+}

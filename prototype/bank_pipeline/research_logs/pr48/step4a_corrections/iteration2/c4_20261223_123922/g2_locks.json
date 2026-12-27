@@ -1,0 +1,4082 @@
+{
+  "ceiling": {
+    "budget": {
+      "admission": "a fit starts only if fewer than 10 fits were charged and charged seconds + max(1,510, longest ended fit) <= 16,200 (an estimate)",
+      "basis": "budgets.discretionary_per_iteration.glass: 2 configurations of 10 two-pass fits within 16,200 s per iteration; G-2 is 1 of the 2 of iteration 2",
+      "configurations": 1,
+      "enforcement": "the actual ceiling binds throughout: an admitted fit may use only the seconds the ledger leaves, checked after every metered estimator call and CBC phase (the registered 300 s per-phase limit is never shortened, so no solve's semantics change); reaching them stops the fit (failure cause 'ceiling'); after every fit, and again before the locks, the outer actions and the evaluation, charged fits > 10 or charged seconds > 16,200 make the configuration unresolved; every charge and completed receipt is kept",
+      "interrupted": "an attempt that never ended is charged its last durable progress (written before the attempt file and every 30 s) plus 30 s, and counts as a fit",
+      "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and repeated fits count",
+      "seconds": 16200,
+      "stop": "a refused or stopped fit stops the configuration: unresolved, never scored (budgets.stop)",
+      "two_pass_fits": 10,
+      "unit_seconds": 1510
+    },
+    "exceeded": null,
+    "stop": null
+  },
+  "code": {
+    "files_sha256_lf": {
+      "corrected_cascade/execution.py": "f23c3ee00e2aec2d2e9c82cc1162a1846890ffb0b740595bf0bb42a4bb58fa0b",
+      "corrected_cascade/graph.py": "c3a8ae346c6197f45bceb49cdbc0459bbe602507dac37c16e81634df2750e7ed",
+      "corrected_cascade/stage2.py": "9996c41c09a9d49fdee0ca2bf0ed6b10d7f952d40fe79a54cf953118d4a9e63b",
+      "corrected_cascade/store.py": "e78d9bbccdd056e14de7a7c8a2c583a93ab27b77b7ef318dd3d7a152a3a3598d",
+      "corrected_cascade/streams.py": "e110e1ee1d427931e67152a47d09145975f0aed3b35d9914cf8289fd465faaf4",
+      "corrected_stage4/step4a.py": "477f2fedd87f57e61f38ae89495bf3c34695d37a9e05f8b6018649c5d1383346",
+      "feature_research/arbiter_landscape.py": "ef914673762eb6b5de415bf5228af25aca4d50839d56b7ccb850903bb05c9b7c",
+      "feature_research/stage_value.py": "e03480097c22d8f4bea35b1d0616b96701e38e8933056ced89754b01cce25fd1",
+      "glass_pipeline/glass_router/ilp_rule_selector/ilp_rule_selector.py": "c1922d339e1ab0f2951a528dcca92056d6b4ac63d4674ff2c4de2ed3edd3185b",
+      "glass_pipeline/glass_router/pipeline/glass_router_pipeline.py": "b691e9ae0b1fda200d40936949fc56ef131b8c39b7ed98dbfb1c9d5f596d3da5",
+      "glass_pipeline/glass_router/rule_generator/beam_search.py": "2cfeadc41afebfde6a522127fc4605bd8ed52309bf06e96fdca266f237f6c074",
+      "glass_pipeline/glass_router/rule_generator/rule_constraints.py": "b9668444f44fe2cd4022d88d360d3c7413b4b93ce9283bdb77dbdc46127149fb",
+      "glass_pipeline/glass_router/rule_generator/rule_generator.py": "3940a1efad45b1e249c2367d11a89c340ba14926e8ec815624030e39c8d1a49b",
+      "glass_pipeline/glass_router/rule_generator/rule_metrics.py": "19d3be4d3bbe49818cbf4b527aa8192ec9f0a2023e100989f8b6f1cee31ad5e9",
+      "glass_pipeline/glass_router/rule_generator/rule_scorer.py": "406529b1bde486a2fa895d2a2c567236f3298c50c85f1d558cf0507311bd9d73",
+      "research_logs/pr48/decision_contract_amendment_v1_1.json": "8d03c9a2859a74510bac70c511bc8111a3431722553760fee1809745b0f6173d",
+      "research_logs/pr48/decision_contract_v1.json": "294e257ad724267bb1b0708ae1e4a408a5f370fa3225ae0579ffbbdc672f55b7",
+      "research_logs/pr48/step4a_glass_g2_v1.json": "4bec2d9ae5a3454b6cf439a15d67d8968f68eeaf0c9f992b5a2f6c9d0301dbc1",
+      "research_logs/pr48/step4a_iteration2_hypotheses.json": "f3484c6de5047f1ff059f78e4314d3bbcae157e6e72595f1b0f81d7848e11a94",
+      "selective5b/selective.py": "690f786a020022ade39307386b4cc146f574788087c1220c25310b61660543f4",
+      "selective_cascade/__init__.py": "05feb7c736c468580b6c728f6777fd17f47faf80720c3a49cbcd41784e757204",
+      "selective_cascade/a0.py": "35bcab5439ddd8f5670eaff6b90771dc4664fbd672494f72e39fc91c87ab5020",
+      "selective_cascade/amendment.py": "e752759b4f091f760f8372b0d5314800d1d9ec69e1fab0a704450de0455d6007",
+      "selective_cascade/amendment_pin.py": "179142c97111e9e258f4e3fc4b55f31a7093dd053db342b7e15fb86db3843915",
+      "selective_cascade/comparators.py": "447d080afef01ed24d6cc8970bb3520d7a5237b0c91d8d07804df24a7f746387",
+      "selective_cascade/contract.py": "d33e8e847e527302b0a0eb62b4fa4b7f93c4e1788f7d445abd17a3de9c04bd57",
+      "selective_cascade/corrections/__init__.py": "e9940d0d506ab2e9d4fc1a95e851942fc34bdff674b796851c3e49d60430d818",
+      "selective_cascade/corrections/g2_pin.py": "212f4109e812675eb3204cee81981b8119fcf3566d3f43c8c4e4bcdc9d9b391a",
+      "selective_cascade/corrections/glass_g1.py": "426891647cf4a49852e6d2ed0a42224cf68754445f4d803b2c19eee3efdfc18b",
+      "selective_cascade/corrections/glass_g2.py": "741be794d73354b2d3beae60b87bad92929bda28fa5c169432fba5ee6fbb58b1",
+      "selective_cascade/corrections/iteration2.py": "6efe47e707c1fc18b9d98c27b4dc5913ac836146e33c1b27e804b4fa1a56f950",
+      "selective_cascade/corrections/pins.py": "71367b306dbf26d5b68f884c49a78fd92d701fbd4f2602d966f3628e2014e9cd",
+      "selective_cascade/corrections/runs.py": "f268470c60b9508c61684ae58e308883f3b379e04dcd9aaa985ac61e8451ae5c",
+      "selective_cascade/corrections/test_glass_g2.py": "1f604faa8480fdf9a05cfb3172b0a42f0836c4cd0f5fa8627d43d759cbbf7981",
+      "selective_cascade/corrections/test_iteration2.py": "23e381abd172ed1c2eacf36471723c408baadedb5910b026d7b9b8671189c843",
+      "selective_cascade/corrections/test_repairs.py": "5c380394fcc6669f5ef2541e8f9e8a2091c89126ebe482ba4403161e0423c884",
+      "selective_cascade/corrections/test_runs.py": "56d6ac64fae16d520b1393ff4bfc5b5c3d646a4e620b4dc47a42be3eef1db31a",
+      "selective_cascade/curves.py": "5c1235e684dbdb27451b546607dfaf6ea1de70ca536cbdd9aa3e22defd236c87",
+      "selective_cascade/evaluation.py": "076f4232e97fdc803eefa0fd5bbe8f24fd700f2c31ea9f84bd151f4817ed57ad",
+      "selective_cascade/glass_a0.py": "108d42fc10ba86bc69e4e5587acfc62d8c9aa4a3eb39dd40eaa03e00b4523b3c",
+      "selective_cascade/pin.py": "ea643cf72346fd15284413883f481bae41dc30f30267138d826fb955c256ae84",
+      "selective_cascade/registry.py": "67a7b627eb87415cec94bb371be620cfa39d581daa42a1e6d1c8b955790d1367",
+      "selective_cascade/step4a.py": "857327f93bf37887f510cdc8eae79475e3ebe50e459aeb933917cbbe58c17ce9",
+      "selective_cascade/traces.py": "78c3a2cbe64acbb9a7192a4d378f511ad09309dc7c3fac7a84e179810fe5d159",
+      "shared/features/fitting.py": "64849f7c5cedb20f90f4d414313b0e537b6b60076fa4922c356adcd434b72d5d",
+      "stage2_crossfit/evidence.py": "5fb7f19c9b711123f3fffe39c86fc1c8788673f23cbef6421fd379a93cd7dd0d",
+      "stage2_crossfit/runner.py": "35c7a0c0e63de5d06f11c42c817ef0a31c45210de01545b5167aab7b14792030"
+    },
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "tree": {
+      "code_sha256": "2c433b654c224a0abb76e01ba7cddda3aa5cc8df1ce480ba2c94b2d481e16ceb",
+      "definition": "upstream_regeneration.records.code_identity",
+      "files": 595
+    },
+    "uncommitted_tracked_changes": true
+  },
+  "content_sha256": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+  "environment": {
+    "executable": "C:\\Users\\phill\\projects\\ai-business-coach-clean\\.venv\\Scripts\\python.exe",
+    "os": "Windows",
+    "packages": {
+      "interpret": "0.7.8",
+      "ipykernel": "6.31.0",
+      "joblib": "1.6.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "numpy": "2.5.4",
+      "optuna": "4.9.0",
+      "pandas": "3.0.6",
+      "pulp": "3.3.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  },
+  "folds": {
+    "0": {
+      "candidate": "filter+pass1",
+      "cbc": {
+        "phases": [
+          {
+            "gap_rel": 0.0,
+            "seconds": 3.099,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.806,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.235,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.172,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 2.613,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 3.28,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 4.353,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 3.898,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 3.25,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 6.287,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.274,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.2,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.047,
+            "sol_status": -1,
+            "state": "infeasible"
+          }
+        ],
+        "seconds": 190.32035679998808,
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        }
+      },
+      "edges": {
+        "ebmprob": [
+          0.06315789473684214,
+          0.07111501316944686
+        ],
+        "lrprob": [
+          0.059214001042443926,
+          0.08109034939372721
+        ]
+      },
+      "filter": {
+        "cut_negative": 0.05217391304347826,
+        "cut_positive": 0.09016393442622951,
+        "honest": {
+          "conflicts": 0,
+          "issued_negative": 10880,
+          "issued_positive": 5683,
+          "true_negative": 10423,
+          "true_positive": 1934,
+          "unresolved": 8656
+        },
+        "negative": {
+          "blocks": {
+            "1": {
+              "cut": 0.0535224153705398,
+              "level": 957
+            },
+            "2": {
+              "cut": 0.051771117166212535,
+              "level": 957
+            },
+            "3": {
+              "cut": 0.05217391304347826,
+              "level": 957
+            },
+            "4": {
+              "cut": 0.0514018691588785,
+              "level": 958
+            }
+          },
+          "cut": 0.05217391304347826,
+          "level": 957,
+          "selection": {
+            "good": 10423,
+            "issued": 10880
+          },
+          "status": "on"
+        },
+        "positive": {
+          "blocks": {
+            "1": {
+              "cut": 0.09206349206349207,
+              "level": 330
+            },
+            "2": {
+              "cut": 0.09016393442622951,
+              "level": 331
+            },
+            "3": {
+              "cut": 0.09090909090909091,
+              "level": 330
+            },
+            "4": {
+              "cut": 0.09016393442622951,
+              "level": 330
+            }
+          },
+          "cut": 0.09016393442622951,
+          "level": 330,
+          "selection": {
+            "good": 1934,
+            "issued": 5683
+          },
+          "status": "on"
+        },
+        "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+      },
+      "fitting_paths": {
+        "filter": {
+          "abstain": {
+            "positives": 564,
+            "rows": 8656
+          },
+          "filter_negative": {
+            "positives": 457,
+            "rows": 10880
+          },
+          "filter_positive": {
+            "positives": 1934,
+            "rows": 5683
+          },
+          "pass1": {
+            "positives": 0,
+            "rows": 0
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1": {
+          "abstain": {
+            "positives": 549,
+            "rows": 8252
+          },
+          "filter_negative": {
+            "positives": 457,
+            "rows": 10880
+          },
+          "filter_positive": {
+            "positives": 1934,
+            "rows": 5683
+          },
+          "pass1": {
+            "positives": 15,
+            "rows": 404
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1+pass2": {
+          "abstain": {
+            "positives": 549,
+            "rows": 8252
+          },
+          "filter_negative": {
+            "positives": 457,
+            "rows": 10880
+          },
+          "filter_positive": {
+            "positives": 1934,
+            "rows": 5683
+          },
+          "pass1": {
+            "positives": 15,
+            "rows": 404
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        }
+      },
+      "fold": 0,
+      "gate_rejections": {
+        "calls": [
+          {
+            "call": "pass1.call0",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call1",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call2",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call3",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call4",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call5",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass2.call0",
+            "candidates": 40,
+            "pass": "pass2",
+            "rejected": 0,
+            "valid": 40
+          }
+        ],
+        "consistent": true,
+        "pass1": {
+          "aggregate": {
+            "pass1|fold0|pass1.call0": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold0|pass1.call1": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold0|pass1.call2": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold0|pass1.call3": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold0|pass1.call4": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold0|pass1.call5": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "leakage_rate",
+            "leakage_abs",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "leakage_rate",
+            "precision",
+            "recall",
+            "subscribers"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 1200,
+            "eligible": 600,
+            "rejected": 600
+          }
+        },
+        "pass2": {
+          "aggregate": {
+            "pass2|fold0|pass2.call0": {
+              "candidates": 40,
+              "eligible": 40,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "precision_high": 0,
+                "precision_low": 0,
+                "recall_high": 0,
+                "recall_low": 0
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "recall_low",
+            "recall_high",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "precision",
+            "recall"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 40,
+            "eligible": 40,
+            "rejected": 0
+          }
+        },
+        "problems": [],
+        "role": "reporting only: selection and decisions are unchanged"
+      },
+      "generation": {
+        "consistent": true,
+        "depths": [
+          {
+            "accepted": 4,
+            "beam": 2,
+            "considered": 4606,
+            "depth": 2,
+            "distinct": 2,
+            "fold": 0,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 69,
+            "precision": {
+              "max": 0.23809523809523808,
+              "median": 0.21904761904761905,
+              "min": 0.2,
+              "n": 2,
+              "q1": 0.20952380952380953,
+              "q3": 0.22857142857142856
+            },
+            "rejected": {
+              "coverage_cap": 42,
+              "insufficient_support": 254,
+              "missing_rule_feature": 160,
+              "precision_range": 3560,
+              "recall_min": 2
+            },
+            "support": {
+              "max": 45.0,
+              "median": 43.5,
+              "min": 42.0,
+              "n": 2,
+              "q1": 42.75,
+              "q3": 44.25
+            }
+          },
+          {
+            "accepted": 38,
+            "beam": 38,
+            "considered": 116,
+            "depth": 3,
+            "distinct": 38,
+            "fold": 0,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 2,
+            "parents": 2,
+            "precision": {
+              "max": 0.36,
+              "median": 0.23092105263157894,
+              "min": 0.2,
+              "n": 38,
+              "q1": 0.2,
+              "q3": 0.23809523809523808
+            },
+            "rejected": {
+              "insufficient_support": 41,
+              "precision_range": 18
+            },
+            "support": {
+              "max": 45.0,
+              "median": 42.0,
+              "min": 25.0,
+              "n": 38,
+              "q1": 37.0,
+              "q3": 44.75
+            }
+          }
+        ],
+        "problems": [],
+        "role": "reporting only: generation and selection are unchanged"
+      },
+      "nodes": {
+        "fit_f0": {
+          "attempt": 1,
+          "content_sha256": "50707d1be948207d61760c31d17fcb61d70e4886972e1a9574e2576afcb5cfda",
+          "status": "completed"
+        }
+      },
+      "pass2_population": 7870,
+      "pass2_selection": {
+        "base_reuse_limit": 40,
+        "candidates_after_gates": 40,
+        "candidates_after_merge": 30,
+        "max_rules": 8,
+        "min_rules": 2,
+        "novelty_floor": [
+          0.25,
+          1
+        ],
+        "phase1": {
+          "problems": [],
+          "sol_status": -1,
+          "solver_log": {
+            "bound": null,
+            "bound_basis": null,
+            "gap_abs": null,
+            "gap_rel": null,
+            "objective": null,
+            "result": null,
+            "source": "cbc_log"
+          },
+          "state": "infeasible",
+          "status": "Infeasible"
+        },
+        "scoring_mode": "recall_first",
+        "source": "infeasible",
+        "union_indicators": 25,
+        "union_leakage_cap": null,
+        "union_objective": "rows",
+        "union_ratio": "precision",
+        "union_ratio_floor": "33/100",
+        "union_support_floor": 75,
+        "union_weight": "rows"
+      },
+      "points": {
+        "filter": {
+          "abstained": 8656,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8092,
+          "abstained_positive": 564,
+          "abstention_rate": 0.3432332764978786,
+          "automatic_loss": 0.18490027360323566,
+          "balanced_accuracy": 0.7721654394070907,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6567667235021214,
+          "effective_f1": 0.4477888400092614,
+          "effective_f2": 0.5524767182768668,
+          "effective_recall": 0.6544839255499154,
+          "effective_specificity": 0.46815486884656843,
+          "f1": 0.47906861530839734,
+          "f2": 0.6342231258608251,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 457,
+          "fp": 3749,
+          "issued_negative": 10880,
+          "issued_positive": 5683,
+          "kept": 16563,
+          "negative_retention": 0.6365432985986346,
+          "negatives": 22264,
+          "npv": 0.9579963235294118,
+          "positive_retention": 0.8091370558375635,
+          "positives": 2955,
+          "precision": 0.34031321485131094,
+          "retained_prevalence": 0.1443579061764173,
+          "retained_recall": 0.8088665830196571,
+          "rows": 25219,
+          "selective_accuracy": 0.7460604962869045,
+          "selective_error": 0.2539395037130954,
+          "selective_risk": 0.28153112358872184,
+          "specificity": 0.7354642957945244,
+          "supported": true,
+          "tn": 10423,
+          "tp": 1934
+        },
+        "filter+pass1": {
+          "abstained": 8252,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 7703,
+          "abstained_positive": 549,
+          "abstention_rate": 0.32721360878702566,
+          "automatic_loss": 0.18608985288869503,
+          "balanced_accuracy": 0.7731775967219738,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6727863912129743,
+          "effective_f1": 0.4477888400092614,
+          "effective_f2": 0.5524767182768668,
+          "effective_recall": 0.6544839255499154,
+          "effective_specificity": 0.4856270212001437,
+          "f1": 0.47818024477685744,
+          "f2": 0.6317371137388124,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 472,
+          "fp": 3749,
+          "issued_negative": 11284,
+          "issued_positive": 5683,
+          "kept": 16967,
+          "negative_retention": 0.6540154509522098,
+          "negatives": 22264,
+          "npv": 0.9581708613966679,
+          "positive_retention": 0.8142131979695432,
+          "positives": 2955,
+          "precision": 0.34031321485131094,
+          "retained_prevalence": 0.14180467967230506,
+          "retained_recall": 0.8038237738985868,
+          "rows": 25219,
+          "selective_accuracy": 0.7512229622207816,
+          "selective_error": 0.24877703777921847,
+          "selective_risk": 0.2765957446808511,
+          "specificity": 0.742531419545361,
+          "supported": true,
+          "tn": 10812,
+          "tp": 1934
+        },
+        "filter+pass1+pass2": {
+          "abstained": 8252,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 7703,
+          "abstained_positive": 549,
+          "abstention_rate": 0.32721360878702566,
+          "automatic_loss": 0.18608985288869503,
+          "balanced_accuracy": 0.7731775967219738,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6727863912129743,
+          "effective_f1": 0.4477888400092614,
+          "effective_f2": 0.5524767182768668,
+          "effective_recall": 0.6544839255499154,
+          "effective_specificity": 0.4856270212001437,
+          "f1": 0.47818024477685744,
+          "f2": 0.6317371137388124,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 472,
+          "fp": 3749,
+          "issued_negative": 11284,
+          "issued_positive": 5683,
+          "kept": 16967,
+          "negative_retention": 0.6540154509522098,
+          "negatives": 22264,
+          "npv": 0.9581708613966679,
+          "positive_retention": 0.8142131979695432,
+          "positives": 2955,
+          "precision": 0.34031321485131094,
+          "retained_prevalence": 0.14180467967230506,
+          "retained_recall": 0.8038237738985868,
+          "rows": 25219,
+          "selective_accuracy": 0.7512229622207816,
+          "selective_error": 0.24877703777921847,
+          "selective_risk": 0.2765957446808511,
+          "specificity": 0.742531419545361,
+          "supported": true,
+          "tn": 10812,
+          "tp": 1934
+        }
+      },
+      "prepare": {
+        "arbiter_frame": "a0946dbd4c427829",
+        "edges": {
+          "ebmprob": [
+            0.06315789473684214,
+            0.07111501316944686
+          ],
+          "lrprob": [
+            0.059214001042443926,
+            0.08109034939372721
+          ]
+        },
+        "engineer_reference_sha256": "289fd17542762dd48e6e8a9d142201ebf8abe4edc89460be2113bfc123ed65cf",
+        "filter": {
+          "cut_negative": 0.05217391304347826,
+          "cut_positive": 0.09016393442622951,
+          "honest": {
+            "conflicts": 0,
+            "issued_negative": 10880,
+            "issued_positive": 5683,
+            "true_negative": 10423,
+            "true_positive": 1934,
+            "unresolved": 8656
+          },
+          "negative": {
+            "blocks": {
+              "1": {
+                "cut": 0.0535224153705398,
+                "level": 957
+              },
+              "2": {
+                "cut": 0.051771117166212535,
+                "level": 957
+              },
+              "3": {
+                "cut": 0.05217391304347826,
+                "level": 957
+              },
+              "4": {
+                "cut": 0.0514018691588785,
+                "level": 958
+              }
+            },
+            "cut": 0.05217391304347826,
+            "level": 957,
+            "selection": {
+              "good": 10423,
+              "issued": 10880
+            },
+            "status": "on"
+          },
+          "positive": {
+            "blocks": {
+              "1": {
+                "cut": 0.09206349206349207,
+                "level": 330
+              },
+              "2": {
+                "cut": 0.09016393442622951,
+                "level": 331
+              },
+              "3": {
+                "cut": 0.09090909090909091,
+                "level": 330
+              },
+              "4": {
+                "cut": 0.09016393442622951,
+                "level": 330
+              }
+            },
+            "cut": 0.09016393442622951,
+            "level": 330,
+            "selection": {
+              "good": 1934,
+              "issued": 5683
+            },
+            "status": "on"
+          },
+          "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+        },
+        "fitting_positives": 2955,
+        "fitting_rows": 25219,
+        "honest_sha256": "2ca03a7f57d327207073fb7b48de4337543a276f244d44670fbf3c4faec478fd",
+        "remainder": {
+          "conflicts": 0,
+          "positives": 564,
+          "rows": 8656
+        },
+        "rows_sha256": "6a27bc5500d56348e351aaf4a337789b836956f11f17367e921a639236722731"
+      },
+      "remainder": {
+        "conflicts": 0,
+        "positives": 564,
+        "rows": 8656
+      },
+      "rules": {
+        "pass1": [
+          {
+            "conditions": [
+              [
+                "behav_hot",
+                1
+              ],
+              [
+                "disagree",
+                0
+              ],
+              [
+                "jed_hot",
+                0
+              ]
+            ],
+            "precision": 0.9628712871287128,
+            "predicted_class": 0,
+            "rule_id": 7963,
+            "support_positives": 15,
+            "support_rows": 404
+          }
+        ],
+        "pass2": []
+      },
+      "selections": {
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        },
+        "status": "complete"
+      },
+      "status": "locked"
+    },
+    "1": {
+      "candidate": "filter+pass1",
+      "cbc": {
+        "phases": [
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.166,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.145,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.405,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 3.617,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 8.318,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 2.78,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.197,
+            "sol_status": 0,
+            "state": "infeasible"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 23.41,
+            "sol_status": 0,
+            "state": "infeasible"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.185,
+            "sol_status": 0,
+            "state": "infeasible"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.039,
+            "sol_status": -1,
+            "state": "infeasible"
+          }
+        ],
+        "seconds": 200.64970030001132,
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven_infeasible",
+          "inner_pass1[3]": "proven_infeasible",
+          "inner_pass1[4]": "proven_infeasible",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        }
+      },
+      "edges": {
+        "ebmprob": [
+          0.07111501316944686,
+          0.073744769874477
+        ],
+        "lrprob": [
+          0.061453032556463665,
+          0.12101811789663963
+        ]
+      },
+      "filter": {
+        "cut_negative": 0.0625,
+        "cut_positive": 0.07462686567164178,
+        "honest": {
+          "conflicts": 0,
+          "issued_negative": 13333,
+          "issued_positive": 5322,
+          "true_negative": 12765,
+          "true_positive": 1882,
+          "unresolved": 6768
+        },
+        "negative": {
+          "blocks": {
+            "0": {
+              "cut": 0.0625,
+              "level": 958
+            },
+            "2": {
+              "cut": 0.051771117166212535,
+              "level": 957
+            },
+            "3": {
+              "cut": 0.06097560975609756,
+              "level": 957
+            },
+            "4": {
+              "cut": 0.061514195583596214,
+              "level": 957
+            }
+          },
+          "cut": 0.0625,
+          "level": 957,
+          "selection": {
+            "good": 12765,
+            "issued": 13333
+          },
+          "status": "on"
+        },
+        "positive": {
+          "blocks": {
+            "0": {
+              "cut": 0.07462686567164178,
+              "level": 330
+            },
+            "2": {
+              "cut": 0.07990867579908675,
+              "level": 330
+            },
+            "3": {
+              "cut": 0.08536585365853659,
+              "level": 330
+            },
+            "4": {
+              "cut": 0.08246180103103021,
+              "level": 330
+            }
+          },
+          "cut": 0.07462686567164178,
+          "level": 330,
+          "selection": {
+            "good": 1882,
+            "issued": 5322
+          },
+          "status": "on"
+        },
+        "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+      },
+      "fitting_paths": {
+        "filter": {
+          "abstain": {
+            "positives": 500,
+            "rows": 6768
+          },
+          "filter_negative": {
+            "positives": 568,
+            "rows": 13333
+          },
+          "filter_positive": {
+            "positives": 1882,
+            "rows": 5322
+          },
+          "pass1": {
+            "positives": 0,
+            "rows": 0
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1": {
+          "abstain": {
+            "positives": 488,
+            "rows": 6468
+          },
+          "filter_negative": {
+            "positives": 568,
+            "rows": 13333
+          },
+          "filter_positive": {
+            "positives": 1882,
+            "rows": 5322
+          },
+          "pass1": {
+            "positives": 12,
+            "rows": 300
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1+pass2": {
+          "abstain": {
+            "positives": 488,
+            "rows": 6468
+          },
+          "filter_negative": {
+            "positives": 568,
+            "rows": 13333
+          },
+          "filter_positive": {
+            "positives": 1882,
+            "rows": 5322
+          },
+          "pass1": {
+            "positives": 12,
+            "rows": 300
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        }
+      },
+      "fold": 1,
+      "gate_rejections": {
+        "calls": [
+          {
+            "call": "pass1.call0",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call1",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call2",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call3",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call4",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call5",
+            "candidates": 185,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 85
+          },
+          {
+            "call": "pass2.call0",
+            "candidates": 42,
+            "pass": "pass2",
+            "rejected": 0,
+            "valid": 42
+          }
+        ],
+        "consistent": true,
+        "pass1": {
+          "aggregate": {
+            "pass1|fold1|pass1.call0": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 100
+              }
+            },
+            "pass1|fold1|pass1.call1": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 100
+              }
+            },
+            "pass1|fold1|pass1.call2": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 99
+              }
+            },
+            "pass1|fold1|pass1.call3": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 98
+              }
+            },
+            "pass1|fold1|pass1.call4": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 98
+              }
+            },
+            "pass1|fold1|pass1.call5": {
+              "candidates": 185,
+              "eligible": 85,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 100
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "leakage_rate",
+            "leakage_abs",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "leakage_rate",
+            "precision",
+            "recall",
+            "subscribers"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 1185,
+            "eligible": 585,
+            "rejected": 600
+          }
+        },
+        "pass2": {
+          "aggregate": {
+            "pass2|fold1|pass2.call0": {
+              "candidates": 42,
+              "eligible": 42,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "precision_high": 0,
+                "precision_low": 0,
+                "recall_high": 0,
+                "recall_low": 0
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "recall_low",
+            "recall_high",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "precision",
+            "recall"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 42,
+            "eligible": 42,
+            "rejected": 0
+          }
+        },
+        "problems": [],
+        "role": "reporting only: selection and decisions are unchanged"
+      },
+      "generation": {
+        "consistent": true,
+        "depths": [
+          {
+            "accepted": 4,
+            "beam": 2,
+            "considered": 4674,
+            "depth": 2,
+            "distinct": 2,
+            "fold": 1,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 70,
+            "precision": {
+              "max": 0.20408163265306123,
+              "median": 0.20204081632653062,
+              "min": 0.2,
+              "n": 2,
+              "q1": 0.20102040816326533,
+              "q3": 0.2030612244897959
+            },
+            "rejected": {
+              "coverage_cap": 26,
+              "insufficient_support": 260,
+              "missing_rule_feature": 160,
+              "precision_range": 3758,
+              "recall_min": 2
+            },
+            "support": {
+              "max": 50.0,
+              "median": 49.5,
+              "min": 49.0,
+              "n": 2,
+              "q1": 49.25,
+              "q3": 49.75
+            }
+          },
+          {
+            "accepted": 40,
+            "beam": 40,
+            "considered": 112,
+            "depth": 3,
+            "distinct": 40,
+            "fold": 1,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 2,
+            "precision": {
+              "max": 0.3,
+              "median": 0.20408163265306123,
+              "min": 0.2,
+              "n": 40,
+              "q1": 0.20408163265306123,
+              "q3": 0.20408163265306123
+            },
+            "rejected": {
+              "insufficient_support": 35,
+              "precision_range": 16
+            },
+            "support": {
+              "max": 50.0,
+              "median": 49.0,
+              "min": 30.0,
+              "n": 40,
+              "q1": 48.75,
+              "q3": 49.0
+            }
+          }
+        ],
+        "problems": [],
+        "role": "reporting only: generation and selection are unchanged"
+      },
+      "nodes": {
+        "fit_f1": {
+          "attempt": 1,
+          "content_sha256": "218a9b4f7525a8f348d42925880bf9bf923e665bc57494012ba9387f9bd5d7b4",
+          "status": "completed"
+        }
+      },
+      "pass2_population": 6574,
+      "pass2_selection": {
+        "base_reuse_limit": 40,
+        "candidates_after_gates": 42,
+        "candidates_after_merge": 25,
+        "max_rules": 8,
+        "min_rules": 2,
+        "novelty_floor": [
+          0.25,
+          1
+        ],
+        "phase1": {
+          "problems": [],
+          "sol_status": -1,
+          "solver_log": {
+            "bound": null,
+            "bound_basis": null,
+            "gap_abs": null,
+            "gap_rel": null,
+            "objective": null,
+            "result": null,
+            "source": "cbc_log"
+          },
+          "state": "infeasible",
+          "status": "Infeasible"
+        },
+        "scoring_mode": "recall_first",
+        "source": "infeasible",
+        "union_indicators": 6,
+        "union_leakage_cap": null,
+        "union_objective": "rows",
+        "union_ratio": "precision",
+        "union_ratio_floor": "33/100",
+        "union_support_floor": 75,
+        "union_weight": "rows"
+      },
+      "points": {
+        "filter": {
+          "abstained": 6768,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 6268,
+          "abstained_positive": 500,
+          "abstention_rate": 0.26621563151477007,
+          "automatic_loss": 0.17999449317547103,
+          "balanced_accuracy": 0.7779415524309076,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.7337843684852299,
+          "effective_f1": 0.45502901353965186,
+          "effective_f2": 0.5495853288167271,
+          "effective_recall": 0.6379661016949153,
+          "effective_specificity": 0.5680149512748631,
+          "f1": 0.4843026248069995,
+          "f2": 0.6222721862187541,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 568,
+          "fp": 3440,
+          "issued_negative": 13333,
+          "issued_positive": 5322,
+          "kept": 18655,
+          "negative_retention": 0.7210875272549281,
+          "negatives": 22473,
+          "npv": 0.9573989349733744,
+          "positive_retention": 0.8305084745762712,
+          "positives": 2950,
+          "precision": 0.35362645621946637,
+          "retained_prevalence": 0.13133208255159476,
+          "retained_recall": 0.7681632653061224,
+          "rows": 25423,
+          "selective_accuracy": 0.7851514339319218,
+          "selective_error": 0.21484856606807826,
+          "selective_risk": 0.24529616724738676,
+          "specificity": 0.7877198395556927,
+          "supported": true,
+          "tn": 12765,
+          "tp": 1882
+        },
+        "filter+pass1": {
+          "abstained": 6468,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 5980,
+          "abstained_positive": 488,
+          "abstention_rate": 0.25441529323840617,
+          "automatic_loss": 0.18093852023758014,
+          "balanced_accuracy": 0.7779229186318022,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.7455847067615938,
+          "effective_f1": 0.45502901353965186,
+          "effective_f2": 0.5495853288167271,
+          "effective_recall": 0.6379661016949153,
+          "effective_specificity": 0.5808303297290082,
+          "f1": 0.4835560123329907,
+          "f2": 0.6203032300593276,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 580,
+          "fp": 3440,
+          "issued_negative": 13633,
+          "issued_positive": 5322,
+          "kept": 18955,
+          "negative_retention": 0.7339029057090731,
+          "negatives": 22473,
+          "npv": 0.9574561725225555,
+          "positive_retention": 0.8345762711864407,
+          "positives": 2950,
+          "precision": 0.35362645621946637,
+          "retained_prevalence": 0.1298865734634661,
+          "retained_recall": 0.7644191714053615,
+          "rows": 25423,
+          "selective_accuracy": 0.7879187549459246,
+          "selective_error": 0.21208124505407544,
+          "selective_risk": 0.24268003165391716,
+          "specificity": 0.7914266658582428,
+          "supported": true,
+          "tn": 13053,
+          "tp": 1882
+        },
+        "filter+pass1+pass2": {
+          "abstained": 6468,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 5980,
+          "abstained_positive": 488,
+          "abstention_rate": 0.25441529323840617,
+          "automatic_loss": 0.18093852023758014,
+          "balanced_accuracy": 0.7779229186318022,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.7455847067615938,
+          "effective_f1": 0.45502901353965186,
+          "effective_f2": 0.5495853288167271,
+          "effective_recall": 0.6379661016949153,
+          "effective_specificity": 0.5808303297290082,
+          "f1": 0.4835560123329907,
+          "f2": 0.6203032300593276,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 580,
+          "fp": 3440,
+          "issued_negative": 13633,
+          "issued_positive": 5322,
+          "kept": 18955,
+          "negative_retention": 0.7339029057090731,
+          "negatives": 22473,
+          "npv": 0.9574561725225555,
+          "positive_retention": 0.8345762711864407,
+          "positives": 2950,
+          "precision": 0.35362645621946637,
+          "retained_prevalence": 0.1298865734634661,
+          "retained_recall": 0.7644191714053615,
+          "rows": 25423,
+          "selective_accuracy": 0.7879187549459246,
+          "selective_error": 0.21208124505407544,
+          "selective_risk": 0.24268003165391716,
+          "specificity": 0.7914266658582428,
+          "supported": true,
+          "tn": 13053,
+          "tp": 1882
+        }
+      },
+      "prepare": {
+        "arbiter_frame": "96693c7decd939a9",
+        "edges": {
+          "ebmprob": [
+            0.07111501316944686,
+            0.073744769874477
+          ],
+          "lrprob": [
+            0.061453032556463665,
+            0.12101811789663963
+          ]
+        },
+        "engineer_reference_sha256": "785d6c76fb3bfaa4eee0da8797e5842b2cefe83cf4db2d983c41558ed44797ee",
+        "filter": {
+          "cut_negative": 0.0625,
+          "cut_positive": 0.07462686567164178,
+          "honest": {
+            "conflicts": 0,
+            "issued_negative": 13333,
+            "issued_positive": 5322,
+            "true_negative": 12765,
+            "true_positive": 1882,
+            "unresolved": 6768
+          },
+          "negative": {
+            "blocks": {
+              "0": {
+                "cut": 0.0625,
+                "level": 958
+              },
+              "2": {
+                "cut": 0.051771117166212535,
+                "level": 957
+              },
+              "3": {
+                "cut": 0.06097560975609756,
+                "level": 957
+              },
+              "4": {
+                "cut": 0.061514195583596214,
+                "level": 957
+              }
+            },
+            "cut": 0.0625,
+            "level": 957,
+            "selection": {
+              "good": 12765,
+              "issued": 13333
+            },
+            "status": "on"
+          },
+          "positive": {
+            "blocks": {
+              "0": {
+                "cut": 0.07462686567164178,
+                "level": 330
+              },
+              "2": {
+                "cut": 0.07990867579908675,
+                "level": 330
+              },
+              "3": {
+                "cut": 0.08536585365853659,
+                "level": 330
+              },
+              "4": {
+                "cut": 0.08246180103103021,
+                "level": 330
+              }
+            },
+            "cut": 0.07462686567164178,
+            "level": 330,
+            "selection": {
+              "good": 1882,
+              "issued": 5322
+            },
+            "status": "on"
+          },
+          "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+        },
+        "fitting_positives": 2950,
+        "fitting_rows": 25423,
+        "honest_sha256": "4733551c95186eb76f23c886de69e983f9b72c435103499da739152c648bab54",
+        "remainder": {
+          "conflicts": 0,
+          "positives": 500,
+          "rows": 6768
+        },
+        "rows_sha256": "779eac548ba7d45ff9fe3cb92410a9a0d2866236ac033acdb2435e3bd8ab3010"
+      },
+      "remainder": {
+        "conflicts": 0,
+        "positives": 500,
+        "rows": 6768
+      },
+      "rules": {
+        "pass1": [
+          {
+            "conditions": [
+              [
+                "behav_warm",
+                0
+              ],
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "dow_mid",
+                0
+              ]
+            ],
+            "precision": 0.96,
+            "predicted_class": 0,
+            "rule_id": 8370,
+            "support_positives": 12,
+            "support_rows": 300
+          }
+        ],
+        "pass2": []
+      },
+      "selections": {
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven_infeasible",
+          "inner_pass1[3]": "proven_infeasible",
+          "inner_pass1[4]": "proven_infeasible",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        },
+        "status": "complete"
+      },
+      "status": "locked"
+    },
+    "2": {
+      "candidate": "filter+pass1",
+      "cbc": {
+        "phases": [
+          {
+            "gap_rel": 0.0,
+            "seconds": 9.174,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.797,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.38,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.487,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 52.031,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.779,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 1.25,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.23,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 27.709,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.995,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.312,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.306,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.09,
+            "sol_status": 0,
+            "state": "infeasible"
+          }
+        ],
+        "seconds": 298.78842640004586,
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        }
+      },
+      "edges": {
+        "ebmprob": [
+          0.06286499484713157,
+          0.06791569086651054
+        ],
+        "lrprob": [
+          0.06061030819466786,
+          0.07963091803854226
+        ]
+      },
+      "filter": {
+        "cut_negative": 0.054386502043083575,
+        "cut_positive": 0.09055118110236221,
+        "honest": {
+          "conflicts": 0,
+          "issued_negative": 10240,
+          "issued_positive": 5126,
+          "true_negative": 9803,
+          "true_positive": 1872,
+          "unresolved": 10132
+        },
+        "negative": {
+          "blocks": {
+            "0": {
+              "cut": 0.05,
+              "level": 958
+            },
+            "1": {
+              "cut": 0.055443548387096774,
+              "level": 957
+            },
+            "3": {
+              "cut": 0.05,
+              "level": 957
+            },
+            "4": {
+              "cut": 0.055443548387096774,
+              "level": 957
+            }
+          },
+          "cut": 0.054386502043083575,
+          "level": 957,
+          "selection": {
+            "good": 9803,
+            "issued": 10240
+          },
+          "status": "on"
+        },
+        "positive": {
+          "blocks": {
+            "0": {
+              "cut": 0.09055118110236221,
+              "level": 330
+            },
+            "1": {
+              "cut": 0.09055118110236221,
+              "level": 330
+            },
+            "3": {
+              "cut": 0.09411764705882353,
+              "level": 331
+            },
+            "4": {
+              "cut": 0.09318181818181819,
+              "level": 343
+            }
+          },
+          "cut": 0.09055118110236221,
+          "level": 330,
+          "selection": {
+            "good": 1897,
+            "issued": 5488
+          },
+          "status": "on"
+        },
+        "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+      },
+      "fitting_paths": {
+        "filter": {
+          "abstain": {
+            "positives": 644,
+            "rows": 10132
+          },
+          "filter_negative": {
+            "positives": 437,
+            "rows": 10240
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5126
+          },
+          "pass1": {
+            "positives": 0,
+            "rows": 0
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1": {
+          "abstain": {
+            "positives": 600,
+            "rows": 9084
+          },
+          "filter_negative": {
+            "positives": 437,
+            "rows": 10240
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5126
+          },
+          "pass1": {
+            "positives": 44,
+            "rows": 1048
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1+pass2": {
+          "abstain": {
+            "positives": 600,
+            "rows": 9084
+          },
+          "filter_negative": {
+            "positives": 437,
+            "rows": 10240
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5126
+          },
+          "pass1": {
+            "positives": 44,
+            "rows": 1048
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        }
+      },
+      "fold": 2,
+      "gate_rejections": {
+        "calls": [
+          {
+            "call": "pass1.call0",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call1",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call2",
+            "candidates": 190,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 90
+          },
+          {
+            "call": "pass1.call3",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call4",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call5",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass2.call0",
+            "candidates": 66,
+            "pass": "pass2",
+            "rejected": 0,
+            "valid": 66
+          }
+        ],
+        "consistent": true,
+        "pass1": {
+          "aggregate": {
+            "pass1|fold2|pass1.call0": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold2|pass1.call1": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold2|pass1.call2": {
+              "candidates": 190,
+              "eligible": 90,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold2|pass1.call3": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold2|pass1.call4": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            },
+            "pass1|fold2|pass1.call5": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 0
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "leakage_rate",
+            "leakage_abs",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "leakage_rate",
+            "precision",
+            "recall",
+            "subscribers"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 1190,
+            "eligible": 590,
+            "rejected": 600
+          }
+        },
+        "pass2": {
+          "aggregate": {
+            "pass2|fold2|pass2.call0": {
+              "candidates": 66,
+              "eligible": 66,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "precision_high": 0,
+                "precision_low": 0,
+                "recall_high": 0,
+                "recall_low": 0
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "recall_low",
+            "recall_high",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "precision",
+            "recall"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 66,
+            "eligible": 66,
+            "rejected": 0
+          }
+        },
+        "problems": [],
+        "role": "reporting only: selection and decisions are unchanged"
+      },
+      "generation": {
+        "consistent": true,
+        "depths": [
+          {
+            "accepted": 6,
+            "beam": 3,
+            "considered": 4740,
+            "depth": 2,
+            "distinct": 3,
+            "fold": 2,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 71,
+            "precision": {
+              "max": 0.24444444444444444,
+              "median": 0.20618556701030927,
+              "min": 0.2,
+              "n": 3,
+              "q1": 0.20309278350515464,
+              "q3": 0.22531500572737684
+            },
+            "rejected": {
+              "coverage_cap": 58,
+              "insufficient_support": 510,
+              "missing_rule_feature": 162,
+              "precision_range": 3538
+            },
+            "support": {
+              "max": 97.0,
+              "median": 65.0,
+              "min": 45.0,
+              "n": 3,
+              "q1": 55.0,
+              "q3": 81.0
+            }
+          },
+          {
+            "accepted": 65,
+            "beam": 63,
+            "considered": 176,
+            "depth": 3,
+            "distinct": 63,
+            "fold": 2,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 5,
+            "parents": 3,
+            "precision": {
+              "max": 0.52,
+              "median": 0.23880597014925373,
+              "min": 0.2,
+              "n": 63,
+              "q1": 0.20618556701030927,
+              "q3": 0.2532051282051282
+            },
+            "rejected": {
+              "insufficient_support": 52,
+              "precision_range": 34
+            },
+            "support": {
+              "max": 97.0,
+              "median": 52.0,
+              "min": 25.0,
+              "n": 63,
+              "q1": 44.0,
+              "q3": 66.0
+            }
+          }
+        ],
+        "problems": [],
+        "role": "reporting only: generation and selection are unchanged"
+      },
+      "nodes": {
+        "fit_f2": {
+          "attempt": 1,
+          "content_sha256": "c2e91813d5b75fc98789c30a1d560f2dffbad440a1cfe67fda6def77473d6a2c",
+          "status": "completed"
+        }
+      },
+      "pass2_population": 9174,
+      "pass2_selection": {
+        "base_reuse_limit": 40,
+        "candidates_after_gates": 66,
+        "candidates_after_merge": 51,
+        "max_rules": 8,
+        "min_rules": 2,
+        "novelty_floor": [
+          0.25,
+          1
+        ],
+        "phase1": {
+          "problems": [],
+          "sol_status": 0,
+          "solver_log": {
+            "bound": null,
+            "bound_basis": null,
+            "gap_abs": null,
+            "gap_rel": null,
+            "objective": null,
+            "result": null,
+            "source": "cbc_log"
+          },
+          "state": "infeasible",
+          "status": "Infeasible"
+        },
+        "scoring_mode": "recall_first",
+        "source": "infeasible",
+        "union_indicators": 50,
+        "union_leakage_cap": null,
+        "union_objective": "rows",
+        "union_ratio": "precision",
+        "union_ratio_floor": "33/100",
+        "union_support_floor": 75,
+        "union_weight": "rows"
+      },
+      "points": {
+        "filter": {
+          "abstained": 10132,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 9488,
+          "abstained_positive": 644,
+          "abstention_rate": 0.397364499176406,
+          "automatic_loss": 0.1618950505922033,
+          "balanced_accuracy": 0.7807627999337814,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.602635500823594,
+          "effective_f1": 0.4634236910508726,
+          "effective_f2": 0.5526036131774708,
+          "effective_recall": 0.6339315949881477,
+          "effective_specificity": 0.43481925038811264,
+          "f1": 0.5035642232683255,
+          "f2": 0.6517198161815904,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 437,
+          "fp": 3254,
+          "issued_negative": 10240,
+          "issued_positive": 5126,
+          "kept": 15366,
+          "negative_retention": 0.5791528055001108,
+          "negatives": 22545,
+          "npv": 0.95732421875,
+          "positive_retention": 0.781916694886556,
+          "positives": 2953,
+          "precision": 0.3651970347249317,
+          "retained_prevalence": 0.15026682285565535,
+          "retained_recall": 0.8107405803378086,
+          "rows": 25498,
+          "selective_accuracy": 0.7597943511649096,
+          "selective_error": 0.24020564883509046,
+          "selective_risk": 0.2686450605232331,
+          "specificity": 0.7507850195297542,
+          "supported": true,
+          "tn": 9803,
+          "tp": 1872
+        },
+        "filter+pass1": {
+          "abstained": 9084,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8484,
+          "abstained_positive": 600,
+          "abstention_rate": 0.35626323633226137,
+          "automatic_loss": 0.16534630167071926,
+          "balanced_accuracy": 0.7820799350580206,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6437367636677387,
+          "effective_f1": 0.4634236910508726,
+          "effective_f2": 0.5526036131774708,
+          "effective_recall": 0.6339315949881477,
+          "effective_specificity": 0.47935240629851406,
+          "f1": 0.5006016847172082,
+          "f2": 0.6438299628559637,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 481,
+          "fp": 3254,
+          "issued_negative": 11288,
+          "issued_positive": 5126,
+          "kept": 16414,
+          "negative_retention": 0.6236859614105124,
+          "negatives": 22545,
+          "npv": 0.957388377037562,
+          "positive_retention": 0.7968167964781578,
+          "positives": 2953,
+          "precision": 0.3651970347249317,
+          "retained_prevalence": 0.14335323504325576,
+          "retained_recall": 0.7955801104972375,
+          "rows": 25498,
+          "selective_accuracy": 0.7724503472645303,
+          "selective_error": 0.22754965273546973,
+          "selective_risk": 0.2568539052028756,
+          "specificity": 0.7685797596188038,
+          "supported": true,
+          "tn": 10807,
+          "tp": 1872
+        },
+        "filter+pass1+pass2": {
+          "abstained": 9084,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8484,
+          "abstained_positive": 600,
+          "abstention_rate": 0.35626323633226137,
+          "automatic_loss": 0.16534630167071926,
+          "balanced_accuracy": 0.7820799350580206,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6437367636677387,
+          "effective_f1": 0.4634236910508726,
+          "effective_f2": 0.5526036131774708,
+          "effective_recall": 0.6339315949881477,
+          "effective_specificity": 0.47935240629851406,
+          "f1": 0.5006016847172082,
+          "f2": 0.6438299628559637,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 481,
+          "fp": 3254,
+          "issued_negative": 11288,
+          "issued_positive": 5126,
+          "kept": 16414,
+          "negative_retention": 0.6236859614105124,
+          "negatives": 22545,
+          "npv": 0.957388377037562,
+          "positive_retention": 0.7968167964781578,
+          "positives": 2953,
+          "precision": 0.3651970347249317,
+          "retained_prevalence": 0.14335323504325576,
+          "retained_recall": 0.7955801104972375,
+          "rows": 25498,
+          "selective_accuracy": 0.7724503472645303,
+          "selective_error": 0.22754965273546973,
+          "selective_risk": 0.2568539052028756,
+          "specificity": 0.7685797596188038,
+          "supported": true,
+          "tn": 10807,
+          "tp": 1872
+        }
+      },
+      "prepare": {
+        "arbiter_frame": "65984e47735699e9",
+        "edges": {
+          "ebmprob": [
+            0.06286499484713157,
+            0.06791569086651054
+          ],
+          "lrprob": [
+            0.06061030819466786,
+            0.07963091803854226
+          ]
+        },
+        "engineer_reference_sha256": "3d3cf096cb41bd9ab6414aaeacbf9640981c438fae933094ae9f480be7088056",
+        "filter": {
+          "cut_negative": 0.054386502043083575,
+          "cut_positive": 0.09055118110236221,
+          "honest": {
+            "conflicts": 0,
+            "issued_negative": 10240,
+            "issued_positive": 5126,
+            "true_negative": 9803,
+            "true_positive": 1872,
+            "unresolved": 10132
+          },
+          "negative": {
+            "blocks": {
+              "0": {
+                "cut": 0.05,
+                "level": 958
+              },
+              "1": {
+                "cut": 0.055443548387096774,
+                "level": 957
+              },
+              "3": {
+                "cut": 0.05,
+                "level": 957
+              },
+              "4": {
+                "cut": 0.055443548387096774,
+                "level": 957
+              }
+            },
+            "cut": 0.054386502043083575,
+            "level": 957,
+            "selection": {
+              "good": 9803,
+              "issued": 10240
+            },
+            "status": "on"
+          },
+          "positive": {
+            "blocks": {
+              "0": {
+                "cut": 0.09055118110236221,
+                "level": 330
+              },
+              "1": {
+                "cut": 0.09055118110236221,
+                "level": 330
+              },
+              "3": {
+                "cut": 0.09411764705882353,
+                "level": 331
+              },
+              "4": {
+                "cut": 0.09318181818181819,
+                "level": 343
+              }
+            },
+            "cut": 0.09055118110236221,
+            "level": 330,
+            "selection": {
+              "good": 1897,
+              "issued": 5488
+            },
+            "status": "on"
+          },
+          "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+        },
+        "fitting_positives": 2953,
+        "fitting_rows": 25498,
+        "honest_sha256": "f9d4b77fd549f79dd15c149a643deea8bf7fef1261268fa8374f5b50a6a2cd1e",
+        "remainder": {
+          "conflicts": 0,
+          "positives": 644,
+          "rows": 10132
+        },
+        "rows_sha256": "c8aaa46ca3b725c010cbe616829a8b4189f66adb1742cbf4f84aa3550e6dda8f"
+      },
+      "remainder": {
+        "conflicts": 0,
+        "positives": 644,
+        "rows": 10132
+      },
+      "rules": {
+        "pass1": [
+          {
+            "conditions": [
+              [
+                "behav_warm",
+                0
+              ],
+              [
+                "campaign_heavy",
+                0
+              ],
+              [
+                "dow_mid",
+                1
+              ]
+            ],
+            "precision": 0.9561243144424132,
+            "predicted_class": 0,
+            "rule_id": 8495,
+            "support_positives": 24,
+            "support_rows": 547
+          },
+          {
+            "conditions": [
+              [
+                "behav_warm",
+                0
+              ],
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "dow_hot",
+                0
+              ]
+            ],
+            "precision": 0.9600798403193613,
+            "predicted_class": 0,
+            "rule_id": 8418,
+            "support_positives": 20,
+            "support_rows": 501
+          }
+        ],
+        "pass2": []
+      },
+      "selections": {
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        },
+        "status": "complete"
+      },
+      "status": "locked"
+    },
+    "3": {
+      "candidate": null,
+      "cbc": {
+        "phases": [
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.288,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.237,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.365,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.471,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.166,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.135,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.254,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.202,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 4.313,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 4.484,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": null,
+            "seconds": 0.115,
+            "sol_status": 0,
+            "state": "infeasible"
+          }
+        ],
+        "seconds": 173.70818740001414,
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven_infeasible",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        }
+      },
+      "edges": {
+        "ebmprob": [
+          0.06470881035340965,
+          0.0732493407559332
+        ],
+        "lrprob": [
+          0.061106334745060775,
+          0.09478263334194864
+        ]
+      },
+      "filter": {
+        "cut_negative": 0.0518762118089019,
+        "cut_positive": 0.09055118110236221,
+        "honest": {
+          "conflicts": 0,
+          "issued_negative": 11398,
+          "issued_positive": 5149,
+          "true_negative": 10919,
+          "true_positive": 1845,
+          "unresolved": 8940
+        },
+        "negative": {
+          "blocks": {
+            "0": {
+              "cut": 0.051118210862619806,
+              "level": 957
+            },
+            "1": {
+              "cut": 0.0518762118089019,
+              "level": 957
+            },
+            "2": {
+              "cut": 0.051118210862619806,
+              "level": 957
+            },
+            "4": {
+              "cut": 0.05673758865248227,
+              "level": 957
+            }
+          },
+          "cut": 0.0518762118089019,
+          "level": 957,
+          "selection": {
+            "good": 10919,
+            "issued": 11398
+          },
+          "status": "on"
+        },
+        "positive": {
+          "blocks": {
+            "0": {
+              "cut": 0.09055118110236221,
+              "level": 330
+            },
+            "1": {
+              "cut": 0.09055118110236221,
+              "level": 330
+            },
+            "2": {
+              "cut": 0.08960573476702509,
+              "level": 336
+            },
+            "4": {
+              "cut": 0.09055118110236221,
+              "level": 336
+            }
+          },
+          "cut": 0.09055118110236221,
+          "level": 330,
+          "selection": {
+            "good": 1845,
+            "issued": 5149
+          },
+          "status": "on"
+        },
+        "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+      },
+      "fitting_paths": {
+        "filter": {
+          "abstain": {
+            "positives": 627,
+            "rows": 8940
+          },
+          "filter_negative": {
+            "positives": 479,
+            "rows": 11398
+          },
+          "filter_positive": {
+            "positives": 1845,
+            "rows": 5149
+          },
+          "pass1": {
+            "positives": 0,
+            "rows": 0
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1": {
+          "abstain": {
+            "positives": 611,
+            "rows": 8559
+          },
+          "filter_negative": {
+            "positives": 479,
+            "rows": 11398
+          },
+          "filter_positive": {
+            "positives": 1845,
+            "rows": 5149
+          },
+          "pass1": {
+            "positives": 16,
+            "rows": 381
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1+pass2": {
+          "abstain": {
+            "positives": 611,
+            "rows": 8559
+          },
+          "filter_negative": {
+            "positives": 479,
+            "rows": 11398
+          },
+          "filter_positive": {
+            "positives": 1845,
+            "rows": 5149
+          },
+          "pass1": {
+            "positives": 16,
+            "rows": 381
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        }
+      },
+      "fold": 3,
+      "gate_rejections": {
+        "calls": [
+          {
+            "call": "pass1.call0",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call1",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call2",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call3",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call4",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call5",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          }
+        ],
+        "consistent": true,
+        "pass1": {
+          "aggregate": {
+            "pass1|fold3|pass1.call0": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 55
+              }
+            },
+            "pass1|fold3|pass1.call1": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 50
+              }
+            },
+            "pass1|fold3|pass1.call2": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 55
+              }
+            },
+            "pass1|fold3|pass1.call3": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 63
+              }
+            },
+            "pass1|fold3|pass1.call4": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 65
+              }
+            },
+            "pass1|fold3|pass1.call5": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 53
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "leakage_rate",
+            "leakage_abs",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "leakage_rate",
+            "precision",
+            "recall",
+            "subscribers"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 1200,
+            "eligible": 600,
+            "rejected": 600
+          }
+        },
+        "pass2": {
+          "aggregate": {},
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "recall_low",
+            "recall_high",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 0,
+            "eligible": 0,
+            "rejected": 0
+          }
+        },
+        "problems": [],
+        "role": "reporting only: selection and decisions are unchanged"
+      },
+      "generation": {
+        "consistent": true,
+        "depths": [
+          {
+            "accepted": 0,
+            "beam": 0,
+            "considered": 4804,
+            "depth": 2,
+            "distinct": 0,
+            "fold": 3,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 72,
+            "precision": null,
+            "rejected": {
+              "coverage_cap": 42,
+              "insufficient_support": 570,
+              "missing_rule_feature": 160,
+              "precision_range": 3572,
+              "recall_min": 2
+            },
+            "support": null
+          },
+          {
+            "accepted": 0,
+            "beam": 0,
+            "considered": 0,
+            "depth": 3,
+            "distinct": 0,
+            "fold": 3,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 0,
+            "precision": null,
+            "rejected": {},
+            "support": null
+          }
+        ],
+        "problems": [],
+        "role": "reporting only: generation and selection are unchanged"
+      },
+      "nodes": {
+        "fit_f3": {
+          "attempt": 1,
+          "content_sha256": "75c96de664d4da308d3476b111a57c81c73a39cc98f52fdb4086968aa97f552e",
+          "status": "completed"
+        }
+      },
+      "pass2_population": 8522,
+      "pass2_selection": {
+        "candidates": 0,
+        "min_rules": 2,
+        "source": "infeasible",
+        "stage": "candidate generation"
+      },
+      "points": {
+        "filter": {
+          "abstained": 8940,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8313,
+          "abstained_positive": 627,
+          "abstention_rate": 0.3507670577156982,
+          "automatic_loss": 0.16722250559108565,
+          "balanced_accuracy": 0.780795024494882,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6492329422843018,
+          "effective_f1": 0.45555555555555555,
+          "effective_f2": 0.5441514776145815,
+          "effective_recall": 0.6252117926126737,
+          "effective_specificity": 0.4845136670216542,
+          "f1": 0.49377759935768767,
+          "f2": 0.6386292834890965,
+          "feasible": false,
+          "floors_met": false,
+          "fn": 479,
+          "fp": 3304,
+          "issued_negative": 11398,
+          "issued_positive": 5149,
+          "kept": 16547,
+          "negative_retention": 0.6311235356762513,
+          "negatives": 22536,
+          "npv": 0.9579750833479558,
+          "positive_retention": 0.7875296509657743,
+          "positives": 2951,
+          "precision": 0.3583220042726743,
+          "retained_prevalence": 0.14044841965310934,
+          "retained_recall": 0.7938898450946644,
+          "rows": 25487,
+          "selective_accuracy": 0.7713784976128604,
+          "selective_error": 0.22862150238713966,
+          "selective_risk": 0.2575693479180516,
+          "specificity": 0.7677002038950995,
+          "supported": true,
+          "tn": 10919,
+          "tp": 1845
+        },
+        "filter+pass1": {
+          "abstained": 8559,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 7948,
+          "abstained_positive": 611,
+          "abstention_rate": 0.33581826028955936,
+          "automatic_loss": 0.16847804763212618,
+          "balanced_accuracy": 0.780987007234608,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6641817397104406,
+          "effective_f1": 0.45555555555555555,
+          "effective_f2": 0.5441514776145815,
+          "effective_recall": 0.6252117926126737,
+          "effective_specificity": 0.5007099751508697,
+          "f1": 0.4927226599011884,
+          "f2": 0.6358122544627473,
+          "feasible": false,
+          "floors_met": false,
+          "fn": 495,
+          "fp": 3304,
+          "issued_negative": 11779,
+          "issued_positive": 5149,
+          "kept": 16928,
+          "negative_retention": 0.6473198438054668,
+          "negatives": 22536,
+          "npv": 0.9579760590882078,
+          "positive_retention": 0.7929515418502202,
+          "positives": 2951,
+          "precision": 0.3583220042726743,
+          "retained_prevalence": 0.13823251417769375,
+          "retained_recall": 0.7884615384615384,
+          "rows": 25487,
+          "selective_accuracy": 0.775578922495274,
+          "selective_error": 0.2244210775047259,
+          "selective_risk": 0.25366257088846883,
+          "specificity": 0.7735124760076776,
+          "supported": true,
+          "tn": 11284,
+          "tp": 1845
+        },
+        "filter+pass1+pass2": {
+          "abstained": 8559,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 7948,
+          "abstained_positive": 611,
+          "abstention_rate": 0.33581826028955936,
+          "automatic_loss": 0.16847804763212618,
+          "balanced_accuracy": 0.780987007234608,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6641817397104406,
+          "effective_f1": 0.45555555555555555,
+          "effective_f2": 0.5441514776145815,
+          "effective_recall": 0.6252117926126737,
+          "effective_specificity": 0.5007099751508697,
+          "f1": 0.4927226599011884,
+          "f2": 0.6358122544627473,
+          "feasible": false,
+          "floors_met": false,
+          "fn": 495,
+          "fp": 3304,
+          "issued_negative": 11779,
+          "issued_positive": 5149,
+          "kept": 16928,
+          "negative_retention": 0.6473198438054668,
+          "negatives": 22536,
+          "npv": 0.9579760590882078,
+          "positive_retention": 0.7929515418502202,
+          "positives": 2951,
+          "precision": 0.3583220042726743,
+          "retained_prevalence": 0.13823251417769375,
+          "retained_recall": 0.7884615384615384,
+          "rows": 25487,
+          "selective_accuracy": 0.775578922495274,
+          "selective_error": 0.2244210775047259,
+          "selective_risk": 0.25366257088846883,
+          "specificity": 0.7735124760076776,
+          "supported": true,
+          "tn": 11284,
+          "tp": 1845
+        }
+      },
+      "prepare": {
+        "arbiter_frame": "887c41ad0aa30f41",
+        "edges": {
+          "ebmprob": [
+            0.06470881035340965,
+            0.0732493407559332
+          ],
+          "lrprob": [
+            0.061106334745060775,
+            0.09478263334194864
+          ]
+        },
+        "engineer_reference_sha256": "c125a7acf94bee1e2bef4e24bb830b75a2ab5c2fd23c350062c12e4f8bd378ee",
+        "filter": {
+          "cut_negative": 0.0518762118089019,
+          "cut_positive": 0.09055118110236221,
+          "honest": {
+            "conflicts": 0,
+            "issued_negative": 11398,
+            "issued_positive": 5149,
+            "true_negative": 10919,
+            "true_positive": 1845,
+            "unresolved": 8940
+          },
+          "negative": {
+            "blocks": {
+              "0": {
+                "cut": 0.051118210862619806,
+                "level": 957
+              },
+              "1": {
+                "cut": 0.0518762118089019,
+                "level": 957
+              },
+              "2": {
+                "cut": 0.051118210862619806,
+                "level": 957
+              },
+              "4": {
+                "cut": 0.05673758865248227,
+                "level": 957
+              }
+            },
+            "cut": 0.0518762118089019,
+            "level": 957,
+            "selection": {
+              "good": 10919,
+              "issued": 11398
+            },
+            "status": "on"
+          },
+          "positive": {
+            "blocks": {
+              "0": {
+                "cut": 0.09055118110236221,
+                "level": 330
+              },
+              "1": {
+                "cut": 0.09055118110236221,
+                "level": 330
+              },
+              "2": {
+                "cut": 0.08960573476702509,
+                "level": 336
+              },
+              "4": {
+                "cut": 0.09055118110236221,
+                "level": 336
+              }
+            },
+            "cut": 0.09055118110236221,
+            "level": 330,
+            "selection": {
+              "good": 1845,
+              "issued": 5149
+            },
+            "status": "on"
+          },
+          "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+        },
+        "fitting_positives": 2951,
+        "fitting_rows": 25487,
+        "honest_sha256": "2709c6e3c0ba3e92753cf6e7815b2c137696be5ae12f4ae124731dea2b0b6856",
+        "remainder": {
+          "conflicts": 0,
+          "positives": 627,
+          "rows": 8940
+        },
+        "rows_sha256": "f19828bffc07dd827bfd274dd94b6cd577e783bb64ec2b958ddda991950d614a"
+      },
+      "remainder": {
+        "conflicts": 0,
+        "positives": 627,
+        "rows": 8940
+      },
+      "rules": {
+        "pass1": [
+          {
+            "conditions": [
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "dow_low",
+                0
+              ],
+              [
+                "jed_hot",
+                0
+              ]
+            ],
+            "precision": 0.958005249343832,
+            "predicted_class": 0,
+            "rule_id": 8646,
+            "support_positives": 16,
+            "support_rows": 381
+          }
+        ],
+        "pass2": []
+      },
+      "selections": {
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven_infeasible",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        },
+        "status": "complete"
+      },
+      "status": "infeasible"
+    },
+    "4": {
+      "candidate": "filter+pass1",
+      "cbc": {
+        "phases": [
+          {
+            "gap_rel": 0.0,
+            "seconds": 93.418,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 17.868,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 27.118,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 6.868,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 34.386,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 22.008,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 28.877,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 7.57,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 20.806,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 0.319,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 60.428,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          },
+          {
+            "gap_rel": 0.0,
+            "seconds": 15.604,
+            "sol_status": 1,
+            "state": "proven_optimal"
+          }
+        ],
+        "seconds": 501.2240273000207,
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        }
+      },
+      "edges": {
+        "ebmprob": [
+          0.05536594615092909,
+          0.073744769874477
+        ],
+        "lrprob": [
+          0.05909756220371519,
+          0.08059178065332827
+        ]
+      },
+      "filter": {
+        "cut_negative": 0.05100639464348823,
+        "cut_positive": 0.09027169149868536,
+        "honest": {
+          "conflicts": 0,
+          "issued_negative": 10442,
+          "issued_positive": 5101,
+          "true_negative": 10001,
+          "true_positive": 1872,
+          "unresolved": 9753
+        },
+        "negative": {
+          "blocks": {
+            "0": {
+              "cut": 0.05027314050266335,
+              "level": 957
+            },
+            "1": {
+              "cut": 0.05027314050266335,
+              "level": 957
+            },
+            "2": {
+              "cut": 0.05100639464348823,
+              "level": 957
+            },
+            "3": {
+              "cut": 0.05027314050266335,
+              "level": 957
+            }
+          },
+          "cut": 0.05100639464348823,
+          "level": 957,
+          "selection": {
+            "good": 10001,
+            "issued": 10442
+          },
+          "status": "on"
+        },
+        "positive": {
+          "blocks": {
+            "0": {
+              "cut": 0.09027169149868536,
+              "level": 330
+            },
+            "1": {
+              "cut": 0.09027169149868536,
+              "level": 330
+            },
+            "2": {
+              "cut": 0.09206349206349207,
+              "level": 330
+            },
+            "3": {
+              "cut": 0.09206349206349207,
+              "level": 330
+            }
+          },
+          "cut": 0.09027169149868536,
+          "level": 330,
+          "selection": {
+            "good": 1872,
+            "issued": 5101
+          },
+          "status": "on"
+        },
+        "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+      },
+      "fitting_paths": {
+        "filter": {
+          "abstain": {
+            "positives": 636,
+            "rows": 9753
+          },
+          "filter_negative": {
+            "positives": 441,
+            "rows": 10442
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5101
+          },
+          "pass1": {
+            "positives": 0,
+            "rows": 0
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1": {
+          "abstain": {
+            "positives": 615,
+            "rows": 9249
+          },
+          "filter_negative": {
+            "positives": 441,
+            "rows": 10442
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5101
+          },
+          "pass1": {
+            "positives": 21,
+            "rows": 504
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        },
+        "filter+pass1+pass2": {
+          "abstain": {
+            "positives": 615,
+            "rows": 9249
+          },
+          "filter_negative": {
+            "positives": 441,
+            "rows": 10442
+          },
+          "filter_positive": {
+            "positives": 1872,
+            "rows": 5101
+          },
+          "pass1": {
+            "positives": 21,
+            "rows": 504
+          },
+          "pass2": {
+            "positives": 0,
+            "rows": 0
+          }
+        }
+      },
+      "fold": 4,
+      "gate_rejections": {
+        "calls": [
+          {
+            "call": "pass1.call0",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call1",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call2",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call3",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call4",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          },
+          {
+            "call": "pass1.call5",
+            "candidates": 200,
+            "pass": "pass1",
+            "rejected": 100,
+            "valid": 100
+          }
+        ],
+        "consistent": true,
+        "pass1": {
+          "aggregate": {
+            "pass1|fold4|pass1.call0": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 7
+              }
+            },
+            "pass1|fold4|pass1.call1": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 6
+              }
+            },
+            "pass1|fold4|pass1.call2": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 4
+              }
+            },
+            "pass1|fold4|pass1.call3": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 2
+              }
+            },
+            "pass1|fold4|pass1.call4": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 6
+              }
+            },
+            "pass1|fold4|pass1.call5": {
+              "candidates": 200,
+              "eligible": 100,
+              "rejected_by": {
+                "coverage_high": 0,
+                "coverage_low": 0,
+                "leakage_abs": 0,
+                "leakage_rate": 100,
+                "precision_high": 0,
+                "precision_low": 3
+              }
+            }
+          },
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "leakage_rate",
+            "leakage_abs",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [
+            "coverage",
+            "leakage_rate",
+            "precision",
+            "recall",
+            "subscribers"
+          ],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 1200,
+            "eligible": 600,
+            "rejected": 600
+          }
+        },
+        "pass2": {
+          "aggregate": {},
+          "gates": [
+            "precision_low",
+            "precision_high",
+            "recall_low",
+            "recall_high",
+            "coverage_low",
+            "coverage_high"
+          ],
+          "metrics": [],
+          "role": "reporting only: selection and decisions are unchanged",
+          "totals": {
+            "candidates": 0,
+            "eligible": 0,
+            "rejected": 0
+          }
+        },
+        "problems": [],
+        "role": "reporting only: selection and decisions are unchanged"
+      },
+      "generation": {
+        "consistent": true,
+        "depths": [
+          {
+            "accepted": 0,
+            "beam": 0,
+            "considered": 4608,
+            "depth": 2,
+            "distinct": 0,
+            "fold": 4,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 69,
+            "precision": null,
+            "rejected": {
+              "coverage_cap": 38,
+              "insufficient_support": 192,
+              "missing_rule_feature": 160,
+              "precision_range": 3696
+            },
+            "support": null
+          },
+          {
+            "accepted": 0,
+            "beam": 0,
+            "considered": 0,
+            "depth": 3,
+            "distinct": 0,
+            "fold": 4,
+            "meets_union_obligations_alone": 0,
+            "meets_union_precision": 0,
+            "parents": 0,
+            "precision": null,
+            "rejected": {},
+            "support": null
+          }
+        ],
+        "problems": [],
+        "role": "reporting only: generation and selection are unchanged"
+      },
+      "nodes": {
+        "fit_f4": {
+          "attempt": 1,
+          "content_sha256": "caf95e75cafb3ef01b794fb9a1806cb24b1cc5ab5f03b34606851ca2a89efc73",
+          "status": "completed"
+        }
+      },
+      "pass2_population": 8970,
+      "pass2_selection": {
+        "candidates": 0,
+        "min_rules": 2,
+        "source": "infeasible",
+        "stage": "candidate generation"
+      },
+      "points": {
+        "filter": {
+          "abstained": 9753,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 9117,
+          "abstained_positive": 636,
+          "abstention_rate": 0.3855550284629981,
+          "automatic_loss": 0.16251581277672358,
+          "balanced_accuracy": 0.7826360029528456,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.614444971537002,
+          "effective_f1": 0.4650931677018634,
+          "effective_f2": 0.5539444871870747,
+          "effective_recall": 0.6347914547304171,
+          "effective_specificity": 0.4475321072179711,
+          "f1": 0.5049905584030213,
+          "f2": 0.6521284748832996,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 441,
+          "fp": 3229,
+          "issued_negative": 10442,
+          "issued_positive": 5101,
+          "kept": 15543,
+          "negative_retention": 0.5920257752718485,
+          "negatives": 22347,
+          "npv": 0.9577667113579774,
+          "positive_retention": 0.7843336724313327,
+          "positives": 2949,
+          "precision": 0.3669868653205254,
+          "retained_prevalence": 0.14881297046902142,
+          "retained_recall": 0.8093385214007782,
+          "rows": 25296,
+          "selective_accuracy": 0.7638808466833944,
+          "selective_error": 0.23611915331660555,
+          "selective_risk": 0.2644920543009715,
+          "specificity": 0.755933484504913,
+          "supported": true,
+          "tn": 10001,
+          "tp": 1872
+        },
+        "filter+pass1": {
+          "abstained": 9249,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8634,
+          "abstained_positive": 615,
+          "abstention_rate": 0.3656309297912713,
+          "automatic_loss": 0.16417615433270083,
+          "balanced_accuracy": 0.7832932816457541,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6343690702087287,
+          "effective_f1": 0.4650931677018634,
+          "effective_f2": 0.5539444871870747,
+          "effective_recall": 0.6347914547304171,
+          "effective_specificity": 0.4691457466326576,
+          "f1": 0.5035642232683255,
+          "f2": 0.6483341414421279,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 462,
+          "fp": 3229,
+          "issued_negative": 10946,
+          "issued_positive": 5101,
+          "kept": 16047,
+          "negative_retention": 0.6136394146865352,
+          "negatives": 22347,
+          "npv": 0.9577928010232049,
+          "positive_retention": 0.7914547304170906,
+          "positives": 2949,
+          "precision": 0.3669868653205254,
+          "retained_prevalence": 0.14544774724247522,
+          "retained_recall": 0.8020565552699229,
+          "rows": 25296,
+          "selective_accuracy": 0.7699881597806444,
+          "selective_error": 0.23001184021935564,
+          "selective_risk": 0.2588022683367608,
+          "specificity": 0.7645300080215853,
+          "supported": true,
+          "tn": 10484,
+          "tp": 1872
+        },
+        "filter+pass1+pass2": {
+          "abstained": 9249,
+          "abstained_native_fn": 0,
+          "abstained_native_fp": 0,
+          "abstained_native_tn": 0,
+          "abstained_native_tp": 0,
+          "abstained_negative": 8634,
+          "abstained_positive": 615,
+          "abstention_rate": 0.3656309297912713,
+          "automatic_loss": 0.16417615433270083,
+          "balanced_accuracy": 0.7832932816457541,
+          "changed_down_negative": 0,
+          "changed_down_positive": 0,
+          "changed_up_negative": 0,
+          "changed_up_positive": 0,
+          "coverage": 0.6343690702087287,
+          "effective_f1": 0.4650931677018634,
+          "effective_f2": 0.5539444871870747,
+          "effective_recall": 0.6347914547304171,
+          "effective_specificity": 0.4691457466326576,
+          "f1": 0.5035642232683255,
+          "f2": 0.6483341414421279,
+          "feasible": true,
+          "floors_met": true,
+          "fn": 462,
+          "fp": 3229,
+          "issued_negative": 10946,
+          "issued_positive": 5101,
+          "kept": 16047,
+          "negative_retention": 0.6136394146865352,
+          "negatives": 22347,
+          "npv": 0.9577928010232049,
+          "positive_retention": 0.7914547304170906,
+          "positives": 2949,
+          "precision": 0.3669868653205254,
+          "retained_prevalence": 0.14544774724247522,
+          "retained_recall": 0.8020565552699229,
+          "rows": 25296,
+          "selective_accuracy": 0.7699881597806444,
+          "selective_error": 0.23001184021935564,
+          "selective_risk": 0.2588022683367608,
+          "specificity": 0.7645300080215853,
+          "supported": true,
+          "tn": 10484,
+          "tp": 1872
+        }
+      },
+      "prepare": {
+        "arbiter_frame": "9e0e4fad5a282170",
+        "edges": {
+          "ebmprob": [
+            0.05536594615092909,
+            0.073744769874477
+          ],
+          "lrprob": [
+            0.05909756220371519,
+            0.08059178065332827
+          ]
+        },
+        "engineer_reference_sha256": "323abab19af9b99560d03ad38c3fae6a639000d5596c61770dedc554770c64ba",
+        "filter": {
+          "cut_negative": 0.05100639464348823,
+          "cut_positive": 0.09027169149868536,
+          "honest": {
+            "conflicts": 0,
+            "issued_negative": 10442,
+            "issued_positive": 5101,
+            "true_negative": 10001,
+            "true_positive": 1872,
+            "unresolved": 9753
+          },
+          "negative": {
+            "blocks": {
+              "0": {
+                "cut": 0.05027314050266335,
+                "level": 957
+              },
+              "1": {
+                "cut": 0.05027314050266335,
+                "level": 957
+              },
+              "2": {
+                "cut": 0.05100639464348823,
+                "level": 957
+              },
+              "3": {
+                "cut": 0.05027314050266335,
+                "level": 957
+              }
+            },
+            "cut": 0.05100639464348823,
+            "level": 957,
+            "selection": {
+              "good": 10001,
+              "issued": 10442
+            },
+            "status": "on"
+          },
+          "positive": {
+            "blocks": {
+              "0": {
+                "cut": 0.09027169149868536,
+                "level": 330
+              },
+              "1": {
+                "cut": 0.09027169149868536,
+                "level": 330
+              },
+              "2": {
+                "cut": 0.09206349206349207,
+                "level": 330
+              },
+              "3": {
+                "cut": 0.09206349206349207,
+                "level": 330
+              }
+            },
+            "cut": 0.09027169149868536,
+            "level": 330,
+            "selection": {
+              "good": 1872,
+              "issued": 5101
+            },
+            "status": "on"
+          },
+          "rule": "whole-tie class prefixes of the Stage 3 calibrated EBM probability; the level of each side is the one whose leave-one-block-out decisions issue the most rows meeting the floor exactly (ties to the lower level). Fitting block j is decided by that procedure run on the other fitting blocks (nested); the outer block by the procedure run on the whole fitting pool"
+        },
+        "fitting_positives": 2949,
+        "fitting_rows": 25296,
+        "honest_sha256": "d3a83ce4fce386a153c5ea51c3da796ddc5bdd47c8d773894d1fd2c7c14e9651",
+        "remainder": {
+          "conflicts": 0,
+          "positives": 636,
+          "rows": 9753
+        },
+        "rows_sha256": "805fb2d52b65302339c32801404c3f985427a6f76aeb200d6a5bd5c23c36496f"
+      },
+      "remainder": {
+        "conflicts": 0,
+        "positives": 636,
+        "rows": 9753
+      },
+      "rules": {
+        "pass1": [
+          {
+            "conditions": [
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "dow_low",
+                0
+              ],
+              [
+                "jed_hot",
+                0
+              ]
+            ],
+            "precision": 0.9600997506234414,
+            "predicted_class": 0,
+            "rule_id": 8299,
+            "support_positives": 16,
+            "support_rows": 401
+          },
+          {
+            "conditions": [
+              [
+                "campaign_heavy",
+                1
+              ],
+              [
+                "dow_hot",
+                0
+              ],
+              [
+                "lr_vote",
+                0
+              ]
+            ],
+            "precision": 0.9557739557739557,
+            "predicted_class": 0,
+            "rule_id": 8254,
+            "support_positives": 18,
+            "support_rows": 407
+          }
+        ],
+        "pass2": []
+      },
+      "selections": {
+        "selections": {
+          "inner_pass1[0]": "proven",
+          "inner_pass1[1]": "proven",
+          "inner_pass1[2]": "proven",
+          "inner_pass1[3]": "proven",
+          "inner_pass1[4]": "proven",
+          "pass1": "proven",
+          "pass2": "proven_infeasible"
+        },
+        "status": "complete"
+      },
+      "status": "locked"
+    }
+  },
+  "format": "pr42.research_record/1",
+  "iteration": 2,
+  "ledger": {
+    "charges": [
+      {
+        "attempt": 1,
+        "node": "fit_f0",
+        "outcome": "completed",
+        "seconds": 190.36959199997364
+      },
+      {
+        "attempt": 1,
+        "node": "fit_f1",
+        "outcome": "completed",
+        "seconds": 200.69089780002832
+      },
+      {
+        "attempt": 1,
+        "node": "fit_f2",
+        "outcome": "completed",
+        "seconds": 298.8391095000552
+      },
+      {
+        "attempt": 1,
+        "node": "fit_f3",
+        "outcome": "completed",
+        "seconds": 173.75286940002115
+      },
+      {
+        "attempt": 1,
+        "node": "fit_f4",
+        "outcome": "completed",
+        "seconds": 501.26968480000505
+      }
+    ],
+    "longest": 501.26968480000505,
+    "seconds": 1364.9221535000834,
+    "two_pass_fits": 5
+  },
+  "plan": "be7f67d067d61c75b4de3cc7f6703e0a7084085366c45c0a2d62dd3db8120a84",
+  "registration": {
+    "canonical_sha256": "4b9be43d0297bb0fede3c875c9c301703445310f349837623e869245d1b22d36",
+    "id": "pr48-step4a-glass-g2",
+    "version": "1.0.0"
+  },
+  "run": {
+    "commit": 4,
+    "finished_utc": "2026-12-23T21:02:30+00:00",
+    "notebook": "selective_cascade.corrections.glass_g2 (PR 48 Commit 4, Step 4A, iteration 2)",
+    "run_id": "c4_20261223_123922",
+    "started_utc": "2026-12-23T20:39:22+00:00"
+  },
+  "seeds": {
+    "bootstrap": 4506,
+    "random_state": 42
+  },
+  "status": "infeasible"
+}

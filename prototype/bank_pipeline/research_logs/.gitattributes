@@ -1,3 +1,12 @@
 # Write-once run records and their SHA-256 receipts are verified as raw bytes.
 pr*/c*_*/**/*.json -text
 pr*/c*_*/**/*.json.sha256 -text
+# PR 48 Step 4A local registration records and their sidecars are byte-exact evidence (selective_cascade.registry).
+pr48/step4a_registry/*.json -text
+pr48/step4a_registry/*.json.sha256 -text
+# PR 48 Step 4A correction runs (G-1 and A0-L): their write-once records, receipts and root records are verified as raw bytes.
+pr48/step4a_corrections/**/*.json -text
+pr48/step4a_corrections/**/*.json.sha256 -text
+# PR 48 Step 4A refinement ledger (amendment 1.2.0): its write-once records and sidecars are verified as raw bytes.
+pr48/step4a_refinement/*.json -text
+pr48/step4a_refinement/*.json.sha256 -text

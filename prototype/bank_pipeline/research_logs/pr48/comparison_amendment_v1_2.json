@@ -1,0 +1,387 @@
+{
+ "id": "pr45.stage4.comparison",
+ "version": "1.2.0",
+ "title": "Downstream comparison amendment 1.2.0 (PR 45 Step 5C comparison specification)",
+ "distinct_from": {
+  "id": "pr48-decision-contract",
+  "version": "1.2.0",
+  "path": "research_logs/pr48/decision_contract_amendment_v1_2.json",
+  "canonical_sha256": "bc93ef47aa92d33adfcf5a2193a01a2182a98bdfa3a76a30bacacd60743da6eb",
+  "note": "Same version number, another document. That one amends the PR 48 decision contract for the R-1 refinement and governs PR 48 development decisions. This one amends the PR 45 comparison specification and governs test-side comparisons in PR 51. Neither changes the other."
+ },
+ "amendment": {
+  "amends": {
+   "path": "research_logs/pr46/comparison_amendment_v1_1.json",
+   "version": "1.1.0",
+   "canonical_sha256": "4ec6df5e425ba42436aae4d6ce51415a37202632934a5118f4f6a726e9119ef2"
+  },
+  "base": {
+   "path": "research_logs/pr45/stage4_comparison_v1.json",
+   "version": "1.0.0",
+   "canonical_sha256": "4f36b4d4ed1082cccc0ebe296a04d6d55712dd0a35342a562c0b5665bbc0ad75"
+  },
+  "kept": "1.0.0 and 1.1.0 stay unchanged. The effective 1.2.0 definitions are the effective 1.1.0 definitions with changes and additions applied; everything not named there stays as written.",
+  "retroactive": "None. No PR 45, PR 46, PR 47 or PR 48 result, verdict, disposition or registration is changed.",
+  "reason": "1.1.0 requires this version before any test-side evaluation of a PR 47 architecture or test-side use of a PR 46 research reference (prospective_amendment). PR 47 and PR 48 are complete, so the final architectures can be named."
+ },
+ "parent_protocol": {
+  "id": "pr45.stage4",
+  "version": "1.0.1",
+  "canonical_sha256": "ba7fc0486dcae7e0cdfbfe401daa468248260c5e3a5084961398f84b9cd40ead",
+  "relation": "Unchanged."
+ },
+ "provenance": "Written on 2026-12-25 and corrected on 2026-12-26 in PR 48 Commit 6, after every PR 48 development result had been accepted. PR 48 computed no test-side outcome, read none and opens no label with this file. This repository records no test-side outcome of a PR 46, PR 47 or PR 48 system (1.1.0 states the same for the PR 45 and PR 46 Stage 4 results). The PR 39 cascades are different: their test-side results are published Phase 1 results on the exposed split, and pr45_baseline and historical_crossover reuse PR 39 artifacts. Those results were known when this file was written. They set no role, family, margin or cut in it.",
+ "changes": [
+  {
+   "path": "contrasts.pr49",
+   "v1_1_0": "Test side: final GLASS against final black-box cascade; each final cascade against the PR 45 baseline of its arm; the controlled 2 x 2 crossover and the normalized-formula contrasts. All use full coverage and the coverage grid, with endpoints AP and loss at matched effective recall. The final architectures are not yet defined: PR 47 builds candidate selective architectures, and the existing four-stage cascades remain the reference baselines. This version registers no test-side contrast of a PR 47 architecture or of a PR 46 research reference; each requires the prospective amendment (prospective_amendment) first. PR 49 here means the test-side comparison PR, whatever its number after the Commit 6 roadmap revision.",
+   "v1_2_0": "Test side: final GLASS against final black-box cascade; each final cascade against the PR 45 baseline of its arm; the controlled 2 x 2 crossover and the normalized-formula contrasts. All use full coverage and the coverage grid, with endpoints AP and loss at matched effective recall. The final cascades are the corrected PR 47 four-stage cascades (systems.corrected_glass and systems.corrected_opaque) at their native full-coverage policies: no PR 48 architecture qualified to replace either (evidence.qualification). The identifier contrasts.pr49 is kept. PR 51 executes it, after the roadmap was renumbered; PR 49 and PR 50 compute none of it.",
+   "reason": "1.1.0 left the final architectures undefined and registered no contrast of a PR 47 architecture."
+  },
+  {
+   "path": "roles.pr46",
+   "v1_1_0": "PR 46 experimental research references, one per arm, authenticated by the Step 6A checkpoint (evidence.checkpoint): GLASS raw EBM B and OPAQUE native Meta-XGBoost, each frozen at full coverage (pr46_references). They are research selections under the PR 46 registrations, not cascade architectures, and they replace neither four-stage cascade (architecture_references). Neither arm adopted a PR 46 review policy, and no PR 46 review policy enters any comparison (review_policies). Reported apart from every role above.",
+   "v1_2_0": "PR 46 experimental research references, one per arm, authenticated by the Step 6A checkpoint (evidence.checkpoint): GLASS raw EBM B and OPAQUE native Meta-XGBoost, each frozen at full coverage (pr46_references). They are research selections under the PR 46 registrations, not cascade architectures, and they replace neither four-stage cascade (architecture_references). Neither arm adopted a PR 46 review policy, and no PR 46 review policy enters any comparison (review_policies). Reported apart from every role above. On the test side each is one secondary comparison within its own arm (families.secondary.pr46), at its frozen full-coverage cut.",
+   "reason": "1.1.0 requires a registered role before any test-side use."
+  }
+ ],
+ "additions": [
+  {
+   "path": "roles.corrected_cascades",
+   "value": "The PR 47 corrected four-stage cascades with as-of features, one per arm, at native full coverage: the final cascades of contrasts.pr49. Frozen on all training rows; deployment not cleared."
+  },
+  {
+   "path": "roles.corrected_selective",
+   "value": "The PR 47 class-specific margin policy kept as each arm's selective reference by the PR 48 decision contract. It was locked per outer fold and chosen on the outer rows it describes. Development evidence only: no full-population lock of it exists."
+  },
+  {
+   "path": "roles.pr48_policies",
+   "value": "The seven executed PR 48 selective policies. None qualified. OPAQUE-A0 and OPAQUE-B0 are designated for Phase 3, R-1 is preserved without designation, and the rest are preserved negative or no-op results. Development evidence only; reported apart from every role above."
+  }
+ ],
+ "systems": {
+  "corrected_glass": {
+   "role": "corrected_cascades",
+   "arm": "glass",
+   "stages": "logistic regression; two-pass ILP router; explainable boosting machine; weighted-confidence formula",
+   "artifact": {
+    "run": "c4_20261213_173854",
+    "name": "glass.joblib",
+    "digest": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859",
+    "frozen_record": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10"
+   },
+   "policy": "native full coverage",
+   "coverage_roles": [
+    "full coverage",
+    "coverage grid (selective_procedure)"
+   ],
+   "test_side": "eligible"
+  },
+  "corrected_opaque": {
+   "role": "corrected_cascades",
+   "arm": "opaque",
+   "stages": "MLP; two-pass random-forest router; XGBoost; Meta-XGBoost",
+   "artifact": {
+    "run": "c4_20261213_173854",
+    "name": "opaque.joblib",
+    "digest": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657",
+    "frozen_record": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10"
+   },
+   "policy": "native full coverage",
+   "coverage_roles": [
+    "full coverage",
+    "coverage grid (selective_procedure)"
+   ],
+   "test_side": "eligible"
+  },
+  "pr45_baseline": {
+   "role": "selected_pr45",
+   "arm": "both",
+   "baseline_record": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+   "policy": "native full coverage",
+   "test_side": "eligible, as registered in 1.0.0"
+  },
+  "pr46_glass_b": {
+   "role": "pr46",
+   "arm": "glass",
+   "reference": "pr46_references.glass (1.1.0)",
+   "policy_digest": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051",
+   "policy": "full coverage at its frozen cut",
+   "test_side": "eligible, secondary"
+  },
+  "pr46_opaque_meta": {
+   "role": "pr46",
+   "arm": "opaque",
+   "reference": "pr46_references.blackbox (1.1.0)",
+   "policy_digest": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+   "policy": "full coverage at its frozen cut",
+   "test_side": "eligible, secondary"
+  },
+  "linear_arbiter": {
+   "role": "linear_and_variants",
+   "arm": "both",
+   "variant": "global Linear Arbiter L0 (unit weights, identity, ridge 0.01)",
+   "records": {
+    "predictive_seal": {
+     "run": "c3_20261202_013515",
+     "content": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3"
+    },
+    "refinement_locks": {
+     "run": "c5_20261202_153537",
+     "content": "15f6ee41e55751eb283aed968d418b3a69640c81a57089d636b13025935dbbfe"
+    }
+   },
+   "policy": "full coverage",
+   "designation": "the designated linear-arbiter reference: a research comparator, rejected as a replacement on both upstreams in PR 45",
+   "test_side": "unavailable: only per-partition fits on the training rows exist. It is reported on those rows and is never refitted under this version"
+  },
+  "historical_crossover": {
+   "role": "controlled_crossover",
+   "arm": "both",
+   "baseline_record": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+   "policy": "full coverage",
+   "test_side": "eligible once PR 51 has registered and fitted the one missing cell (searched Meta-XGBoost on the historical GLASS upstream, on training rows, under the PR 45 full-population procedure). Until then that cell is unavailable"
+  },
+  "pr47_selective_reference": {
+   "role": "corrected_selective",
+   "arm": "both",
+   "locks_record": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+   "policy": {
+    "glass": "F.grid.margin@0.60x0.70",
+    "opaque": "F.grid.margin@0.80x0.70"
+   },
+   "test_side": "not eligible: no full-population lock exists"
+  },
+  "pr48": {
+   "GLASS-A0": {
+    "arm": "glass",
+    "run": "c2_20261220_005121",
+    "locks": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+    "evaluation": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+    "outcome": null,
+    "qualified": false,
+    "phase3_designation": "not designated",
+    "role": "preserved negative or no-op result; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "G-1": {
+    "arm": "glass",
+    "run": "step4a_corrections/c4_20261223_003417",
+    "locks": "4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+    "evaluation": "1ddd128d7a94f6cb269bec8b52c1f73a2c404218334b7230be8373a2cff587b3",
+    "outcome": "344f997051b2e488627f4dadbac6d61a063d5b94c2d28736f69ac96805585e79",
+    "qualified": false,
+    "phase3_designation": "not designated",
+    "role": "preserved negative or no-op result; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "G-2": {
+    "arm": "glass",
+    "run": "step4a_corrections/iteration2/c4_20261223_123922",
+    "locks": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+    "evaluation": null,
+    "outcome": "ac5cb0d6c8e772521fb7b4466d59de6d02a6c1bb6de7a933a2f40a32e744e61e",
+    "qualified": false,
+    "phase3_designation": "not designated",
+    "role": "preserved negative or no-op result; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "R-1": {
+    "arm": "glass",
+    "run": "step4a_corrections/refinement/c4_20261223_213927",
+    "locks": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+    "evaluation": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+    "outcome": "040962b9c4ee1a1dc92f13f4a22f509d70b9d6224da7293c68c2fbb0ec20fe1d",
+    "qualified": false,
+    "phase3_designation": "not designated",
+    "role": "preserved, not designated by PR 48; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "OPAQUE-B0": {
+    "arm": "opaque",
+    "run": "c3_20261220_132028",
+    "locks": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+    "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+    "outcome": null,
+    "qualified": false,
+    "phase3_designation": "designated",
+    "role": "designated for Phase 3; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "OPAQUE-A0": {
+    "arm": "opaque",
+    "run": "c3_20261220_132028",
+    "locks": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+    "evaluation": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+    "outcome": null,
+    "qualified": false,
+    "phase3_designation": "designated",
+    "role": "designated for Phase 3; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "A0-L": {
+    "arm": "opaque",
+    "run": "step4a_corrections/c4_20261223_005925",
+    "locks": "ea416b647dbdf159ce9fa6904398939c1bd022691d4478471951ad44ed87aaad",
+    "evaluation": "0a3ea3649039920e3b3b501ccbf66a400613b605dcc8966bad23f9e3f90ff122",
+    "outcome": "e93e2b969fdee2f08d813356addeffe24bf72f32f15d650c123fb6bcd539e957",
+    "qualified": false,
+    "phase3_designation": "not designated",
+    "role": "preserved negative or no-op result; development evidence",
+    "test_side": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   }
+  }
+ },
+ "evidence": {
+  "qualification": {
+   "run": "c5_20261225_225958",
+   "record": "operating_policies",
+   "content": "33679be1f0d480da98f491b5a7d1c48ad8818964576222739bad74769899f701",
+   "qualified": {
+    "glass": [],
+    "opaque": []
+   }
+  },
+  "corrected_handoff": {
+   "run": "c4_20261213_181405",
+   "record": "step4br_handoff",
+   "content": "c53a421ad6839709dcce8d859660aa26bf287274011b01a54d97bcb3062dff44",
+   "deployment": "not cleared"
+  }
+ },
+ "eligibility": {
+  "rule": "A system enters a test-side contrast only with an artifact and every cut frozen on training rows before the split is opened. A PR 48 policy would also need statistical qualification under the PR 48 decision contract, then full training. No system becomes eligible from a test-side result.",
+  "later": "Phase 3 may fully train a designated policy only under its own registration; a test-side comparison of it then needs a further amendment."
+ },
+ "populations": {
+  "test": {
+   "definition": "the 8,238-row test split (1.0.0 populations.test), already exposed in earlier PRs: development evidence, not independent generalization",
+   "common": "paired contrasts use the rows every compared system scores. The corrected cascades refuse rows before the first as-of day of their training reference; those rows are counted and never scored or imputed",
+   "native": "each historical system also keeps its own 8,238-row denominator",
+   "row_identity": "PR 51 records the SHA-256 of the split's row ids, of the common row ids in source order and of every system's scored rows before it reads a label"
+  },
+  "development": {
+   "rows": 32033,
+   "subscribers": 3697,
+   "use": "PR 47 and PR 48 selective evidence stays on these training-side outer rows and is never pooled with test rows"
+  }
+ },
+ "definitions": {
+  "actions": {
+   "1": "issued positive call",
+   "0": "issued negative call",
+   "-1": "abstained: no automatic call"
+  },
+  "abstention": "predictive only: no rule, head or band qualified the row, or eligible calls conflicted. It is not a decision not to contact a customer",
+  "denominators": "1.0.0 denominators, unchanged: coverage, effective recall and class retention over all common rows; precision, NPV and selective risk over issued rows; an empty denominator is NA",
+  "full_coverage": "a full-coverage system issues a call on every scored row; its metrics are never compared with a selective system's retained metrics without stating coverage"
+ },
+ "selective_procedure": {
+  "coverage_grid": "1.0.0 selective_metrics. Per prescription, one shared confidence cut on the artifact's own final-site inner predictions (training rows), whole ties, applied unchanged to test rows. Confidence: PR 47's registered reliability estimate (primary) and margin",
+  "matching": "Matched coverage and matched positive-flag budgets use training-side cuts; requested and achieved values are both reported. Matching on evaluation rows is descriptive (descriptive_frontier) and becomes no lock",
+  "matched_recall": "The candidate is re-cut on its training-side predictions to the reference's training-side effective recall. The contrast is recall-matched only when the achieved pooled test recalls differ by at most 0.01"
+ },
+ "unavailable": {
+  "rule": "A system, cell or prescription without a training-side artifact or lock stays in its family as an unavailable slot with its reason. Its verdict is inconclusive, the family size is not reduced, and nothing is refitted, relaxed or substituted",
+  "infeasible": "An unattainable target is infeasible (1.0.0 infeasible); a lock that misses a safeguard is reported and flagged",
+  "known": [
+   "linear_arbiter on test rows",
+   "pr47_selective_reference on test rows",
+   "every pr48 policy on test rows",
+   "historical_crossover: searched Meta on the GLASS upstream, until PR 51 fits it"
+  ]
+ },
+ "families": {
+  "primary": {
+   "id": "contrasts.pr49.primary",
+   "m": 6,
+   "level": "1 - 0.05/6, two-sided (Bonferroni)",
+   "endpoints": {
+    "ap": "average precision of each system's decision score",
+    "loss": "whole-system loss (FP 1, FN 2) at matched effective recall"
+   },
+   "slots": [
+    {
+     "id": "T1.ap",
+     "candidate": "corrected_glass",
+     "reference": "corrected_opaque",
+     "endpoint": "ap"
+    },
+    {
+     "id": "T1.loss",
+     "candidate": "corrected_glass",
+     "reference": "corrected_opaque",
+     "endpoint": "loss"
+    },
+    {
+     "id": "T2.ap",
+     "candidate": "corrected_glass",
+     "reference": "pr45_baseline",
+     "endpoint": "ap"
+    },
+    {
+     "id": "T2.loss",
+     "candidate": "corrected_glass",
+     "reference": "pr45_baseline",
+     "endpoint": "loss"
+    },
+    {
+     "id": "T3.ap",
+     "candidate": "corrected_opaque",
+     "reference": "pr45_baseline",
+     "endpoint": "ap"
+    },
+    {
+     "id": "T3.loss",
+     "candidate": "corrected_opaque",
+     "reference": "pr45_baseline",
+     "endpoint": "loss"
+    }
+   ]
+  },
+  "secondary": {
+   "level": "95%, unadjusted; no verdict promotes a system",
+   "crossover": "controlled 2 x 2 (historical upstream x formula or searched Meta)",
+   "normalized": "normalized GLASS formula against the original formula and raw Meta, with its PR 45 disposition carried forward",
+   "pr46": "each PR 46 reference against its arm's corrected cascade and PR 45 baseline",
+   "coverage": "the coverage grid, matched-coverage and matched positive-flag-budget comparisons of the eligible systems"
+  },
+  "orientation": "1.0.0 contrasts.orientation: a benefit, positive for the candidate (AP: candidate minus reference; loss: reference minus candidate)"
+ },
+ "margins": {
+  "loss": 0.005,
+  "average_precision": 0.005,
+  "partial_aurc": 0.005,
+  "recall_match_gap": 0.01,
+  "source": "protocol 1.0.1 and 1.0.0 margins, unchanged",
+  "verdicts": "1.0.0 margins.test_side: interval-only verdicts without a fold-SD condition"
+ },
+ "uncertainty": {
+  "method": "1.0.0 uncertainty.test_side: paired bootstrap stratified by true class, identical draws for every system and contrast",
+  "replicates": 12000,
+  "seed": 4507,
+  "limits": "conditional on the frozen producers; refit and temporal variability are excluded"
+ },
+ "reviewer_scenarios": {
+  "rule": "PR 45 and PR 46 scenarios, unchanged and descriptive: review cost 0.10, 0.25 (primary) and 0.50; reviewer perfect, 0.90/0.90 and 0.80/0.95; FP 1, FN 2",
+  "economics": "They are statistical sensitivity checks. No monetary value, contact cost or cost-sensitive threshold is computed under this version"
+ },
+ "feature_conditioned": {
+  "status": "PR 48 opened no feature-conditioned abstention, so none is compared",
+  "requirement": "A future one is compared first with the same architecture re-locked without its feature predicates (PR 48 decision contract, feature_abstention.score_based_comparator), before any other contrast, under its own registration"
+ },
+ "restrictions": [
+  "The test split is opened once, after PR 51 has verified this file, the frozen artifacts and the training-side cuts. Nothing is tuned, re-cut, added or removed after that.",
+  "Every spent transfer allocation stays closed (1.1.0 evidence_tiers.full_refit_transfer).",
+  "PR 47 and PR 48 outer-row results are development evidence. A point chosen on those rows, the kept selective reference included, becomes no test-side lock.",
+  "Historical results keep their recorded denominators, features and verdicts. The corrected and historical cascades differ in feature construction, and no difference is attributed to one correction.",
+  "Exploratory results are labelled as such and enter no family after the fact."
+ ],
+ "ownership": {
+  "contrasts_pr49": "PR 51",
+  "standalone_baselines": "PR 52",
+  "temporal_and_repeated_splits": "PR 53",
+  "economic_comparison": "Phase 3, under its own registration",
+  "pr48": "registers this version and executes none of it"
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "id": "pr48-step4a-glass-r1",
+ "version": "1.0.0",
+ "status": "registered with amendment 1.2.0 before any R-1 computation: the refinement ledger's record 1 seals this registration and the amendment (refinement register), record 2 seals the runner and its files (refinement implement), record 3 is R-1's single outcome (refinement run)",
+ "roadmap": "PR 48 Commit 4, Step 4A: the final two-pass feasibility refinement (after the correction cycle)",
+ "governing": {
+  "decision_contract": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df",
+  "amendment_1_1_0": {
+   "id": "pr48-decision-contract",
+   "version": "1.1.0",
+   "canonical_sha256": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308"
+  },
+  "amendment_1_2_0": {
+   "id": "pr48-decision-contract",
+   "version": "1.2.0",
+   "path": "research_logs/pr48/decision_contract_amendment_v1_2.json",
+   "sha256_lf": "58c8dabe0a7f06dcd47e40ee554d1a9e02696887f694d4760d06f296e9baa00c"
+  }
+ },
+ "refinement": {
+  "id": "R-1",
+  "arm": "glass",
+  "iteration": null,
+  "role": "amendment 1.2.0's single registered configuration evaluation; not a correction iteration; a diagnostic of both passes' participation and the precision-coverage trade-off"
+ },
+ "base_registration": {
+  "id": "pr48-step2a-glass-a0",
+  "version": "1.1.1",
+  "canonical_sha256": "07ea4b34670aecb77ab15878061ac13a42177b716b819029f0e15f3f7ec87319"
+ },
+ "change": "GLASS-A0 with three registered changes and nothing else: (1) Pass 2 search breadth: the Pass 2 generator keeps every structurally valid depth-2 SUBSCRIBE rule with support >= min_support_pass2 for depth-3 expansion (no depth-2 beam pruning; depth-3 constraints, beam, score and diversity unchanged); (2) Pass 2 thresholds: per-rule precision 0.20 -> 0.15 and support 25 -> 15, union precision 0.33 -> 0.20, union support 75 -> 50, at least 1 rule (was 2); (3) Pass 1 threshold: union NPV 0.957 -> 0.95. Unchanged: the filter (the Commit 2 locks), the OOF remainder procedure, the Pass 2 recall bounds, coverage cap and novelty, the Pass 1 per-rule gates and union support and leakage, the rows objective, CBC settings, the fold lock, the floors (as references) and the comparators. Instrumentation as G-2: the selector's per-rule gates and every Pass 2 generation depth.",
+ "role": "diagnostic: the GLASS floors (precision 0.33, NPV 0.957, effective recall 0.63) stay the fold lock's rule and the evaluation's references; the descriptive evaluation reports every nested candidate in every fold",
+ "thresholds": {
+  "changed": {
+   "min_precision_subscribe": {
+    "registered": 0.2,
+    "r1": 0.15,
+    "stage": "pass2"
+   },
+   "min_support_pass2": {
+    "registered": 25,
+    "r1": 15,
+    "stage": "pass2"
+   },
+   "min_union_precision_pass2": {
+    "registered": 0.33,
+    "r1": 0.2,
+    "stage": "pass2"
+   },
+   "min_union_support_pass2": {
+    "registered": 75,
+    "r1": 50,
+    "stage": "pass2"
+   },
+   "min_pass2_rules": {
+    "registered": 2,
+    "r1": 1,
+    "stage": "pass2"
+   },
+   "min_union_npv_pass1": {
+    "registered": 0.957,
+    "r1": 0.95,
+    "stage": "pass1"
+   }
+  },
+  "unchanged": {
+   "max_coverage_subscribe": 0.99,
+   "recall_global": [
+    0.01,
+    0.35
+   ],
+   "max_pass2_rules": 8,
+   "min_novelty_ratio_pass2": 0.25,
+   "pass2_union_objective": "rows",
+   "min_support_pass1": 120,
+   "min_precision_not_subscribe": 0.93,
+   "max_subscriber_leakage_rate": 0.05,
+   "max_subscriber_leakage_absolute": 800,
+   "min_union_support_pass1": 125,
+   "max_union_leakage_rate_pass1": 0.15,
+   "min_novelty_ratio_pass1": 0.2,
+   "pass1_rules": [
+    1,
+    8
+   ]
+  }
+ },
+ "pass2": {
+  "rule": "the Pass 2 generator's constraints are R1Constraints (a depth-2 SUBSCRIBE rule needs PR 47's depth-2 checks and support >= min_support_pass2) and its beam is R1BeamSearch (the depth-2 SUBSCRIBE beam is not pruned); depth 3 keeps PR 47's checks and width",
+  "generators": "only the Pass 2 generator (built by _fit_oof_remainder with recall_scale) changes its search; the full-population and inner Pass 1 generators are GLASS-A0's",
+  "unchanged_score": "recall^3 x precision x coverage; depth-3 beam width 100; diversity 0.35"
+ },
+ "filter": {
+  "positive_grid": "ceil(0.33 x 1000)...1000 = 330...1000 (GLASS-A0's; G-1's extended grid is not used)",
+  "negative_grid": "ceil(0.957 x 1000)...1000 = 957...1000 (GLASS-A0's)",
+  "constraint": "GLASS-A0's",
+  "reproduced": "G-2 S0 rebuilds every fold's inputs and requires the Commit 2 lock record's"
+ },
+ "unchanged": [
+  "the EBM certainty filter (the Commit 2 locks are reproduced)",
+  "the OOF Pass 1 remainder over 5 inner folds; the Pass 1 generators and per-rule gates",
+  "the evaluator; the Pass 2 recall bounds, coverage cap, novelty 0.25 and at most 8 rules; the rows objective; CBC 300 s per phase and gapRel 0",
+  "the beam score, depth-3 width, complexity 3 and diversity 0.35",
+  "the nested structure, the fold lock and the GLASS floors as references (precision 0.33, NPV 0.957, effective recall 0.63)"
+ ],
+ "arbiter": {
+  "settings_sha256": "f3e1bfbac6f7f1ecc700861a0170f760951063bd52ebacc144bface289c92718",
+  "machinery": "GLASS-A0's ArbiterPipeline with the Pass 2 generator's constraints and beam replaced (R1ArbiterPipeline) and the six thresholds above in its configuration"
+ },
+ "budget": {
+  "configurations": 1,
+  "two_pass_fits": 10,
+  "seconds": 16200,
+  "unit_seconds": 1510,
+  "basis": "amendment 1.2.0 budget: one configuration of 10 two-pass fits within 16,200 s (budgets.discretionary_per_iteration.glass's ceilings)",
+  "measurement": "elapsed seconds of each fit attempt (fold preparation included), summed over every attempt of the run; failed, interrupted and repeated fits count",
+  "admission": "a fit starts only if fewer than 10 fits were charged and charged seconds + max(1,510, longest ended fit) <= 16,200 (an estimate)",
+  "interrupted": "an attempt that never ended is charged its last durable progress (written before the attempt file and every 30 s) plus 30 s, and counts as a fit",
+  "stop": "a refused or stopped fit stops the configuration: unresolved, never scored (budgets.stop)",
+  "enforcement": "the actual ceiling binds throughout: an admitted fit may use only the seconds the ledger leaves, checked after every metered estimator call and CBC phase (the registered 300 s per-phase limit is never shortened, so no solve's semantics change); reaching them stops the fit (failure cause 'ceiling'); after every fit, and again before the locks, the outer actions and the evaluation, charged fits > 10 or charged seconds > 16,200 make the configuration unresolved; every charge and completed receipt is kept"
+ },
+ "fit_graph": {
+  "zero_fit": [
+   "R-1 S0 (screen): per fold, GLASS-A0's inputs rebuilt and compared with the Commit 2 lock record, and the exhaustive admissible Pass 2 set with its optimum under R-1's Pass 2 obligations on the Commit 2 Pass 2 population",
+   "authentication and input assembly",
+   "locks, outer decisions, traces and evaluation"
+  ],
+  "per_fit": {
+   "unit": "glass_two_pass_fit",
+   "selections": 7,
+   "cbc_phases": 14,
+   "ranker_forests": 6,
+   "population": "the fold's honest filter remainder"
+  },
+  "base": "one two-pass fit per fold with a non-empty remainder (at most 5)",
+  "conditional": "one M3 repeat per fold whose base fit ended with an unproven ILP selection (at most 5), after every base fit",
+  "maximum": 10
+ },
+ "stopping": {
+  "S0": "R-1 S0 (zero fits, a screen): no selection under R-1's Pass 2 obligations in any fold of the Commit 2 Pass 2 population; recorded no_op_S0 with no fit",
+  "S1": "any ceiling (fits, seconds, the single retry): the configuration is failed and never scored",
+  "S3": "every fold's lock equal to its Commit 2 lock (status, candidate, filter cuts, edges, rules): no outer scoring",
+  "S2": "otherwise, any fold infeasible: a descriptive outer evaluation of every candidate",
+  "locked": "every fold locked: descriptive evaluation; not qualifying (no exact comparator)"
+ },
+ "expected": {
+  "basis": "zero-estimator-fit replays on fitting rows (equal-importance feature order; the fold forest's order changes only ties): the real Pass 2 generator and selector on the Commit 2 Pass 2 populations, and the real Pass 1 generator and selector in-sample on the arbiter population with the exact Pass 2 optimum on the rows it leaves (an in-sample stand-in for the OOF remainder)",
+  "pass2_on_commit2_population": {
+   "0": "4 rule(s), 160 rows, 32 subscribers",
+   "1": "4 rule(s), 205 rows, 41 subscribers",
+   "2": "3 rule(s), 158 rows, 32 subscribers",
+   "3": "1 rule(s), 72 rows, 15 subscribers",
+   "4": "4 rule(s), 208 rows, 42 subscribers"
+  },
+  "both_passes_in_sample": {
+   "0": {
+    "pass1": "1381 rows, 69 subscribers",
+    "pass2": "190 rows, 38 subscribers",
+    "precision": 0.3358,
+    "npv": 0.9571,
+    "effective_recall": 0.6673,
+    "coverage": 0.7191
+   },
+   "1": {
+    "pass1": "349 rows, 17 subscribers",
+    "pass2": "260 rows, 52 subscribers",
+    "precision": 0.3465,
+    "npv": 0.9572,
+    "effective_recall": 0.6556,
+    "coverage": 0.7577
+   },
+   "2": {
+    "pass1": "1169 rows, 55 subscribers",
+    "pass2": "175 rows, 35 subscribers",
+    "precision": 0.3597,
+    "npv": 0.9569,
+    "effective_recall": 0.6458,
+    "coverage": 0.6553
+   },
+   "3": {
+    "pass1": "1191 rows, 59 subscribers",
+    "pass2": "130 rows, 26 subscribers",
+    "precision": 0.3544,
+    "npv": 0.9573,
+    "effective_recall": 0.634,
+    "coverage": 0.7011
+   },
+   "4": {
+    "pass1": "1629 rows, 81 subscribers",
+    "pass2": "170 rows, 34 subscribers",
+    "precision": 0.3616,
+    "npv": 0.9568,
+    "effective_recall": 0.6463,
+    "coverage": 0.6856
+   }
+  },
+  "locks_in_sample": "by the fold lock rule on these stand-ins: filter+pass1+pass2 in folds 0, 1 and 3 (Pass 2 closes fold 3's effective recall, 0.6252 -> 0.6340); the filter alone in folds 2 and 4, whose integrated NPV the looser Pass 1 takes just below 0.957 (0.9569, 0.9568), so every fold would lock and the outcome would be scored; the fitted locks can differ (OOF remainder, fitted rules)",
+  "outer": "Pass 2's outer precision is expected below its in-sample value (selection from thousands of candidate rules; the label-permutation null reaches comparable subscriber counts in folds 0, 1 and 3); the GLASS floors are references, so folds may be infeasible and the outcome S2 with a descriptive evaluation of every candidate"
+ },
+ "commit2": {
+  "run_id": "c2_20261220_005121",
+  "a0_evaluation": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+  "role": "S0's reproduction check, the Pass 2 populations and S3's existing locks"
+ },
+ "reporting": {
+  "gate_rejections": "every base fit's per-rule quality-gate calls (Pass 1 and Pass 2, every nested OOF selection and the deployment selection): per-candidate predicates, support, metrics, gate outcomes and reason, aggregated per gate, pass, fold and call; reporting only (decisions unchanged)",
+  "generation": "every Pass 2 generation depth of every base fit: parents, rules considered, accepted and rejected by reason, distinct and kept rules, their precision and support, and how many meet the union precision floor and, alone, the union obligations; reporting only",
+  "descriptive": "reporting.descriptive_panel and every_policy through the existing Commit 2-3 endpoint code, plus contrasts at the locked points, the changed-decision subset against C_ref, the fitting-to-outer shift and a Nadeau-Bengio-type sensitivity interval",
+  "row_level": "the candidate's outer actions (all three nested candidates) and traces on the common rows, in the run's outer node and in the iteration_outcome record's registry arrays",
+  "comparison": "GLASS-A0, G-1, G-2 and R-1 (refinement report): configuration, generation and gate counts, selected rules, both passes' contributions, combined metrics, fold stability"
+ },
+ "runs": "research_logs/pr48/step4a_corrections/refinement/ (r1_reservation.json, r1_publication.json, c4_<id>/)"
+}

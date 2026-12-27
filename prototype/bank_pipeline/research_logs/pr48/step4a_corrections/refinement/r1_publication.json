@@ -1,0 +1,13 @@
+{
+ "content_sha256": "862c4be7f8adf292a9b814bfd4faac6868819113a44dc5a7fcb0b10a4625ba41",
+ "kind": "pr48_step4a_correction_publication",
+ "plan_sha256": "5950d65751bca8f659f386fe0cd803f8133fef5634c29f1591b1f29d0066f884",
+ "published_utc": "2026-12-24T05:39:28+00:00",
+ "registration": {
+  "canonical_sha256": "0fb0af08964ea0d33d461ee3ad7712f48711e8396e17d25ee233c56a72634f85",
+  "id": "pr48-step4a-glass-r1",
+  "version": "1.0.0"
+ },
+ "reservation_sha256": "4cc4ab9aa8400ff1e9bdd17030de12038033cad447849c4cc25890bab5196a6f",
+ "run_id": "c4_20261223_213927"
+}

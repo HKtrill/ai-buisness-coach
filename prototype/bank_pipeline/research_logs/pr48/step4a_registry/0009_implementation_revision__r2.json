@@ -1,0 +1,105 @@
+{
+  "arrays": null,
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "afe74cf98f6c339adca0ac71b94350198d54753736499c303c3d71d2a2a0b456",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "failure": "Run A stage 7 KeyError route after comparator release record 8",
+    "modifies": [
+      "selective_cascade/screens.py"
+    ],
+    "reason": "Read fitting routes from the authenticated PR47 OPAQUE stream for E3 only; check row and feature alignment. No model input or gate changes.",
+    "replays": {
+      "comparator_locks:glass": {
+        "arrays": {
+          "differing": [],
+          "names": true,
+          "ok": true
+        },
+        "body": true,
+        "ok": true
+      },
+      "comparator_locks:opaque": {
+        "arrays": {
+          "differing": [],
+          "names": true,
+          "ok": true
+        },
+        "body": true,
+        "ok": true
+      },
+      "comparator_release": {
+        "arrays": {
+          "differing": [],
+          "names": true,
+          "ok": true
+        },
+        "body": true,
+        "ok": true
+      }
+    },
+    "results_replaced": 0,
+    "selfcheck": {
+      "ablation_removes_proxies": true,
+      "e3_null_negative": true,
+      "e3_planted_positive": true,
+      "lock_equals_brute_force": true,
+      "passed": true,
+      "registry_detects_change": true,
+      "registry_refuses_second": true,
+      "whole_ties_kept": true
+    }
+  },
+  "content_sha256": "11b0daf2cb20edc6b7d0d932df3ab6f8eb960b6c051f67fe65179048a33af3dd",
+  "created_utc": "2026-12-23T04:41:17.424530+00:00",
+  "exposure": {
+    "appended": [
+      {
+        "content_sha256": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+        "kind": "comparator_release",
+        "scope": null,
+        "seq": 8,
+        "what": "outer labels of the 32,033 common outer rows released for the comparators' outer points (both arms, C_ref and C_std)"
+      }
+    ],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "1ed6f06bf61f4b8c8262872e31343873",
+  "inputs": {
+    "selective_cascade/screens.py": "2373fc483e2feb0ef801e30f50544bacbbb6467ec6817c6f454a08d25409d26c"
+  },
+  "kind": "implementation_revision",
+  "previous": "f167530b157588aad4cd73742405a3260b5d6a89a1bd5eeee5a031c13e0601c4",
+  "requires": [
+    {
+      "content_sha256": "79ed652cfe0ca62a36f16e655a982588d0b54fce09839fb57ad31b0bcde687f4",
+      "kind": "comparator_implementation",
+      "scope": null,
+      "seq": 2
+    }
+  ],
+  "scope": "r2",
+  "seq": 9,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}

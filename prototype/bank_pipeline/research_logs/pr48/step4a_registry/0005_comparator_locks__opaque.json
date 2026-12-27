@@ -1,0 +1,1755 @@
+{
+  "arrays": {
+    "arrays": {
+      "C_ref.f0.action": {
+        "dtype": "|i1",
+        "sha256": "02f4bdbd41a0efb175d9c0a62b014cacabbb196ccd81b8423b19811fc5840184",
+        "shape": [
+          25219
+        ]
+      },
+      "C_ref.f0.conf.margin": {
+        "dtype": "<f8",
+        "sha256": "2f3e94162765c456c5a1e0d657cb64728746a7d44e2ff55d254f4a055ba77efd",
+        "shape": [
+          25219
+        ]
+      },
+      "C_ref.f0.conf.reliability": {
+        "dtype": "<f8",
+        "sha256": "441f4ea5abca07ea0148f71dd283d5d36e5f1fc6c07d8b95d727b25945a852c2",
+        "shape": [
+          25219
+        ]
+      },
+      "C_ref.f0.native": {
+        "dtype": "|i1",
+        "sha256": "d675dc99d6d1582c99099a9df9286f2ef9b3f83159e068cfa59c31b653843f92",
+        "shape": [
+          25219
+        ]
+      },
+      "C_ref.f0.rows": {
+        "dtype": "<i8",
+        "sha256": "6a27bc5500d56348e351aaf4a337789b836956f11f17367e921a639236722731",
+        "shape": [
+          25219
+        ]
+      },
+      "C_ref.f1.action": {
+        "dtype": "|i1",
+        "sha256": "58dece42334825c11108e9daa55e913752c5350d7924bc2781e16e0fe8ecb01f",
+        "shape": [
+          25423
+        ]
+      },
+      "C_ref.f1.conf.margin": {
+        "dtype": "<f8",
+        "sha256": "3707dd55619ca9086ae2fd213e69c0dde9da97d60822492fd194c0ba6b22ad34",
+        "shape": [
+          25423
+        ]
+      },
+      "C_ref.f1.conf.reliability": {
+        "dtype": "<f8",
+        "sha256": "13ce6d4348a2ec0a58610b4d1bfaa44927c3c2ee25a0cc060acc59c7ecb4c098",
+        "shape": [
+          25423
+        ]
+      },
+      "C_ref.f1.native": {
+        "dtype": "|i1",
+        "sha256": "7060cda3cf7d37e4c737862cd0f9ea14a44c8c17b3a2f2d280f060587cf68afb",
+        "shape": [
+          25423
+        ]
+      },
+      "C_ref.f1.rows": {
+        "dtype": "<i8",
+        "sha256": "779eac548ba7d45ff9fe3cb92410a9a0d2866236ac033acdb2435e3bd8ab3010",
+        "shape": [
+          25423
+        ]
+      },
+      "C_ref.f2.action": {
+        "dtype": "|i1",
+        "sha256": "b61588dee85f43de4cb6fa359c25b0bd0495823d74470211fd6317858d967c7a",
+        "shape": [
+          25498
+        ]
+      },
+      "C_ref.f2.conf.margin": {
+        "dtype": "<f8",
+        "sha256": "df098e546af69dae9017784cffbaa6cb91a954de287bcb7e8dcf3e52744eec97",
+        "shape": [
+          25498
+        ]
+      },
+      "C_ref.f2.conf.reliability": {
+        "dtype": "<f8",
+        "sha256": "ad4302c4e70c2038cc0ab5fdcffb848db9f3edfcfeb65da906b0528bacf7b43d",
+        "shape": [
+          25498
+        ]
+      },
+      "C_ref.f2.native": {
+        "dtype": "|i1",
+        "sha256": "67cae448a98130019edc01d8c24901931e23a8719b1095cadd8fea773487d782",
+        "shape": [
+          25498
+        ]
+      },
+      "C_ref.f2.rows": {
+        "dtype": "<i8",
+        "sha256": "c8aaa46ca3b725c010cbe616829a8b4189f66adb1742cbf4f84aa3550e6dda8f",
+        "shape": [
+          25498
+        ]
+      },
+      "C_ref.f3.action": {
+        "dtype": "|i1",
+        "sha256": "3dd0d749a45e08d12d3883bc3bc7a8948d1648e527ac3ab94c3890a1facda681",
+        "shape": [
+          25487
+        ]
+      },
+      "C_ref.f3.conf.margin": {
+        "dtype": "<f8",
+        "sha256": "84fc03ea5c638df4aa6b261248e924e1921cb6958eb5392a58d5ed667ece4d17",
+        "shape": [
+          25487
+        ]
+      },
+      "C_ref.f3.conf.reliability": {
+        "dtype": "<f8",
+        "sha256": "db2ecacaddeea20fc6131a000d529a13c6e4c6eaf35e901806b660cb0984fe30",
+        "shape": [
+          25487
+        ]
+      },
+      "C_ref.f3.native": {
+        "dtype": "|i1",
+        "sha256": "700518bc0c046a0675dff4785c1fa1e98388ef246597df64b5402246a7611781",
+        "shape": [
+          25487
+        ]
+      },
+      "C_ref.f3.rows": {
+        "dtype": "<i8",
+        "sha256": "f19828bffc07dd827bfd274dd94b6cd577e783bb64ec2b958ddda991950d614a",
+        "shape": [
+          25487
+        ]
+      },
+      "C_ref.f4.action": {
+        "dtype": "|i1",
+        "sha256": "002fa0a42ae4bb6b5d0c86ed1914e97a9366bc335cd676d53f48a5e6152828a7",
+        "shape": [
+          25296
+        ]
+      },
+      "C_ref.f4.conf.margin": {
+        "dtype": "<f8",
+        "sha256": "648625e1f55d877701f8b54f84650af5f9fc3e963e71eca6a0b270490a90ac81",
+        "shape": [
+          25296
+        ]
+      },
+      "C_ref.f4.conf.reliability": {
+        "dtype": "<f8",
+        "sha256": "0858b4a77b7560458727e33418d457acff7be30d99c5ff01748cfc002f4ad20f",
+        "shape": [
+          25296
+        ]
+      },
+      "C_ref.f4.native": {
+        "dtype": "|i1",
+        "sha256": "57a56c653a8eed909267d530c9ee87aff94d7a9ac832903f919e4a2d99088e21",
+        "shape": [
+          25296
+        ]
+      },
+      "C_ref.f4.rows": {
+        "dtype": "<i8",
+        "sha256": "805fb2d52b65302339c32801404c3f985427a6f76aeb200d6a5bd5c23c36496f",
+        "shape": [
+          25296
+        ]
+      },
+      "C_std.f0.action": {
+        "dtype": "|i1",
+        "sha256": "8487db678be25ae30ec4d8d7bedfd721fd1b6a652c02f02fdd2d52f20f7fb08d",
+        "shape": [
+          25219
+        ]
+      },
+      "C_std.f0.conf.own": {
+        "dtype": "<f8",
+        "sha256": "787c3b7618806934b59030a2c99440658439c1d5df81347edeb6c272173b592f",
+        "shape": [
+          25219
+        ]
+      },
+      "C_std.f0.native": {
+        "dtype": "|i1",
+        "sha256": "26755fa9440187a6521cd5dfa4af010d61b95147e4468af122a2f9cd38459c25",
+        "shape": [
+          25219
+        ]
+      },
+      "C_std.f0.rows": {
+        "dtype": "<i8",
+        "sha256": "6a27bc5500d56348e351aaf4a337789b836956f11f17367e921a639236722731",
+        "shape": [
+          25219
+        ]
+      },
+      "C_std.f1.action": {
+        "dtype": "|i1",
+        "sha256": "e451471797fd3a9d2fdc13b359347843658b6850b13f52b3ae4194d5a6e58d7b",
+        "shape": [
+          25423
+        ]
+      },
+      "C_std.f1.conf.own": {
+        "dtype": "<f8",
+        "sha256": "d3eff98ded3921356a655d9d695b0bcd8d30a92eb417dd55363194329bc08c70",
+        "shape": [
+          25423
+        ]
+      },
+      "C_std.f1.native": {
+        "dtype": "|i1",
+        "sha256": "7c1215dc36a08163e780397e9be471f5b5ac3a061f9d58f95886f9b6c9f81b4b",
+        "shape": [
+          25423
+        ]
+      },
+      "C_std.f1.rows": {
+        "dtype": "<i8",
+        "sha256": "779eac548ba7d45ff9fe3cb92410a9a0d2866236ac033acdb2435e3bd8ab3010",
+        "shape": [
+          25423
+        ]
+      },
+      "C_std.f2.action": {
+        "dtype": "|i1",
+        "sha256": "d4da255f9a610ab778cd8367e83e9a863611a73e6c72b010cad998fa38a4a660",
+        "shape": [
+          25498
+        ]
+      },
+      "C_std.f2.conf.own": {
+        "dtype": "<f8",
+        "sha256": "daa9a87972cbd81a4421c552f42afc12a9ce67c6491918caece1ae6bb77ed245",
+        "shape": [
+          25498
+        ]
+      },
+      "C_std.f2.native": {
+        "dtype": "|i1",
+        "sha256": "bb43da09a2bf28f6b2596b893fed34169ad6d06fd884ac6175ed7da67a568138",
+        "shape": [
+          25498
+        ]
+      },
+      "C_std.f2.rows": {
+        "dtype": "<i8",
+        "sha256": "c8aaa46ca3b725c010cbe616829a8b4189f66adb1742cbf4f84aa3550e6dda8f",
+        "shape": [
+          25498
+        ]
+      },
+      "C_std.f3.action": {
+        "dtype": "|i1",
+        "sha256": "f08894c2a74f8ea150406aad6d34145778c531c12b6db6e17c8fdaf17c6e1eec",
+        "shape": [
+          25487
+        ]
+      },
+      "C_std.f3.conf.own": {
+        "dtype": "<f8",
+        "sha256": "3f725b4b36ff002c703a74f574d03f0e82a1dea0fb28b1bfa61a4a1cba2b3631",
+        "shape": [
+          25487
+        ]
+      },
+      "C_std.f3.native": {
+        "dtype": "|i1",
+        "sha256": "e0e3b5176cf50ab88752b55551c1282581842c5e554e72962e6ae72b89057119",
+        "shape": [
+          25487
+        ]
+      },
+      "C_std.f3.rows": {
+        "dtype": "<i8",
+        "sha256": "f19828bffc07dd827bfd274dd94b6cd577e783bb64ec2b958ddda991950d614a",
+        "shape": [
+          25487
+        ]
+      },
+      "C_std.f4.action": {
+        "dtype": "|i1",
+        "sha256": "b6da04653bd2c1d811f0d9f2e66ea18c615f172c41f3604615494edb7aa08948",
+        "shape": [
+          25296
+        ]
+      },
+      "C_std.f4.conf.own": {
+        "dtype": "<f8",
+        "sha256": "5a66ae4ee6330a8b16340ad3c3c05bba4149c64f1b5fe6d7154e5c1b5e8c3441",
+        "shape": [
+          25296
+        ]
+      },
+      "C_std.f4.native": {
+        "dtype": "|i1",
+        "sha256": "b9c5b28f312c10ac34c18e1d2c495a393d60a468fbc2d85aa2d2290e0c7ba099",
+        "shape": [
+          25296
+        ]
+      },
+      "C_std.f4.rows": {
+        "dtype": "<i8",
+        "sha256": "805fb2d52b65302339c32801404c3f985427a6f76aeb200d6a5bd5c23c36496f",
+        "shape": [
+          25296
+        ]
+      }
+    },
+    "file": "comparator_locks__opaque_edad41546194a7f1.npz",
+    "sha256": "c1ad1337f17954715003af64f48686e32fa82b72cf0d426ac13b3dbb420f2fc7"
+  },
+  "base": {
+    "branch": "pr-48-selective-cascade-architectures",
+    "head": "bd11513ea020ef67212262c6844303f1defcb909",
+    "staged_diff_sha256": "eff9dbeb184d9db13598ff97eb19d70fd0701d2ce5c93c58ce21f892b28b5f2e",
+    "status_sha256": "d1a04dc6a393ef8a61926208404c1c6ec77feab36feb26df15afa1e1db9455c7",
+    "unstaged_diff_sha256": "884abafd393171ff21b9983f2bc26a2b0bc59c76e38598ac0f541278c932cc21"
+  },
+  "body": {
+    "arm": "opaque",
+    "comparators": {
+      "C_ref": {
+        "binding": {
+          "archive": "step4a_inner.npz",
+          "archive_sha256": null,
+          "step4a_locks": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68"
+        },
+        "checks": [
+          {
+            "calls": true,
+            "finite": true,
+            "fold": 0,
+            "native_rule": true,
+            "positives": true,
+            "rows": true,
+            "site_locked": true
+          },
+          {
+            "calls": true,
+            "finite": true,
+            "fold": 1,
+            "native_rule": true,
+            "positives": true,
+            "rows": true,
+            "site_locked": true
+          },
+          {
+            "calls": true,
+            "finite": true,
+            "fold": 2,
+            "native_rule": true,
+            "positives": true,
+            "rows": true,
+            "site_locked": true
+          },
+          {
+            "calls": true,
+            "finite": true,
+            "fold": 3,
+            "native_rule": true,
+            "positives": true,
+            "rows": true,
+            "site_locked": true
+          },
+          {
+            "calls": true,
+            "finite": true,
+            "fold": 4,
+            "native_rule": true,
+            "positives": true,
+            "rows": true,
+            "site_locked": true
+          }
+        ],
+        "folds": {
+          "0": {
+            "ordering": "margin",
+            "orderings": {
+              "margin": {
+                "point": {
+                  "coverage": 0.7948372259011063,
+                  "effective_recall": 0.5360406091370559,
+                  "fn": 791,
+                  "fp": 1927,
+                  "kept": 20045,
+                  "npv": 0.9521591871295513,
+                  "positives": 2955,
+                  "precision": 0.4511535175163771,
+                  "retention_negative": 0.7936579231045634,
+                  "retention_positive": 0.8037225042301185,
+                  "rows": 25219,
+                  "selective_risk": 0.17505612372162635,
+                  "tn": 15743,
+                  "tp": 1584
+                },
+                "prefixes": {
+                  "negative": 1920,
+                  "positive": 427
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 1894,
+                    "largest_npv_feasible": {
+                      "cut": 0.14402073621749878,
+                      "kept": 16534,
+                      "positives": 791,
+                      "prefix": 1920
+                    },
+                    "native": 20702,
+                    "npv_failures": 579,
+                    "prefixes": 2473
+                  },
+                  "positive": {
+                    "feasible": 29,
+                    "largest_precision_feasible": {
+                      "cut": 0.25496143102645874,
+                      "kept": 3511,
+                      "positives": 1584,
+                      "prefix": 427
+                    },
+                    "native": 4517,
+                    "precision_failures": 152,
+                    "prefixes": 579,
+                    "recall_failures": 398,
+                    "smallest_recall_feasible": {
+                      "cut": 0.2714458703994751,
+                      "kept": 3378,
+                      "positives": 1541,
+                      "prefix": 399
+                    }
+                  },
+                  "positives": 2955,
+                  "retained_coupling_failures": 0,
+                  "rows": 25219
+                },
+                "status": "locked",
+                "t_negative": 0.14402073621749878,
+                "t_positive": 0.25496143102645874
+              },
+              "reliability": {
+                "point": {
+                  "coverage": 0.7886117609738689,
+                  "effective_recall": 0.5373942470389171,
+                  "fn": 784,
+                  "fp": 1940,
+                  "kept": 19888,
+                  "npv": 0.952078239608802,
+                  "positives": 2955,
+                  "precision": 0.4501133786848073,
+                  "retention_negative": 0.7867409270571326,
+                  "retention_positive": 0.8027072758037225,
+                  "rows": 25219,
+                  "selective_risk": 0.17638777152051488,
+                  "tn": 15576,
+                  "tp": 1588
+                },
+                "prefixes": {
+                  "negative": 1906,
+                  "positive": 427
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 1895,
+                    "largest_npv_feasible": {
+                      "cut": 0.9351299406802988,
+                      "kept": 16360,
+                      "positives": 784,
+                      "prefix": 1906
+                    },
+                    "native": 20702,
+                    "npv_failures": 578,
+                    "prefixes": 2473
+                  },
+                  "positive": {
+                    "feasible": 31,
+                    "largest_precision_feasible": {
+                      "cut": 0.2989048447580143,
+                      "kept": 3528,
+                      "positives": 1588,
+                      "prefix": 427
+                    },
+                    "native": 4517,
+                    "precision_failures": 152,
+                    "prefixes": 579,
+                    "recall_failures": 396,
+                    "smallest_recall_feasible": {
+                      "cut": 0.3226113746454816,
+                      "kept": 3373,
+                      "positives": 1541,
+                      "prefix": 397
+                    }
+                  },
+                  "positives": 2955,
+                  "retained_coupling_failures": 0,
+                  "rows": 25219
+                },
+                "status": "locked",
+                "t_negative": 0.9351299406802988,
+                "t_positive": 0.2989048447580143
+              }
+            },
+            "point": {
+              "coverage": 0.7948372259011063,
+              "effective_recall": 0.5360406091370559,
+              "fn": 791,
+              "fp": 1927,
+              "kept": 20045,
+              "npv": 0.9521591871295513,
+              "positives": 2955,
+              "precision": 0.4511535175163771,
+              "retention_negative": 0.7936579231045634,
+              "retention_positive": 0.8037225042301185,
+              "rows": 25219,
+              "selective_risk": 0.17505612372162635,
+              "tn": 15743,
+              "tp": 1584
+            },
+            "status": "locked",
+            "t_negative": 0.14402073621749878,
+            "t_positive": 0.25496143102645874
+          },
+          "1": {
+            "ordering": "reliability",
+            "orderings": {
+              "margin": {
+                "point": {
+                  "coverage": 0.8158753884278016,
+                  "effective_recall": 0.5271186440677966,
+                  "fn": 829,
+                  "fp": 1900,
+                  "kept": 20742,
+                  "npv": 0.9520448892231156,
+                  "positives": 2950,
+                  "precision": 0.45007235890014474,
+                  "retention_negative": 0.8168913807680328,
+                  "retention_positive": 0.808135593220339,
+                  "rows": 25423,
+                  "selective_risk": 0.17153601388487127,
+                  "tn": 16458,
+                  "tp": 1555
+                },
+                "prefixes": {
+                  "negative": 4539,
+                  "positive": 1871
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4307,
+                    "largest_npv_feasible": {
+                      "cut": 0.12176212668418884,
+                      "kept": 17287,
+                      "positives": 829,
+                      "prefix": 4539
+                    },
+                    "native": 20889,
+                    "npv_failures": 1261,
+                    "prefixes": 5568
+                  },
+                  "positive": {
+                    "feasible": 52,
+                    "largest_precision_feasible": {
+                      "cut": 0.264898419380188,
+                      "kept": 3455,
+                      "positives": 1555,
+                      "prefix": 1871
+                    },
+                    "native": 4534,
+                    "precision_failures": 710,
+                    "prefixes": 2580,
+                    "recall_failures": 1819,
+                    "smallest_recall_feasible": {
+                      "cut": 0.26986056566238403,
+                      "kept": 3380,
+                      "positives": 1534,
+                      "prefix": 1820
+                    }
+                  },
+                  "positives": 2950,
+                  "retained_coupling_failures": 0,
+                  "rows": 25423
+                },
+                "status": "locked",
+                "t_negative": 0.12176212668418884,
+                "t_positive": 0.264898419380188
+              },
+              "reliability": {
+                "point": {
+                  "coverage": 0.817055422255438,
+                  "effective_recall": 0.532542372881356,
+                  "fn": 829,
+                  "fp": 1920,
+                  "kept": 20772,
+                  "npv": 0.9520282391065332,
+                  "positives": 2950,
+                  "precision": 0.45001432254368373,
+                  "retention_negative": 0.8175143505539981,
+                  "retention_positive": 0.8135593220338984,
+                  "rows": 25423,
+                  "selective_risk": 0.17225110725977277,
+                  "tn": 16452,
+                  "tp": 1571
+                },
+                "prefixes": {
+                  "negative": 4534,
+                  "positive": 1897
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4363,
+                    "largest_npv_feasible": {
+                      "cut": 0.9302660470755857,
+                      "kept": 17281,
+                      "positives": 829,
+                      "prefix": 4534
+                    },
+                    "native": 20889,
+                    "npv_failures": 1206,
+                    "prefixes": 5569
+                  },
+                  "positive": {
+                    "feasible": 70,
+                    "largest_precision_feasible": {
+                      "cut": 0.3143957855015443,
+                      "kept": 3491,
+                      "positives": 1571,
+                      "prefix": 1897
+                    },
+                    "native": 4534,
+                    "precision_failures": 694,
+                    "prefixes": 2580,
+                    "recall_failures": 1817,
+                    "smallest_recall_feasible": {
+                      "cut": 0.3225576697350057,
+                      "kept": 3375,
+                      "positives": 1534,
+                      "prefix": 1818
+                    }
+                  },
+                  "positives": 2950,
+                  "retained_coupling_failures": 0,
+                  "rows": 25423
+                },
+                "status": "locked",
+                "t_negative": 0.9302660470755857,
+                "t_positive": 0.3143957855015443
+              }
+            },
+            "point": {
+              "coverage": 0.817055422255438,
+              "effective_recall": 0.532542372881356,
+              "fn": 829,
+              "fp": 1920,
+              "kept": 20772,
+              "npv": 0.9520282391065332,
+              "positives": 2950,
+              "precision": 0.45001432254368373,
+              "retention_negative": 0.8175143505539981,
+              "retention_positive": 0.8135593220338984,
+              "rows": 25423,
+              "selective_risk": 0.17225110725977277,
+              "tn": 16452,
+              "tp": 1571
+            },
+            "status": "locked",
+            "t_negative": 0.9302660470755857,
+            "t_positive": 0.3143957855015443
+          },
+          "2": {
+            "ordering": "margin",
+            "orderings": {
+              "margin": {
+                "point": {
+                  "coverage": 0.7971213428504197,
+                  "effective_recall": 0.5563833389773112,
+                  "fn": 800,
+                  "fp": 2008,
+                  "kept": 20325,
+                  "npv": 0.952021110711287,
+                  "positives": 2953,
+                  "precision": 0.4500136948781156,
+                  "retention_negative": 0.7931692171213129,
+                  "retention_positive": 0.8272942770064341,
+                  "rows": 25498,
+                  "selective_risk": 0.17751537515375154,
+                  "tn": 15874,
+                  "tp": 1643
+                },
+                "prefixes": {
+                  "negative": 4449,
+                  "positive": 1855
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4410,
+                    "largest_npv_feasible": {
+                      "cut": 0.14207860827445984,
+                      "kept": 16674,
+                      "positives": 800,
+                      "prefix": 4449
+                    },
+                    "native": 20983,
+                    "npv_failures": 1282,
+                    "prefixes": 5692
+                  },
+                  "positive": {
+                    "feasible": 212,
+                    "largest_precision_feasible": {
+                      "cut": 0.23737287521362305,
+                      "kept": 3651,
+                      "positives": 1643,
+                      "prefix": 1855
+                    },
+                    "native": 4515,
+                    "precision_failures": 532,
+                    "prefixes": 2385,
+                    "recall_failures": 1641,
+                    "smallest_recall_feasible": {
+                      "cut": 0.2744717597961426,
+                      "kept": 3283,
+                      "positives": 1536,
+                      "prefix": 1642
+                    }
+                  },
+                  "positives": 2953,
+                  "retained_coupling_failures": 0,
+                  "rows": 25498
+                },
+                "status": "locked",
+                "t_negative": 0.14207860827445984,
+                "t_positive": 0.23737287521362305
+              },
+              "reliability": {
+                "point": {
+                  "coverage": 0.7791591497372343,
+                  "effective_recall": 0.5557060616322383,
+                  "fn": 776,
+                  "fp": 2005,
+                  "kept": 19867,
+                  "npv": 0.9521607792367918,
+                  "positives": 2953,
+                  "precision": 0.450082281952825,
+                  "retention_negative": 0.7740075404746063,
+                  "retention_positive": 0.8184896715204877,
+                  "rows": 25498,
+                  "selective_risk": 0.17904062012382344,
+                  "tn": 15445,
+                  "tp": 1641
+                },
+                "prefixes": {
+                  "negative": 4342,
+                  "positive": 1853
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4312,
+                    "largest_npv_feasible": {
+                      "cut": 0.9373366607125199,
+                      "kept": 16221,
+                      "positives": 776,
+                      "prefix": 4342
+                    },
+                    "native": 20983,
+                    "npv_failures": 1382,
+                    "prefixes": 5694
+                  },
+                  "positive": {
+                    "feasible": 216,
+                    "largest_precision_feasible": {
+                      "cut": 0.2866990386463049,
+                      "kept": 3646,
+                      "positives": 1641,
+                      "prefix": 1853
+                    },
+                    "native": 4515,
+                    "precision_failures": 535,
+                    "prefixes": 2386,
+                    "recall_failures": 1637,
+                    "smallest_recall_feasible": {
+                      "cut": 0.3295329263457007,
+                      "kept": 3279,
+                      "positives": 1537,
+                      "prefix": 1638
+                    }
+                  },
+                  "positives": 2953,
+                  "retained_coupling_failures": 0,
+                  "rows": 25498
+                },
+                "status": "locked",
+                "t_negative": 0.9373366607125199,
+                "t_positive": 0.2866990386463049
+              }
+            },
+            "point": {
+              "coverage": 0.7971213428504197,
+              "effective_recall": 0.5563833389773112,
+              "fn": 800,
+              "fp": 2008,
+              "kept": 20325,
+              "npv": 0.952021110711287,
+              "positives": 2953,
+              "precision": 0.4500136948781156,
+              "retention_negative": 0.7931692171213129,
+              "retention_positive": 0.8272942770064341,
+              "rows": 25498,
+              "selective_risk": 0.17751537515375154,
+              "tn": 15874,
+              "tp": 1643
+            },
+            "status": "locked",
+            "t_negative": 0.14207860827445984,
+            "t_positive": 0.23737287521362305
+          },
+          "3": {
+            "ordering": "reliability",
+            "orderings": {
+              "margin": {
+                "point": {
+                  "coverage": 0.7570526150586574,
+                  "effective_recall": 0.5428668248051508,
+                  "fn": 755,
+                  "fp": 1956,
+                  "kept": 19295,
+                  "npv": 0.9520238927368622,
+                  "positives": 2951,
+                  "precision": 0.4502529510961214,
+                  "retention_negative": 0.7515974440894568,
+                  "retention_positive": 0.798712300914944,
+                  "rows": 25487,
+                  "selective_risk": 0.17963202902306297,
+                  "tn": 14982,
+                  "tp": 1602
+                },
+                "prefixes": {
+                  "negative": 4005,
+                  "positive": 1700
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4000,
+                    "largest_npv_feasible": {
+                      "cut": 0.13854044675827026,
+                      "kept": 15737,
+                      "positives": 755,
+                      "prefix": 4005
+                    },
+                    "native": 21103,
+                    "npv_failures": 1458,
+                    "prefixes": 5458
+                  },
+                  "positive": {
+                    "feasible": 119,
+                    "largest_precision_feasible": {
+                      "cut": 0.26163941621780396,
+                      "kept": 3558,
+                      "positives": 1602,
+                      "prefix": 1700
+                    },
+                    "native": 4384,
+                    "precision_failures": 507,
+                    "prefixes": 2207,
+                    "recall_failures": 1581,
+                    "smallest_recall_feasible": {
+                      "cut": 0.27190911769866943,
+                      "kept": 3338,
+                      "positives": 1536,
+                      "prefix": 1582
+                    }
+                  },
+                  "positives": 2951,
+                  "retained_coupling_failures": 0,
+                  "rows": 25487
+                },
+                "status": "locked",
+                "t_negative": 0.13854044675827026,
+                "t_positive": 0.26163941621780396
+              },
+              "reliability": {
+                "point": {
+                  "coverage": 0.7631733825087299,
+                  "effective_recall": 0.547610979329041,
+                  "fn": 761,
+                  "fp": 1975,
+                  "kept": 19451,
+                  "npv": 0.9520176544766709,
+                  "positives": 2951,
+                  "precision": 0.4500139236981342,
+                  "retention_negative": 0.7576322328718494,
+                  "retention_positive": 0.8054896645205015,
+                  "rows": 25487,
+                  "selective_risk": 0.17978510102308365,
+                  "tn": 15099,
+                  "tp": 1616
+                },
+                "prefixes": {
+                  "negative": 4042,
+                  "positive": 1710
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4034,
+                    "largest_npv_feasible": {
+                      "cut": 0.9321454523569181,
+                      "kept": 15860,
+                      "positives": 761,
+                      "prefix": 4042
+                    },
+                    "native": 21103,
+                    "npv_failures": 1424,
+                    "prefixes": 5458
+                  },
+                  "positive": {
+                    "feasible": 107,
+                    "largest_precision_feasible": {
+                      "cut": 0.3120122460403775,
+                      "kept": 3591,
+                      "positives": 1616,
+                      "prefix": 1710
+                    },
+                    "native": 4384,
+                    "precision_failures": 497,
+                    "prefixes": 2207,
+                    "recall_failures": 1603,
+                    "smallest_recall_feasible": {
+                      "cut": 0.3229471532710399,
+                      "kept": 3358,
+                      "positives": 1535,
+                      "prefix": 1604
+                    }
+                  },
+                  "positives": 2951,
+                  "retained_coupling_failures": 0,
+                  "rows": 25487
+                },
+                "status": "locked",
+                "t_negative": 0.9321454523569181,
+                "t_positive": 0.3120122460403775
+              }
+            },
+            "point": {
+              "coverage": 0.7631733825087299,
+              "effective_recall": 0.547610979329041,
+              "fn": 761,
+              "fp": 1975,
+              "kept": 19451,
+              "npv": 0.9520176544766709,
+              "positives": 2951,
+              "precision": 0.4500139236981342,
+              "retention_negative": 0.7576322328718494,
+              "retention_positive": 0.8054896645205015,
+              "rows": 25487,
+              "selective_risk": 0.17978510102308365,
+              "tn": 15099,
+              "tp": 1616
+            },
+            "status": "locked",
+            "t_negative": 0.9321454523569181,
+            "t_positive": 0.3120122460403775
+          },
+          "4": {
+            "ordering": "margin",
+            "orderings": {
+              "margin": {
+                "point": {
+                  "coverage": 0.6931530676786843,
+                  "effective_recall": 0.5344184469311631,
+                  "fn": 672,
+                  "fp": 1926,
+                  "kept": 17534,
+                  "npv": 0.9521094640820981,
+                  "positives": 2949,
+                  "precision": 0.4500285551113649,
+                  "retention_negative": 0.6840291761757731,
+                  "retention_positive": 0.7622923024754154,
+                  "rows": 25296,
+                  "selective_risk": 0.1864948100832668,
+                  "tn": 13360,
+                  "tp": 1576
+                },
+                "prefixes": {
+                  "negative": 4029,
+                  "positive": 1660
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 4029,
+                    "largest_npv_feasible": {
+                      "cut": 0.16940301656723022,
+                      "kept": 14032,
+                      "positives": 672,
+                      "prefix": 4029
+                    },
+                    "native": 20582,
+                    "npv_failures": 1877,
+                    "prefixes": 5906
+                  },
+                  "positive": {
+                    "feasible": 95,
+                    "largest_precision_feasible": {
+                      "cut": 0.24423432350158691,
+                      "kept": 3502,
+                      "positives": 1576,
+                      "prefix": 1660
+                    },
+                    "native": 4714,
+                    "precision_failures": 656,
+                    "prefixes": 2316,
+                    "recall_failures": 1565,
+                    "smallest_recall_feasible": {
+                      "cut": 0.26239341497421265,
+                      "kept": 3327,
+                      "positives": 1534,
+                      "prefix": 1566
+                    }
+                  },
+                  "positives": 2949,
+                  "retained_coupling_failures": 0,
+                  "rows": 25296
+                },
+                "status": "locked",
+                "t_negative": 0.16940301656723022,
+                "t_positive": 0.24423432350158691
+              },
+              "reliability": {
+                "point": {
+                  "coverage": 0.6765101201771031,
+                  "effective_recall": 0.5378094269243812,
+                  "fn": 651,
+                  "fp": 1938,
+                  "kept": 17113,
+                  "npv": 0.9520936051217896,
+                  "positives": 2949,
+                  "precision": 0.4500567536889898,
+                  "retention_negative": 0.665682194478006,
+                  "retention_positive": 0.7585622244828756,
+                  "rows": 25296,
+                  "selective_risk": 0.18932974931338747,
+                  "tn": 12938,
+                  "tp": 1586
+                },
+                "prefixes": {
+                  "negative": 3928,
+                  "positive": 1676
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 3922,
+                    "largest_npv_feasible": {
+                      "cut": 0.9394941861762927,
+                      "kept": 13589,
+                      "positives": 651,
+                      "prefix": 3928
+                    },
+                    "native": 20582,
+                    "npv_failures": 1986,
+                    "prefixes": 5908
+                  },
+                  "positive": {
+                    "feasible": 105,
+                    "largest_precision_feasible": {
+                      "cut": 0.28122411249199414,
+                      "kept": 3524,
+                      "positives": 1586,
+                      "prefix": 1676
+                    },
+                    "native": 4714,
+                    "precision_failures": 642,
+                    "prefixes": 2316,
+                    "recall_failures": 1569,
+                    "smallest_recall_feasible": {
+                      "cut": 0.3042603614298957,
+                      "kept": 3330,
+                      "positives": 1534,
+                      "prefix": 1570
+                    }
+                  },
+                  "positives": 2949,
+                  "retained_coupling_failures": 0,
+                  "rows": 25296
+                },
+                "status": "locked",
+                "t_negative": 0.9394941861762927,
+                "t_positive": 0.28122411249199414
+              }
+            },
+            "point": {
+              "coverage": 0.6931530676786843,
+              "effective_recall": 0.5344184469311631,
+              "fn": 672,
+              "fp": 1926,
+              "kept": 17534,
+              "npv": 0.9521094640820981,
+              "positives": 2949,
+              "precision": 0.4500285551113649,
+              "retention_negative": 0.6840291761757731,
+              "retention_positive": 0.7622923024754154,
+              "rows": 25296,
+              "selective_risk": 0.1864948100832668,
+              "tn": 13360,
+              "tp": 1576
+            },
+            "status": "locked",
+            "t_negative": 0.16940301656723022,
+            "t_positive": 0.24423432350158691
+          }
+        },
+        "orderings": [
+          "reliability",
+          "margin"
+        ],
+        "reason": null,
+        "status": "locked"
+      },
+      "C_std": {
+        "binding": {
+          "f0_xgb_engineered": {
+            "inner_sha256": "fbcbc273751d53e1b554eac9524840fbfcb066b1fc1316e0e0bed5b1f8e61cfd",
+            "lock": "6efb73393b1c7925aa92e232b1bc0c708a1074b532425ee59f3936c56fceb712",
+            "record": "f203aa303ddd2f1743857d631131e35807dad6dfdf9fedd93784d0beb6c749ff"
+          },
+          "f1_xgb_engineered": {
+            "inner_sha256": "0d8b82d525b68d955ef3014ae04177e01f26d659d1c551905bdb6867dfa8a75d",
+            "lock": "623ea4b53b86a6dcd82e3d3992c5da40b94f34bd1a41d879fd9ba3e9939b4892",
+            "record": "d92ca30304facd1e21b437dec057fd3a3de99b2d37305f8720f9e1a947d91cb7"
+          },
+          "f2_xgb_engineered": {
+            "inner_sha256": "83a4c50b769bca38e1ff34d7adb64075bdfbd4e29beee79a513147605c6f0554",
+            "lock": "d4e0f281157cc9797162d0175353ce3f227bf1a596761a9f3f1ee24b09c563f3",
+            "record": "177147babdb41ec1fec8c99765e872ba55086813204614c27fb785873856c57e"
+          },
+          "f3_xgb_engineered": {
+            "inner_sha256": "4ef18bc6505b9b9987d9d97abfdc83b59e82b98439fc3e89e5a0581fa157d7fa",
+            "lock": "49da1d3d448e944d44989d56befe81eca4768de9e3c84700df144a2c8146d699",
+            "record": "9b1f5d8811e7bb52b95e8e2e4c7f9b3caa3654c49ea67ee89778ceeedd94b42f"
+          },
+          "f4_xgb_engineered": {
+            "inner_sha256": "90a1ea0c234e0133d73362e7ccec424915bb58594edc73ed5360e9c6de42eec9",
+            "lock": "32e6d56d1184eef208e0c9d953d5e6b5418bcb39ceabf4eae8711917438ef7b0",
+            "record": "79526d73a07c830c6911c226f31d1b384742de1e767e4a307004a64172125afd"
+          }
+        },
+        "cell": "xgb_engineered",
+        "checks": [
+          {
+            "finite": true,
+            "fitting_rows": 25219,
+            "fold": 0,
+            "inner_rows": 25627,
+            "missing": 0,
+            "outside_block": true,
+            "present": true,
+            "unique": true
+          },
+          {
+            "finite": true,
+            "fitting_rows": 25423,
+            "fold": 1,
+            "inner_rows": 25620,
+            "missing": 0,
+            "outside_block": true,
+            "present": true,
+            "unique": true
+          },
+          {
+            "finite": true,
+            "fitting_rows": 25498,
+            "fold": 2,
+            "inner_rows": 25634,
+            "missing": 0,
+            "outside_block": true,
+            "present": true,
+            "unique": true
+          },
+          {
+            "finite": true,
+            "fitting_rows": 25487,
+            "fold": 3,
+            "inner_rows": 25623,
+            "missing": 0,
+            "outside_block": true,
+            "present": true,
+            "unique": true
+          },
+          {
+            "finite": true,
+            "fitting_rows": 25296,
+            "fold": 4,
+            "inner_rows": 25628,
+            "missing": 0,
+            "outside_block": true,
+            "present": true,
+            "unique": true
+          }
+        ],
+        "cut_scale": "raw",
+        "folds": {
+          "0": {
+            "ordering": "own",
+            "orderings": {
+              "own": {
+                "point": {
+                  "coverage": 0.8307228676791308,
+                  "effective_recall": 0.5634517766497462,
+                  "fn": 828,
+                  "fp": 2035,
+                  "kept": 20950,
+                  "npv": 0.952,
+                  "positives": 2955,
+                  "precision": 0.45,
+                  "retention_negative": 0.82900646784046,
+                  "retention_positive": 0.8436548223350254,
+                  "rows": 25219,
+                  "selective_risk": 0.17618138424821003,
+                  "tn": 16422,
+                  "tp": 1665
+                },
+                "prefixes": {
+                  "negative": 14269,
+                  "positive": 3523
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 14117,
+                    "largest_npv_feasible": {
+                      "cut": 0.15721385478973393,
+                      "kept": 17250,
+                      "positives": 828,
+                      "prefix": 14269
+                    },
+                    "native": 20759,
+                    "npv_failures": 2817,
+                    "prefixes": 16934
+                  },
+                  "positive": {
+                    "feasible": 380,
+                    "largest_precision_feasible": {
+                      "cut": 0.14131451845169063,
+                      "kept": 3700,
+                      "positives": 1665,
+                      "prefix": 3523
+                    },
+                    "native": 4460,
+                    "precision_failures": 691,
+                    "prefixes": 4214,
+                    "recall_failures": 3143,
+                    "smallest_recall_feasible": {
+                      "cut": 0.19249869585037227,
+                      "kept": 3300,
+                      "positives": 1537,
+                      "prefix": 3144
+                    }
+                  },
+                  "positives": 2955,
+                  "retained_coupling_failures": 0,
+                  "rows": 25219
+                },
+                "status": "locked",
+                "t_negative": 0.15721385478973393,
+                "t_positive": 0.14131451845169063
+              }
+            },
+            "point": {
+              "coverage": 0.8307228676791308,
+              "effective_recall": 0.5634517766497462,
+              "fn": 828,
+              "fp": 2035,
+              "kept": 20950,
+              "npv": 0.952,
+              "positives": 2955,
+              "precision": 0.45,
+              "retention_negative": 0.82900646784046,
+              "retention_positive": 0.8436548223350254,
+              "rows": 25219,
+              "selective_risk": 0.17618138424821003,
+              "tn": 16422,
+              "tp": 1665
+            },
+            "status": "locked",
+            "t_negative": 0.15721385478973393,
+            "t_positive": 0.14131451845169063
+          },
+          "1": {
+            "ordering": "own",
+            "orderings": {
+              "own": {
+                "point": {
+                  "coverage": 0.8270070408685049,
+                  "effective_recall": 0.5677966101694916,
+                  "fn": 830,
+                  "fp": 2047,
+                  "kept": 21025,
+                  "npv": 0.9520314396347455,
+                  "positives": 2950,
+                  "precision": 0.45002686727565827,
+                  "retention_negative": 0.8241000311484893,
+                  "retention_positive": 0.8491525423728814,
+                  "rows": 25423,
+                  "selective_risk": 0.1763139120095125,
+                  "tn": 16473,
+                  "tp": 1675
+                },
+                "prefixes": {
+                  "negative": 14284,
+                  "positive": 3538
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 14284,
+                    "largest_npv_feasible": {
+                      "cut": 0.12650758981704713,
+                      "kept": 17303,
+                      "positives": 830,
+                      "prefix": 14284
+                    },
+                    "native": 20807,
+                    "npv_failures": 2653,
+                    "prefixes": 16937
+                  },
+                  "positive": {
+                    "feasible": 435,
+                    "largest_precision_feasible": {
+                      "cut": 0.18035428762435912,
+                      "kept": 3722,
+                      "positives": 1675,
+                      "prefix": 3538
+                    },
+                    "native": 4616,
+                    "precision_failures": 821,
+                    "prefixes": 4359,
+                    "recall_failures": 3103,
+                    "smallest_recall_feasible": {
+                      "cut": 0.2305286431312561,
+                      "kept": 3269,
+                      "positives": 1534,
+                      "prefix": 3104
+                    }
+                  },
+                  "positives": 2950,
+                  "retained_coupling_failures": 0,
+                  "rows": 25423
+                },
+                "status": "locked",
+                "t_negative": 0.12650758981704713,
+                "t_positive": 0.18035428762435912
+              }
+            },
+            "point": {
+              "coverage": 0.8270070408685049,
+              "effective_recall": 0.5677966101694916,
+              "fn": 830,
+              "fp": 2047,
+              "kept": 21025,
+              "npv": 0.9520314396347455,
+              "positives": 2950,
+              "precision": 0.45002686727565827,
+              "retention_negative": 0.8241000311484893,
+              "retention_positive": 0.8491525423728814,
+              "rows": 25423,
+              "selective_risk": 0.1763139120095125,
+              "tn": 16473,
+              "tp": 1675
+            },
+            "status": "locked",
+            "t_negative": 0.12650758981704713,
+            "t_positive": 0.18035428762435912
+          },
+          "2": {
+            "ordering": "own",
+            "orderings": {
+              "own": {
+                "point": {
+                  "coverage": 0.8042591575809868,
+                  "effective_recall": 0.5753471046393498,
+                  "fn": 803,
+                  "fp": 2076,
+                  "kept": 20507,
+                  "npv": 0.9520081281377002,
+                  "positives": 2953,
+                  "precision": 0.45006622516556294,
+                  "retention_negative": 0.7986249722776669,
+                  "retention_positive": 0.8472739586860819,
+                  "rows": 25498,
+                  "selective_risk": 0.17954844687179988,
+                  "tn": 15929,
+                  "tp": 1699
+                },
+                "prefixes": {
+                  "negative": 13824,
+                  "positive": 3611
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 13721,
+                    "largest_npv_feasible": {
+                      "cut": 0.15506159186363222,
+                      "kept": 16732,
+                      "positives": 803,
+                      "prefix": 13824
+                    },
+                    "native": 20818,
+                    "npv_failures": 3258,
+                    "prefixes": 16979
+                  },
+                  "positive": {
+                    "feasible": 468,
+                    "largest_precision_feasible": {
+                      "cut": 0.15549097537994383,
+                      "kept": 3775,
+                      "positives": 1699,
+                      "prefix": 3611
+                    },
+                    "native": 4680,
+                    "precision_failures": 814,
+                    "prefixes": 4416,
+                    "recall_failures": 3134,
+                    "smallest_recall_feasible": {
+                      "cut": 0.22948781728744505,
+                      "kept": 3274,
+                      "positives": 1536,
+                      "prefix": 3135
+                    }
+                  },
+                  "positives": 2953,
+                  "retained_coupling_failures": 0,
+                  "rows": 25498
+                },
+                "status": "locked",
+                "t_negative": 0.15506159186363222,
+                "t_positive": 0.15549097537994383
+              }
+            },
+            "point": {
+              "coverage": 0.8042591575809868,
+              "effective_recall": 0.5753471046393498,
+              "fn": 803,
+              "fp": 2076,
+              "kept": 20507,
+              "npv": 0.9520081281377002,
+              "positives": 2953,
+              "precision": 0.45006622516556294,
+              "retention_negative": 0.7986249722776669,
+              "retention_positive": 0.8472739586860819,
+              "rows": 25498,
+              "selective_risk": 0.17954844687179988,
+              "tn": 15929,
+              "tp": 1699
+            },
+            "status": "locked",
+            "t_negative": 0.15506159186363222,
+            "t_positive": 0.15549097537994383
+          },
+          "3": {
+            "ordering": "own",
+            "orderings": {
+              "own": {
+                "point": {
+                  "coverage": 0.7874995095538903,
+                  "effective_recall": 0.5659098610640461,
+                  "fn": 785,
+                  "fp": 2041,
+                  "kept": 20071,
+                  "npv": 0.9520171149144254,
+                  "positives": 2951,
+                  "precision": 0.45001347345728915,
+                  "retention_negative": 0.7816826411075612,
+                  "retention_positive": 0.8319213825821755,
+                  "rows": 25487,
+                  "selective_risk": 0.17991131483234518,
+                  "tn": 15575,
+                  "tp": 1670
+                },
+                "prefixes": {
+                  "negative": 13575,
+                  "positive": 3532
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 13574,
+                    "largest_npv_feasible": {
+                      "cut": 0.18141831755638127,
+                      "kept": 16360,
+                      "positives": 785,
+                      "prefix": 13575
+                    },
+                    "native": 21208,
+                    "npv_failures": 3780,
+                    "prefixes": 17354
+                  },
+                  "positive": {
+                    "feasible": 363,
+                    "largest_precision_feasible": {
+                      "cut": 0.12238944768905635,
+                      "kept": 3711,
+                      "positives": 1670,
+                      "prefix": 3532
+                    },
+                    "native": 4279,
+                    "precision_failures": 529,
+                    "prefixes": 4047,
+                    "recall_failures": 3155,
+                    "smallest_recall_feasible": {
+                      "cut": 0.18585271835327144,
+                      "kept": 3311,
+                      "positives": 1535,
+                      "prefix": 3156
+                    }
+                  },
+                  "positives": 2951,
+                  "retained_coupling_failures": 0,
+                  "rows": 25487
+                },
+                "status": "locked",
+                "t_negative": 0.18141831755638127,
+                "t_positive": 0.12238944768905635
+              }
+            },
+            "point": {
+              "coverage": 0.7874995095538903,
+              "effective_recall": 0.5659098610640461,
+              "fn": 785,
+              "fp": 2041,
+              "kept": 20071,
+              "npv": 0.9520171149144254,
+              "positives": 2951,
+              "precision": 0.45001347345728915,
+              "retention_negative": 0.7816826411075612,
+              "retention_positive": 0.8319213825821755,
+              "rows": 25487,
+              "selective_risk": 0.17991131483234518,
+              "tn": 15575,
+              "tp": 1670
+            },
+            "status": "locked",
+            "t_negative": 0.18141831755638127,
+            "t_positive": 0.12238944768905635
+          },
+          "4": {
+            "ordering": "own",
+            "orderings": {
+              "own": {
+                "point": {
+                  "coverage": 0.780123339658444,
+                  "effective_recall": 0.5591726008816548,
+                  "fn": 771,
+                  "fp": 2015,
+                  "kept": 19734,
+                  "npv": 0.9520224019912881,
+                  "positives": 2949,
+                  "precision": 0.4500545851528384,
+                  "retention_negative": 0.7747796124759475,
+                  "retention_positive": 0.8206171583587657,
+                  "rows": 25296,
+                  "selective_risk": 0.18024728894294112,
+                  "tn": 15299,
+                  "tp": 1649
+                },
+                "prefixes": {
+                  "negative": 13257,
+                  "positive": 3481
+                },
+                "reason": null,
+                "report": {
+                  "negative": {
+                    "feasible": 13257,
+                    "largest_npv_feasible": {
+                      "cut": 0.1683212208747864,
+                      "kept": 16070,
+                      "positives": 771,
+                      "prefix": 13257
+                    },
+                    "native": 20801,
+                    "npv_failures": 3677,
+                    "prefixes": 16934
+                  },
+                  "positive": {
+                    "feasible": 346,
+                    "largest_precision_feasible": {
+                      "cut": 0.16407653808593747,
+                      "kept": 3664,
+                      "positives": 1649,
+                      "prefix": 3481
+                    },
+                    "native": 4495,
+                    "precision_failures": 766,
+                    "prefixes": 4247,
+                    "recall_failures": 3135,
+                    "smallest_recall_feasible": {
+                      "cut": 0.20767441511154172,
+                      "kept": 3306,
+                      "positives": 1534,
+                      "prefix": 3136
+                    }
+                  },
+                  "positives": 2949,
+                  "retained_coupling_failures": 0,
+                  "rows": 25296
+                },
+                "status": "locked",
+                "t_negative": 0.1683212208747864,
+                "t_positive": 0.16407653808593747
+              }
+            },
+            "point": {
+              "coverage": 0.780123339658444,
+              "effective_recall": 0.5591726008816548,
+              "fn": 771,
+              "fp": 2015,
+              "kept": 19734,
+              "npv": 0.9520224019912881,
+              "positives": 2949,
+              "precision": 0.4500545851528384,
+              "retention_negative": 0.7747796124759475,
+              "retention_positive": 0.8206171583587657,
+              "rows": 25296,
+              "selective_risk": 0.18024728894294112,
+              "tn": 15299,
+              "tp": 1649
+            },
+            "status": "locked",
+            "t_negative": 0.1683212208747864,
+            "t_positive": 0.16407653808593747
+          }
+        },
+        "known_differences": "its own inner plan and a larger pool; an isotonic map fitted on its own out-of-fold scores (monotone: it changes ties, not order); reported, not corrected",
+        "orderings": [
+          "own"
+        ],
+        "reason": null,
+        "status": "locked"
+      }
+    },
+    "constraints": {
+      "arithmetic": "exact integers",
+      "coverage_min": "1/2",
+      "family": "class-specific two cuts on fixed native calls (whole ties)",
+      "retained_per_class_min": 20,
+      "rule": "constraints.fitting_lock",
+      "ties": [
+        "largest fitting coverage",
+        "fewer fitting FP + 2 FN",
+        "more fitting TP",
+        "the ordering listed first (C_ref: reliability, then margin)"
+      ]
+    },
+    "estimator_fits": 0,
+    "fitting_rows": {
+      "0": {
+        "labels_sha256": "16d41de08045db49f471618bd834f4b9a7ec6b0b44d242a8444117c54386b2a7",
+        "positives": 2955,
+        "rows": 25219,
+        "rows_sha256": "deecc2768cab122437b88d363e9c01de9af0f14fdc84a3bb6b1859ae7e1b0458"
+      },
+      "1": {
+        "labels_sha256": "489d66c7ca55d0b177939b071a4947f78f0019740a980e91182f01ec3a9a9bf9",
+        "positives": 2950,
+        "rows": 25423,
+        "rows_sha256": "3d825b98fca9b568014674ee1cfd45adea1d6b33dde48e49acc3fdbe0a76848a"
+      },
+      "2": {
+        "labels_sha256": "2b9dce22ed6e7e46616ea9dab38a96c42503f93b55a6776bfdac064ee91be827",
+        "positives": 2953,
+        "rows": 25498,
+        "rows_sha256": "ddddfe10d1e09a3cb4a776eacff2889d05ed8c2bb5b439ecbc393307e88cff83"
+      },
+      "3": {
+        "labels_sha256": "1d306b55fd929e4d0a9549e6e683896732a175da9727837297d6096cc6ac4edf",
+        "positives": 2951,
+        "rows": 25487,
+        "rows_sha256": "d34ffc2a22b066560e37cc9a9bf7131d9b2f57d8f67912756cda51a174f0734b"
+      },
+      "4": {
+        "labels_sha256": "6d7dd816f31894630fa726085eed3ff7250f5f65d051a2c0785991a59d6ddd53",
+        "positives": 2949,
+        "rows": 25296,
+        "rows_sha256": "47184e210ff5d9fff2ad096f93fb5b734d73d97ef4ad46977c60d7bbe658710e"
+      }
+    },
+    "floors": {
+      "effective_recall": "13/25",
+      "npv": "119/125",
+      "precision": "9/20"
+    },
+    "outer_access": {
+      "label_guard_closed": true,
+      "outer_labels_released": false,
+      "outer_labels_used": 0,
+      "outer_rows_used": 0,
+      "structural": "corrected_stage4.step4a.assemble builds both arms' fitting and outer site tables, and the training population loader holds every training label; both are dropped after the fitting rows and fitting labels are taken, and neither is used",
+      "used": "each fold's Stage 4 fitting rows and their fitting labels (assemble's authenticated accessor)"
+    }
+  },
+  "content_sha256": "9ae8f25fde32dcd93ace39460b8ebbea236766bb28c2e9abc7f028aefb034eea",
+  "created_utc": "2026-12-23T04:16:01.904815+00:00",
+  "exposure": {
+    "appended": [],
+    "ledger": "amendment exposure_ledger.entries_at_registration plus the chain's exposing records"
+  },
+  "format": "pr48.registration/1",
+  "governing": {
+    "amendment_1_1_0": "e4621b3c9a5c1684ae7c50a60aa1af101ed167585f1b9455b9c1931fec7c4308",
+    "contract_1_0_0": "8713035028ddb812e934261496fd32425c3c395dfa477ed9ede6e49fd138c8df"
+  },
+  "id": "828c66a66f6d4edc8b1b32d0ff49d64e",
+  "inputs": {},
+  "kind": "comparator_locks",
+  "previous": "7575b905aaf0916ffa44a69df13f3a00bb88e7614666da29f91a560953eaa994",
+  "requires": [
+    {
+      "content_sha256": "79ed652cfe0ca62a36f16e655a982588d0b54fce09839fb57ad31b0bcde687f4",
+      "kind": "comparator_implementation",
+      "scope": null,
+      "seq": 2
+    }
+  ],
+  "scope": "opaque",
+  "seq": 5,
+  "software": {
+    "packages": {
+      "PuLP": "3.3.2",
+      "interpret": "0.7.8",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3"
+  }
+}
