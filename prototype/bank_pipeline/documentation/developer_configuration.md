@@ -1,10 +1,41 @@
 # Developer Configuration Surface
 
-Documented in PR 45 Step 5C, with the PR numbers of that time: what it calls PR 47, PR 48 and PR 49 is now PR 48, PR 49 and PR 50. PR 48 implements it in the cascade notebooks with developer controls, and PR 49 consolidates the configuration sources behind it. PR 46 froze two opt-in full-coverage research references. PR 47 develops selective candidates using the original four-stage cascades as references. Each new preset needs its own registration.
+This page has two parts. The first describes the [PR 49 configuration layer](#pr-49-configuration-layer), which PR 49 implements for the corrected PR 47 cascades. The rest is the PR 45 baseline surface, documented in PR 45 Step 5C and kept as the historical reference.
 
-The authoritative values are in the PR 45 `baseline_specification` record (`feature_research.arbiter_baseline`). This page names the settings, their class and where their values come from; it does not copy values that a record already holds.
+**PR numbers.** Two PRs were inserted after this page was first written. The notebooks and developer controls are now PR 49, the consolidation of configuration sources is PR 50, and the controlled comparisons are PR 51. PR 46 froze two opt-in full-coverage research references, PR 47 built the corrected four-stage cascades, and PR 48 developed selective candidates against them; none qualified.
 
-## Configuration classes
+## PR 49 configuration layer
+
+**Status: specified, not implemented.** The [planning record](pr49_planning.md#5-configuration) lists the supported settings by stage. The authoritative values of the corrected cascades are in the PR 47 registrations, [Stages 1–3](../research_logs/pr47/step2b_procedures_v1.json) and [Stage 4](../research_logs/pr47/step4a_execution_v1.json), not in the PR 45 tables below.
+
+Settings fall into two dimensions:
+
+1. **Decision policy.** Acts on existing scores. No model is refitted.
+2. **Architecture and training.** Changes a stage and refits everything that depends on it.
+
+| Parameter class | Behaviour |
+|---|---|
+| Editable, zero-fit | Applies to existing scores after a cut is locked on fitting rows |
+| Editable, fit-requiring | Shows what is refitted and the expected cost, then asks for confirmation |
+| Frozen | Shown, not changeable: population, folds, feature timing, eligibility and seeds |
+| Unsupported | Refused with the reason, for example a stored setting that no code reads |
+
+| Profile | Meaning |
+|---|---|
+| `legacy` | Pointer to the historical PR 39 cascades; the new layer does not run it |
+| `reference` | The corrected PR 47 cascades. The only profile that reproduces sealed results |
+| `conservative`, `balanced`, `aggressive` | Keep 60%, 80% or 90% of the calls in each issued class, under PR 47's margin policy |
+| `custom` | A named base plus explicit overrides in either dimension |
+
+- The preset values are requested retention targets within each issued class, not probability thresholds. The names imply no qualification, superiority, deployment readiness or optimality. Equal values do not make two architectures comparable; what matters is an equal opportunity to perform.
+- `balanced` is unrelated to PR 45's "Balanced, 2%" policy below, which targets effective recall.
+- Selective policies, including the presets, exist for development folds only. New rows can use native full coverage only.
+
+## PR 45 baseline surface
+
+The authoritative values are in the PR 45 `baseline_specification` record (`feature_research.arbiter_baseline`). This part names the settings, their class and where their values come from; it does not copy values that a record already holds.
+
+### Configuration classes
 
 | Class | Meaning | How it changes |
 |---|---|---|
@@ -12,9 +43,9 @@ The authoritative values are in the PR 45 `baseline_specification` record (`feat
 | Experimental research configuration | Registered research settings: Step 5A operating profiles, research comparators, coverage prescriptions | Reported with their registered role; never adopted by being selected in a notebook |
 | Adjustable developer control | Settings a developer may vary to explore or report: review-cost sensitivity, coverage prescription from the registered grid, choice among documented policies | Results carry the status of the policy chosen; adjustment alone never validates anything and never uses test outcomes |
 | Candidate production preset | A named policy with a documented operating range, adoption status and transfer status | Becomes deployable only when adopted under registered criteria and its own transfer is cleared |
-| Deployment-validated policy | Adopted and its own transfer cleared | **None at PR 45** |
+| Deployment-validated policy | Adopted and its own transfer cleared | **None**, through PR 48 |
 
-## Stage settings
+### Stage settings
 
 | Stage | Setting | GLASS | Black-box (OPAQUE) | Class |
 |---|---|---|---|---|
@@ -34,10 +65,10 @@ The authoritative values are in the PR 45 `baseline_specification` record (`feat
 | 4 | Class decision | Native vote: positive when positive weighted votes outweigh negative ones | Raw score ≥ class cut chosen on training-side predictions from {0.10, 0.20, 1/3, 0.50} (sealed nested cuts 0.50) | Frozen reference |
 | 4 | Confidence | Distance from the implied class threshold (two-cut policies); winning vote retired | Distance from the implied class threshold | Experimental |
 | 4 | Call and auto-reject cuts | Two-cut profiles, locked per training partition | same | Experimental |
-| 4 | Review budget | 0, 2% or 5% per class (Step 5A); coverage grid 10–100% for PR 46 and PR 50 research | same | Experimental; budgets are not permanent limits |
+| 4 | Review budget | 0, 2% or 5% per class (Step 5A); coverage grid 10–100% for PR 46 and PR 51 research | same | Experimental; budgets are not permanent limits |
 | 4 | Review cost | 0.25 primary; 0.10 and 0.50 sensitivity | same | Adjustable for reporting |
 
-## Operating policies and presets
+### Operating policies and presets
 
 The policy definitions below come from supplement 1.1.0. Effective recall (ER) and coverage are pooled over the Step 5A outer folds at a 2% budget. Transfer status comes from the Step 5B pool on the PR 43 simulated holdout.
 
@@ -50,17 +81,17 @@ The policy definitions below come from supplement 1.1.0. Effective recall (ER) a
 
 These historical preset ranges cover the 2% budget only. The PR 46 operating landscape and full-coverage selections are documented separately in the [research handoff](../research_logs/pr46/README.md#commit-6--selection-and-limitations).
 
-## Full-population artifacts (Commit 6)
+### Full-population artifacts (PR 45 Commit 6)
 
 `feature_research.arbiter_freeze` fits each selected procedure once on all training rows and locks every policy above on full-population inner predictions. The artifacts are `models/pr45/<run>/{glass,blackbox}_stage4_baseline.joblib`, identified by SHA-256 in that run's `artifact_freeze` record. GLASS reuses the PR 39 GLASS Arbiter's cuts and weights, which PR 43 reproduced exactly; black-box carries its own full-population Meta-XGBoost choice. Both are loadable and executable through the production scorers. New rows must carry the full-population producers' outputs, scored at the full-population router base rate recorded in each artifact, never a training fold's rate (`arbiter_freeze.score(..., new_rows=True)`). Neither is deployment-validated, and the full-population locks inherit each policy's transfer status.
 
 ## Rules
 
-- No configuration is described as production-ready unless it is deployment-validated. Neither PR 45 baseline nor PR 46 research reference has deployment validation.
+- No configuration is described as production-ready unless it is deployment-validated. No PR 45 baseline, PR 46 research reference, PR 47 corrected cascade or PR 48 candidate has deployment validation.
 - Changing a frozen setting creates a new configuration identity, which needs registered evaluation; it never replaces the baseline silently.
 - A preset keeps its own adoption and transfer status. Clearing one policy never extends to another.
 - Developer controls never use test outcomes. Training-side cuts are applied unchanged to evaluation rows.
 - A coverage prescription uses the reference confidence cut or a selection procedure registered before evaluation (for example an exact two-cut policy or an independent reliability estimator). Either way it selects on fitting-local predictions only.
 - Matching coverage on evaluation rows is descriptive. It never produces a lock, adoption evidence or transfer clearance.
-- Stage 2 runs only under its frozen routing contract. A prescription it cannot meet is reported as unavailable; its thresholds are never moved.
-- Research comparators keep their roles: the Linear Arbiter (rejected), normalized GLASS (comparable), the routing variants (not advanced), the operating profiles and the historical abstention mechanisms. They stay available for PR 46 and PR 50.
+- The baseline, `reference` and every preset run Stage 2 under its frozen routing contract. A prescription it cannot meet is reported as unavailable; its thresholds are never moved to meet it. A PR 49 `custom` experiment may vary the supported routing floors, as a new development configuration.
+- Research comparators keep their roles: the Linear Arbiter (rejected), normalized GLASS (comparable), the routing variants (not advanced), the operating profiles and the historical abstention mechanisms. They stay available for PR 46 and PR 51.
