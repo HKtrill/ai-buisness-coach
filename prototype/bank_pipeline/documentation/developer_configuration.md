@@ -6,7 +6,7 @@ This page has two parts. The first describes the [PR 49 configuration layer](#pr
 
 ## PR 49 configuration layer
 
-**Status: specified, not implemented.** The [planning record](pr49_planning.md#5-configuration) lists the supported settings by stage. The authoritative values of the corrected cascades are in the PR 47 registrations, [Stages 1–3](../research_logs/pr47/step2b_procedures_v1.json) and [Stage 4](../research_logs/pr47/step4a_execution_v1.json), not in the PR 45 tables below.
+**Status: specified, not implemented.** What exists is the layer below it, the [cascade workbench](../cascade_workbench/README.md): authenticated references, the [reproduction gate](../cascade_workbench/README.md#the-reproduction-gate), the [recorded environment](../cascade_workbench/README.md#the-environment) and configurable [store locations](../cascade_workbench/README.md#where-the-artifacts-are). An experiment can count as evidence only if the gate had passed on the same machine when it ran. The [planning record](pr49_planning.md#5-configuration) lists the supported settings by stage. The authoritative values of the corrected cascades are in the PR 47 registrations, [Stages 1–3](../research_logs/pr47/step2b_procedures_v1.json) and [Stage 4](../research_logs/pr47/step4a_execution_v1.json), not in the PR 45 tables below.
 
 Settings fall into two dimensions:
 

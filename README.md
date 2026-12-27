@@ -299,13 +299,15 @@ Phase 1 implemented, regenerated, and validated both cascades under frozen, pre-
 - **Registered 2×2 crossover:** each Stage 4 arbiter is evaluated on each upstream cascade (four cells), so the two arbiters can be compared with the upstream cascade held fixed.
 - **Records:** [PR 39 research log index](prototype/bank_pipeline/research_logs/pr39/README.md)
 
+> **Historical path:** the two cascade notebooks and the pinned PR 38 routers are kept to reproduce Phase 1. They use the historical encodings, which draw on labels of later contacts, and their results come from the exposed split below. The corrected cascades (PR 47) use only earlier contacts and are the current reference in both arms. Their results are never combined with these. See the [notebook map](prototype/bank_pipeline/documentation/notebook_map.md#11-historical-and-corrected-cascade-paths).
+
 > **Evaluation scope:** Phase 1 results establish a reproducible comparative baseline under frozen experimental protocols. Because the test split was examined during earlier development, these findings are treated as descriptive. Independent evaluation on previously unexamined data remains necessary for stronger comparative conclusions.
 
 ---
 
 ## 🗺️ Research Roadmap
 
-Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. PR 45 froze the Phase 2 research baseline on the training rows: the six retained Stage 1–3 producers, with the original GLASS Arbiter formula and searched Meta-XGB, each issuing native full-coverage decisions. The **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) and the registered abstention policies were evaluated but not adopted, and neither baseline is deployment-validated. PR 46 froze full-coverage experimental references for GLASS and OPAQUE. Neither arm promoted review. PR 47 integrated and evaluated the corrected four-stage cascades. PR 48 built and evaluated selective cascade architectures: none met the registered criteria, so the corrected four-stage cascades stay the references in both arms ([PR 48 log](prototype/bank_pipeline/research_logs/pr48/README.md)). PR 49 prepares comparison-ready notebooks and developer configuration, and PR 50 consolidates the repository and assesses Phase 2 completion. In Phase 3, PRs 51–53 cover controlled comparisons, standalone baselines and robustness, and Phase 3 is also intended to carry out the scenario-based economic evaluation. PR 54 prepares the publication exports.
+Phase 1 (cascade implementation and validation) is complete. Phase 2 organizes the research notebooks, investigates feature validity and training strategies, and produces optimized cascades. PR 45 froze the Phase 2 research baseline on the training rows: the six retained Stage 1–3 producers, with the original GLASS Arbiter formula and searched Meta-XGB, each issuing native full-coverage decisions. The **GLASS Linear Arbiter** (a regularized logistic model on log-odds voter-confidence signals) and the registered abstention policies were evaluated but not adopted, and neither baseline is deployment-validated. PR 46 froze full-coverage experimental references for GLASS and OPAQUE. Neither arm promoted review. PR 47 integrated and evaluated the corrected four-stage cascades. PR 48 built and evaluated selective cascade architectures: none met the registered criteria, so the corrected four-stage cascades stay the references in both arms ([PR 48 log](prototype/bank_pipeline/research_logs/pr48/README.md)). PR 49 prepares comparison-ready notebooks and developer configuration. Its first part, the [cascade workbench](prototype/bank_pipeline/cascade_workbench/README.md), lists every reference system in one manifest and authenticates it before opening it; the notebooks and configuration profiles are not built yet. PR 50 consolidates the repository and assesses Phase 2 completion. In Phase 3, PRs 51–53 cover controlled comparisons, standalone baselines and robustness, and Phase 3 is also intended to carry out the scenario-based economic evaluation. PR 54 prepares the publication exports.
 
 See the detailed implementation and research roadmap: **[Research Roadmap](prototype/bank_pipeline/documentation/research_roadmap.md)**
 
@@ -387,8 +389,11 @@ ai-business-coach/
     └── bank_pipeline/
         ├── documentation/         research roadmap, notebook map
         ├── feature_research/      Feature Research (PR 42) and Training Research (PRs 43–45) notebooks, exploratory notebook, stage trainers
-        ├── glass_pipeline/        GLASS cascade notebook and stages (GLASS Router, GLASS Arbiter)
-        ├── blackbox_pipeline/     black-box cascade notebook and stages (RF Router, Meta-XGB)
+        ├── glass_pipeline/        GLASS cascade notebook and stages (GLASS Router, GLASS Arbiter), historical path
+        ├── blackbox_pipeline/     black-box cascade notebook and stages (RF Router, Meta-XGB), historical path
+        ├── corrected_cascade/     corrected Stages 1–3 (PR 47); the corrected Stage 4 is in corrected_stage4/
+        ├── selective_cascade/     selective three-stage designs (PR 48), none qualified
+        ├── cascade_workbench/     comparison manifest, authenticated loaders and reproduction gate (PR 49)
         ├── shared/                stage I/O, Stage 3 and Stage 4 contracts, validation
         ├── notebook_packaging/    builds and verifies the executed-notebook archives
         ├── research_logs/         accepted research records, by PR

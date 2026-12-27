@@ -1,6 +1,6 @@
 # PR 49 — Planning record
 
-The decisions, contracts and evidence behind the [PR 49 roadmap section](research_roadmap.md#pr-49--comparison-ready-notebooks-and-developer-configuration). The roadmap says what to do; this page says why, and how each item is accepted. Nothing here is implemented yet.
+The decisions, contracts and evidence behind the [PR 49 roadmap section](research_roadmap.md#pr-49--comparison-ready-notebooks-and-developer-configuration). The roadmap says what to do and what is done; this page says why, and how each item is accepted.
 
 **Base.** Branch HEAD `44c8fb9b297194db5822e97203e0743e933f9238`, the PR 48 merge. Its tree equals `2ec821f`. Code paths without a link are relative to `prototype/bank_pipeline/`.
 
@@ -56,7 +56,7 @@ The gate runs without a fit, separately for each arm and scope. The contract bel
 | Recomputed scores in `REQUEST_COLUMNS` and `DERIVED` | Within 1e-9 | `streams.TOLERANCE` |
 | Other floats in the outer-fold replay, such as router votes and Stage 4 scores | Within 1e-9 | `replay._tolerance` |
 | The same columns when Step 4B's own check repeats a batch | Equal | `step4b.check_stream` |
-| The same rows scored in another batch | Within 1e-9; the exact fields above and EBM terms stay equal | `step4b.check_stream(batch=True)` |
+| The same rows scored in another batch | Within 1e-9. The exact fields above, EBM terms, RF votes, Stage 2 confidence, router rate and score, routes, calls and flags stay equal | `recovery4b.channels(batch=True)`, the contract of the accepted recovery. It is stricter than `step4b.check_stream(batch=True)` |
 | GLASS traces | Equal, except additive error within 1e-9 and the order of conditions inside a rule | `verify4b.check_trace` |
 | Aggregate operating points | Within 1e-12 | `completion.replay` |
 | PR 47 serial fixture (160 rows) | Every channel equal, with OPAQUE forests set to one job in memory only | `recovery4b` |

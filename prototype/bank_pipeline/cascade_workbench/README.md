@@ -1,0 +1,209 @@
+# Cascade Workbench
+
+The layer PR 49 builds on. It lists every system PR 49 compares or explains, opens the ones that may be opened after authenticating them, and decides whether the corrected references can be reproduced on this machine. The [roadmap](../documentation/research_roadmap.md) says what follows it; the [specification](../documentation/pr49_planning.md) says why.
+
+| File | What it does |
+|---|---|
+| `manifest.py`, `records/comparison_manifest.json` | One entry per system: identity, provenance, role, score meaning, policy, population, status and what it may be used for |
+| `reference.py` | `load`, `verify` and `Stores`: authenticated access |
+| `gate.py`, `reproduce.py`, `contracts.py` | The [reproduction gate](#the-reproduction-gate): its result, what is recomputed, and how equal each field must be |
+| `environment.py`, `records/reference_*` | The recorded [environment](#the-environment), this one, and the worker process |
+| `phase1.py` | The [identity check](#phase-1-identity) of the accepted Phase 1 reproduction |
+| `local/` | Gate results of this machine. Ignored by Git |
+| `__main__.py` | The commands below |
+| `tests/` | Fit-free tests, on the sealed records and on synthetic stores |
+
+Everything runs from `prototype/bank_pipeline`.
+
+```text
+python -m cascade_workbench list                       every system and what it offers
+python -m cascade_workbench show corrected_opaque      one entry
+python -m cascade_workbench manifest                   check the published manifest against the sealed records
+python -m cascade_workbench verify                     hash every file
+python -m cascade_workbench verify --load --out FILE   also open every offered reference, and keep the result
+python -m cascade_workbench gate run                   reproduce both corrected references, with zero fits
+python -m cascade_workbench gate status                what the gate says now, and what it permits
+python -m cascade_workbench environment                this environment against the recorded one
+python -m cascade_workbench phase1                     identity of the accepted Phase 1 reproduction
+```
+
+Exit codes: 0 everything holds, 1 a check failed or a gate result is stale, 2 nothing failed but something is missing.
+
+```python
+from cascade_workbench import reference
+ref = reference.load("corrected_opaque", "development", fold=0)
+ref.value["bundle"], ref.value["X"], ref.value["sealed"], ref.value["stored"]
+ref.provenance, ref.restrictions
+```
+
+## What can be loaded
+
+| Scope | Meaning | Offered by |
+|---|---|---|
+| `inference` | The frozen full-population cascade, for genuinely new raw rows. Native full coverage only | `corrected_glass`, `corrected_opaque` |
+| `fixture` | The 160 training rows PR 47 scored with that cascade, and every output it recorded. For reproduction; it evaluates nothing | `corrected_glass`, `corrected_opaque` |
+| `development` | One outer fold of the 32,033 common training rows, with that fold's own models, locks and stored values | the corrected cascades, both kept selective references, the seven executed PR 48 policies and both standalone comparators |
+| `stage4` | The fourth stage alone. The caller aligns the upstream outputs | the PR 45 baselines, the normalized formula and both PR 46 references |
+
+A development fold and the full-population cascade hold different models. Replaying a fold is not scoring a new customer.
+
+`load` returns a `Reference`: `id`, `scope`, `fold`, `value`, `provenance` (the digest of every file hashed for this call, the records behind them, the population identity and the manifest digest), `restrictions` and the manifest `entry`.
+
+| Request | `ref.value` |
+|---|---|
+| corrected, `inference` | An object with `schema`, `infer(X)`, which runs PR 47's `corrected_stage4.inference.infer` on the authenticated bundle, and `bundle`, an independent copy of it |
+| corrected, `fixture` | `X`, `stored` |
+| corrected, `development` | `bundle` and `X` for the fold, `refused` row ids, `sealed` Stage 1 to 3 scores, and every `stored` Step 4B channel |
+| selective reference | `rows`, the two `cuts`, and the `native` calls and `margin` they apply to |
+| PR 48 policy | `lock`, its `status`, and the stored `outer` actions and traces (`None` for G-2, which was never scored) |
+| standalone comparator | `lock`, `scores` |
+| `stage4` | PR 45: the frozen artifact. PR 46: `policy` and `model` (`None` for GLASS) |
+
+A reference belongs to its caller. Its models and arrays are read for that call, and its entry, provenance, locks and cuts are copies. Editing one, for example to build an experimental configuration, changes no trusted record, no other reference and no later load. An edited reference is no longer evidence: load it again.
+
+**Listed, but never opened:**
+
+- **PR 39 cascades, with the pinned PR 38 routers.** Historical. Their files also hold held-out labels, predictions or metrics, so they are verified by their bytes only. The PR 46 GLASS model file is the same case: its frozen policy loads, and the EBM stays closed.
+- **`linear_arbiter`.** Its fits were never stored. Only its records exist.
+- **`historical_crossover`.** One of its four cells was never fitted: the searched Meta-XGBoost on the historical GLASS stages. PR 51 has to register and fit it.
+
+**Always refused:**
+
+- any request to score, evaluate or return held-out rows. The registered PR 51 status is shown in the message and gives no access;
+- a selective policy for new rows. Its cuts were locked per outer fold, and no full-population lock exists. Fold cuts are never averaged;
+- a development request without one fold from 0 to 4.
+
+## How a load is authenticated
+
+1. **Expected identity.** The sealed records are read and authenticated again, and the manifest is derived from them. Constants in sealed code pin the registrations, the registrations pin the run records, and the run records name every artifact and node receipt.
+2. **Permission**, from the derived manifest entry. No artifact is touched before this.
+3. **Bytes.** Every file the request needs is hashed as it is now, and its node receipt is checked, before anything is deserialized.
+4. **The existing reader** of PR 45, 46, 47 or 48 opens the file with its own checks.
+5. **What only the opened object shows:** parents, schema and column order, fitting references, cuts, population, rows and their order.
+
+The published manifest, a local receipt and a sidecar are each checked and never trusted. Changing an artifact together with its receipt, or with the manifest as well, still fails at step 1 or 3.
+
+Nothing is remembered between calls. Every `load` and `verify` authenticates the records and hashes the files again, so a record, manifest or artifact that changes in a running notebook is refused by the next call. An object loaded earlier states what was authenticated when it was loaded. Authenticating the records takes a second or two per call. One `verify` command authenticates them at its start for all its references, and again at its end.
+
+| Refusal | Meaning |
+|---|---|
+| `Unauthorized` | The request is not permitted, whatever the files are |
+| `MissingArtifact` | A file is not in the store. Nothing is known to be wrong |
+| `AuthenticationError` | A file or object is there and is not the registered one |
+| `ManifestError` | The published manifest or a sealed record is stale or altered |
+
+No refusal falls back to another system, fold or policy.
+
+## The manifest
+
+`build()` derives it from the sealed records, and the same records always give the same content and digest. The published copy is for readers, reviews and notebooks. `current()` derives the manifest again and refuses a copy that differs, naming the first differences. After a deliberate change, review it and run `python -m cascade_workbench manifest --write`.
+
+This is not the final comparison freeze, which belongs to PR 49 Commit 7.
+
+## Where the artifacts are
+
+The artifacts are not in Git. By default they are expected at their usual places in the repository. To use another folder with the same layout as `prototype/bank_pipeline`, pass `--store DIR` or `Stores.find(DIR)`, or set `CASCADE_WORKBENCH_STORE`. It must hold the PR 47 and PR 48 run records beside their artifacts. An argument comes before the variable, and the variable before the repository.
+
+Artifacts are compared as bytes. A file that was converted to other line endings is another file. Code is compared with its line endings normalised, so an LF and a CRLF checkout have the same code identity.
+
+## The reproduction gate
+
+```text
+python -m cascade_workbench gate run [glass] [opaque] [--fresh] [--store DIR] [--state DIR]
+python -m cascade_workbench gate status
+```
+
+`gate run` starts a new Python process with the registered settings: one thread per numerical library, one joblib job and hash seed 0. It scores the sealed rows again with the sealed models, compares every field and fits nothing. Results stay on this machine, in `cascade_workbench/local/`, or in the folder given by `--state` or `CASCADE_WORKBENCH_STATE`.
+
+**Zero fits** means that the accepted fit meter of PR 47 and PR 48 counts no model, solver, calibration, scaler or rule-selection fit; a single one fails the result. The registered as-of features also standardise their own history rows with scikit-learn's `StandardScaler`, as in every accepted replay. These calls are metered apart, as `state_scalers`.
+
+Every finished unit is kept. After an interruption or a failure, the same command goes on with what is missing. It uses a kept unit only if nothing that unit depends on has changed. `--fresh` runs everything again.
+
+**What is reproduced, for each arm.** The records state what is owed: 163 comparisons for GLASS and 137 for OPAQUE. A comparison that was not made is reported as missing.
+
+| Scope | Content |
+|---|---|
+| Population | The 32,950 training rows, their schema, and the 32,033 common development rows with their folds and labels |
+| Partition | The graph, its 15 fitting contexts and the sealed request inventory |
+| Stored identities | Producers, receipts, cuts, base rates and fitting references, each rebuilt from the raw rows |
+| Scoring requests | The arm's 25 sealed requests, 158,956 rows, through Stages 1 to 3 |
+| Outer replay | The five outer folds from raw rows through Stages 1 to 4, against the seal, PR 47 Step 4B and Step 4A |
+| Policies, operating points | Native calls, the kept selective policy, their counts and their recorded operating points |
+| Traces | The GLASS additive traces of all 25 requests, and the fixture trace of both arms |
+| Serial fixture, batches | The frozen bundle on PR 47's 160 rows: serial, in other batches and under new row ids |
+
+PR 48 policies, standalone comparators and the historical references are not part of the gate. `reproduce.OUTSIDE` gives the reason for each.
+
+**How equal.** The rule belongs to the comparison, not to the field. `R.score` may differ by 1e-9 in the outer replay, and not at all against Step 4A or in the serial fixture. `contracts.py` reads tolerances and exact fields from the sealed functions, runs those functions on the same arrays, and fails a comparison if the two disagree.
+
+| Result | Meaning |
+|---|---|
+| *exact* | Every value and every recomputed digest is equal |
+| *tolerance-qualified* | The contract holds, and something it permits differs. The result names the field, the rows and the largest difference |
+| *failed* | The contract is broken. In an exact field one rounding step is enough |
+| *missing* | The comparison was owed and not made |
+
+Values can be equal while their bytes differ, for example `0.0` and `-0.0`. That is reported as tolerance-qualified, with the reason. The additive residuals of the GLASS traces are listed apart: they compare a model with the sum of its own terms, so a residual within 1e-9 does not make a reproduction inexact.
+
+**The state**, derived again on every call:
+
+| State | Inspect and diagnose | Accepted evidence, claims against the reference, comparison-ready status |
+|---|---|---|
+| passed exactly, or passed within registered tolerances | yes | yes |
+| failed, stale, or missing or incomplete | yes, labelled as diagnostics | no |
+
+A result becomes stale when any of these changes: the contract, the obligations, the manifest, a record or registration, an artifact or receipt, the population, the raw table, a code file the run had loaded, Python, a recorded package, the operating system, the processor, a registered execution setting or the machine. Documents, figures, new experiments, the Git HEAD and time are not part of it. A passed gate replaces no check: every `load` still hashes its files.
+
+A record that was edited, that lacks a comparison or whose numbers do not support its verdict is not used. Someone who rewrites every number and digest consistently on this machine is not stopped by that.
+
+### For experiments
+
+```python
+from cascade_workbench import gate
+receipt = gate.receipt("opaque")            # before the experiment, in its process. Store it with the results
+gate.require("opaque", gate.EVIDENCE)       # GateError unless the gate has passed and this process has the registered settings
+gate.accepted(receipt)                      # (True or False, reason): was that experiment run under a passed gate?
+gate.require("opaque", gate.CLAIM)          # also gate.COMPARISON
+```
+
+A receipt keeps the state it was issued with. A later pass does not turn an earlier diagnostic run into evidence, and a later change does not take back evidence made under a pass. `contracts.retraining` is the separate report for refits, by stage. It never decides a gate, and nothing has been measured with it yet.
+
+## The environment
+
+`records/reference_environment.json` states the environment that made the accepted PR 47 artifacts, as their own records give it: Python 3.14.3 and twelve package versions on Windows 11. `records/reference_constraints.txt` is the same list for pip, with its instructions. It is not a list of what happens to be installed today, and `requirements.txt` is unchanged; PR 50 owns it.
+
+`environment` shows Python, the packages, the operating system, the threads, joblib jobs and hash seed in effect, every difference from the reference and what follows from it. It installs and changes nothing. A thread cap or hash seed that was set after Python or NumPy had started is reported as too late, not as applied. This is why the gate runs in its own process.
+
+Another environment is not refused in advance. The gate measures whether the contracts hold there, and its result counts for that environment only.
+
+## Phase 1 identity
+
+`phase1` checks that the evidence of the accepted Phase 1 reproduction still belongs together: the source commit `3aeb36f`, the five execution records and their sidecars, the production and analysis code identities, the fitted files the run pinned or produced, and the four notebook copies. It computes the code identities in a temporary worktree, which it removes. It runs no notebook and none of `preflight`, `execute` or `compare`, and it opens no fitted file.
+
+The notebook copies are outside the repository. They are looked for in `pr39_c6_notebooks`, beside the repository or in `~/projects`, and on Windows also at the path that their record states. `--notebooks DIR` or `CASCADE_WORKBENCH_PHASE1_NOTEBOOKS` names another folder, and then only that folder is searched. Missing files are listed with their digests, and the check is then incomplete, not passed.
+
+The tag `phase1-baseline-2026-11-17` stays on `a9aa0b5`, which is not the code that ran. PR 40 had by then changed `blackbox_pipeline/models/mlp/estimator.py`, to clip the MLP's batch size without a warning, and six tests. The records identify the code before that change.
+
+## Held-out rows
+
+| What happens | Where |
+|---|---|
+| **The registered partition is redrawn.** PR 47's reader loads the whole table, all 41,188 rows with their target, and checks it. The stratified draw uses the complete target column, so held-out labels take part in it | `training_side.draw_training_side(indices_only=True)`, unchanged. Needed for every corrected load |
+| **Training rows are selected.** Only their values continue. Held-out rows leave their row ids, which are used to refuse them | `reference.load` |
+| **Published Phase 1 results are parsed.** The PR 39 crossover record contains them. Only its artifact identities and training-side configuration are used | `manifest.sources` |
+| **Historical files with held-out content are hashed**, never deserialized | `reference.verify` |
+
+Nothing here scores, evaluates or returns a held-out row, and no held-out metric is computed.
+
+## Limits
+
+- **Loading proves identity, not reproduction.** Only a passed gate shows that the scores can be made again here.
+- **The gate has passed on one machine**, for the accepted artifacts of both arms ([acceptance](records/step2b_acceptance.json)). That record documents Step 2B and authorizes nothing: another machine or environment needs its own run.
+- **A gate result belongs to one machine and environment.** An operating system update makes it stale.
+- **Standalone comparators cannot be scored again.** PR 47 never stored their models.
+- **Held-out rows are recognised by their row id.** The same rows under new ids cannot be recognised.
+- **The PR 47 and PR 48 readers hash a file and then open it again by its path.** A file replaced between those two moments would not be noticed. The layer assumes nobody writes to the store while it reads.
+- **Code is read once per process.** The pins are constants in sealed modules, so a changed module needs a new process, as in any Python session. Changed records do not.
+- **The digests prove that a file is the registered one.** They do not make an unregistered joblib file safe, and this layer never opens one.
+
+Tests: `python -m pytest cascade_workbench/tests -q`. They fit nothing, need no external artifact and take about six minutes: they authenticate the real records many times and run the whole gate on a small synthetic run.

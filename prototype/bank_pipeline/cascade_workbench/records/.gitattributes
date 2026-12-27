@@ -1,0 +1,2 @@
+# Published manifests and acceptance records are verified as bytes: no line-ending conversion.
+*.json -text linguist-generated=true

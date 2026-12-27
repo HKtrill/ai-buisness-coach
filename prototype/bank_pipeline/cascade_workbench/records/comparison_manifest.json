@@ -1,0 +1,3968 @@
+{
+ "content_sha256": "dd301008c30c64764796b4d6bfb788f050861e57c6d0519ebb5c5c4a54b55936",
+ "format": "pr49.comparison_manifest/1",
+ "note": "Derived by cascade_workbench.manifest from sealed records. A published copy, not a source of trust. The comparison freeze belongs to PR 49 Commit 7.",
+ "populations": {
+  "common_development": {
+   "digests": {
+    "fold": "c79abda75ddf8590cf623c859e51d7b998ee6debc3d4f4f0f889d5fd303d5f4a",
+    "function": "feature_research.stage4_nested._array_digest",
+    "rows": "ef9db3520170aff6a94801a9059deada7a39bd9c1e88441065f6b8619082c9c6"
+   },
+   "folds": [
+    6406,
+    6413,
+    6399,
+    6410,
+    6405
+   ],
+   "order": "outer blocks 0 to 4, source order inside a block",
+   "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+   "positives": 3697,
+   "rows": 32033,
+   "what": "the training rows both arms score as outer rows: eligible under their own fold's as-of history"
+  },
+  "held_out": {
+   "access": "never scored, evaluated or returned in PR 49. Its target values take part in redrawing the partition, and its row ids are used to refuse it. PR 51 opens it once",
+   "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+   "rows": 8238,
+   "what": "the 8,238-row test split (1.0.0 populations.test), already exposed in earlier PRs: development evidence, not independent generalization"
+  },
+  "historical_training": {
+   "fold_fingerprint": "8aea082fcaf371b7",
+   "label_fingerprint": "b984d2a50527",
+   "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+   "positives": 3712,
+   "rows": 32950,
+   "tables_sha256": {
+    "blackbox": "365c849535d660d6a7de02cb102008a35bcb23f43bdce1ab7c19e864edf6f9af",
+    "glass": "c493bc50d99a0e3aa9f293157b1a4fb712e878679651498e2b87d38c22686551"
+   },
+   "what": "the same 32,950 rows with the historical encodings and out-of-fold tables of PR 39 to PR 46"
+  },
+  "training": {
+   "identity": {
+    "block_rows": [
+     6590,
+     6590,
+     6590,
+     6590,
+     6590
+    ],
+    "blocks_fingerprint": "8aea082fcaf371b7",
+    "inputs_sha256": "d7be855a23b2711463b7170ae6b6f7da93811aa71829d51f58411c14edc8a6e2",
+    "labels_sha256": "7c776d98023852a8b11a0acc3ac826abeb8f60bc657c6d6148bb2700f0d5ee55",
+    "positives": 3712,
+    "rows": 32950,
+    "rows_sha256": "92297f3acb594e29b0d951cbbffb7b45c5cf14f6ca2d240f4723ab8f3e2b04b0",
+    "timeline_sha256": "f70b64050603b521be929a2c23527a6ef534d85d91ffc2f0762ec02edd7259b5"
+   },
+   "partition": {
+    "blocks": "five stratified outer blocks (make_folds(y, 5, 42))",
+    "contexts": "outer_k fits on the other four blocks; full fits on all five",
+    "design": "excluded_block",
+    "fingerprint": "8aea082fcaf371b7"
+   },
+   "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+   "reader": "feature_research.training_side.draw_training_side(indices_only=True), as registered: it reads the whole table, redraws the stratified partition with the target of all 41,188 rows, and keeps the training rows only",
+   "source_rows": 41188,
+   "what": "the 32,950 Bank Marketing training rows with their contact day, in the order PR 47 drew them"
+  }
+ },
+ "roles": {
+  "corrected_reference": "a PR 47 cascade on the corrected as-of features: the reference of PR 49",
+  "descriptive_benchmark": "a standalone comparator, described beside the cascades and never a cascade itself",
+  "experimental_design": "an executed PR 48 selective policy. None qualified",
+  "experimental_reference": "a PR 46 research selection on the historical features, not an adopted architecture",
+  "historical_control": "an accepted earlier cascade or arbiter on the historical features. Its results are never combined with corrected ones"
+ },
+ "scopes": {
+  "development": "one outer fold of the 32,033 common training rows, under that fold's own models and locks",
+  "fixture": "the 160 training rows PR 47 scored with a frozen full-population cascade, with every output it recorded",
+  "inference": "new raw rows through a frozen full-population cascade",
+  "stage4": "the fourth stage alone, on upstream outputs the caller aligns"
+ },
+ "systems": {
+  "corrected_glass": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": null,
+     "name": "bundle",
+     "opened_by": "corrected_stage4.step4b.reload_bundle",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_local/glass.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "sha256": "4ab7907cd166a5330c36ebf68a157a61d4fd87bb7ada8749f3ae785495d68859"
+    },
+    {
+     "bytes": null,
+     "name": "stage4 fold models",
+     "opened_by": "corrected_stage4.step4a._models_read",
+     "path": "research_logs/pr47/c4_20261213_152316/step4a_models.joblib",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "43289c8f2b0b2a8898ab62cac49a82f5393fb63e3c99642da612cd4c1b96c6b1"
+    },
+    {
+     "bytes": null,
+     "name": "sealed streams",
+     "opened_by": "corrected_cascade.streams.Streams",
+     "path": "research_logs/pr47/c3_20261211_013655/step3b_streams.npz",
+     "pinned_by": "corrected_stage4.step4a.SEAL",
+     "sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354"
+    },
+    {
+     "bytes": null,
+     "name": "stored outer scores",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_local/outer.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "sha256": "467d9ce1827441e11c9fc132e1340a8e981fd1541c96a46d40f41555ca3175fa"
+    },
+    {
+     "bytes": null,
+     "name": "replay fixture",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c4_20261213_181405/step4br_local/fixture.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "sha256": "ae2ac65ce8df315b9ee3be4b5d56f13cfa2dbd2d051c4cbbc7beb3f5efe22f3f"
+    },
+    {
+     "bytes": 2748945,
+     "context": "full",
+     "name": "full.lr.stage",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__lr.json",
+     "receipt_sha256": "deaeee3624c1f3ab836bbdef2228801b04cf886f787fad523dc1d6cac846375d",
+     "sha256": "b57dfd9f97f09f491ff5b46bddae368334c3e552df4db025676bed07f632f030"
+    },
+    {
+     "bytes": 195078,
+     "context": "full",
+     "name": "full.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__lr.json",
+     "receipt_sha256": "deaeee3624c1f3ab836bbdef2228801b04cf886f787fad523dc1d6cac846375d",
+     "sha256": "3d8373f2600606d600d08627f6b81292b033f5c132e0177a120a3655a71b7725"
+    },
+    {
+     "bytes": 766751,
+     "context": "full",
+     "name": "full.glass_router.router",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__glass_router.json",
+     "receipt_sha256": "0d0961a2f8595411662c51f2e33b7aa2f6cc635987433cca383e2155d3a98c27",
+     "sha256": "6b7aca8da405039507fd6dc9a23d7ea6479ce2a6e040540d7d8ac982faf79bd3"
+    },
+    {
+     "bytes": 575037,
+     "context": "full",
+     "name": "full.ebm_producer.producer",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__ebm_producer.json",
+     "receipt_sha256": "9600447c2237f84d596e9f61eaf3eadf5cd675d1536e842e185c92cfaa42334c",
+     "sha256": "13f0e417cd9b96b9d093bd5ff5756e554b2572e0cd150984d7303f0a4d19139d"
+    },
+    {
+     "bytes": 2297672,
+     "context": "outer_0",
+     "name": "outer_0.lr.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__lr.json",
+     "receipt_sha256": "8a80be959407eb517cf75aedd2ac1fc44365916074a648e4afc2728905270286",
+     "sha256": "60b801429e5f37ca8e67f8859931b6f26d698f759f21642f825755621fc974a4"
+    },
+    {
+     "bytes": 157503,
+     "context": "outer_0",
+     "name": "outer_0.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__lr.json",
+     "receipt_sha256": "8a80be959407eb517cf75aedd2ac1fc44365916074a648e4afc2728905270286",
+     "sha256": "40f71214397aaafcc57a7515fc60558d0608dc9de06ab67019e8396cdd757413"
+    },
+    {
+     "bytes": 690566,
+     "context": "outer_0",
+     "name": "outer_0.glass_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__glass_router.json",
+     "receipt_sha256": "159de14f31b9ceca6cf5ef63770eacdaad273215b3dd49a2343c807241851d76",
+     "sha256": "64a6d679fa93334e6077c7f14b99eaedba3489c86476264b9aa3739c568531b9"
+    },
+    {
+     "bytes": 558890,
+     "context": "outer_0",
+     "name": "outer_0.ebm_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__ebm_producer.json",
+     "receipt_sha256": "db296613cb269c2eb17446285ecab615e140d8ba3a4afe5686dca0de0ee218c3",
+     "sha256": "bee6eaaf17f6409e8253e0f1e63ecb87534e80ee77d47bfd83e2cf14f5677b4e"
+    },
+    {
+     "bytes": 2292923,
+     "context": "outer_1",
+     "name": "outer_1.lr.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__lr.json",
+     "receipt_sha256": "5860f66f0ce738f9fc0421f2595924c313302063dafa68d7be3f04d6fd048422",
+     "sha256": "4a69ca530c34025378a3cd0838ce705fb106203782d7bec11f94c84023cfcb3c"
+    },
+    {
+     "bytes": 156942,
+     "context": "outer_1",
+     "name": "outer_1.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__lr.json",
+     "receipt_sha256": "5860f66f0ce738f9fc0421f2595924c313302063dafa68d7be3f04d6fd048422",
+     "sha256": "fde9dc50d8f09f1011c53d172932b54fa347269bb94c8f9726d9b64901cc6714"
+    },
+    {
+     "bytes": 696513,
+     "context": "outer_1",
+     "name": "outer_1.glass_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/recovery/outer_1__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/recovered_outer_1__glass_router.json",
+     "receipt_sha256": "63789d1a56e6074a32aca42739918a94a0aea29f0a8f0e696836f97b1312f162",
+     "sha256": "963868a04f0d876e57dcd083b54c4fb8faaa275e5d3c86283065a9945ed8414c"
+    },
+    {
+     "bytes": 558863,
+     "context": "outer_1",
+     "name": "outer_1.ebm_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__ebm_producer.json",
+     "receipt_sha256": "883567b56521b4cd918e2f780efbf7831c5549fe273036704c84101f38d29610",
+     "sha256": "4cbc9364fddaa6d67bfb738074bc45b49a8eb6f9fcd4ef205b284da642cc0930"
+    },
+    {
+     "bytes": 2293863,
+     "context": "outer_2",
+     "name": "outer_2.lr.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__lr.json",
+     "receipt_sha256": "969b96cef14cdf1d476a29831f49de718920376166a611b41739ac4cebe5c6dd",
+     "sha256": "498e381274f8800e1ddc83fbff6bddff2cc7117574ada5b8d1d86d2f31f1f7f0"
+    },
+    {
+     "bytes": 157135,
+     "context": "outer_2",
+     "name": "outer_2.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__lr.json",
+     "receipt_sha256": "969b96cef14cdf1d476a29831f49de718920376166a611b41739ac4cebe5c6dd",
+     "sha256": "3e85edace90f6905c07d93c61e78005eb68bf0bb419368b2cbda2ecccb98a0b1"
+    },
+    {
+     "bytes": 692183,
+     "context": "outer_2",
+     "name": "outer_2.glass_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__glass_router.json",
+     "receipt_sha256": "57cfd6e14c6802c1443b86fa9934711de0a7a9cd0162004a10c6eb2157082a58",
+     "sha256": "614b16ba2e798c989ab600ec7f8487944c6c237efc750d812763fc905a537d4f"
+    },
+    {
+     "bytes": 559205,
+     "context": "outer_2",
+     "name": "outer_2.ebm_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__ebm_producer.json",
+     "receipt_sha256": "8c38f6a5ffa552be439554ad8ae5342d1c58281df0a7224f3d5f18a1a880eb7d",
+     "sha256": "56041837d69dbf100fa6ef21ddace026437dfdcaa9d877012386a20a789fdf38"
+    },
+    {
+     "bytes": 2296340,
+     "context": "outer_3",
+     "name": "outer_3.lr.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__lr.json",
+     "receipt_sha256": "3110f90824c22524dbc6dffc0fb1cdd50f4b8474d26abfcd75a97274312b9854",
+     "sha256": "e5c38c651b8a2b37622b23ea8e638578490ab65d58e788a1d4a6b4952e8b3a5b"
+    },
+    {
+     "bytes": 157590,
+     "context": "outer_3",
+     "name": "outer_3.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__lr.json",
+     "receipt_sha256": "3110f90824c22524dbc6dffc0fb1cdd50f4b8474d26abfcd75a97274312b9854",
+     "sha256": "60b002cf2b50cf452853176c7e273603ca1507b8d93eddc052517bd54cf36230"
+    },
+    {
+     "bytes": 690768,
+     "context": "outer_3",
+     "name": "outer_3.glass_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__glass_router.json",
+     "receipt_sha256": "dc4ff2886b97c1bfa0df235a371de623e27882f3cb26c240c4e962cdde760304",
+     "sha256": "4b51fc51f4695cecce87c29017e956b8a1c7884ef8dbeb9c7b6e8d13c86ab566"
+    },
+    {
+     "bytes": 559290,
+     "context": "outer_3",
+     "name": "outer_3.ebm_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__ebm_producer.json",
+     "receipt_sha256": "b8f83d44b0c96d8ffd6e18374b61b3655fb470b4dfa6d3ed18227001a586993c",
+     "sha256": "db29eac3476d3bde59e7d454c0422f9e4788b561d46aaa769bea7bec055426e0"
+    },
+    {
+     "bytes": 2296577,
+     "context": "outer_4",
+     "name": "outer_4.lr.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__lr/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__lr.json",
+     "receipt_sha256": "e36206c5c51cc3cb4f91963399559dc7cfdfeceb56c0937faa38fbde8175f470",
+     "sha256": "334300ecaa8a764fbba9757ec3ce989326305f92fe84ce9bd7fca9dad5bdd041"
+    },
+    {
+     "bytes": 157665,
+     "context": "outer_4",
+     "name": "outer_4.lr.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__lr/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__lr.json",
+     "receipt_sha256": "e36206c5c51cc3cb4f91963399559dc7cfdfeceb56c0937faa38fbde8175f470",
+     "sha256": "3bc818516cf5d43276ac123aaa9b9f8ecc6b3d60e10b5481ebd9c5e51b5bf5eb"
+    },
+    {
+     "bytes": 691665,
+     "context": "outer_4",
+     "name": "outer_4.glass_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__glass_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__glass_router.json",
+     "receipt_sha256": "96d45235f186f5651ffdb8ddb539461be8dbb063c39d25f0d71053b97f85c45a",
+     "sha256": "2e7bc86af47e44c78af7d1b3f37c30d2b0a9809b357c2997b2a60be7e201a81a"
+    },
+    {
+     "bytes": 558852,
+     "context": "outer_4",
+     "name": "outer_4.ebm_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__ebm_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__ebm_producer.json",
+     "receipt_sha256": "31453f645337d576d814ddfce3e8290333ffb11245c398cd8b3299fff15ba081",
+     "sha256": "de4da9f096effd6c7aec462af87fceb13452c911772273d970d4c032837ac560"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "an outer fold's own Stage 1 to 4 models with its raw rows and sealed scores"
+    },
+    "fixture": {
+     "available": true,
+     "how": "its raw rows and recorded outputs, to reproduce the bundle with. The bundle was fitted on these rows: they evaluate nothing"
+    },
+    "inference": {
+     "available": true,
+     "how": "the frozen full-population bundle"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "the corrected fourth stage is opened with its own upstream stages (development or inference), never alone"
+    }
+   },
+   "id": "corrected_glass",
+   "input": {
+    "features": {
+     "construction": {
+      "id": "asof-feature-construction",
+      "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+      "version": "1.0.0"
+     },
+     "stage1": {
+      "fingerprint": "1d48dea8b294ff74",
+      "id": "stage1-features",
+      "ordered_names_sha256": "1d48dea8b294ff740675ee008510461ba0a01cbbf4ff68b94fa002e763aeab03",
+      "version": "3.0.0"
+     },
+     "stage2_router_bins": {
+      "id": "stage2-router-bins",
+      "version": "2.0.0"
+     },
+     "stage2_sources": {
+      "fingerprint": "fb973364a61feee3",
+      "id": "stage2-sources",
+      "ordered_names_sha256": "fb973364a61feee3a5ce1daab155acdd017bc25c6d2af9d051ce0affeb418154",
+      "version": "2.0.0"
+     },
+     "stage3": {
+      "fingerprint": "00980dcea8dec36d",
+      "id": "stage3-features",
+      "ordered_names_sha256": "00980dcea8dec36d5fa8cb5257232c01a90e9399d6f5923d3e1c39be3222898e",
+      "version": "2.0.0"
+     }
+    },
+    "schema": [
+     "age",
+     "job",
+     "marital",
+     "education",
+     "default",
+     "housing",
+     "loan",
+     "contact",
+     "month",
+     "day_of_week",
+     "campaign",
+     "previous",
+     "emp.var.rate",
+     "cons.price.idx",
+     "cons.conf.idx",
+     "euribor3m",
+     "nr.employed",
+     "contact_day"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "full": 0.5000000000000001,
+     "outer_0": 0.5000000000000001,
+     "outer_1": 0.5000000000000001,
+     "outer_2": 0.5000000000000001,
+     "outer_3": 0.5000000000000001,
+     "outer_4": 0.5000000000000001
+    },
+    "kind": "full coverage",
+    "lock": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+    "name": "native full coverage",
+    "rule": "full coverage at the four-stage classifier's native cut (the comparator of every review policy and the operating fallback)"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+     "path": "research_logs/pr47/c3_20261211_013655/step3b_streams.json",
+     "pinned_by": "corrected_stage4.step4a.SEAL"
+    },
+    {
+     "content_sha256": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+     "path": "research_logs/pr47/c4_20261213_152316/step4a_locks.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_frozen.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_locks.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "97256e982626b93734351a31c7cd5e12a81a20e710c6d07c2a6c1d9a6655d63e",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_outer.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "bddd148327c41026b6ca02f85163d5be4f3dbb83c212cf4d6c64a605b3cee57b",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_plan.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "c53a421ad6839709dcce8d859660aa26bf287274011b01a54d97bcb3062dff44",
+     "path": "research_logs/pr47/c4_20261213_181405/step4br_handoff.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development replay and new-row inference are different capabilities with different models.",
+    "Rows before the first eligible contact day are refused, never scored or imputed."
+   ],
+   "role": "corrected_reference",
+   "scores": [
+    {
+     "meaning": "Stage 1 calibrated probability (sigmoid map)",
+     "name": "stage1_proba",
+     "probability": true
+    },
+    {
+     "meaning": "router confidence in [0, 1]; 0 on uncertain",
+     "name": "stage2_confidence",
+     "probability": false
+    },
+    {
+     "meaning": "Stage 3 raw ranking score (uncalibrated model output)",
+     "name": "stage3_raw",
+     "probability": false
+    },
+    {
+     "meaning": "Stage 3 calibrated probability (the pool gate's isotonic map, or identity)",
+     "name": "stage3_calibrated",
+     "probability": true
+    },
+    {
+     "meaning": "route transform: pass1 b(1 - c), pass2 b + (1 - b)c, uncertain b",
+     "name": "router_score",
+     "probability": false
+    },
+    {
+     "meaning": "ranking: signed weighted-vote margin m in [-1, 1] (ranking-only, no probability claim); reliability input: u = (1 + m) / 2",
+     "name": "stage4",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 47,
+    "runs": [
+     "c3_20261211_013655",
+     "c4_20261213_152316",
+     "c4_20261213_173854",
+     "c4_20261213_181405"
+    ]
+   },
+   "status": {
+    "adoption": "reference of PR 49",
+    "deployment_validated": false,
+    "qualification": "the corrected reference; no PR 48 architecture qualified to replace it"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible"
+   },
+   "title": "PR 47 corrected GLASS cascade: logistic regression; two-pass ILP router; explainable boosting machine; weighted-confidence formula",
+   "transfer": "deployment not cleared"
+  },
+  "corrected_opaque": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": null,
+     "name": "bundle",
+     "opened_by": "corrected_stage4.step4b.reload_bundle",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_local/opaque.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "sha256": "047f9a6b6873d8748d2fa05074bf53e3f2e3597b5d7d2d8e463833c7c18ce657"
+    },
+    {
+     "bytes": null,
+     "name": "stage4 fold models",
+     "opened_by": "corrected_stage4.step4a._models_read",
+     "path": "research_logs/pr47/c4_20261213_152316/step4a_models.joblib",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "43289c8f2b0b2a8898ab62cac49a82f5393fb63e3c99642da612cd4c1b96c6b1"
+    },
+    {
+     "bytes": null,
+     "name": "sealed streams",
+     "opened_by": "corrected_cascade.streams.Streams",
+     "path": "research_logs/pr47/c3_20261211_013655/step3b_streams.npz",
+     "pinned_by": "corrected_stage4.step4a.SEAL",
+     "sha256": "c953b3c559b06b02eed34d302714999dddba3ef0488c24ff1df65f47b9866354"
+    },
+    {
+     "bytes": null,
+     "name": "stored outer scores",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_local/outer.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "sha256": "467d9ce1827441e11c9fc132e1340a8e981fd1541c96a46d40f41555ca3175fa"
+    },
+    {
+     "bytes": null,
+     "name": "replay fixture",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c4_20261213_181405/step4br_local/fixture.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "sha256": "ae2ac65ce8df315b9ee3be4b5d56f13cfa2dbd2d051c4cbbc7beb3f5efe22f3f"
+    },
+    {
+     "bytes": 2762370,
+     "context": "full",
+     "name": "full.mlp.stage",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__mlp.json",
+     "receipt_sha256": "d187241470f27a49123e3af0dfdc8f1a648c2c6be88b90479e78dda388b5c0be",
+     "sha256": "7d5f2f46b8763f3572049362216f0c059102c31f5cf89004fcaf46c147d2e4d1"
+    },
+    {
+     "bytes": 194669,
+     "context": "full",
+     "name": "full.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__mlp.json",
+     "receipt_sha256": "d187241470f27a49123e3af0dfdc8f1a648c2c6be88b90479e78dda388b5c0be",
+     "sha256": "0d4c5585d4f808386e2626b34ad065fb5ad2b98ebc3456d020ec1f683029be03"
+    },
+    {
+     "bytes": 4756983,
+     "context": "full",
+     "name": "full.rf_router.router",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__rf_router.json",
+     "receipt_sha256": "5fd4c754494bcaec055a7761ee931a9e681b9dc68f2bc79e43ecb302a6fc59be",
+     "sha256": "8a86c7b0c4b0037db14a34398716fc32166db8cb051399df064e0b645cef693e"
+    },
+    {
+     "bytes": 1604356,
+     "context": "full",
+     "name": "full.xgb_producer.producer",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/full__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_full__xgb_producer.json",
+     "receipt_sha256": "6cd712eff719eed76f2414ae080b2425df1d317b939a4bf6d28f3bf77f9ab303",
+     "sha256": "65c7da39d9fe9783e279d958c7964dcd7500eb5507280005cb0d200b8a37deab"
+    },
+    {
+     "bytes": 2316713,
+     "context": "outer_0",
+     "name": "outer_0.mlp.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__mlp.json",
+     "receipt_sha256": "632a412c3df3da4c9d53a03bf20e68b4afefde3a5a3d98c5af4b456e1d299898",
+     "sha256": "f6f49a1e5e5db25542a5e4eaf1aaf32f408590b52cd45bc0ec426985d16d9d51"
+    },
+    {
+     "bytes": 157228,
+     "context": "outer_0",
+     "name": "outer_0.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__mlp.json",
+     "receipt_sha256": "632a412c3df3da4c9d53a03bf20e68b4afefde3a5a3d98c5af4b456e1d299898",
+     "sha256": "7294e713ef762f06db7ad2e1cad07721711be23fd3d8959077b28ed3c577597e"
+    },
+    {
+     "bytes": 4562734,
+     "context": "outer_0",
+     "name": "outer_0.rf_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__rf_router.json",
+     "receipt_sha256": "6e562492f0439fa37150897058c4e00262aa430442e355752e45d8cc49183639",
+     "sha256": "b5eb12478f5248bd0178a78609246cb210126cfc5485ceb48afe4185ac7a5e0c"
+    },
+    {
+     "bytes": 1582802,
+     "context": "outer_0",
+     "name": "outer_0.xgb_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_0__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_0__xgb_producer.json",
+     "receipt_sha256": "194b7c1212b3c1a0f5fe5bfc2a3f14768130997be5fe9f13cfa9a0d907e69c2c",
+     "sha256": "569536e3142417ae7b02718f0f8557d56c9e61f4b8ff91c8545d4d47b577cb0b"
+    },
+    {
+     "bytes": 2305605,
+     "context": "outer_1",
+     "name": "outer_1.mlp.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__mlp.json",
+     "receipt_sha256": "60f08a343a405ebb7e8fbcf01b6600780382ed4acc42c40b8db76a5e6bfa575d",
+     "sha256": "794bc330ce56ea54f962e10a05fc508a8adfb0a629033a8b84059111a00da472"
+    },
+    {
+     "bytes": 156718,
+     "context": "outer_1",
+     "name": "outer_1.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__mlp.json",
+     "receipt_sha256": "60f08a343a405ebb7e8fbcf01b6600780382ed4acc42c40b8db76a5e6bfa575d",
+     "sha256": "e1cabcc7b1dbacbbbc6a08cff139c71e51209552b23d52e676d5255c345b96b1"
+    },
+    {
+     "bytes": 4538824,
+     "context": "outer_1",
+     "name": "outer_1.rf_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__rf_router.json",
+     "receipt_sha256": "a70098326e7fc17738421ef271a6feeaeaddf6a8a4829ab7c1b11cfe2c440557",
+     "sha256": "b9170fa36a6d026ed6d6acdd9e4557942d2a86a3d9fa195d083d806647ac2ab6"
+    },
+    {
+     "bytes": 1577647,
+     "context": "outer_1",
+     "name": "outer_1.xgb_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_1__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_1__xgb_producer.json",
+     "receipt_sha256": "a32b697f18d7fbc651065fa1ac215e363316d659768c68cab2762f58bb101aed",
+     "sha256": "57f1f6da9d03494d03c3f097560e30608679d87caf93cbb347548c1ee4f2caf0"
+    },
+    {
+     "bytes": 2311610,
+     "context": "outer_2",
+     "name": "outer_2.mlp.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__mlp.json",
+     "receipt_sha256": "652b0abcc94a5a5c300ef43448db28c77dfdb908c93b61020f73261b1f04507a",
+     "sha256": "787cb121ae09f4dc2455ce3a19f67da1610045d10d7de2bf20b4d7f0b99207b7"
+    },
+    {
+     "bytes": 156837,
+     "context": "outer_2",
+     "name": "outer_2.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__mlp.json",
+     "receipt_sha256": "652b0abcc94a5a5c300ef43448db28c77dfdb908c93b61020f73261b1f04507a",
+     "sha256": "b2e88e65c07eb89a87d2fab6675c1524aadda812b9a7b060b4c419ce8f86a5cb"
+    },
+    {
+     "bytes": 4534387,
+     "context": "outer_2",
+     "name": "outer_2.rf_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__rf_router.json",
+     "receipt_sha256": "fe6191a3975c897ab2e48343eccb7039ed61dd72fdfb0ae15f8c35f71f5fce71",
+     "sha256": "2b63b903dd7d409ac50c3bd9c8ca1b9449073c4be0b139a99c35b679d56fcb10"
+    },
+    {
+     "bytes": 1552271,
+     "context": "outer_2",
+     "name": "outer_2.xgb_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_2__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_2__xgb_producer.json",
+     "receipt_sha256": "809bf623f67d281180d3df952f00799f2a36f22f9ead4627d38b682b65d0c7ba",
+     "sha256": "cd726df63fe44c63350ac45b95b4fa769c0524e7174b0282be74821ef0307e33"
+    },
+    {
+     "bytes": 2315651,
+     "context": "outer_3",
+     "name": "outer_3.mlp.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__mlp.json",
+     "receipt_sha256": "0d25dcd26c76ca2d96f46494a01b5cb9a7e850294ac4f94ab2667297b6cbc6a7",
+     "sha256": "2af540e969c32280b872682f2e00408e149a5915c859db93836a9248886c8e07"
+    },
+    {
+     "bytes": 157210,
+     "context": "outer_3",
+     "name": "outer_3.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__mlp.json",
+     "receipt_sha256": "0d25dcd26c76ca2d96f46494a01b5cb9a7e850294ac4f94ab2667297b6cbc6a7",
+     "sha256": "b1e1b78e751d736f2e30aa3954aed5744eb767ddabc922c042fa2f5e7561d2c6"
+    },
+    {
+     "bytes": 4513190,
+     "context": "outer_3",
+     "name": "outer_3.rf_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__rf_router.json",
+     "receipt_sha256": "ad9ad1fa2f179457b8ee87953cbc41c8d21192d367179775cd712b802f5f0a16",
+     "sha256": "8f45f9ad58864874297c9c429f1843226590636a62acf4977a544737a05bacdf"
+    },
+    {
+     "bytes": 1566357,
+     "context": "outer_3",
+     "name": "outer_3.xgb_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_3__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_3__xgb_producer.json",
+     "receipt_sha256": "ac164d07973a011a30f2ec2be588406372cbbb22c2ceb4900f29d5b9c9b740a4",
+     "sha256": "c374286b2d379c937710ece0245c2279c645d4ee92e212a64927d570c7cd3cf5"
+    },
+    {
+     "bytes": 2317045,
+     "context": "outer_4",
+     "name": "outer_4.mlp.stage",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__mlp/outputs/stage.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__mlp.json",
+     "receipt_sha256": "06f6535ff8fe8c13d32582a5e8086bce34384ea6ea05c06eee61bb0d4202ec14",
+     "sha256": "0e48e328f9866424fac019cd08dad47636e0a688b54aed7a1522411ebb56062e"
+    },
+    {
+     "bytes": 157261,
+     "context": "outer_4",
+     "name": "outer_4.mlp.streams",
+     "opened_by": null,
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__mlp/outputs/streams.npz",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__mlp.json",
+     "receipt_sha256": "06f6535ff8fe8c13d32582a5e8086bce34384ea6ea05c06eee61bb0d4202ec14",
+     "sha256": "c7b99937fc7af3364ed1f298c8f397d4d32c9f355facebb5bb4f09b963bdfdce"
+    },
+    {
+     "bytes": 4618293,
+     "context": "outer_4",
+     "name": "outer_4.rf_router.router",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__rf_router/outputs/router.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__rf_router.json",
+     "receipt_sha256": "f9001a70d66ec2d01c3089f15db513e9a6d4ab2758ee403eb923d3592a55df63",
+     "sha256": "da63ade21b124125e8ca1a51a0d1f5538a2ac392136ffafc3f47633678cc727d"
+    },
+    {
+     "bytes": 1566904,
+     "context": "outer_4",
+     "name": "outer_4.xgb_producer.producer",
+     "opened_by": "selective_cascade.model_evidence.replay.Preserved",
+     "path": "research_logs/pr47/c3_20261211_013655/nodes/outer_4__xgb_producer/outputs/producer.joblib",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json",
+     "receipt": "research_logs/pr47/c3_20261211_013655/node_outer_4__xgb_producer.json",
+     "receipt_sha256": "7a97ac06a4bc0b4fc9f8658dc9a035a21e5429dc56152ac77267a58a9386b201",
+     "sha256": "9eff9414c477952484fb3c1542bc4cf921909e2a071151a699faa65912db057f"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "an outer fold's own Stage 1 to 4 models with its raw rows and sealed scores"
+    },
+    "fixture": {
+     "available": true,
+     "how": "its raw rows and recorded outputs, to reproduce the bundle with. The bundle was fitted on these rows: they evaluate nothing"
+    },
+    "inference": {
+     "available": true,
+     "how": "the frozen full-population bundle"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "the corrected fourth stage is opened with its own upstream stages (development or inference), never alone"
+    }
+   },
+   "id": "corrected_opaque",
+   "input": {
+    "features": {
+     "construction": {
+      "id": "asof-feature-construction",
+      "sha256": "edcded2b9a8fc7a36119a2ef9aff4d455ead83bf19be7a87c31bc18c2c3caba3",
+      "version": "1.0.0"
+     },
+     "stage1": {
+      "fingerprint": "1d48dea8b294ff74",
+      "id": "stage1-features",
+      "ordered_names_sha256": "1d48dea8b294ff740675ee008510461ba0a01cbbf4ff68b94fa002e763aeab03",
+      "version": "3.0.0"
+     },
+     "stage2_router_bins": {
+      "id": "stage2-router-bins",
+      "version": "2.0.0"
+     },
+     "stage2_sources": {
+      "fingerprint": "fb973364a61feee3",
+      "id": "stage2-sources",
+      "ordered_names_sha256": "fb973364a61feee3a5ce1daab155acdd017bc25c6d2af9d051ce0affeb418154",
+      "version": "2.0.0"
+     },
+     "stage3": {
+      "fingerprint": "00980dcea8dec36d",
+      "id": "stage3-features",
+      "ordered_names_sha256": "00980dcea8dec36d5fa8cb5257232c01a90e9399d6f5923d3e1c39be3222898e",
+      "version": "2.0.0"
+     }
+    },
+    "schema": [
+     "age",
+     "job",
+     "marital",
+     "education",
+     "default",
+     "housing",
+     "loan",
+     "contact",
+     "month",
+     "day_of_week",
+     "campaign",
+     "previous",
+     "emp.var.rate",
+     "cons.price.idx",
+     "cons.conf.idx",
+     "euribor3m",
+     "nr.employed",
+     "contact_day"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "full": 0.5,
+     "outer_0": 0.5,
+     "outer_1": 0.5,
+     "outer_2": 0.5,
+     "outer_3": 0.5,
+     "outer_4": 0.5
+    },
+    "kind": "full coverage",
+    "lock": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+    "name": "native full coverage",
+    "rule": "full coverage at the four-stage classifier's native cut (the comparator of every review policy and the operating fallback)"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "6680f4f32bb6a3b16121aeafc725e7a006578fa456be79b5fb89f95d02623fa5",
+     "path": "research_logs/pr47/c3_20261211_013655/step3b_streams.json",
+     "pinned_by": "corrected_stage4.step4a.SEAL"
+    },
+    {
+     "content_sha256": "f4be87789ee98729721603b8bc8590b069a47dd15af8b5c2d7a7ffa179d74b68",
+     "path": "research_logs/pr47/c4_20261213_152316/step4a_locks.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "b7f1528d0cc904cd302ae20e09cb9de764707dc605e181818ab37a79983d4a10",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_frozen.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "c9281495eaf3e9a97d9473c9bc3c109471845fbafaa06f114d2d46915b4ce8e9",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_locks.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "97256e982626b93734351a31c7cd5e12a81a20e710c6d07c2a6c1d9a6655d63e",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_outer.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "bddd148327c41026b6ca02f85163d5be4f3dbb83c212cf4d6c64a605b3cee57b",
+     "path": "research_logs/pr47/c4_20261213_173854/step4b_plan.json",
+     "pinned_by": "corrected_stage4.recovery4b_pin.SHA256 -> step4b_recovery_v1.json"
+    },
+    {
+     "content_sha256": "c53a421ad6839709dcce8d859660aa26bf287274011b01a54d97bcb3062dff44",
+     "path": "research_logs/pr47/c4_20261213_181405/step4br_handoff.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development replay and new-row inference are different capabilities with different models.",
+    "Rows before the first eligible contact day are refused, never scored or imputed."
+   ],
+   "role": "corrected_reference",
+   "scores": [
+    {
+     "meaning": "Stage 1 calibrated probability (sigmoid map)",
+     "name": "stage1_proba",
+     "probability": true
+    },
+    {
+     "meaning": "router confidence in [0, 1]; 0 on uncertain",
+     "name": "stage2_confidence",
+     "probability": false
+    },
+    {
+     "meaning": "Stage 3 raw ranking score (uncalibrated model output)",
+     "name": "stage3_raw",
+     "probability": false
+    },
+    {
+     "meaning": "Stage 3 calibrated probability (the pool gate's isotonic map, or identity)",
+     "name": "stage3_calibrated",
+     "probability": true
+    },
+    {
+     "meaning": "route transform: pass1 b(1 - c), pass2 b + (1 - b)c, uncertain b",
+     "name": "router_score",
+     "probability": false
+    },
+    {
+     "meaning": "ranking: raw class-balanced Meta-XGBoost score (ranking-only, no probability claim); call ranking >= cut",
+     "name": "stage4",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 47,
+    "runs": [
+     "c3_20261211_013655",
+     "c4_20261213_152316",
+     "c4_20261213_173854",
+     "c4_20261213_181405"
+    ]
+   },
+   "status": {
+    "adoption": "reference of PR 49",
+    "deployment_validated": false,
+    "qualification": "the corrected reference; no PR 48 architecture qualified to replace it"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible"
+   },
+   "title": "PR 47 corrected OPAQUE cascade: MLP; two-pass random-forest router; XGBoost; Meta-XGBoost",
+   "transfer": "deployment not cleared"
+  },
+  "historical_crossover": {
+   "arm": "both",
+   "artifacts": [
+    {
+     "bytes": 2413342,
+     "holds": "held-out predictions and metrics",
+     "name": "formula on OPAQUE stages",
+     "opened_by": null,
+     "path": "blackbox_pipeline/models/stage4_crossover/glass_arbiter_on_blackbox/glass_arbiter_20261116_153952_875483.joblib",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json",
+     "sha256": "c41991b04a81623c4732f4ad3c448befdea738e74e88bdb84026ef34fd3d6bba"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "it is a comparison of four cells, not one system: two are the pr45_baseline entries, one is verified by bytes only and one does not exist"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "it is a comparison of four cells, not one system: two are the pr45_baseline entries, one is verified by bytes only and one does not exist"
+    },
+    "inference": {
+     "available": false,
+     "reason": "it is a comparison of four cells, not one system: two are the pr45_baseline entries, one is verified by bytes only and one does not exist"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "it is a comparison of four cells, not one system: two are the pr45_baseline entries, one is verified by bytes only and one does not exist"
+    }
+   },
+   "cells": {
+    "glass_formula": "pr45_baseline.glass",
+    "glass_meta": "missing: the searched Meta-XGBoost was never fitted on the full training population with GLASS stages. PR 51 has to register and fit it first",
+    "opaque_formula": "a PR 39 artifact, verified by bytes only (crossover control, same procedure, reproduced exactly)",
+    "opaque_meta": "pr45_baseline.opaque"
+   },
+   "id": "historical_crossover",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": "each arbiter's own",
+    "kind": "full coverage",
+    "lock": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+    "name": "full coverage"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+     "path": "research_logs/pr45/c5_20261202_193237/baseline_specification.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Three of the four cells exist. The missing one is not fitted, substituted or approximated in PR 49."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "each cell keeps the score meaning of its arbiter",
+     "name": "ranking",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 45,
+    "runs": [
+     "c6_20261202_230202",
+     "c5_20261116_153459"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "qualification": "controlled comparison, not a selected architecture"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible once PR 51 has registered and fitted the one missing cell (searched Meta-XGBoost on the historical GLASS upstream, on training rows, under the PR 45 full-population procedure). Until then that cell is unavailable"
+   },
+   "title": "PR 45 controlled 2 x 2: historical GLASS or OPAQUE stages x original formula or searched Meta-XGBoost",
+   "transfer": "as each cell's own system"
+  },
+  "linear_arbiter": {
+   "arm": "both",
+   "artifacts": [],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "only per-partition fits existed and no model was stored: records only"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "only per-partition fits existed and no model was stored: records only"
+    },
+    "inference": {
+     "available": false,
+     "reason": "only per-partition fits existed and no model was stored: records only"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "only per-partition fits existed and no model was stored: records only"
+    }
+   },
+   "id": "linear_arbiter",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": "per training partition",
+    "kind": "full coverage",
+    "lock": "15f6ee41e55751eb283aed968d418b3a69640c81a57089d636b13025935dbbfe",
+    "name": "full coverage"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "70bf7eaba7677188bac944c7b1fb2fd340d0561b9cacdca00de0bb293510d7f3",
+     "path": "research_logs/pr45/c3_20261202_013515/predictive_seal.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "15f6ee41e55751eb283aed968d418b3a69640c81a57089d636b13025935dbbfe",
+     "path": "research_logs/pr45/c5_20261202_153537/refinement_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Evidence only. It is never refitted under comparison amendment 1.2.0."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "linear log-odds of the PR 45 arbiter (ranking-only here)",
+     "name": "eta",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 45,
+    "runs": [
+     "c3_20261202_013515",
+     "c5_20261202_153537"
+    ]
+   },
+   "status": {
+    "adoption": "rejected as a replacement on both upstreams",
+    "deployment_validated": false,
+    "qualification": "the designated linear-arbiter reference: a research comparator, rejected as a replacement on both upstreams in PR 45"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "unavailable: only per-partition fits on the training rows exist. It is reported on those rows and is never refitted under this version"
+   },
+   "title": "PR 45 global Linear Arbiter L0 (unit weights, identity, ridge 0.01)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "normalized_formula": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 2097,
+     "name": "stage4",
+     "opened_by": "feature_research.arbiter_freeze.load",
+     "path": "models/pr45/c6_20261202_230202/glass_stage4_baseline.joblib",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json",
+     "sha256": "1f24c4eb2f561492829a514d8774686cb78b1242419addb5c0e57b82c14e416c"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "its development evidence is the PR 45 nested seal on historical folds, not the common development rows of the corrected cascades"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the first three stages of this system exist only in PR 39 files that also hold held-out labels, so no raw row can be scored through it here"
+    },
+    "stage4": {
+     "available": true,
+     "how": "the frozen artifact, scored with feature_research.arbiter_freeze.score"
+    }
+   },
+   "id": "normalized_formula",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages at the full-population router rate",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "kind": "native",
+     "rule": "sealed formula vote decision"
+    },
+    "kind": "full coverage",
+    "lock": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+    "name": "full coverage of the normalized vote",
+    "rule": "arbiter_predictors.formula(normalized=True)"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666",
+     "path": "research_logs/pr45/c6_20261202_230202/artifact_freeze.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+     "path": "research_logs/pr45/c6_20261202_230202/full_population_fit.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+     "path": "research_logs/pr45/c5_20261202_193237/baseline_specification.json",
+     "pinned_by": "feature_research.arbiter_freeze.STEP5C"
+    }
+   ],
+   "restrictions": [
+    "Upstream outputs must be aligned by the caller; new rows need the full-population router rate.",
+    "Historical features: never combine its results with corrected ones.",
+    "It shares the artifact of pr45_baseline.glass and has none of its own."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "signed weighted vote margin (ranking-only, no probability claim)",
+     "name": "ranking",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 45,
+    "runs": [
+     "c6_20261202_230202",
+     "c5_20261202_193237"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "qualification": "secondary GLASS comparator: comparable"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "secondary family: normalized GLASS formula against the original formula and raw Meta, with its PR 45 disposition carried forward"
+   },
+   "title": "PR 45 normalized GLASS formula: the baseline's cuts and weights, normalized vote",
+   "transfer": "not cleared separately"
+  },
+  "pr39_cascade.glass": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 942344,
+     "holds": "held-out labels and predictions",
+     "name": "stage1.lr",
+     "opened_by": null,
+     "path": "models/lr/lr_calibrated_20261115_204501.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "d3a05760fa7594e34e864b652c26b9158b8fe29df1f90ff7a59a4f530c78949c"
+    },
+    {
+     "bytes": 2481389,
+     "holds": "held-out row ids and predictions; no held-out label",
+     "name": "stage2.glass_router",
+     "opened_by": null,
+     "path": "models/pr38/c3_20261112_153333/primary/glass_router/glass_router_pr38_primary_c3_20261112_153333.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "889c8bd572047bebe83a9e60d4de564194d142ae9e91f2faf8750127d05bb753"
+    },
+    {
+     "bytes": 8296795,
+     "holds": "held-out labels and predictions",
+     "name": "stage3.ebm",
+     "opened_by": null,
+     "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+    },
+    {
+     "bytes": 2412622,
+     "holds": "held-out predictions and metrics",
+     "name": "stage4.glass_arbiter",
+     "opened_by": null,
+     "path": "models/glass_arbiter/glass_arbiter_20261116_153618_531148.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "dac936b6a4dc5039382563cdc57add6bb2f426a9dec6b84fcb36b676e76cd2b9"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    }
+   },
+   "id": "pr39_cascade.glass",
+   "input": {
+    "features": {
+     "contract": "stage1-features 2.0.0 and the matching Stage 2 and 3 contracts: historical encodings that look ahead",
+     "fingerprints": {
+      "stage1": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513",
+      "stage2": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+      "stage3": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83"
+     }
+    },
+    "schema": "raw Bank Marketing rows without a contact day"
+   },
+   "operating_range": "the exposed held-out split of Phase 1",
+   "policy": {
+    "cuts": {
+     "ebm": 0.07133243606998654,
+     "glass": 0.11265553869499241,
+     "lr": 0.08444249560741927,
+     "min_weighted_confidence": 0.038065627580425795,
+     "target_recall": 0.7
+    },
+    "kind": "historical",
+    "lock": "results.cells of the crossover record (training-side configuration)",
+    "name": "full coverage, and a minimum-confidence abstention cut learned on training rows"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+     "path": "research_logs/pr45/c2_20261201_151552/final_upstream_inputs.json",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json"
+    },
+    {
+     "file_sha256": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c",
+     "path": "research_logs/pr39/c5_20261116_153459/crossover_baseline.json",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json"
+    }
+   ],
+   "restrictions": [
+    "Verify by bytes only; never deserialized in PR 49.",
+    "Never combine its results with corrected ones."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "weighted probability (a ranking score, not a calibrated probability)",
+     "name": "stage4",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 39,
+    "reproduction": "documentation/pr49_planning.md, section 4: verified by identity at 3aeb36f, never executed in PR 49",
+    "runs": [
+     "c4_20261115_204125",
+     "c5_20261116_153459"
+    ]
+   },
+   "status": {
+    "adoption": "superseded by the corrected cascades",
+    "deployment_validated": false,
+    "qualification": "accepted Phase 1 baseline"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "its published Phase 1 results on the exposed split stay historical; not named as a test-side system by comparison amendment 1.2.0"
+   },
+   "title": "PR 39 four-stage GLASS cascade (Phase 1), with the pinned PR 38 router",
+   "transfer": "not evaluated"
+  },
+  "pr39_cascade.opaque": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 949675,
+     "holds": "held-out labels and predictions",
+     "name": "stage1.mlp",
+     "opened_by": null,
+     "path": "models/mlp/stage1_mlp_20261116_094252_602977.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "dd8922d94bb7370610c237e0f2f07810987a044419758aeda3918d865f109d70"
+    },
+    {
+     "bytes": 4158905,
+     "holds": "held-out row ids and predictions; no held-out label",
+     "name": "stage2.rf_router",
+     "opened_by": null,
+     "path": "models/pr38/c3_20261112_153333/primary/rf_router/rf_router_pr38_primary_c3_20261112_153333_20261113_035911_620368.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "aadde1ea93d0e300ca238f5b9f8844fa26646e131931e6c0e7d79714d043632e"
+    },
+    {
+     "bytes": 10720121,
+     "holds": "held-out labels and predictions",
+     "name": "stage3.xgb",
+     "opened_by": null,
+     "path": "blackbox_pipeline/models/xgb/xgb_stage3_20261116_023516_269098.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "8bf1d66ecd54236cdf7e6ebb10ec18e40f24d95a5b33a1ce122dac48b2dd2780"
+    },
+    {
+     "bytes": 7617347,
+     "holds": "held-out predictions and metrics",
+     "name": "stage4.meta_xgb",
+     "opened_by": null,
+     "path": "blackbox_pipeline/models/meta_xgb/meta_xgb_stage4_20261116_153951_438304.joblib",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json",
+     "sha256": "0ad847703e77baf27e96ba8ab9d41798dd14bf1bbdedbe243fbfec8c1c7099a4"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "the stored files also hold held-out labels, predictions or metrics, and PR 49 deserializes no such file. Their bytes can be verified"
+    }
+   },
+   "id": "pr39_cascade.opaque",
+   "input": {
+    "features": {
+     "contract": "stage1-features 2.0.0 and the matching Stage 2 and 3 contracts: historical encodings that look ahead",
+     "fingerprints": {
+      "stage1": "d0d8b07f2ca5e81dad32ba0bdb33e8ddf2671f7a764505ebc76ae11f5d4be513",
+      "stage2": "7b0d4f507f3becd46be3aee95e9590e94cdbdf2a5a218b82cce5c45afb2e85f5",
+      "stage3": "8f1df13bf14ca4722665ca60e0d2b792c6c2148791452c5e9303f1b39c309a83"
+     }
+    },
+    "schema": "raw Bank Marketing rows without a contact day"
+   },
+   "operating_range": "the exposed held-out split of Phase 1",
+   "policy": {
+    "cuts": {
+     "space": "raw",
+     "threshold": 0.44000000000000006,
+     "threshold_key": "oof",
+     "threshold_source": "learner.threshold['oof'] — F2 grid on meta OOF train predictions",
+     "train_side_thresholds": "fold-nested per row"
+    },
+    "kind": "historical",
+    "lock": "results.cells of the crossover record (training-side configuration)",
+    "name": "full coverage, and a minimum-confidence abstention cut learned on training rows"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "2603263407e4e4fb0f331f3859cec565ec89dbfc9c27b6802d360e59ea6877d7",
+     "path": "research_logs/pr45/c2_20261201_151552/final_upstream_inputs.json",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json"
+    },
+    {
+     "file_sha256": "f05e2532dedeeb30f9da257b889f27b943c471a5d69a3f714e6e840dcced1b3c",
+     "path": "research_logs/pr39/c5_20261116_153459/crossover_baseline.json",
+     "pinned_by": "feature_research.arbiter_baseline.UPSTREAM -> final_upstream_inputs.json"
+    }
+   ],
+   "restrictions": [
+    "Verify by bytes only; never deserialized in PR 49.",
+    "Never combine its results with corrected ones."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "Meta-XGB probability in its operating space (raw)",
+     "name": "stage4",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 39,
+    "reproduction": "documentation/pr49_planning.md, section 4: verified by identity at 3aeb36f, never executed in PR 49",
+    "runs": [
+     "c4_20261115_204125",
+     "c5_20261116_153459"
+    ]
+   },
+   "status": {
+    "adoption": "superseded by the corrected cascades",
+    "deployment_validated": false,
+    "qualification": "accepted Phase 1 baseline"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "its published Phase 1 results on the exposed split stay historical; not named as a test-side system by comparison amendment 1.2.0"
+   },
+   "title": "PR 39 four-stage OPAQUE cascade (Phase 1), with the pinned PR 38 router",
+   "transfer": "not evaluated"
+  },
+  "pr45_baseline.glass": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 2097,
+     "name": "stage4",
+     "opened_by": "feature_research.arbiter_freeze.load",
+     "path": "models/pr45/c6_20261202_230202/glass_stage4_baseline.joblib",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json",
+     "sha256": "1f24c4eb2f561492829a514d8774686cb78b1242419addb5c0e57b82c14e416c"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "its development evidence is the PR 45 nested seal on historical folds, not the common development rows of the corrected cascades"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the first three stages of this system exist only in PR 39 files that also hold held-out labels, so no raw row can be scored through it here"
+    },
+    "stage4": {
+     "available": true,
+     "how": "the frozen artifact, scored with feature_research.arbiter_freeze.score"
+    }
+   },
+   "id": "pr45_baseline.glass",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages at the full-population router rate",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "kind": "native",
+     "rule": "sealed formula vote decision"
+    },
+    "kind": "full coverage",
+    "lock": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+    "name": "native full coverage",
+    "rule": "positive when positive weighted votes outweigh negative ones (sealed vote decision)"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666",
+     "path": "research_logs/pr45/c6_20261202_230202/artifact_freeze.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+     "path": "research_logs/pr45/c6_20261202_230202/full_population_fit.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+     "path": "research_logs/pr45/c5_20261202_193237/baseline_specification.json",
+     "pinned_by": "feature_research.arbiter_freeze.STEP5C"
+    }
+   ],
+   "restrictions": [
+    "Upstream outputs must be aligned by the caller; new rows need the full-population router rate.",
+    "Historical features: never combine its results with corrected ones."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "signed weighted vote margin (ranking-only, no probability claim)",
+     "name": "ranking",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 45,
+    "runs": [
+     "c6_20261202_230202",
+     "c5_20261202_193237"
+    ]
+   },
+   "status": {
+    "adoption": "adopted PR 45 baseline",
+    "deployment_validated": false,
+    "qualification": "PR 45 accepted research baseline: the reference for PR 46. Not a deployment-validated architecture and not necessarily the final production Stage 4 architecture."
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible, as registered in 1.0.0"
+   },
+   "title": "PR 45 baseline: original formula on the historical GLASS stages",
+   "transfer": "failed"
+  },
+  "pr45_baseline.opaque": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 57022,
+     "name": "stage4",
+     "opened_by": "feature_research.arbiter_freeze.load",
+     "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json",
+     "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "its development evidence is the PR 45 nested seal on historical folds, not the common development rows of the corrected cascades"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the first three stages of this system exist only in PR 39 files that also hold held-out labels, so no raw row can be scored through it here"
+    },
+    "stage4": {
+     "available": true,
+     "how": "the frozen artifact, scored with feature_research.arbiter_freeze.score"
+    }
+   },
+   "id": "pr45_baseline.opaque",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages at the full-population router rate",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "cut": 0.5,
+     "kind": "native"
+    },
+    "kind": "full coverage",
+    "lock": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+    "name": "native full coverage",
+    "rule": "raw score >= the sealed full-coverage class cut"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "content_sha256": "c7c45d21d041360b599a9875f7d8c826e1c96de6cc9bd998bf8576162a795666",
+     "path": "research_logs/pr45/c6_20261202_230202/artifact_freeze.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "060cfc07124ad78c29debac32d1afee7d85b67760c275eb44581f729cd5f7b13",
+     "path": "research_logs/pr45/c6_20261202_230202/full_population_fit.json",
+     "pinned_by": "feature_research.exact_policy_freeze.FREEZE_PIN -> artifact_freeze.json"
+    },
+    {
+     "content_sha256": "64b4e92c21c56e51efc4f4a510d0caf6277836fece590f258e8063113eb3ddd3",
+     "path": "research_logs/pr45/c5_20261202_193237/baseline_specification.json",
+     "pinned_by": "feature_research.arbiter_freeze.STEP5C"
+    }
+   ],
+   "restrictions": [
+    "Upstream outputs must be aligned by the caller; new rows need the full-population router rate.",
+    "Historical features: never combine its results with corrected ones."
+   ],
+   "role": "historical_control",
+   "scores": [
+    {
+     "meaning": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+     "name": "ranking",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 45,
+    "runs": [
+     "c6_20261202_230202",
+     "c5_20261202_193237"
+    ]
+   },
+   "status": {
+    "adoption": "adopted PR 45 baseline",
+    "deployment_validated": false,
+    "qualification": "PR 45 accepted research baseline: the reference for PR 46. Not a deployment-validated architecture and not necessarily the final production Stage 4 architecture."
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible, as registered in 1.0.0"
+   },
+   "title": "PR 45 baseline: searched Meta-XGBoost on the historical OPAQUE stages",
+   "transfer": "inconclusive"
+  },
+  "pr46_glass_b": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 8296795,
+     "holds": "held-out labels and predictions",
+     "name": "model",
+     "opened_by": null,
+     "path": "models/ebm/ebm_stage3_20261116_001529_813890.joblib",
+     "pinned_by": "feature_research.pr46_amendment.AMENDMENT_SHA256 -> comparison_amendment_v1_1.json",
+     "sha256": "d886ae5dcbdb077dda934680f8a05902d83a01f254f7d5a5f0667e321e24b631"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "it was frozen on the full training population and has no fold-specific version"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the first three stages of this system exist only in PR 39 files that also hold held-out labels, so no raw row can be scored through it here"
+    },
+    "stage4": {
+     "available": true,
+     "how": "the frozen policy alone: the caller supplies stage3_raw, and the EBM is verified but not opened"
+    }
+   },
+   "id": "pr46_glass_b",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages at the full-population router rate",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate",
+     "stage3_raw"
+    ]
+   },
+   "operating_range": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture",
+   "policy": {
+    "cuts": {
+     "cut": 0.40572009452268815
+    },
+    "kind": "full coverage",
+    "lock": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051",
+    "name": "full coverage"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "file_sha256": "ad2923cd474b2ebed9ce9083911549dcd9618d2baca8172b9d1ece94a236e051",
+     "path": "research_logs/pr46/c5_20261208_114845/glass_full_coverage.json",
+     "pinned_by": "feature_research.pr46_amendment.AMENDMENT_SHA256 -> comparison_amendment_v1_1.json"
+    }
+   ],
+   "restrictions": [
+    "Score with shared.stage4.full_coverage.score on rows in the policy's column order.",
+    "Historical features: never combine its results with corrected ones."
+   ],
+   "role": "experimental_reference",
+   "scores": [
+    {
+     "meaning": "raw Stage 3 EBM score (ranking-only)",
+     "name": "score",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 46,
+    "runs": [
+     "c6_20261208_153446",
+     "c5_20261208_114845"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted as the cascade architecture",
+    "deployment_validated": false,
+    "qualification": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible, secondary"
+   },
+   "title": "PR 46 raw EBM (B): one Stage 3 score at a frozen cut",
+   "transfer": {
+    "exact_frozen_policy": "inconclusive",
+    "sensitivity": "failed"
+   }
+  },
+  "pr46_opaque_meta": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 57022,
+     "name": "model",
+     "opened_by": "shared.stage4.full_coverage.load",
+     "path": "models/pr45/c6_20261202_230202/blackbox_stage4_baseline.joblib",
+     "pinned_by": "feature_research.pr46_amendment.AMENDMENT_SHA256 -> comparison_amendment_v1_1.json",
+     "sha256": "2511f4180146c4fe157099fd596aabbdf5788db09f2bc3f068fb86a781f3dbdc"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": false,
+     "reason": "it was frozen on the full training population and has no fold-specific version"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "the first three stages of this system exist only in PR 39 files that also hold held-out labels, so no raw row can be scored through it here"
+    },
+    "stage4": {
+     "available": true,
+     "how": "the frozen policy and its Meta-XGBoost model"
+    }
+   },
+   "id": "pr46_opaque_meta",
+   "input": {
+    "features": "aligned outputs of the PR 39 stages at the full-population router rate",
+    "schema": [
+     "stage1_proba",
+     "stage3_proba",
+     "route",
+     "router_score",
+     "router_base_rate"
+    ]
+   },
+   "operating_range": "Stage 4 scoring on caller-aligned upstream outputs from a training-side fixture",
+   "policy": {
+    "cuts": {
+     "cut": 0.5
+    },
+    "kind": "full coverage",
+    "lock": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+    "name": "full coverage"
+   },
+   "population": "historical_training",
+   "records": [
+    {
+     "file_sha256": "65928196f8823897c0820b3491cd27f15ac92d807b2036cff05e01b7aa241581",
+     "path": "research_logs/pr46/c5_20261208_114845/blackbox_full_coverage.json",
+     "pinned_by": "feature_research.pr46_amendment.AMENDMENT_SHA256 -> comparison_amendment_v1_1.json"
+    }
+   ],
+   "restrictions": [
+    "Score with shared.stage4.full_coverage.score on rows in the policy's column order.",
+    "Historical features: never combine its results with corrected ones."
+   ],
+   "role": "experimental_reference",
+   "scores": [
+    {
+     "meaning": "raw class-balanced Meta-XGBoost score (ranking-only, no probability claim)",
+     "name": "score",
+     "probability": false
+    }
+   ],
+   "source": {
+    "pull_request": 46,
+    "runs": [
+     "c6_20261208_153446",
+     "c5_20261208_114845"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted as the cascade architecture",
+    "deployment_validated": false,
+    "qualification": "experimental research reference: a research selection under the PR 46 registrations, not adoption as the cascade architecture, which stays the existing four-stage implementation and reproduction path"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "eligible, secondary"
+   },
+   "title": "PR 46 native Meta-XGBoost at a frozen cut",
+   "transfer": {
+    "exact_frozen_policy": "inconclusive",
+    "sensitivity": "inconclusive"
+   }
+  },
+  "pr47_selective_reference.glass": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": null,
+     "name": "stored policies",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_arrays.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "0fefac5ed96785901fe3546dc756c9e0f77ccb22c84c7862a8be1d22dfd115ca"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's locked cuts with the stored native calls and margins"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr47_selective_reference.glass",
+   "input": {
+    "features": "as corrected_glass",
+    "schema": "the calls and margins of corrected_glass"
+   },
+   "operating_range": {
+    "coverage": 0.6559,
+    "on": "the common development rows it was chosen on"
+   },
+   "policy": {
+    "cuts": {
+     "0": {
+      "negative": 0.014451299952174257,
+      "positive": 0.026229267734177664
+     },
+     "1": {
+      "negative": 0.01076262906827552,
+      "positive": 0.023925667054750965
+     },
+     "2": {
+      "negative": 0.011712978112803363,
+      "positive": 0.03286419241183758
+     },
+     "3": {
+      "negative": 0.014355410825593662,
+      "positive": 0.030521055580685408
+     },
+     "4": {
+      "negative": 0.013625607210294044,
+      "positive": 0.03320501804012432
+     }
+    },
+    "kind": "selective",
+    "lock": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+    "name": "F.grid.margin@0.60x0.70",
+    "requested_retention": {
+     "negative": 0.7,
+     "positive": 0.6
+    },
+    "rule": "keep the native call when its margin reaches the fold's cut for its class; otherwise abstain"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "1c99a51575f932d5189bd8be081f15003338490bdac697f2b3bf739c16f47c8f",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_evaluation.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    }
+   ],
+   "restrictions": [
+    "Registered development rows only, each fold under its own cuts."
+   ],
+   "role": "corrected_reference",
+   "scores": [
+    {
+     "meaning": "distance of the Stage 4 ranking from its native cut (an ordering, no probability claim)",
+     "name": "margin",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_glass",
+    "pull_request": 47,
+    "runs": [
+     "c5_20261214_164848"
+    ]
+   },
+   "status": {
+    "adoption": "development reference only",
+    "deployment_validated": false,
+    "qualification": "kept by the PR 48 decision contract as the arm's selective reference; chosen on the outer rows it describes"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population lock exists"
+   },
+   "title": "Kept selective reference of the corrected GLASS cascade: F.grid.margin@0.60x0.70",
+   "transfer": "not evaluated: no full-population lock"
+  },
+  "pr47_selective_reference.opaque": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": null,
+     "name": "stored policies",
+     "opened_by": "corrected_stage4.step4a._arrays_read",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_arrays.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "0fefac5ed96785901fe3546dc756c9e0f77ccb22c84c7862a8be1d22dfd115ca"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's locked cuts with the stored native calls and margins"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr47_selective_reference.opaque",
+   "input": {
+    "features": "as corrected_opaque",
+    "schema": "the calls and margins of corrected_opaque"
+   },
+   "operating_range": {
+    "coverage": 0.7335,
+    "on": "the common development rows it was chosen on"
+   },
+   "policy": {
+    "cuts": {
+     "0": {
+      "negative": 0.16171056032180786,
+      "positive": 0.2548123598098755
+     },
+     "1": {
+      "negative": 0.15332409739494324,
+      "positive": 0.25849056243896484
+     },
+     "2": {
+      "negative": 0.1609397530555725,
+      "positive": 0.24576729536056519
+     },
+     "3": {
+      "negative": 0.1467711329460144,
+      "positive": 0.264446496963501
+     },
+     "4": {
+      "negative": 0.16409030556678772,
+      "positive": 0.21201801300048828
+     }
+    },
+    "kind": "selective",
+    "lock": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+    "name": "F.grid.margin@0.80x0.70",
+    "requested_retention": {
+     "negative": 0.7,
+     "positive": 0.8
+    },
+    "rule": "keep the native call when its margin reaches the fold's cut for its class; otherwise abstain"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "75ff2b24446500505799d9b5b09aee65d1864dca496638f8babb5d26c47caa82",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "1c99a51575f932d5189bd8be081f15003338490bdac697f2b3bf739c16f47c8f",
+     "path": "research_logs/pr47/c5_20261214_164848/step5b_evaluation.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    }
+   ],
+   "restrictions": [
+    "Registered development rows only, each fold under its own cuts."
+   ],
+   "role": "corrected_reference",
+   "scores": [
+    {
+     "meaning": "distance of the Stage 4 ranking from its native cut (an ordering, no probability claim)",
+     "name": "margin",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_opaque",
+    "pull_request": 47,
+    "runs": [
+     "c5_20261214_164848"
+    ]
+   },
+   "status": {
+    "adoption": "development reference only",
+    "deployment_validated": false,
+    "qualification": "kept by the PR 48 decision contract as the arm's selective reference; chosen on the outer rows it describes"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population lock exists"
+   },
+   "title": "Kept selective reference of the corrected OPAQUE cascade: F.grid.margin@0.80x0.70",
+   "transfer": "not evaluated: no full-population lock"
+  },
+  "pr48.A0-L": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 3991271,
+     "name": "a0_fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f0.json",
+     "receipt_sha256": "d9f191c2e712488af38c3a1ff69163c1d132e75c3b76ffc1e48db91118b920c0",
+     "sha256": "7198e6e1a3d1a39dea406671382e8ac9735b8d39ce920b5408979c504d8942b2"
+    },
+    {
+     "bytes": 2035342,
+     "name": "a0_fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f0.json",
+     "receipt_sha256": "d9f191c2e712488af38c3a1ff69163c1d132e75c3b76ffc1e48db91118b920c0",
+     "sha256": "b8390b628ccc3d2cb5914f3672d4884e2a237133bcd441f3385493b0f113dc09"
+    },
+    {
+     "bytes": 3997234,
+     "name": "a0_fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f1.json",
+     "receipt_sha256": "c7afc42a4e8dc145c6d98558e90796dd053b150a713395a906bb36c7655e37a5",
+     "sha256": "c031750f40a7a32232f4bc160b08d4270d7691f6fd3e85a06f8861736b4884c3"
+    },
+    {
+     "bytes": 1963613,
+     "name": "a0_fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f1.json",
+     "receipt_sha256": "c7afc42a4e8dc145c6d98558e90796dd053b150a713395a906bb36c7655e37a5",
+     "sha256": "16ea8ce2715b38f3cfb466f447534ff193f9e4b37b76633ddbe28472eca9fded"
+    },
+    {
+     "bytes": 3889994,
+     "name": "a0_fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f2.json",
+     "receipt_sha256": "9ecbc9df71eee44b39117a7a6d28e7c62c9fc618bc31b23cf3a74c0ed18af4d8",
+     "sha256": "6b2099b84f4348ef30593b28ffa882cf03e7695425f65c17d1870759f3d3c848"
+    },
+    {
+     "bytes": 2030708,
+     "name": "a0_fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f2.json",
+     "receipt_sha256": "9ecbc9df71eee44b39117a7a6d28e7c62c9fc618bc31b23cf3a74c0ed18af4d8",
+     "sha256": "5f101d6bffc9c268aea6d6e7c6ba8c8c997894e0b48d389f6bf0036ce27575f6"
+    },
+    {
+     "bytes": 3856467,
+     "name": "a0_fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f3.json",
+     "receipt_sha256": "c4ee85996a1c6e16e4be353a4c8e239a9912518b6fde768d742fae522d3871e3",
+     "sha256": "d7b10657c452c1a7e8d2e809f9bcf5f3d78f448760e6db6d9c491f4287958b81"
+    },
+    {
+     "bytes": 1984745,
+     "name": "a0_fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f3.json",
+     "receipt_sha256": "c4ee85996a1c6e16e4be353a4c8e239a9912518b6fde768d742fae522d3871e3",
+     "sha256": "70dfd729bb7da740acb683ae91125014db98e5fe28197e48ecd755a85a5833ca"
+    },
+    {
+     "bytes": 3926528,
+     "name": "a0_fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f4.json",
+     "receipt_sha256": "bd1d5d5a41f718de7c42de459c403ed6fa2b20a58cc5b0ccfdef289c9e518120",
+     "sha256": "2b289ac05662977bad3944bb11a40f47ae35bed0213cc23fc85f0a90671db341"
+    },
+    {
+     "bytes": 1982365,
+     "name": "a0_fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0_fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0_fit_f4.json",
+     "receipt_sha256": "bd1d5d5a41f718de7c42de459c403ed6fa2b20a58cc5b0ccfdef289c9e518120",
+     "sha256": "c5fed9093fcae89504d59207792618532aae6074495157af7eb43f1f8d49db1d"
+    },
+    {
+     "bytes": 373654,
+     "name": "a0l_outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/nodes/a0l_outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_005925/node_a0l_outer.json",
+     "receipt_sha256": "9894922ff7ffca1449fb0294688bb1e1912eb4a8efdf3e351e090afe91dd9175",
+     "sha256": "6ee78b320ddbe4109387fb3b188e239937a27f2584c6826a866fd2d8760f18f8"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.A0-L",
+   "input": {
+    "features": "as corrected_opaque",
+    "schema": "Stage 1 and 3 outputs of corrected_opaque"
+   },
+   "operating_range": {
+    "coverage": 0.7937,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "ea416b647dbdf159ce9fa6904398939c1bd022691d4478471951ad44ed87aaad",
+    "lock_status": "infeasible",
+    "name": "A0-L",
+    "rule": "infeasible_S2"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "ea416b647dbdf159ce9fa6904398939c1bd022691d4478471951ad44ed87aaad",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/a0l_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "0a3ea3649039920e3b3b501ccbf66a400613b605dcc8966bad23f9e3f90ff122",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_005925/a0l_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted.",
+    "Its lock record is infeasible: at least one fold has no lock that meets the constraints, so its stored outer actions are descriptive."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_opaque, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c4_20261223_005925"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "not designated",
+    "qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 A0-L: three-stage selective policy (opaque_forest)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.G-1": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 11006,
+     "name": "fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f0.json",
+     "receipt_sha256": "c5e4e26d11711b2d5d6e37c38e4bd9a30d0cc82b0bc0b10ad96f50f18f95a65e",
+     "sha256": "f67edb922931edf33ed936b96070667bc09ed4a59583f167408814f22a0f8725"
+    },
+    {
+     "bytes": 55912,
+     "name": "fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f0.json",
+     "receipt_sha256": "c5e4e26d11711b2d5d6e37c38e4bd9a30d0cc82b0bc0b10ad96f50f18f95a65e",
+     "sha256": "f3ec413d1fffac9831243c5f074ef6a5e4d761f4e91afc8e75af80a1ac712724"
+    },
+    {
+     "bytes": 7691,
+     "name": "fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f1.json",
+     "receipt_sha256": "4eb9e37788af51a51420c8303a2dd3c11ba4e910f7d1b2adf2865e76190c5b33",
+     "sha256": "7236746f0b7f0d10396cfcfe8866927fb18685d533b6dd28f3050444eb641d43"
+    },
+    {
+     "bytes": 47337,
+     "name": "fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f1.json",
+     "receipt_sha256": "4eb9e37788af51a51420c8303a2dd3c11ba4e910f7d1b2adf2865e76190c5b33",
+     "sha256": "cc16d86ead5eb5914887311a20a0c2db630ef4e970525a404ea8fa1fb129e3ca"
+    },
+    {
+     "bytes": 12335,
+     "name": "fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f2.json",
+     "receipt_sha256": "29c6095eff404187c10aa54fd0164ed516c5e50ddc3637c1a69be9c54bb57f0d",
+     "sha256": "b810c4e67fe7c0f1571844d028c57b099d9da39824093301c8e04391d05c86e8"
+    },
+    {
+     "bytes": 66631,
+     "name": "fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f2.json",
+     "receipt_sha256": "29c6095eff404187c10aa54fd0164ed516c5e50ddc3637c1a69be9c54bb57f0d",
+     "sha256": "40a5919dc117ea725d2ab94566509fedf03c028f42ee46465e25e257f5bd4443"
+    },
+    {
+     "bytes": 10553,
+     "name": "fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f3.json",
+     "receipt_sha256": "081665c26ae6a673978e90e0a2122adafa99351f84ec2f75304931cfc86e6ed7",
+     "sha256": "cdbaee4a8ce2df561c9d4e6c2772a2013f4e8e56fa3c6cfaf6235c1805f4e9af"
+    },
+    {
+     "bytes": 61462,
+     "name": "fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f3.json",
+     "receipt_sha256": "081665c26ae6a673978e90e0a2122adafa99351f84ec2f75304931cfc86e6ed7",
+     "sha256": "bf227f78401204d8741fd9b2bd54f2ec2ef2dcc011975b3d071ff7a18ea23f20"
+    },
+    {
+     "bytes": 11950,
+     "name": "fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f4.json",
+     "receipt_sha256": "3f6f5d5f7a6330892e6475d8596f25450704970dd8e3e3a468186aab81ddda1b",
+     "sha256": "ebc398322a288c09737df5ca41092252c8bd8df87e2c5d0f2c85fa3bf37c31d4"
+    },
+    {
+     "bytes": 63329,
+     "name": "fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_fit_f4.json",
+     "receipt_sha256": "3f6f5d5f7a6330892e6475d8596f25450704970dd8e3e3a468186aab81ddda1b",
+     "sha256": "99351405b4067267a3dadff2615f82a17502c1c241d04eb663bce0daf270e66b"
+    },
+    {
+     "bytes": 329768,
+     "name": "g1_outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/nodes/g1_outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/c4_20261223_003417/node_g1_outer.json",
+     "receipt_sha256": "78f64c2de29f73b56fae7e7e3562e566d239f2b957f0cd1da7d19eefb82225f9",
+     "sha256": "d15dfac15945d0b0226bf49a896ce97d74f4dcf486747b009409236c0d754b27"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.G-1",
+   "input": {
+    "features": "as corrected_glass",
+    "schema": "Stage 1 and 3 outputs of corrected_glass"
+   },
+   "operating_range": {
+    "coverage": 0.69,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+    "lock_status": "infeasible",
+    "name": "G-1",
+    "rule": "infeasible_S2"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "4c8968abefb237954bc5081df8dab86b742c84ea6d67bb589a0dd5c284f56e77",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/g1_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "1ddd128d7a94f6cb269bec8b52c1f73a2c404218334b7230be8373a2cff587b3",
+     "path": "research_logs/pr48/step4a_corrections/c4_20261223_003417/g1_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted.",
+    "Its lock record is infeasible: at least one fold has no lock that meets the constraints, so its stored outer actions are descriptive."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_glass, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c4_20261223_003417"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "not designated",
+    "qualification": "not qualified: infeasible (stopping.S2): descriptive frontier only; no claim"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 G-1: three-stage selective policy (glass_arbiter)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.G-2": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 11140,
+     "name": "fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f0.json",
+     "receipt_sha256": "50707d1be948207d61760c31d17fcb61d70e4886972e1a9574e2576afcb5cfda",
+     "sha256": "d6b795d99bf5b725d2dde8af83a603d50b978511ab2ee48c386bbb2a6245d76c"
+    },
+    {
+     "bytes": 57008,
+     "name": "fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f0.json",
+     "receipt_sha256": "50707d1be948207d61760c31d17fcb61d70e4886972e1a9574e2576afcb5cfda",
+     "sha256": "3d4f22d9cc2dd8b7e6efefeb719a0c7f8251c56156bd3da1af97fa4f926c1c5f"
+    },
+    {
+     "bytes": 8564,
+     "name": "fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f1.json",
+     "receipt_sha256": "218a9b4f7525a8f348d42925880bf9bf923e665bc57494012ba9387f9bd5d7b4",
+     "sha256": "a2266c5815e70749db3c50bfe7a5edee21e7a7033f0b9093d372b8befc2bf1d2"
+    },
+    {
+     "bytes": 51796,
+     "name": "fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f1.json",
+     "receipt_sha256": "218a9b4f7525a8f348d42925880bf9bf923e665bc57494012ba9387f9bd5d7b4",
+     "sha256": "1d79a28846a2bf113dc6f7a9bf3f6c846ff4b2e2fe52af4b3f2cd55a013f9137"
+    },
+    {
+     "bytes": 12352,
+     "name": "fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f2.json",
+     "receipt_sha256": "c2e91813d5b75fc98789c30a1d560f2dffbad440a1cfe67fda6def77473d6a2c",
+     "sha256": "f904cef03542595f376ef6a5b9aa94f628eca8266ce3c4cce39eeaf07293b92f"
+    },
+    {
+     "bytes": 65926,
+     "name": "fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f2.json",
+     "receipt_sha256": "c2e91813d5b75fc98789c30a1d560f2dffbad440a1cfe67fda6def77473d6a2c",
+     "sha256": "8e05434e77bd670c78f2f66249e349979b99a86b8836511993075d2e7e756520"
+    },
+    {
+     "bytes": 10564,
+     "name": "fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f3.json",
+     "receipt_sha256": "75c96de664d4da308d3476b111a57c81c73a39cc98f52fdb4086968aa97f552e",
+     "sha256": "a2be8af1bedd07a8745c530427cdf3cb299f8f91e41422866d824422b0f7cfe5"
+    },
+    {
+     "bytes": 58059,
+     "name": "fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f3.json",
+     "receipt_sha256": "75c96de664d4da308d3476b111a57c81c73a39cc98f52fdb4086968aa97f552e",
+     "sha256": "cfaae82e50b196f9b1940a189561b2f85f011dfe2403847ad83a139813f5ceff"
+    },
+    {
+     "bytes": 11966,
+     "name": "fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f4.json",
+     "receipt_sha256": "caf95e75cafb3ef01b794fb9a1806cb24b1cc5ab5f03b34606851ca2a89efc73",
+     "sha256": "591176f5d47854e8808345c184bc8cb58693896328bf872cd825342896287117"
+    },
+    {
+     "bytes": 60397,
+     "name": "fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/nodes/fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/node_fit_f4.json",
+     "receipt_sha256": "caf95e75cafb3ef01b794fb9a1806cb24b1cc5ab5f03b34606851ca2a89efc73",
+     "sha256": "b47c87e3f2980efbd5932fd24e687f85eba16898929e235148e3a8f01b94fe50"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock only: it was never scored on outer rows"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.G-2",
+   "input": {
+    "features": "as corrected_glass",
+    "schema": "Stage 1 and 3 outputs of corrected_glass"
+   },
+   "operating_range": "none: it never reached outer scoring",
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+    "lock_status": "infeasible",
+    "name": "G-2",
+    "rule": "no_op_S3: never scored on outer rows"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "c37089641b270a2162e93186e567faf26fcbd8e9baf4a4834164c459cda0384b",
+     "path": "research_logs/pr48/step4a_corrections/iteration2/c4_20261223_123922/g2_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted.",
+    "Its lock record is infeasible: at least one fold has no lock that meets the constraints. No outer action was stored."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_glass, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c4_20261223_123922"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "not designated",
+    "qualification": "not qualified: no-op (stopping.S3): every fold's lock equals its Commit 2 lock; no outer scoring"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 G-2: three-stage selective policy (glass_arbiter)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.GLASS-A0": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 11127,
+     "name": "fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f0.json",
+     "receipt_sha256": "97a624b61d4a4f0244ac78e88643411eed06ee2bd64e8c5a8907788ba95d368c",
+     "sha256": "17234fd447f3900918dd32269ab882e1a994ba2282e0d8a79a0c816bd9ce60c7"
+    },
+    {
+     "bytes": 24313,
+     "name": "fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f0.json",
+     "receipt_sha256": "97a624b61d4a4f0244ac78e88643411eed06ee2bd64e8c5a8907788ba95d368c",
+     "sha256": "74521d2a675589e12b517435a82b585a708ba0aaa8579984b956a27cf49d55a3"
+    },
+    {
+     "bytes": 8553,
+     "name": "fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f1.json",
+     "receipt_sha256": "6c18b5bea16adb6e700fed3cba1842d59af30c3ea26de6d3dfbe0ef25ede51ae",
+     "sha256": "ef035a8a94c5b9a18a63d32b0f980c506ce20c4b33b6da778e1c222e29464e4a"
+    },
+    {
+     "bytes": 18993,
+     "name": "fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f1.json",
+     "receipt_sha256": "6c18b5bea16adb6e700fed3cba1842d59af30c3ea26de6d3dfbe0ef25ede51ae",
+     "sha256": "b0d4336554ee0a1ee63bf5770b141605e76725958e63004337536fac3c89791e"
+    },
+    {
+     "bytes": 12335,
+     "name": "fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f2.json",
+     "receipt_sha256": "0851c03c7c5b80dea18fe8d04cf9ae344fb0e9a6eb43baf7ecf5c2077ffb83a9",
+     "sha256": "b810c4e67fe7c0f1571844d028c57b099d9da39824093301c8e04391d05c86e8"
+    },
+    {
+     "bytes": 28893,
+     "name": "fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f2.json",
+     "receipt_sha256": "0851c03c7c5b80dea18fe8d04cf9ae344fb0e9a6eb43baf7ecf5c2077ffb83a9",
+     "sha256": "0f6f1da61b4bb28aae762ffc746eec24171d960ecec7319e49231b0ffbebeb2e"
+    },
+    {
+     "bytes": 10553,
+     "name": "fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f3.json",
+     "receipt_sha256": "1eb8cd5e01e9a56a3c939c9b5490be4605fe8d4cabb042888ed0dbafac51cfd2",
+     "sha256": "cdbaee4a8ce2df561c9d4e6c2772a2013f4e8e56fa3c6cfaf6235c1805f4e9af"
+    },
+    {
+     "bytes": 25044,
+     "name": "fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f3.json",
+     "receipt_sha256": "1eb8cd5e01e9a56a3c939c9b5490be4605fe8d4cabb042888ed0dbafac51cfd2",
+     "sha256": "7dfc40db008279a3d4853ce4411ce868da57f0785e8ec19f656050382c91f73a"
+    },
+    {
+     "bytes": 11950,
+     "name": "fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f4.json",
+     "receipt_sha256": "e432e3270add51d00b7bf497dd5ce02ef58fd038872d4c7611b574dd8be3ef7b",
+     "sha256": "ebc398322a288c09737df5ca41092252c8bd8df87e2c5d0f2c85fa3bf37c31d4"
+    },
+    {
+     "bytes": 27530,
+     "name": "fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_fit_f4.json",
+     "receipt_sha256": "e432e3270add51d00b7bf497dd5ce02ef58fd038872d4c7611b574dd8be3ef7b",
+     "sha256": "ff3153d059f5465fe66faa0e47163a344b4dc306a7e53ddc352cabd8b7a6f98b"
+    },
+    {
+     "bytes": 329458,
+     "name": "outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/c2_20261220_005121/nodes/outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c2_20261220_005121/node_outer.json",
+     "receipt_sha256": "b3545ab6f19637a408a5a48ce908448ac2cbbf075c0ea077ff47a8034bf9da91",
+     "sha256": "ba6d911c43b63d5a4cd072c8b8e09ea7696a25fd0a3ac30b138be5e3cab1c2ba"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.GLASS-A0",
+   "input": {
+    "features": "as corrected_glass",
+    "schema": "Stage 1 and 3 outputs of corrected_glass"
+   },
+   "operating_range": {
+    "coverage": 0.6888,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+    "lock_status": "infeasible",
+    "name": "GLASS-A0",
+    "rule": "infeasible (fold 3); reference architecture of the GLASS selective evidence"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "3d1d1349ebfcc6daac1422c08342eb7e03123ed2a47a4fbed32535e8187a4db7",
+     "path": "research_logs/pr48/c2_20261220_005121/a0_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "fe6dad4085e2b08ef429b7a585d0079b46c13f52a75b8073305792e092020502",
+     "path": "research_logs/pr48/c2_20261220_005121/a0_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted.",
+    "Its lock record is infeasible: at least one fold has no lock that meets the constraints, so its stored outer actions are descriptive."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_glass, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c2_20261220_005121"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "not designated",
+    "qualification": "not qualified: infeasible"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 GLASS-A0: three-stage selective policy (glass_arbiter)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.OPAQUE-A0": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 4090854,
+     "name": "a0_fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f0.json",
+     "receipt_sha256": "e47a04f7ed40d1f035ce8da6c963b4c04ba1ca2708c94007ea0b0b00307b3c1c",
+     "sha256": "756dad87a220913ea9e227eb9f48ba40797215a75c27935ec7bcbee5d9160ef1"
+    },
+    {
+     "bytes": 279610,
+     "name": "a0_fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f0.json",
+     "receipt_sha256": "e47a04f7ed40d1f035ce8da6c963b4c04ba1ca2708c94007ea0b0b00307b3c1c",
+     "sha256": "cfa7866337c156e72c34c5067b966cfe9b3d4717dbb974d644fdc3af2f00b315"
+    },
+    {
+     "bytes": 4176272,
+     "name": "a0_fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f1.json",
+     "receipt_sha256": "8c4aaf4bc39bcb87a454d5a9a9b1213636a6de1fe6ff431923b819c2d7b8b6f8",
+     "sha256": "1167ea995b6957e460213c87c0e221962b4e976762ac4b7667044f3c2f52bab6"
+    },
+    {
+     "bytes": 274886,
+     "name": "a0_fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f1.json",
+     "receipt_sha256": "8c4aaf4bc39bcb87a454d5a9a9b1213636a6de1fe6ff431923b819c2d7b8b6f8",
+     "sha256": "b22b11b08d1f2612c7f7addf56233598b2cc5d05b64f53f491bc5fb6e59332fa"
+    },
+    {
+     "bytes": 4032053,
+     "name": "a0_fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f2.json",
+     "receipt_sha256": "64688cea43cb1bbcabf8e6b533eb28f118e0aa98a883692438c8dc9abd41a3fb",
+     "sha256": "203386e0069b1f1f49cb8482112d0d152154e468d101572577caec556a7e8909"
+    },
+    {
+     "bytes": 281865,
+     "name": "a0_fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f2.json",
+     "receipt_sha256": "64688cea43cb1bbcabf8e6b533eb28f118e0aa98a883692438c8dc9abd41a3fb",
+     "sha256": "5c37908b8f604d4b356784880b1cc398ae50b35d63b1b98370ba3ff29f507449"
+    },
+    {
+     "bytes": 3949584,
+     "name": "a0_fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f3.json",
+     "receipt_sha256": "3624ccc5a4ec55915077f7cef85413b052d94077c85271d6726874aae84f64bf",
+     "sha256": "b9cc734b72dcce021ed5702d69122298cf6df5e340c5fd03ee040b9c7f0e0f96"
+    },
+    {
+     "bytes": 275269,
+     "name": "a0_fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f3.json",
+     "receipt_sha256": "3624ccc5a4ec55915077f7cef85413b052d94077c85271d6726874aae84f64bf",
+     "sha256": "0414ca45e053d0840a7914e9bedf8bc03a90615850be87a13a0a68b3c8d42f41"
+    },
+    {
+     "bytes": 4126412,
+     "name": "a0_fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f4.json",
+     "receipt_sha256": "84185905093ce758236717cd79cdcea88605bc4f4b02d11b1ddf22c726de519e",
+     "sha256": "d490818d3163ce9d53396912420d3a2e25d2ed381d4413f256deb7d519dc8f7d"
+    },
+    {
+     "bytes": 278865,
+     "name": "a0_fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_fit_f4.json",
+     "receipt_sha256": "84185905093ce758236717cd79cdcea88605bc4f4b02d11b1ddf22c726de519e",
+     "sha256": "f7ac2b1ff5d0f9d65e1f68eeaa5e2b1c25c943303eb5d6f43def3dbb52843092"
+    },
+    {
+     "bytes": 406113,
+     "name": "a0_outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/a0_outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_a0_outer.json",
+     "receipt_sha256": "082565e5ab752dfe1fa291cb934ca4f6fa5e7aa4db6020d0bd19f6ed2dab5eaa",
+     "sha256": "806730164f9a97e75f9b446e302a725252b68c15ac2e8c82176b922a51212588"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.OPAQUE-A0",
+   "input": {
+    "features": "as corrected_opaque",
+    "schema": "Stage 1 and 3 outputs of corrected_opaque"
+   },
+   "operating_range": {
+    "coverage": 0.5921,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+    "lock_status": "locked",
+    "name": "OPAQUE-A0",
+    "rule": "locked; not qualified"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "2b720dec0d3842b5f48384749ad48a3f05ea2c4ba3c9fdd506cac34499d9e37a",
+     "path": "research_logs/pr48/c3_20261220_132028/opaque_a0_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+     "path": "research_logs/pr48/c3_20261220_132028/opaque_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_opaque, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c3_20261220_132028"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "designated",
+    "qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 OPAQUE-A0: three-stage selective policy (opaque_forest)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.OPAQUE-B0": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": 11638,
+     "name": "b0_fit_f0.negative",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f0/outputs/negative.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f0.json",
+     "receipt_sha256": "6abbb4ddf5dfe8e1f6adcefcd37e8a2a8fb5b58b3d1aa9948287d1f07a1e2cf5",
+     "sha256": "332b706f85c5ea275f6c8591600f3a769ad19c6bffa0bc02a1deec77776b7e80"
+    },
+    {
+     "bytes": 11788,
+     "name": "b0_fit_f0.positive",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f0/outputs/positive.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f0.json",
+     "receipt_sha256": "6abbb4ddf5dfe8e1f6adcefcd37e8a2a8fb5b58b3d1aa9948287d1f07a1e2cf5",
+     "sha256": "60b7b997c71f968806d1724989fd3891c60e9bef51ff99ab7ffa65c4f76654c8"
+    },
+    {
+     "bytes": 186217,
+     "name": "b0_fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f0.json",
+     "receipt_sha256": "6abbb4ddf5dfe8e1f6adcefcd37e8a2a8fb5b58b3d1aa9948287d1f07a1e2cf5",
+     "sha256": "a6490a358120897b407db83efdd6bdd01d4dcb81650753cdb62e683acb635470"
+    },
+    {
+     "bytes": 86403,
+     "name": "b0_fit_f1.negative",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f1/outputs/negative.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f1.json",
+     "receipt_sha256": "74c71d86c1dd69574e98f4f6f458f574f94432b05c9f7e2e198e027feaa52d37",
+     "sha256": "fc6b56d3f8c618d403ce0cebd8ba3ec87e13262ce2d3d41ac0814b949c0034a0"
+    },
+    {
+     "bytes": 86849,
+     "name": "b0_fit_f1.positive",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f1/outputs/positive.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f1.json",
+     "receipt_sha256": "74c71d86c1dd69574e98f4f6f458f574f94432b05c9f7e2e198e027feaa52d37",
+     "sha256": "a5293025d7913cf11e32011c66a91d5b6f01d1ea80b9e11c566450df4b9f8d7b"
+    },
+    {
+     "bytes": 212071,
+     "name": "b0_fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f1.json",
+     "receipt_sha256": "74c71d86c1dd69574e98f4f6f458f574f94432b05c9f7e2e198e027feaa52d37",
+     "sha256": "dbe2b33a0bd8e11a83d6d753596a97646710ab4089639074acc45afaf4a7d982"
+    },
+    {
+     "bytes": 88693,
+     "name": "b0_fit_f2.negative",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f2/outputs/negative.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f2.json",
+     "receipt_sha256": "d29576c26d5d3461b91f97ec68fa2aeaba34cf25e68320c30a4f8abf89323897",
+     "sha256": "d7ae208cd17e6f7fcf157586b8bded03aa2f63b9821323462185d9b324bf6c5a"
+    },
+    {
+     "bytes": 89421,
+     "name": "b0_fit_f2.positive",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f2/outputs/positive.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f2.json",
+     "receipt_sha256": "d29576c26d5d3461b91f97ec68fa2aeaba34cf25e68320c30a4f8abf89323897",
+     "sha256": "06bd1f61516b5709a13dd03ef6344a0e7a0f9a4b3d0fd88eb5d399e34b4abdee"
+    },
+    {
+     "bytes": 213152,
+     "name": "b0_fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f2.json",
+     "receipt_sha256": "d29576c26d5d3461b91f97ec68fa2aeaba34cf25e68320c30a4f8abf89323897",
+     "sha256": "2ed478dbb81cab5b0229c0f6dd9b90295f87a4184686a6786d7be3f28889fcbe"
+    },
+    {
+     "bytes": 89401,
+     "name": "b0_fit_f3.negative",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f3/outputs/negative.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f3.json",
+     "receipt_sha256": "d1d29be767251c8fa3f86daca17293cd598414cbad87419e803377cad66f701b",
+     "sha256": "f01a31bda80d6fdb8c60150b0682857fac85ad938b9233aa7bbbedf39eefc93b"
+    },
+    {
+     "bytes": 89425,
+     "name": "b0_fit_f3.positive",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f3/outputs/positive.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f3.json",
+     "receipt_sha256": "d1d29be767251c8fa3f86daca17293cd598414cbad87419e803377cad66f701b",
+     "sha256": "7c63b512db04c91d48811e94250bda14299abd99deb1f9b0169ce02ee718d3e3"
+    },
+    {
+     "bytes": 211277,
+     "name": "b0_fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f3.json",
+     "receipt_sha256": "d1d29be767251c8fa3f86daca17293cd598414cbad87419e803377cad66f701b",
+     "sha256": "5e5dd03eb52cf6fbf70ab8e1f292d6610aa2751e22ccddec3c1ec32765b55c0d"
+    },
+    {
+     "bytes": 122758,
+     "name": "b0_fit_f4.negative",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f4/outputs/negative.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f4.json",
+     "receipt_sha256": "f0c472ed1d92679d89a6fdcfe27763b6de6bc85d80704bea97513faf5c2368fb",
+     "sha256": "b0d1082e91c1a0fde570181325006b2691868281ccd1f041d60d6602b01a3084"
+    },
+    {
+     "bytes": 123695,
+     "name": "b0_fit_f4.positive",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f4/outputs/positive.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f4.json",
+     "receipt_sha256": "f0c472ed1d92679d89a6fdcfe27763b6de6bc85d80704bea97513faf5c2368fb",
+     "sha256": "ac0f8cef24d18ec296b42b851f5fd8192468023adbf627e4951aebf030577b31"
+    },
+    {
+     "bytes": 212924,
+     "name": "b0_fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_fit_f4.json",
+     "receipt_sha256": "f0c472ed1d92679d89a6fdcfe27763b6de6bc85d80704bea97513faf5c2368fb",
+     "sha256": "d7adebb30a4e3e61877ac44c808a69d074e219f96f6739697d276950511ebb69"
+    },
+    {
+     "bytes": 379621,
+     "name": "b0_outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/c3_20261220_132028/nodes/b0_outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/c3_20261220_132028/node_b0_outer.json",
+     "receipt_sha256": "b4b80bd610d037cb64021148036b9ca336ef8516f8e307f5272f0d4fdaf329fe",
+     "sha256": "d66d2bbe2b1d794a67af404ac66fac7ed1956ab8a755a7702c7ea8be7c9f356a"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.OPAQUE-B0",
+   "input": {
+    "features": "as corrected_opaque",
+    "schema": "Stage 1 and 3 outputs of corrected_opaque"
+   },
+   "operating_range": {
+    "coverage": 0.8191,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+    "lock_status": "locked",
+    "name": "OPAQUE-B0",
+    "rule": "locked; not qualified"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "d037ab55799d6fb5033742e8fd594ebc815867c243320fc1a928742c07e2e53a",
+     "path": "research_logs/pr48/c3_20261220_132028/opaque_b0_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "fcf320a676c2fe4f533120e6ad62a70e5465c48af11a72ed1d8f027111d542f5",
+     "path": "research_logs/pr48/c3_20261220_132028/opaque_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_opaque, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c3_20261220_132028"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "designated",
+    "qualification": "not qualified: failed: R1, R2, enrichment; constraints: near-feasible"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 OPAQUE-B0: three-stage selective policy (opaque_heads)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "pr48.R-1": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": 11987,
+     "name": "fit_f0.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f0/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f0.json",
+     "receipt_sha256": "dbe9d728f4a0568037d38efe89f94210d23432564fd2c7c156f27e8da296d20e",
+     "sha256": "16ec4d542045205bfbe66cdc60a5e9f4986b733e5249de53c54f6943f5408f9d"
+    },
+    {
+     "bytes": 91079,
+     "name": "fit_f0.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f0/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f0.json",
+     "receipt_sha256": "dbe9d728f4a0568037d38efe89f94210d23432564fd2c7c156f27e8da296d20e",
+     "sha256": "f3d29d883c904d1d03d7efe94b244b855cf606e9c8b5c2742d5bdd86f6c03120"
+    },
+    {
+     "bytes": 9719,
+     "name": "fit_f1.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f1/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f1.json",
+     "receipt_sha256": "231a35933834d95e2c56a1707fa6982fe411dfa79d5169da32c0681907b91a6f",
+     "sha256": "27832c803a0acb90b88573d79533f114e41d62c5be8a825d2758df3e6583cb12"
+    },
+    {
+     "bytes": 87326,
+     "name": "fit_f1.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f1/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f1.json",
+     "receipt_sha256": "231a35933834d95e2c56a1707fa6982fe411dfa79d5169da32c0681907b91a6f",
+     "sha256": "e99108ec48bd2481c274aaabf1b82f10968ab9161758ee96a5b031ed2ed8dc84"
+    },
+    {
+     "bytes": 12789,
+     "name": "fit_f2.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f2/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f2.json",
+     "receipt_sha256": "9f4a7868511028cdfa7a056850e0ac5c8848f60fb5d8df0fd9d434278c5b6ab7",
+     "sha256": "bf5af6d8a2794a0925602af623b711a72e2758458c8f9ad53605e0b5e0b1c24b"
+    },
+    {
+     "bytes": 103123,
+     "name": "fit_f2.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f2/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f2.json",
+     "receipt_sha256": "9f4a7868511028cdfa7a056850e0ac5c8848f60fb5d8df0fd9d434278c5b6ab7",
+     "sha256": "3e0ad94df85490f833fb91fde4d79d5fa0b78fe71df4a806efb2793a68e214e4"
+    },
+    {
+     "bytes": 11725,
+     "name": "fit_f3.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f3/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f3.json",
+     "receipt_sha256": "d2bafd7f679111e71ab3db7da7d4dd328c7f2c89daf3470928925c52ae1dac40",
+     "sha256": "8a7548af8ff0b8fedceab4ec6e57d5a01a9691c0e5b55f7e7303a5ca0dff1b84"
+    },
+    {
+     "bytes": 98581,
+     "name": "fit_f3.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f3/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f3.json",
+     "receipt_sha256": "d2bafd7f679111e71ab3db7da7d4dd328c7f2c89daf3470928925c52ae1dac40",
+     "sha256": "4b500a210707dbedd0393a8933e390eb37a908ab7736f52d08648f0ce9e83d09"
+    },
+    {
+     "bytes": 12956,
+     "name": "fit_f4.serving",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f4/outputs/serving.joblib",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f4.json",
+     "receipt_sha256": "99750c03475c045e9fdef966fe7e808556ac81777beb9f5a5c2e3f9bad0c55a4",
+     "sha256": "9b6d1a805182bc5638244928b095a22fe942edab11b9e7a5d2369c0fa088eba4"
+    },
+    {
+     "bytes": 101022,
+     "name": "fit_f4.streams",
+     "opened_by": null,
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/fit_f4/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_fit_f4.json",
+     "receipt_sha256": "99750c03475c045e9fdef966fe7e808556ac81777beb9f5a5c2e3f9bad0c55a4",
+     "sha256": "19f8d4ba111bb751d082ff419c073f20d15f88181dc3bfd6d98b7be4e155420f"
+    },
+    {
+     "bytes": 338495,
+     "name": "r1_outer.streams",
+     "opened_by": "corrected_cascade.store.NodeStore",
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/nodes/r1_outer/outputs/streams.npz",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json",
+     "receipt": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/node_r1_outer.json",
+     "receipt_sha256": "a453a3e9843298705ce707bd8f5b0c7be14612af9dc6861af9a5335da6c13dc8",
+     "sha256": "17f35db91204604859ec883408897561e52e762ce8526a312f6849a2772e41f9"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's lock with its stored outer actions and traces"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "no full-population lock exists. Its cuts were locked per outer fold; fold cuts are never averaged, and no deployment cut is derived from them"
+    }
+   },
+   "id": "pr48.R-1",
+   "input": {
+    "features": "as corrected_glass",
+    "schema": "Stage 1 and 3 outputs of corrected_glass"
+   },
+   "operating_range": {
+    "coverage": 0.695,
+    "on": "the common development rows"
+   },
+   "policy": {
+    "cuts": "the fold locks of its lock record",
+    "kind": "selective",
+    "lock": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+    "lock_status": "locked",
+    "name": "R-1",
+    "rule": "scored diagnostic; not qualified"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "6b3aeeb0151a7ca34424e34c5a16a6c2f8ed8fded206ecba526bd2ff53c721cc",
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/r1_locks.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    },
+    {
+     "content_sha256": "5dbebe0124dca8f9f409996bd6f90246610f48c29bb5eaca880dddc3447a72ba",
+     "path": "research_logs/pr48/step4a_corrections/refinement/c4_20261223_213927/r1_evaluation.json",
+     "pinned_by": "selective_cascade.completion.comparison.SHA256 -> comparison_amendment_v1_2.json"
+    }
+   ],
+   "restrictions": [
+    "Development evidence only. Being selectable is not being qualified or adopted."
+   ],
+   "role": "experimental_design",
+   "scores": [
+    {
+     "meaning": "1 positive, 0 negative, -1 abstained; the reason and trace of each row are stored",
+     "name": "actions",
+     "probability": false
+    }
+   ],
+   "source": {
+    "base": "corrected_glass, stages 1 and 3",
+    "pull_request": 48,
+    "runs": [
+     "c4_20261223_213927"
+    ]
+   },
+   "status": {
+    "adoption": "not adopted",
+    "deployment_validated": false,
+    "phase3": "not designated",
+    "qualification": "not qualified: inconclusive: no exact comparator (primary claim not assessable)"
+   },
+   "test_side": {
+    "owner": "PR 51, under comparison amendment 1.2.0",
+    "permitted_in_pr49": false,
+    "registered": "not eligible: no full-population fit or lock exists (full training is for qualifying architectures only, and none qualified)"
+   },
+   "title": "PR 48 R-1: three-stage selective policy (glass_arbiter)",
+   "transfer": "not evaluated: no full-population fit"
+  },
+  "standalone.ebm_engineered": {
+   "arm": "glass",
+   "artifacts": [
+    {
+     "bytes": null,
+     "fold": 0,
+     "name": "fold 0 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_ebm_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "23074ad8603c14f358012841c562127852231849df28115eca907ac67d57daf0"
+    },
+    {
+     "bytes": null,
+     "fold": 1,
+     "name": "fold 1 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_ebm_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "a4c0e5c64b9474a6e596373546f12c69faf372a15061f51b4b5c7587eefbd5f7"
+    },
+    {
+     "bytes": null,
+     "fold": 2,
+     "name": "fold 2 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_ebm_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "6cde83c3d18f00f0b917a249f37f2bfa3d6a57ce1ef54bd61d38e62e88267ae5"
+    },
+    {
+     "bytes": null,
+     "fold": 3,
+     "name": "fold 3 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_ebm_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "18c7295663b715ec01ac0c61795468baa66bbf6a71724f33f7fa9e45c5e91f51"
+    },
+    {
+     "bytes": null,
+     "fold": 4,
+     "name": "fold 4 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_ebm_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "e1b955358190a6ea393b52731ffe1ccc5308ca89f77bc40173b8f7c4a22ec1da"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's frozen lock with its archived scores and calls"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "PR 47 stored its scores and locks but never the fitted model"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "it has no fourth stage"
+    }
+   },
+   "id": "standalone.ebm_engineered",
+   "input": {
+    "features": "stage3 contract of the corrected cascades",
+    "schema": "the corrected Stage 3 features"
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "0": 0.53,
+     "1": 0.54,
+     "2": 0.53,
+     "3": 0.52,
+     "4": 0.53
+    },
+    "kind": "full coverage",
+    "lock": "per-fold lock records",
+    "name": "native full coverage"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "e156e6dd13a8f890296462e158d2b87a0c1b8a386fafbbb073a8f4d532a79b4f",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_ebm_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "b3feae6cecb92769999c68f4770d16f789ba859fe009f3b168ff10c7e33ed642",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_ebm_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "da459191f11183e2d4133b8292b42ec9861f46f40bcaf5bd086d954ad3c72472",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_ebm_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "2cdbdc810ec22594768b40afa2508261a584f268e195909bfccee93cc40f2613",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_ebm_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "ed2012f6a4358fd5d90912c933da0fcf34efa2fa84ad79dcb7038db8542e054e",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_ebm_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "9259507d780b762e579e57e5c5117ffd20f2bf2ba5df77f61f20ccb4e12f23cf",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_ebm_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "81d34fc6a6a941ce1e402a19f6664945252fb8d8c42b77199d0b89b25e2b5c2a",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_ebm_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "a6ecef357d3ddba6f2061cbc590cf89a3d0c5e8f3687552eaa2af12d1e175047",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_ebm_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "d1a3e7d7b706d678d1c8c65b48175f836ba487df1cb96bab8759e72972345233",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_ebm_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "2ee74db1ddfecc27770237d2fdcd4f781195523e277adda7c98e384088618ad8",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_ebm_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    }
+   ],
+   "restrictions": [
+    "Evidence only: raw rows cannot be scored again without a refit."
+   ],
+   "role": "descriptive_benchmark",
+   "scores": [
+    {
+     "meaning": "raw positive-class score of the standalone learner (ranking)",
+     "name": "raw",
+     "probability": false
+    },
+    {
+     "meaning": "the same score after the fold's calibration map",
+     "name": "probability",
+     "probability": true
+    }
+   ],
+   "source": {
+    "pull_request": 47,
+    "runs": [
+     "c5_20261214_130252"
+    ]
+   },
+   "status": {
+    "adoption": "comparator only",
+    "deployment_validated": false,
+    "qualification": "the PR 47 Commit 6 designation: the strongest Step 5A cell by descriptive full-coverage F2 among the cells eligible for the arm (GLASS: interpretable learners LR and EBM; OPAQUE: all eight cells)"
+   },
+   "test_side": {
+    "owner": "PR 52 owns the standalone baselines",
+    "permitted_in_pr49": false,
+    "registered": "not named as a test-side system by comparison amendment 1.2.0"
+   },
+   "title": "PR 47 standalone ebm_engineered: the strongest standalone comparator designated for the GLASS arm",
+   "transfer": "not evaluated"
+  },
+  "standalone.xgb_engineered": {
+   "arm": "opaque",
+   "artifacts": [
+    {
+     "bytes": null,
+     "fold": 0,
+     "name": "fold 0 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_xgb_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "2a964b3528d485aeefb9a55f611ed4f732f356bfb43b5cd1e3cdfb0b1eccf554"
+    },
+    {
+     "bytes": null,
+     "fold": 1,
+     "name": "fold 1 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_xgb_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "16da9d3d7cd74dc796e752d026c1ea3ca7a5d20a35e546c9dfca237b0a7d8aec"
+    },
+    {
+     "bytes": null,
+     "fold": 2,
+     "name": "fold 2 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_xgb_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "bea52010db5f5b1cefb623ba6b38f0004d4a6171bb086572d6ac68411b05347e"
+    },
+    {
+     "bytes": null,
+     "fold": 3,
+     "name": "fold 3 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_xgb_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "6a80572ed881a4af24c59c3ac17c451662eb12db6ad7919e412d9e6dafc6970a"
+    },
+    {
+     "bytes": null,
+     "fold": 4,
+     "name": "fold 4 scores",
+     "opened_by": "selective_cascade.curves._read",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_xgb_engineered.npz",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json",
+     "sha256": "563b10d74420f2e39e8c0f72870a1fa8e902896fdce36aa74a6b50b41e5957e1"
+    }
+   ],
+   "capabilities": {
+    "development": {
+     "available": true,
+     "how": "the fold's frozen lock with its archived scores and calls"
+    },
+    "fixture": {
+     "available": false,
+     "reason": "this system has nothing to offer for fixture"
+    },
+    "inference": {
+     "available": false,
+     "reason": "PR 47 stored its scores and locks but never the fitted model"
+    },
+    "stage4": {
+     "available": false,
+     "reason": "it has no fourth stage"
+    }
+   },
+   "id": "standalone.xgb_engineered",
+   "input": {
+    "features": "stage3 contract of the corrected cascades",
+    "schema": "the corrected Stage 3 features"
+   },
+   "operating_range": "full coverage",
+   "policy": {
+    "cuts": {
+     "0": 0.55,
+     "1": 0.51,
+     "2": 0.52,
+     "3": 0.55,
+     "4": 0.53
+    },
+    "kind": "full coverage",
+    "lock": "per-fold lock records",
+    "name": "native full coverage"
+   },
+   "population": "common_development",
+   "records": [
+    {
+     "content_sha256": "f203aa303ddd2f1743857d631131e35807dad6dfdf9fedd93784d0beb6c749ff",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_xgb_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "6efb73393b1c7925aa92e232b1bc0c708a1074b532425ee59f3936c56fceb712",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f0_xgb_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "d92ca30304facd1e21b437dec057fd3a3de99b2d37305f8720f9e1a947d91cb7",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_xgb_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "623ea4b53b86a6dcd82e3d3992c5da40b94f34bd1a41d879fd9ba3e9939b4892",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f1_xgb_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "177147babdb41ec1fec8c99765e872ba55086813204614c27fb785873856c57e",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_xgb_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "d4e0f281157cc9797162d0175353ce3f227bf1a596761a9f3f1ee24b09c563f3",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f2_xgb_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "9b1f5d8811e7bb52b95e8e2e4c7f9b3caa3654c49ea67ee89778ceeedd94b42f",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_xgb_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "49da1d3d448e944d44989d56befe81eca4768de9e3c84700df144a2c8146d699",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f3_xgb_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "79526d73a07c830c6911c226f31d1b384742de1e767e4a307004a64172125afd",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_xgb_engineered.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    },
+    {
+     "content_sha256": "32e6d56d1184eef208e0c9d953d5e6b5418bcb39ceabf4eae8711917438ef7b0",
+     "path": "research_logs/pr47/c5_20261214_130252/step5a_f4_xgb_engineered_lock.json",
+     "pinned_by": "selective_cascade.pin -> decision_contract_v1.json"
+    }
+   ],
+   "restrictions": [
+    "Evidence only: raw rows cannot be scored again without a refit."
+   ],
+   "role": "descriptive_benchmark",
+   "scores": [
+    {
+     "meaning": "raw positive-class score of the standalone learner (ranking)",
+     "name": "raw",
+     "probability": false
+    },
+    {
+     "meaning": "the same score after the fold's calibration map",
+     "name": "probability",
+     "probability": true
+    }
+   ],
+   "source": {
+    "pull_request": 47,
+    "runs": [
+     "c5_20261214_130252"
+    ]
+   },
+   "status": {
+    "adoption": "comparator only",
+    "deployment_validated": false,
+    "qualification": "the PR 47 Commit 6 designation: the strongest Step 5A cell by descriptive full-coverage F2 among the cells eligible for the arm (GLASS: interpretable learners LR and EBM; OPAQUE: all eight cells)"
+   },
+   "test_side": {
+    "owner": "PR 52 owns the standalone baselines",
+    "permitted_in_pr49": false,
+    "registered": "not named as a test-side system by comparison amendment 1.2.0"
+   },
+   "title": "PR 47 standalone xgb_engineered: the strongest standalone comparator designated for the OPAQUE arm",
+   "transfer": "not evaluated"
+  }
+ },
+ "version": "1.0.0"
+}

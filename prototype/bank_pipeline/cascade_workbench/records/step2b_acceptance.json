@@ -1,0 +1,286 @@
+{
+ "checks": {
+  "Phase 1 identity": "passed",
+  "accepted artifacts": "passed",
+  "cascade_workbench tests": "passed",
+  "completion comparison": "passed",
+  "corrected_cascade --check": "passed",
+  "corrected_cascade --graph": "passed",
+  "corrected_cascade --recovery-check": "passed",
+  "documentation, packaging and PR 48 record tests": "known failure only",
+  "environment against the reference": "passed",
+  "pr47_asof_features --check": "passed",
+  "published manifest": "passed",
+  "reproduction gate, both arms": "passed",
+  "sealed code identities": "passed",
+  "selective_cascade --check": "passed",
+  "state of the gate afterwards": "passed"
+ },
+ "content_sha256": "100502aeaed3b01e367c7807f0aa9ee2d9dd6e6b55c8935fc7a2963e0c179f4c",
+ "differences_from_the_reference_environment": [],
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3"
+ },
+ "evidence": {
+  "file": "step2b_20261226_235423.zip",
+  "kept": "outside the repository",
+  "sha256": "c88784dabb7b7d79101560b48ab6fab27ce4ecbc60426e490614d59ddd1ae97c"
+ },
+ "format": "pr49.step2b_acceptance/1",
+ "gate": {
+  "glass": {
+   "computed": "2026-12-27T07:03:49+00:00",
+   "permits": [
+    "inspect",
+    "labelled diagnostics",
+    "accepted experimental evidence",
+    "reference-relative claim",
+    "comparison-ready status"
+   ],
+   "reasons": [],
+   "result": "36ca0c832ce64665fcbfb130e80ecbba8fe6401a8395cff5175778252279d26b",
+   "scopes": {
+    "batches": {
+     "comparisons": 6,
+     "digests": 212,
+     "digests_equal": 212,
+     "fields": 212,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 42961
+    },
+    "operating points": {
+     "comparisons": 3,
+     "digests": 17,
+     "digests_equal": 17,
+     "fields": 17,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 17
+    },
+    "outer replay": {
+     "comparisons": 15,
+     "digests": 385,
+     "digests_equal": 385,
+     "fields": 385,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 4870850
+    },
+    "partition": {
+     "comparisons": 16,
+     "digests": 243,
+     "digests_equal": 243,
+     "fields": 243,
+     "largest_difference": null,
+     "state": "passed exactly",
+     "values": 243
+    },
+    "policies": {
+     "comparisons": 4,
+     "digests": 6,
+     "digests_equal": 6,
+     "fields": 6,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 160249
+    },
+    "population": {
+     "comparisons": 4,
+     "digests": 54,
+     "digests_equal": 54,
+     "fields": 54,
+     "largest_difference": null,
+     "state": "passed exactly",
+     "values": 96150
+    },
+    "scoring requests": {
+     "comparisons": 50,
+     "digests": 325,
+     "digests_equal": 325,
+     "fields": 325,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 1913266
+    },
+    "serial fixture": {
+     "comparisons": 2,
+     "digests": 52,
+     "digests_equal": 52,
+     "fields": 52,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 20640
+    },
+    "stored identities": {
+     "comparisons": 31,
+     "digests": 175,
+     "digests_equal": 175,
+     "fields": 175,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 175
+    },
+    "traces": {
+     "comparisons": 27,
+     "digests": 1,
+     "digests_equal": 0,
+     "fields": 152,
+     "largest_difference": 1.7763568394002505e-15,
+     "state": "passed within registered tolerances",
+     "values": 953738
+    }
+   },
+   "state": "passed within registered tolerances"
+  },
+  "opaque": {
+   "computed": "2026-12-27T07:08:54+00:00",
+   "permits": [
+    "inspect",
+    "labelled diagnostics",
+    "accepted experimental evidence",
+    "reference-relative claim",
+    "comparison-ready status"
+   ],
+   "reasons": [],
+   "result": "c876eb9d9d134b49c227081b67d42d32ec8929c3336c3528c769c884a7d5c19b",
+   "scopes": {
+    "batches": {
+     "comparisons": 6,
+     "digests": 212,
+     "digests_equal": 212,
+     "fields": 212,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 39712
+    },
+    "operating points": {
+     "comparisons": 3,
+     "digests": 17,
+     "digests_equal": 17,
+     "fields": 17,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 17
+    },
+    "outer replay": {
+     "comparisons": 15,
+     "digests": 385,
+     "digests_equal": 367,
+     "fields": 385,
+     "largest_difference": 3.3306690738754696e-16,
+     "state": "passed within registered tolerances",
+     "values": 4582553
+    },
+    "partition": {
+     "comparisons": 16,
+     "digests": 243,
+     "digests_equal": 243,
+     "fields": 243,
+     "largest_difference": null,
+     "state": "passed exactly",
+     "values": 243
+    },
+    "policies": {
+     "comparisons": 4,
+     "digests": 6,
+     "digests_equal": 6,
+     "fields": 6,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 160249
+    },
+    "population": {
+     "comparisons": 4,
+     "digests": 54,
+     "digests_equal": 54,
+     "fields": 54,
+     "largest_difference": null,
+     "state": "passed exactly",
+     "values": 96150
+    },
+    "scoring requests": {
+     "comparisons": 50,
+     "digests": 325,
+     "digests_equal": 325,
+     "fields": 325,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 1913266
+    },
+    "serial fixture": {
+     "comparisons": 2,
+     "digests": 52,
+     "digests_equal": 52,
+     "fields": 52,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 19200
+    },
+    "stored identities": {
+     "comparisons": 31,
+     "digests": 175,
+     "digests_equal": 175,
+     "fields": 175,
+     "largest_difference": 0.0,
+     "state": "passed exactly",
+     "values": 175
+    },
+    "traces": {
+     "comparisons": 1,
+     "digests": 1,
+     "digests_equal": 1,
+     "fields": 1,
+     "largest_difference": null,
+     "state": "passed exactly",
+     "values": 1
+    }
+   },
+   "state": "passed within registered tolerances"
+  }
+ },
+ "minutes": 14.5,
+ "note": "Documents the acceptance of Step 2B on one machine. It authorizes nothing: the gate reads its own local result.",
+ "phase1": {
+  "counts": {
+   "failed": 0,
+   "missing": 0,
+   "verified": 60
+  },
+  "open": [],
+  "status": "verified"
+ },
+ "preservation": {
+  "compared": "SHA-256 of every present file before the first command and after the last one",
+  "inventoried": 1868,
+  "present": {
+   "artifact": 511,
+   "receipt": 77,
+   "receipt sidecar": 77,
+   "record": 1203
+  },
+  "status": "preserved",
+  "unchanged": 1868
+ },
+ "references": {
+  "authentication": {
+   "failed": 0,
+   "files": 157,
+   "missing": 0,
+   "status": "passed",
+   "verified": 157
+  },
+  "loading": {
+   "failed": 0,
+   "missing": 0,
+   "offered": 74,
+   "opened_from_artifacts": 69,
+   "read_from_records_only": 5,
+   "status": "passed"
+  },
+  "sealed_records": "authenticated at the start and at the end"
+ },
+ "run": "step2b_20261226_235423",
+ "taken_over": {}
+}

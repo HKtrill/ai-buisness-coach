@@ -27,6 +27,22 @@ Stage 2 is read from the pinned PR 38 routers (G 8B, B 18). B 26–28B (the conc
 objective-specialization experiment) are also gated by `SPEC_RUN_PROBE`, `SPEC_RUN_TUNING`, and
 `SPEC_EVALUATE_TEST`, all `False`.
 
+### 1.1 Historical and corrected cascade paths
+
+G and B are the **historical** path. Keep their results apart from corrected ones, and never pool or compare the
+two as if they came from the same features.
+
+| | Historical path (PR 39) | Corrected path (PR 47) |
+|---|---|---|
+| Where | G, B and the stage packages. Stage 2 is the pinned PR 38 router (G 8B, B 18) | `corrected_cascade/`, `corrected_stage4/` and the PR 47 records |
+| Features | Historical encodings (`stage1-features` 2.0.0 and the matching Stage 2 and 3 contracts). They use labels of later contacts | As-of encodings: each row uses only earlier contact days, and rows without a history are refused |
+| Evidence | The Phase 1 split, examined during development. Its results are descriptive | Outer folds of the training rows. No held-out row has been scored with these cascades. Their registered reader redraws the stratified partition from the full target column, then keeps the training rows |
+| Role | Reproduction of Phase 1, and historical controls for later comparisons | The reference in both arms. No PR 48 design qualified to replace it |
+| How to use it | [Phase 1 contracts](#4-phase-1-notebook-contracts), the [reproduction record](pr49_planning.md#4-phase-1-reproduction) and its [identity check](../cascade_workbench/README.md#phase-1-identity) | [`cascade_workbench`](../cascade_workbench/README.md): the comparison manifest, authenticated loaders and the reproduction gate |
+
+The new layer lists the historical files too, and checks them by their bytes only: they also hold held-out labels,
+predictions or metrics. No notebook reads through this layer yet. The corrected cascade notebooks are later steps of PR 49.
+
 ---
 
 ## 2. Planned notebooks
@@ -120,6 +136,8 @@ The output-free PR 46 sections read the authenticated checkpoint. The [research 
 
 ### 2.3 GLASS Cascade (PR 48)
 
+Planned as PR 48 and now part of PR 49. The cells below are the historical path (section 1.1).
+
 **Responsibilities:** the final interpretable cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
 
@@ -127,7 +145,7 @@ inference behavior, diagnostics, and presentation.
 |---|---|---|
 | G | 0–4 | Environment and commit provenance, imports, database, validation, split |
 | G | 5, 8 | Stage 1 calibrated LR |
-| G | 8B | Stage 2 source: accepted PR 38 GLASS Router by pinned path and SHA-256 |
+| G | 8B | Stage 2 source: accepted PR 38 GLASS Router by pinned path and SHA-256 (historical) |
 | G | 14B | GLASS Router selector regression checks (a test inside the notebook) |
 | G | 17–18 | Stage 3 feature block and EBM |
 | G | 19–20 | Stage 4 GLASS Arbiter and cascade trace |
@@ -139,6 +157,8 @@ inference behavior, diagnostics, and presentation.
 
 ### 2.4 Black-Box Cascade (PR 48)
 
+Planned as PR 48 and now part of PR 49. The cells below are the historical path (section 1.1).
+
 **Responsibilities:** the final black-box cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
 
@@ -146,7 +166,7 @@ inference behavior, diagnostics, and presentation.
 |---|---|---|
 | B | 1–6 | Paths and environment, database, raw data, GLASS imports, module checks, split |
 | B | 7–14A | Stage 1 MLP: data, parameters, fit, package, evaluate, plots, threshold, hand-off |
-| B | 15–18 | Stage 2 constants, features, the pinned routers |
+| B | 15–18 | Stage 2 constants, features, the pinned PR 38 routers (historical) |
 | B | 29–32 | Stage 3 XGBoost and the Stage 4 hand-off (OOF vs refit) |
 | B | 35–36 | Stage 4 Meta-XGB inputs and Meta-XGB |
 
@@ -170,8 +190,9 @@ robustness analysis, statistical evaluation, and paper figures.
 - **Accepted evaluation code (reuse read-only):** `stage4_regeneration/crossover.py` (the registered
   2×2 and its three-population abstention accounting), `shared/stage2/diagnostics/`,
   `stage2_crossfit/{complementarity,reporting}.py`.
-- **Artifact access:** `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` (arbiter
-  roots under `$BANK_ARTIFACT_MANIFEST`).
+- **Artifact access:** `cascade_workbench/` (comparison manifest and authenticated loaders, PR 49);
+  `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` (arbiter roots under
+  `$BANK_ARTIFACT_MANIFEST`).
 - **Records:** `research_logs/pr39/c5_20261116_153459/crossover_baseline.json`,
   `research_logs/pr38/c3_20261112_153333/report_v1/`.
 - **Boundaries:** loads frozen artifacts by manifest and fits nothing. It reuses the accepted
@@ -208,6 +229,7 @@ the PR 48 freeze).
 | | Stage 3 feature DAG | `feature_research/feature_engineering/` (`crisis`, `integrals`, `derivatives`, `temporal`, `prior`, `overlap`, `_checks`), `feature_research/config.py` | Imported by `shared/stage3/feature_engineering.py` for both arms; part of the Stage 3 block-cache implementation identity; its classes are pickled by path in every Stage 3 artifact (`refit["feature_pipeline"]`) |
 | | GLASS stages | `glass_pipeline/{lr,glass_router,ebm,glass_arbiter}/` | |
 | | Black-box stages | `blackbox_pipeline/models/{mlp,rf_router,xgb,meta_xgb}/` | |
+| | Authenticated references (PR 49) | `cascade_workbench/{manifest,reference}.py` | Reads the frozen PR 45–48 artifacts through their own readers; never opens the historical PR 39 files |
 | | Per-stage loaders | `glass_pipeline/lr/artifacts.py`, `blackbox_pipeline/models/mlp/artifacts.py`, `blackbox_pipeline/models/rf_router/artifacts.py`, `shared/stage3/artifact.py`, `glass_pipeline/glass_arbiter/loader.py`, `blackbox_pipeline/models/meta_xgb/{artifact,inputs}.py` | Split-fingerprint checks are stage-specific |
 | | Plotting | `glass_pipeline/lr/evaluation.py`, `glass_pipeline/glass_router/rf/{evaluation,lift_analysis}.py`, `glass_pipeline/glass_arbiter/tracer.py`, `blackbox_pipeline/models/rf_router/reporting.py` | |
 | **Provenance-sensitive** | Execution and records | `upstream_regeneration/`, `stage4_regeneration/`, `phase1_reproduction/`, `stage2_crossfit/`, `stage2_binning/`, `stage1_calibration/`, `research_logs/` | Protected |
@@ -247,7 +269,7 @@ registers them.
 | Feature-engineering copies | `shared/stage2/feature_engineering.py` keeps self-contained copies of `feature_research/feature_engineering/{crisis,integrals,derivatives,temporal,prior,overlap}.py`, which Stage 3 imports directly. The two agree in sample but differ on held-out rows at rounded bin edges, and in how they treat non-finite values | Decided in PR 42 Step 6A (`research_logs/pr42/feature_contract_recommendations.md`, section 6): one production-owned implementation under `shared/`, imported by Stages 2 and 3, with `feature_research.feature_engineering` kept as compatibility aliases for the class paths pickled in Stage 3 artifacts. Any move changes accepted feature values or recorded identities | PR 45, with the first adopted Stage 2 or Stage 3 contract revision; if none is adopted, keep both |
 | Research threshold and abstention helpers | `feature_research/model_training/glass_arbiter/{thresholds,arbiter}.py` vs `glass_pipeline/glass_arbiter/meta_stage.py` and `shared/stage4/protocol.py` | `find_recall_threshold` is an identical copy. The research `tune_min_confidence` applies the same F2-under-coverage rule over a fixed grid, while production searches every distinct confidence value. Stage 4 policy research may change both | PR 43 |
 | Training helper overlap | `feature_research/model_training/rf/trainer.py` vs `glass_pipeline/glass_router/rf/rf_training.py` (`_build_pipe`, `_normalize_params`) | Small private helpers; research trainers are the Training Research starting point | PR 43 |
-| Comparison-ready artifact loading | Per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Needs the PR 45 manifests; build on `pinned_path` and the existing loaders | PR 49 (then numbered 48) |
+| Comparison-ready artifact loading | `cascade_workbench/`; per-stage loaders, `shared/pinned_artifacts.py`, `tests/support/artifact_audit.py` | Built in PR 49 Step 2A on the existing readers of PRs 45–48. The per-stage loaders stay for the historical path | Loading the real artifacts on Windows is still to be accepted |
 | Shared plotting | Production and research plotting modules (section 3) | Presentation needs are not yet defined | PR 49 (then numbered 48) |
 
 ---

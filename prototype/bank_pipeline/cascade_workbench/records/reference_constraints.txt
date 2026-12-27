@@ -1,0 +1,22 @@
+# The package versions that made the accepted PR 47 artifacts. Generated from their sealed records:
+#     python -m cascade_workbench environment --write
+# Provenance: reference_environment.json. Do not edit by hand.
+#
+# Python 3.14.3, Windows-11-10.0.26300-SP0. pip cannot constrain the interpreter: choose it yourself.
+# From the repository root, in a new environment:
+#     python -m pip install -r requirements.txt -c prototype/bank_pipeline/cascade_workbench/records/reference_constraints.txt
+# requirements.txt does not declare nbclient, nbformat, threadpoolctl. PR 50 adds them. Until then, install them too:
+#     python -m pip install nbclient nbformat threadpoolctl -c <this file>
+interpret==0.7.8
+ipykernel==6.31.0
+joblib==1.6.0
+nbclient==0.11.0
+nbformat==5.11.1
+numpy==2.5.4
+optuna==4.9.0
+pandas==3.0.6
+pulp==3.3.2
+scikit-learn==1.9.1
+scipy==1.18.1
+xgboost==3.4.1
+# threadpoolctl: not pinned. It applies the registered thread caps (corrected_cascade.execution.worker_environment). No reference record states its version. The Windows check of 2026-12-26 found 3.7.0.
