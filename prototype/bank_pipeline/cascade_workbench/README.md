@@ -1,6 +1,8 @@
 # Cascade Workbench
 
-The layer PR 49 builds on. It lists every system PR 49 compares or explains, opens the ones that may be opened after authenticating them, and decides whether the corrected references can be reproduced on this machine. The [roadmap](../documentation/research_roadmap.md) says what follows it; the [specification](../documentation/pr49_planning.md) says why.
+The layer PR 49 builds on. It lists every system PR 49 compares or explains, opens the ones that may be opened after authenticating them, decides whether the corrected references can be reproduced on this machine, and lets a developer configure them and run experiments.
+
+**Start with the [developer guide](../documentation/developer_guide.md).** The [configuration reference](../documentation/developer_configuration.md) lists every setting. This page describes the parts below that. The [roadmap](../documentation/research_roadmap.md) says what follows; the [specification](../documentation/pr49_planning.md) says why.
 
 | File | What it does |
 |---|---|
@@ -9,9 +11,18 @@ The layer PR 49 builds on. It lists every system PR 49 compares or explains, ope
 | `gate.py`, `reproduce.py`, `contracts.py` | The [reproduction gate](#the-reproduction-gate): its result, what is recomputed, and how equal each field must be |
 | `environment.py`, `records/reference_*` | The recorded [environment](#the-environment), this one, and the worker process |
 | `phase1.py` | The [identity check](#phase-1-identity) of the accepted Phase 1 reproduction |
+| `configuration.py` | `WorkbenchConfig`: the [configurations](#configurations), their profiles, changes, identity and files |
+| `schema.py` | Every setting: its class, range, reader and the place its reference value is read from |
+| `planning.py` | What a configuration would reuse and refit, on PR 47's graph |
+| `procedures.py` | What a configuration hands to the sealed procedures |
+| `inspection.py`, `views.py`, `tables.py` | How configurations and the documentation tables are shown |
+| `experiments.py` | `Experiments`: review, confirm, run, resume and look at [experiments](#experiments), and the process that runs them |
+| `steps.py` | The steps of an experiment, what each one depends on, and the worker that computes them with the sealed procedures |
+| `history.py` | The folder of the experiments: what may be written where, attempts, receipts, history and counts |
+| `results.py`, `agreement.py` | What came out, what it is worth, and how close a refit came to the accepted models |
 | `local/` | Gate results of this machine. Ignored by Git |
 | `__main__.py` | The commands below |
-| `tests/` | Fit-free tests, on the sealed records and on synthetic stores |
+| `tests/` | [Tests](#tests) on the sealed records, on synthetic stores and with small models on synthetic rows |
 
 Everything runs from `prototype/bank_pipeline`.
 
@@ -25,9 +36,11 @@ python -m cascade_workbench gate run                   reproduce both corrected 
 python -m cascade_workbench gate status                what the gate says now, and what it permits
 python -m cascade_workbench environment                this environment against the recorded one
 python -m cascade_workbench phase1                     identity of the accepted Phase 1 reproduction
+python -m cascade_workbench config --help              describe, change, check, compare, preview and export configurations
+python -m cascade_workbench experiment --help          review, confirm, run, compare and list experiments
 ```
 
-Exit codes: 0 everything holds, 1 a check failed or a gate result is stale, 2 nothing failed but something is missing.
+Exit codes: 0 everything holds, 1 a check failed, a request was refused or a gate result is stale, 2 nothing failed but something is missing.
 
 ```python
 from cascade_workbench import reference
@@ -166,7 +179,7 @@ gate.accepted(receipt)                      # (True or False, reason): was that 
 gate.require("opaque", gate.CLAIM)          # also gate.COMPARISON
 ```
 
-A receipt keeps the state it was issued with. A later pass does not turn an earlier diagnostic run into evidence, and a later change does not take back evidence made under a pass. `contracts.retraining` is the separate report for refits, by stage. It never decides a gate, and nothing has been measured with it yet.
+A receipt keeps the state it was issued with. A later pass does not turn an earlier diagnostic run into evidence, and a later change does not take back evidence made under a pass. `contracts.retraining` is the separate report for refits, by stage. It never decides a gate. An experiment shows it with `agreement()`.
 
 ## The environment
 
@@ -175,6 +188,67 @@ A receipt keeps the state it was issued with. A later pass does not turn an earl
 `environment` shows Python, the packages, the operating system, the threads, joblib jobs and hash seed in effect, every difference from the reference and what follows from it. It installs and changes nothing. A thread cap or hash seed that was set after Python or NumPy had started is reported as too late, not as applied. This is why the gate runs in its own process.
 
 Another environment is not refused in advance. The gate measures whether the contracts hold there, and its result counts for that environment only.
+
+## Configurations
+
+```python
+from cascade_workbench.configuration import WorkbenchConfig
+trial = WorkbenchConfig.reference("opaque").override(stage3={"max_depth": 4})
+trial.preview()
+```
+
+A configuration states the settings of a cascade and is checked when it is made. The layer describes, compares, saves and plans configurations. It fits nothing, starts no solver, opens no model and reads no customer row, and it needs neither the gate nor a store.
+
+- **One schema** serves both arms, Python, the terminal and the later notebooks and search. It holds no reference value: each is read from the PR 47 registrations, against their pinned digests, whenever a reference is made.
+- **Reference and experiment stay apart.** Only `WorkbenchConfig.reference` returns the reference. Equal settings give an equal identity and no status. A file, a change taken back or an object made with `dataclasses.replace` is an experiment.
+- **Everything shared is read-only.** The schema, the profiles and the configurations cannot be edited, and what they hand out is a copy. The profile table adds nothing to the reference.
+- **The checks do not depend on the architecture.** Bypassing Stage 2 takes away its settings. Every other section keeps all its rules.
+- **The planner walks PR 47's own graph.** For changes in Stages 1 to 3 its tests require the refitted nodes to be exactly those whose PR 47 contract digest changes.
+- **Not part of the gate.** The gate process loads none of these modules, so a change to them makes no gate result stale.
+
+## Experiments
+
+```python
+from cascade_workbench.experiments import Experiments
+lab = Experiments("D:/cascade_experiments")
+x = lab.experiment(trial, context="outer_0")
+x.review()                                  # the plan, the fits, and the code that confirms them
+```
+
+The [guide](../documentation/developer_guide.md#9-run-an-experiment) shows how to work with them, and the [reference](../documentation/developer_configuration.md#experiments) gives the exact behaviour. This is how they are built:
+
+| Part | What does it | Whose code |
+|---|---|---|
+| The plan | `planning.resolve`. The same function serves the preview, the review and the worker | PR 47's partition graph |
+| What each result depends on | `steps.Blueprint` binds the plan to rows, settings, code and environment, and gives every step a contract | PR 47's `node_contract` and `request_contract` |
+| Stages 1 to 3 and the scoring of blocks | `steps.Steps` hands each step to PR 47's node runners with `procedures.settings` | `corrected_cascade.execution` |
+| Stage 4 | Step 4A's fits, with the settings of the configuration | `corrected_stage4.step4a` |
+| Decision policy and measures | Step 5B's locks, actions and measures | `selective5b.selective` |
+| Router acceptance | `steps.verdicts` asks PR 38's procedure once for each contract. Only the effective one decides | `stage2_crossfit.runner` |
+| Replay of a PR 48 design | `procedures.decided_again` applies its lock to its stored scores. The actions have to be the stored ones | `selective_cascade` |
+| The worker | A new Python process, started by its own command line and not through `multiprocessing`, so that no script or notebook is imported again. If its caller is killed it ends too, on Windows only with `psutil` | `environment.worker_env` |
+| Files | One new folder for each attempt, with PR 47's node store in it. Outputs first, receipt last | `corrected_cascade.store`, `selective_cascade` |
+| Counts | `history`: one new file for every event, chained by digests, under a lock | `selective_cascade` |
+
+- **The worker trusts nobody.** It loads configuration, rows, code, settings and packages itself, makes its own blueprint, and stops unless every contract in it is the confirmed one. The contract of a rule search names the solver by its digest. The worker also checks its hash seed and thread limits, as the gate does.
+- **Nothing falls back.** A step gets the estimator, the settings and the solver of its contract, or it fails and says why. A fit that PR 47's rules refuse is kept as evidence and never scored.
+- **Results that are used belong together.** A result counts only with everything it was made from. An experiment keeps to its own results first, and a new one takes the most complete set there is (`Experiment._found`).
+- **Three things no sealed run needed** are added in `steps.py`: a Stage 3 choice made by the configuration, a Stage 2 that is left out, and settings that are constants elsewhere.
+- **The gate decides about the standing, not about the run.** Its state is read when a run starts and kept with the results. Without a passed gate they are labelled diagnostics, and a later pass does not change that.
+- **Not part of the gate.** The gate process loads none of these modules, so its accepted results do not depend on them.
+
+## Tests
+
+```powershell
+python -m pytest cascade_workbench\tests -q --ignore=cascade_workbench\tests\test_training.py --ignore=cascade_workbench\tests\test_parameters.py
+python -m pytest cascade_workbench\tests\test_training.py cascade_workbench\tests\test_parameters.py -q
+```
+
+The first line takes about half an hour. It authenticates the real records many times, runs the whole gate on a small synthetic run, and runs experiments whose fits take seconds. The second line trains both cascades on synthetic rows from raw rows to final actions, with a real solver, and gives every editable setting a fit of its own. That takes about three quarters of an hour. No test fits a model on real rows.
+
+Tests that make a symbolic link are skipped on Windows unless the account may create one. Junctions need no privilege and are always tested there. Some tests need the accepted results and are skipped where the store does not have them, with the reason. On the machine that has them they are acceptance tests: they repeat PR 47's cuts, scores and final actions. `bench.py` says which parts of the synthetic runs are genuine. In short, everything is, except the GLASS rule search in tests that say *scripted*.
+
+After a change to the schema or the views, `python -m cascade_workbench.tables --write` and `python -m cascade_workbench.tests.examples --write` bring the documentation up to date.
 
 ## Phase 1 identity
 
@@ -199,11 +273,11 @@ Nothing here scores, evaluates or returns a held-out row, and no held-out metric
 
 - **Loading proves identity, not reproduction.** Only a passed gate shows that the scores can be made again here.
 - **The gate has passed on one machine**, for the accepted artifacts of both arms ([acceptance](records/step2b_acceptance.json)). That record documents Step 2B and authorizes nothing: another machine or environment needs its own run.
+- **Experiments were accepted on the same machine** ([acceptance](records/step3b_acceptance.json)). One real OPAQUE context was learned again there, and every compared value was the sealed one. It is a diagnostic of one context, and no refit of GLASS on real rows has been made here.
 - **A gate result belongs to one machine and environment.** An operating system update makes it stale.
 - **Standalone comparators cannot be scored again.** PR 47 never stored their models.
 - **Held-out rows are recognised by their row id.** The same rows under new ids cannot be recognised.
 - **The PR 47 and PR 48 readers hash a file and then open it again by its path.** A file replaced between those two moments would not be noticed. The layer assumes nobody writes to the store while it reads.
 - **Code is read once per process.** The pins are constants in sealed modules, so a changed module needs a new process, as in any Python session. Changed records do not.
-- **The digests prove that a file is the registered one.** They do not make an unregistered joblib file safe, and this layer never opens one.
-
-Tests: `python -m pytest cascade_workbench/tests -q`. They fit nothing, need no external artifact and take about six minutes: they authenticate the real records many times and run the whole gate on a small synthetic run.
+- **The digests prove that a file is the registered one.** They do not make an unregistered joblib file safe, and this layer never opens one. The files of an experiment are your own: a stored model is a joblib file, so open only folders of people you trust.
+- **A stored neural network of Stage 1 cannot print itself.** Its sealed class fails in `repr` after loading. Give it a name, as in `m = x.load("outer_0.mlp")`, and use its attributes.

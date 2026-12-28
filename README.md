@@ -387,13 +387,13 @@ ai-business-coach/
 ├── documentation/                 setup guide, dataset audit & research status
 └── prototype/
     └── bank_pipeline/
-        ├── documentation/         research roadmap, notebook map
+        ├── documentation/         research roadmap, notebook map, developer guide
         ├── feature_research/      Feature Research (PR 42) and Training Research (PRs 43–45) notebooks, exploratory notebook, stage trainers
         ├── glass_pipeline/        GLASS cascade notebook and stages (GLASS Router, GLASS Arbiter), historical path
         ├── blackbox_pipeline/     black-box cascade notebook and stages (RF Router, Meta-XGB), historical path
         ├── corrected_cascade/     corrected Stages 1–3 (PR 47); the corrected Stage 4 is in corrected_stage4/
         ├── selective_cascade/     selective three-stage designs (PR 48), none qualified
-        ├── cascade_workbench/     comparison manifest, authenticated loaders and reproduction gate (PR 49)
+        ├── cascade_workbench/     authenticated reference access, reproduction gate, configurations and experiments (PR 49)
         ├── shared/                stage I/O, Stage 3 and Stage 4 contracts, validation
         ├── notebook_packaging/    builds and verifies the executed-notebook archives
         ├── research_logs/         accepted research records, by PR

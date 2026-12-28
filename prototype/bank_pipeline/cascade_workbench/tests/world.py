@@ -42,6 +42,39 @@ def producers(pool, arm: str):
     return stage, router, NS(arm=dict(glass="EBM", opaque="XGB")[arm], cut=CUTS["stage3"], serving=NS(pipeline=pipeline))
 
 
+def scored48(design: str, locks, fold, rng) -> dict:
+    """What PR 48 stored about the outer rows of a design: its actions and traces. The scores are made up. PR 48's own functions decide them under
+    the given locks, in the form of ``a0.outer_actions`` and ``opaque_run.outer_actions``."""
+    import pandas as pd
+    from selective_cascade import a0, glass_a0 as A, opaque as O
+    from selective_cascade.model_evidence.dependencies import POLICIES
+    parts = []
+    for k in np.unique(fold):
+        n, lock = int((fold == k).sum()), locks[str(k)]
+        if POLICIES[design].arm == "glass":
+            bins = pd.DataFrame(rng.integers(0, 2, (n, len(A.RF_FEATURES_BINARY))), columns=list(A.RF_FEATURES_BINARY))
+            given = (rng.uniform(0, .6, n), rng.uniform(0, .15, n), rng.random(n) < .4, rng.random(n) < .4, bins)
+            made = {c: A.decide(lock, c, *given) for c in A.CANDIDATES}
+            trace, actions = made[lock["candidate"] or A.CANDIDATES[2]], {c: t["action"] for c, t in made.items()}
+            trace = {f: trace[f] for f in a0.TRACE_FIELDS}
+        elif design == "OPAQUE-B0":
+            given, cuts = dict(hp=rng.uniform(.2, .8, n), hn=rng.uniform(.2, .8, n)), lock["lock"]["traced"]
+            made = O.decide_b0(given["hp"], given["hn"], cuts["cut_positive"], cuts["cut_negative"])
+            trace, actions = dict(given, **made), O.component_actions(made["state"])
+        else:
+            cuts, one = lock["thresholds"], rng.uniform(.2, .6, n)
+            given = dict(p1=one, p2=np.where(one < cuts["t1"], np.nan, rng.uniform(.3, .9, n)))
+            made = O.decide_a0(given["p1"], given["p2"], cuts["t1"], cuts["t2"])
+            trace, actions = dict(given, **made), O.a0_components(made["path"])
+        locked = {"action.locked": trace["action"]} if all(v["status"] == "locked" for v in locks.values()) else {}
+        parts.append({**{f"action.{c}": v for c, v in actions.items()}, **{f"trace.{f}": np.asarray(v) for f, v in trace.items()}, **locked})
+    out = {name: np.zeros(len(fold), v.dtype) for name, v in parts[0].items()}
+    for k, part in zip(np.unique(fold), parts):
+        for name, v in part.items():
+            out[name][fold == k] = v
+    return out
+
+
 def build(root: Path) -> NS:
     """The store below ``root`` (laid out like ``bank_pipeline``) with the sources and manifest entries that register it."""
     from corrected_cascade import execution as EX, graph as G, step3b, streams
@@ -153,8 +186,9 @@ def build(root: Path) -> NS:
     contract = dict(node="b0_outer", fixture=True)
     digest = records.content_digest({"contract": contract})
     selective.start(seeds={}, plan={})
+    b0_locks = {str(k): dict(fold=k, status="locked", lock=dict(traced=dict(cut_positive=.6 + k / 50, cut_negative=.5 + k / 50))) for k in M.FOLDS}
     selective.complete("b0_outer", selective.begin("b0_outer", contract, digest, worker="fixture"), digest, objects={}, arrays=dict(
-        rows=rows, fold=fold, **{"action.locked": rng.integers(-1, 2, len(rows)).astype(np.int8)}), record={})
+        rows=rows, fold=fold, **scored48("OPAQUE-B0", b0_locks, fold, rng)), record={})
     receipt = selective.verify("b0_outer", digest)
     # PR 45 and PR 46: the fourth stage alone
     from shared.stage4.full_coverage import INPUTS
@@ -181,8 +215,7 @@ def build(root: Path) -> NS:
             step4a_locks=dict(archives=dict(models=dict(file=S.MODELS, sha256=sha(logs / STAGE4_RUN / S.MODELS))),
                               sites={a: {str(k): site(a, k) for k in M.FOLDS} for a in M.ARMS}), step5b_evaluation=dict(archive=step5b),
             step5a_handoff=dict(body=dict(units=dict(f0_ebm_engineered=unit)))),
-        policies48={"OPAQUE-B0": dict(locks=dict(folds={str(k): dict(fold=k, lock="fixture") for k in M.FOLDS}, status="locked",
-                                                 content_sha256="b0-locks"),
+        policies48={"OPAQUE-B0": dict(locks=dict(folds=b0_locks, status="locked", content_sha256="b0-locks"),
                                       outer=dict(contract_sha256=digest, content_sha256=receipt["content_sha256"])),
                     "G-2": dict(outer=None, locks=dict(status="infeasible", content_sha256="g2-locks", folds={
                         str(k): dict(fold=k, candidate="filter", points=[dict(cuts=dict(positive=.31, negative=.22))]) for k in M.FOLDS}))},

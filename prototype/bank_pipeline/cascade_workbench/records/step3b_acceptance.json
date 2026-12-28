@@ -1,0 +1,273 @@
+{
+ "accepted_state": {
+  "head": "57350e619fa7c3a57f9b517666c4d46b53a237ac",
+  "patches": {
+   "correction": "959bcf9e05f9be03e5c0d363a728c29f690a83361f4829592c00c03f088a118e",
+   "step_3b": "f0cf301fe75eb7f5e704a41e7f87a65b9fd1a226ca2d8a52c4d873e1adaa4109"
+  }
+ },
+ "checks": {
+  "1 An XGBoost change, one fold": "passed",
+  "10 An unknown setting": "passed",
+  "11 What was tried and scored": "passed",
+  "12 The real refit of OPAQUE outer_0, which waits for its code": "passed",
+  "2 The same, Stage 4 alone": "passed",
+  "3 A Stage 2 change of GLASS, one context": "passed",
+  "4 A policy that needs no fit": "passed",
+  "5 No router": "passed",
+  "6 No router and a fixed Stage 3 choice": "passed",
+  "7 The accepted models score a block again": "passed",
+  "8 One stage of the sealed reference": "passed",
+  "9 A run without a code": "passed",
+  "a fit for every other editable setting": "passed",
+  "both cascades trained on synthetic rows": "passed",
+  "completion comparison": "passed",
+  "configuration layer of Step 3A": "passed",
+  "configuration tests that the correction touches": "passed",
+  "corrected_cascade --check": "passed",
+  "documentation, packaging and PR 48 record tests": "known failure only",
+  "experiments without a fit on the accepted results": "passed",
+  "files a Stage 4 change would reuse": "passed",
+  "files a new policy would read": "passed",
+  "files an XGBoost change would reuse": "passed",
+  "guide examples that fit or read results": "passed",
+  "guide examples that need no fit": "passed",
+  "how this script judges test results": "passed",
+  "isolation, history and counting": "passed",
+  "lists above the folder of the experiments": "passed",
+  "published manifest": "passed",
+  "sealed code identities": "passed",
+  "selective_cascade --check": "passed",
+  "settings tables against the schema": "passed",
+  "state of the gate after the patch": "passed",
+  "the real OPAQUE context outer_0": "passed",
+  "the six decision policies": "passed",
+  "workbench tests of Commit 2": "passed",
+  "workers, confirmation, interruption and the terminal": "passed"
+ },
+ "content_sha256": "15fd3e33e5b446436190c2d8fae4228e10572f266bab8c4d37e49a1e0d389214",
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "powershell": "5.1.26100.10248",
+  "python": "3.14.3"
+ },
+ "evidence": {
+  "file": "step3b_correction_20261228_142414.zip",
+  "files": 143,
+  "kept": "outside the repository",
+  "sha256": "3f4b946949c74ec8f72a1f59c1d166b6b6e824967f0c7d1a8f63c1538a11dc42"
+ },
+ "format": "pr49.step3b_acceptance/1",
+ "gate": {
+  "glass": {
+   "permits": [
+    "inspect",
+    "labelled diagnostics",
+    "accepted experimental evidence",
+    "reference-relative claim",
+    "comparison-ready status"
+   ],
+   "reasons": [],
+   "result": "36ca0c832ce64665fcbfb130e80ecbba8fe6401a8395cff5175778252279d26b",
+   "state": "passed within registered tolerances"
+  },
+  "opaque": {
+   "permits": [
+    "inspect",
+    "labelled diagnostics",
+    "accepted experimental evidence",
+    "reference-relative claim",
+    "comparison-ready status"
+   ],
+   "reasons": [],
+   "result": "c876eb9d9d134b49c227081b67d42d32ec8929c3336c3528c769c884a7d5c19b",
+   "state": "passed within registered tolerances"
+  }
+ },
+ "levels": {
+  "affected": "passed",
+  "focused": "passed",
+  "refit": "passed"
+ },
+ "links": {
+  "junctions": "tested",
+  "symbolic_links": "not tested on this machine: Windows allows an account to make one only with a privilege or in Developer Mode. Tested on Linux"
+ },
+ "minutes": 33.8,
+ "note": "Documents the acceptance of Commit 3 on one machine. It authorizes nothing: every experiment reads the local gate result, and a refit needs its own confirmation.",
+ "preservation": {
+  "changed": [],
+  "compared": "SHA-256 of every present file before the first command and after the last one",
+  "inventoried": 1868,
+  "missing": [],
+  "status": "preserved",
+  "unchanged": 1868
+ },
+ "refit": {
+  "attempt": "20261228-142918-d43e25",
+  "confirmation": "906b480087df",
+  "decides_the_gate": false,
+  "experiment": "OPAQUE reference, one diagnostic context: outer_0, Stages 1 to 3 learned again from the raw rows",
+  "fields": {
+   "compared": 39,
+   "equal": 39,
+   "rows_and_features": 9,
+   "stage1": 6,
+   "stage2": 10,
+   "stage3": 14
+  },
+  "fits": {
+   "mlp_fits": 111,
+   "rf_forests": 222,
+   "xgb_fits": 25
+  },
+  "inputs": {
+   "compared": 30,
+   "equal": 30,
+   "of": [
+    "Python and packages",
+    "feature contracts",
+    "rows to score",
+    "rows, labels and history",
+    "settings"
+   ]
+  },
+  "k": 0,
+  "outer_scoring_events": 0,
+  "sealed_stage4_on_both_scores": {
+   "largest": 0.0,
+   "native_calls_that_differ": 0,
+   "rows": 6406,
+   "scores_that_differ": 0
+  },
+  "seconds": 1771.0,
+  "seconds_in_pr47": 1763.0,
+  "specification": "8adb99bd19061c57a617915a66e6a579ff0d68d792860a1d2d98039732ff4a10",
+  "stage3_choice": {
+   "here": "balanced",
+   "reason": "retain reference at the registered margin",
+   "sealed": "balanced",
+   "with_sealed_times": "balanced"
+  },
+  "standing": "labelled diagnostic",
+  "steps_compared": [
+   "outer_0.pool",
+   "outer_0.stage3_block",
+   "outer_0.mlp",
+   "outer_0.rf_crossfit",
+   "outer_0.rf_router",
+   "outer_0.xgb_lock",
+   "outer_0.xgb_producer",
+   "outer_0.opaque.score_b0"
+  ],
+  "verdict": "an exact repetition: every value of the 8 steps compared is equal to the sealed one"
+ },
+ "run": "step3b_correction_20261228_142414",
+ "settings": {
+  "editable": 118,
+  "shown_to_work": 118
+ },
+ "taken_over": {
+  "from": [
+   "step3b_correction_20261228_130017"
+  ],
+  "groups": [
+   "accepted",
+   "configuration",
+   "experiments",
+   "guide",
+   "isolation",
+   "parameters",
+   "policies",
+   "regression",
+   "stages",
+   "workbench"
+  ],
+  "rule": "Finished tests of an earlier run count if the repository, the script, Python, the packages, the machine and the accepted files are the same. Three groups are older than the correction: the configuration layer, Commit 2 and the documentation tests. They count because the repository was otherwise the same and they run nothing that the correction changed. Their six tests that it touches ran again."
+ },
+ "tests": {
+  "Commit 2: gate, loaders, trust and environment": {
+   "began": "2026-12-28T00:06:46-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 417,
+   "tests": 417
+  },
+  "a real change for every other editable setting": {
+   "began": "2026-12-28T13:18:10-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 105,
+   "tests": 105
+  },
+  "both cascades trained on synthetic rows": {
+   "began": "2026-12-28T13:34:30-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 67,
+   "tests": 67
+  },
+  "configuration layer (Step 3A)": {
+   "began": "2026-12-27T23:50:10-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [
+    "test_export_follows_a_link_before_it_decides"
+   ],
+   "passed": 537,
+   "tests": 538
+  },
+  "configuration tests that the last correction touched": {
+   "began": "2026-12-28T14:27:37-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 6,
+   "tests": 6
+  },
+  "decision policies": {
+   "began": "2026-12-28T12:52:53-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 14,
+   "tests": 14
+  },
+  "documentation, packaging and PR 48 records": {
+   "began": "2026-12-28T00:17:45-08:00",
+   "known_failure": [
+    "test_the_repository_manifest_lists_every_tracked_notebook"
+   ],
+   "not_run_without_the_link_privilege": [],
+   "passed": 423,
+   "tests": 424
+  },
+  "experiments without a fit on the accepted results": {
+   "began": "2026-12-28T13:05:07-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 10,
+   "tests": 10
+  },
+  "isolation, history and counting": {
+   "began": "2026-12-28T12:52:13-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [
+    "test_a_backup_is_known_by_its_destination_under_another_name[symlink]",
+    "test_a_link_into_a_package_nobody_configured_is_followed_and_refused[symlink]",
+    "test_a_protected_place_is_known_under_every_name_it_has[symlink]",
+    "test_a_link_to_a_protected_place_is_followed_and_refused[symlink]",
+    "test_a_link_to_a_free_place_is_followed[symlink]",
+    "test_a_link_planted_inside_an_experiment_folder_is_refused[attempts-symlink]",
+    "test_a_link_planted_inside_an_experiment_folder_is_refused[history-symlink]",
+    "test_an_experiment_folder_that_was_replaced_by_a_link_is_refused[symlink]"
+   ],
+   "passed": 80,
+   "tests": 88
+  },
+  "workers, confirmation, interruption and terminal": {
+   "began": "2026-12-28T13:11:01-08:00",
+   "known_failure": [],
+   "not_run_without_the_link_privilege": [],
+   "passed": 61,
+   "tests": 61
+  }
+ }
+}

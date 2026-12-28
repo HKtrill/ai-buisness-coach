@@ -30,6 +30,8 @@
 | `conservative`, `balanced`, `aggressive` | Yes, fold locks | No |
 | Preserved PR 48 selective designs | Yes, replay under their own locks | No |
 
+**Developer guide.** The [developer guide](developer_guide.md) teaches the environment by examples; the [configuration reference](developer_configuration.md) lists every setting. Commits 3B to 7 extend the guide in the same commit whenever they add a function for developers. Its examples must run, and it describes nothing that does not work yet. At the end, another developer can use the environment with the guide alone, without help from the owner and without knowing the project's history.
+
 ### Commit 1 — Roadmap Planning and Implementation Specification
 
 #### Step 1A — Independent investigation
@@ -38,7 +40,7 @@
 
 #### Step 1B — Adopt the specification
 
-- [x] Record the accepted decisions on notebook placement, reproduction contracts, the Phase 1 source, configuration profiles and artifact distribution, with the repository conflicts found and their corrections. Update this roadmap, the PR 50 handoff, the deferred items and the [developer configuration page](developer_configuration.md). [Decisions](pr49_planning.md#1-decisions) · [Identity evidence](pr49_planning.md#15-evidence-for-this-commit)
+- [x] Record the accepted decisions on notebook placement, reproduction contracts, the Phase 1 source, configuration profiles and artifact distribution, with the repository conflicts found and their corrections. Update this roadmap, the PR 50 handoff, the deferred items and the [developer configuration page](developer_configuration.md). [Decisions](pr49_planning.md#1-decisions) · [Identity evidence](pr49_planning.md#15-evidence-for-commit-1)
 
 ### Commit 2 — Authenticated Reference Access and Reproduction Gate
 
@@ -63,26 +65,35 @@
 
 #### Step 3A — Configuration layer
 
-- [ ] Define one validated schema with two dimensions: *decision-policy* settings that act on existing scores, and *architecture and training* settings that need a partial or complete refit. Class every parameter as editable without a fit, editable with a refit, frozen, or unsupported. Refuse settings that no code reads.
-- [ ] Before anything runs, show the effective settings, defaults, provenance, dependencies, what must be refitted and the expected computation. Extend the [developer configuration page](developer_configuration.md) with the same classes.
-- [ ] Provide the profiles `legacy`, `reference`, `conservative`, `balanced`, `aggressive` and `custom`. Read `reference` from the PR 47 registration; only it reproduces sealed results. `custom` exposes the supported [stage settings of both architectures](pr49_planning.md#5-configuration), not only the decision policy.
-- [ ] Define the three presets as zero-fit examples on the existing PR 47 margin policy: 0.60×0.60, 0.80×0.80 and 0.90×0.90. The two values are the requested shares of issued positive and issued negative calls to retain. They are not probability thresholds. The names imply no qualification, superiority, deployment readiness or optimality, and equal values do not make a fair comparison between arms.
-- [ ] Record values, provenance, outer exposure, operating range, qualification, adoption and transfer status separately for every profile.
-- [ ] Support the four-stage reference, replay of the preserved PR 48 three-stage designs, and an experimental Stage 2 bypass that marks every row uncertain and refits Stages 3 and 4. Trace positive, negative and abstain actions.
+- [x] Define one validated schema with two dimensions: *decision-policy* settings that act on existing scores, and *architecture and training* settings that need a partial or complete refit. Class every parameter as editable without a fit, editable with a refit, frozen, or unsupported. Refuse settings that no code reads. [Classes](developer_configuration.md#classes-of-settings)
+- [x] Before anything runs, show the effective settings, defaults, provenance, dependencies, what must be refitted and the expected computation. Extend the [developer configuration page](developer_configuration.md) with the same classes.
+- [x] Provide the profiles `legacy`, `reference`, `conservative`, `balanced`, `aggressive` and `custom`. Read `reference` from the PR 47 registration; only it reproduces sealed results. `custom` exposes the supported [stage settings of both architectures](pr49_planning.md#5-configuration), not only the decision policy.
+- [x] Define the three presets as zero-fit examples on the existing PR 47 margin policy: 0.60×0.60, 0.80×0.80 and 0.90×0.90. The two values are the requested shares of issued positive and issued negative calls to retain. They are not probability thresholds. The names imply no qualification, superiority, deployment readiness or optimality, and equal values do not make a fair comparison between arms.
+- [x] Record values, provenance, outer exposure, operating range, qualification, adoption and transfer status separately for every profile.
+- [x] Represent, validate and plan the four-stage reference, replay of the preserved PR 48 three-stage designs, and an experimental Stage 2 bypass that marks every row uncertain and refits Stages 3 and 4.
+- [x] Tell experiments apart that could be confused. The Stage 2 bypass lets PR 47's registered procedure choose Stage 3 again; with a [fixed Stage 3 choice](developer_configuration.md#leaving-out-the-router) it is another experiment. With a changed Stage 2 floor, a development contract accepts or refuses the router fits, and not the [registered one](developer_configuration.md#stage-2-contracts).
+- [x] Start the practical [developer guide](developer_guide.md), apart from the configuration reference. The tests run its examples and compare their outputs with the page.
 
 #### Step 3B — Execution, isolation and history
 
-- [ ] Execute stages one at a time through the unchanged PR 47 procedures. Run fits in spawned workers under the registered environment, and only after explicit confirmation.
-- [ ] Reuse sealed parents through an overlay keyed on effective settings, context, parents, code and environment. A change must refit the affected stage and its dependents, and nothing else. Refuse downstream results whose parents changed.
-- [ ] Keep [separate identities](pr49_planning.md#6-execution-identities-and-counting) for the configuration, the effective execution specification, each attempt, each artifact, and parent or resumed work. Equivalent notebook and terminal requests resolve to the same specification. Every attempt keeps its own record, including failed and interrupted ones.
-- [ ] Report distinct configurations, repeated, failed and resumed attempts, and outer-scoring events as separate counts. K keeps its registered meaning: distinct candidates of an arm that reached outer scoring. Resumed or repeated work never raises it, and PR 48's recorded K does not change.
-- [ ] Write experiments outside the repository, once, to paths resolved before every check. Protect sealed stores, records and accepted artifacts from the [isolation cases](pr49_planning.md#7-artifact-isolation): relative paths and traversal, symbolic links, junctions, hard links, existing files, interrupted writes, concurrent attempts and stores outside the repository.
+*Accepted on the research machine on 28 December 2026 (run `step3b_correction_20261228_142414`).* [Acceptance](../cascade_workbench/records/step3b_acceptance.json) · [How experiments are built](../cascade_workbench/README.md#experiments)
+
+- [x] Execute stages one at a time through the unchanged PR 47 procedures. Run fits in spawned workers under the registered environment, and only after explicit confirmation of the plan that was shown.
+- [x] Support the four-stage reference, replay of the preserved PR 48 three-stage designs, and the experimental Stage 2 bypass in execution. Trace positive, negative and abstain actions. Keep the bypass apart from a bypass with a fixed Stage 3 choice in every record and result.
+- [x] Keep the identity and the requirements of the registered and of the effective Stage 2 contract in every experiment record. Only the effective one decides whether a router fit is accepted. Where router fits exist, report whether they met the registered requirements beside the experimental ones.
+- [x] Reuse sealed parents through an overlay keyed on effective settings, context, parents, code and environment. A change must refit the affected stage and its dependents, and nothing else. Refuse downstream results whose parents changed.
+- [x] Keep [separate identities](pr49_planning.md#6-execution-identities-and-counting) for the configuration, the effective execution specification, each attempt, each artifact, and parent or resumed work. Equivalent notebook and terminal requests resolve to the same specification. Every attempt keeps its own record, including failed and interrupted ones.
+- [x] Report distinct configurations, repeated, failed and resumed attempts, and outer-scoring events as separate counts. K keeps its registered meaning: distinct candidates of an arm that reached outer scoring. Resumed or repeated work never raises it, and PR 48's recorded K does not change.
+- [x] Extend the [developer guide](developer_guide.md) with running a plan, confirming its fits, following and resuming an attempt, finding earlier experiments and reading their results.
+- [x] Write experiments outside the repository, once, to paths resolved before every check. Protect sealed stores, records and accepted artifacts from the [isolation cases](pr49_planning.md#7-artifact-isolation): relative paths and traversal, symbolic links, junctions, hard links, existing files, interrupted writes, concurrent attempts and stores outside the repository. *Junctions are tested on Windows. Symbolic links are tested on Linux, because the account of the research machine may not make them.*
 
 **Acceptance.** Every row of the [training-path](pr49_planning.md#8-training-path-validation) and isolation tables assigned to this commit passes. In particular:
 
 - both arms train end to end on bounded fixtures, from raw rows through corrected cross-fitting, Stage 3 locks and Stage 4 locks;
 - each editable parameter demonstrably reaches its estimator, and an XGBoost-only change refits Stage 3 onward and nothing else;
 - one real OPAQUE outer context is refitted, and its agreement with the sealed models is reported by stage.
+
+*Met: all 118 editable settings reach what they should, and the refit of `outer_0` repeats every compared value of Stages 1 to 3. It is a labelled diagnostic of one context.* [Results](pr49_planning.md#8-training-path-validation)
 
 ### Commit 4 — OPAQUE Notebook and Shared Presentation
 
@@ -96,6 +107,7 @@
 - [ ] Use the [twelve-section structure](pr49_planning.md#9-notebooks). Keep each stage in its own cells, so it can be inspected, configured and executed on its own where supported. Do not hide the cascade behind one orchestration cell.
 - [ ] Show feature and voter contributions, router bands, stage-level diagnostics and changes against Stage 3. Keep Stage 2 `uncertain` distinct from final `abstain`. Trace individual customers from features to action. Show calibration only for probability outputs.
 - [ ] Give each stage one concise summary, with technical detail optional. Label a one-context refit as a diagnostic: a system-level result for one fold needs five contexts.
+- [ ] Extend the [developer guide](developer_guide.md) with the OPAQUE notebook: open it, replay it without a fit, change a stage and refit it.
 
 **Acceptance.** The zero-fit replay passes the gate. Two clean-kernel executions agree exactly on every scientific output: tables, predictions, routes, actions, metrics and figure data. Only declared metadata, such as timestamps, run IDs and times, may differ, and it is stored separately.
 
@@ -113,6 +125,7 @@
 - [ ] Extract the main cascade's Pass 2 population from the sealed routers. Keep it separate from the GLASS-A0 filter remainder on every output. R-1's frontier describes the latter and does not transfer.
 - [ ] Report rejected candidates by gate with G-1's recorder, together with rule coverage, overlap, subscriber leakage and the complete-candidate versus locked-policy result. Check score-predicate edges against outer calibrated scores.
 - [ ] Support manual exploration around Pass 2 union precision 0.25–0.33 and Pass 1 union NPV 0.95–0.957, showing the active baseline beside each value. The main cascade uses 0.30 and 0.95, GLASS-A0 0.33 and 0.957, and R-1 0.20 and 0.95. These are examples, not adopted settings ([R-1 outcome](../research_logs/pr48/step4a/glass_r1.md#167-what-r-1-establishes)).
+- [ ] Extend the [developer guide](developer_guide.md) with the GLASS notebook and the Stage 2 development environment.
 
 **Acceptance.** The notebook meets the Commit 4 criteria. In addition:
 
@@ -139,6 +152,7 @@
 
 - [ ] Evaluate Windows, Linux and macOS for paths, line endings, notebook execution, artifact loading and solver availability. Label each finding as an authentic run, a static investigation or a simulation, and claim no platform without its own run.
 - [ ] Review the PR 44 paths that PR 49 touches and fix reproducible blockers with focused checks. Those files are sealed, so fix at the workbench boundary and hand PR 50 whatever cannot be fixed there, including solver-process cleanup on POSIX. Document the remaining prerequisites for running the new notebooks from a fresh clone. Defer platform-wide CI and dependency changes.
+- [ ] Extend the [developer guide](developer_guide.md) with the bounded search, the reusable tables and figures, and the platforms that were verified.
 
 ### Commit 7 — Validation, Freeze and Handoff
 
@@ -153,6 +167,7 @@
 - [ ] Freeze the comparison manifest and reference configuration. Register and package the executed notebooks. Prepare the tag for the owner to create.
 - [ ] Audit the minimum [reference artifact sets](pr49_planning.md#11-reference-artifact-distribution) for sizes, dependencies, redistribution terms, retained training rows, private paths, serialization risk, package versions and provenance. Then prepare the release assets with their digests. Do not package whole research stores, and publish nothing without explicit authorization.
 - [ ] From a fresh clone with no research stores, install the recorded environment, verify the prepared assets, pass the gate and run both notebooks without a fit.
+- [ ] Follow the [developer guide](developer_guide.md) from a fresh clone, using nothing else, and correct every gap.
 - [ ] Make the new notebooks the primary documented entry points. Reconcile the root README, notebook map, developer configuration page, execution instructions and release navigation. Keep the historical reproduction instructions.
 - [ ] Close the integration of qualifying PR 48 architectures as an empty set. Record unresolved limitations and claim boundaries. Hand PR 50 the historical notebooks, identity and test corrections, configuration sources and portability findings. Hand PR 51 the manifest, loaders and tables.
 
@@ -186,6 +201,12 @@
 - [ ] Consolidate research-log organization and archive redundant artifacts without destroying historical scientific evidence. This includes the PR 48 Step 4A record folders and registrations, which sealed paths keep at the PR 48 log root ([conditions](../research_logs/pr48/step4a/correction_cycle.md#12-module-naming-pr-50)).
 - [ ] Preserve run identities, checksum integrity, artifact compatibility, historical reproduction paths, and frozen comparison contracts.
 - [ ] Move or retire the PR 39 cascade notebooks and the original Training Research notebook, which PR 49 leaves unchanged beside their replacements. Change them together with everything that binds them: the PR 39 and PR 47 code identities, the notebook-dependent tests, the packaging manifest, and the PR 48 helper that reads the `legacy` preset from Cell 13 of the GLASS notebook ([bindings](pr49_planning.md#2-conflicts-with-the-repository)). Keep the historical reproduction path.
+- [ ] Clean up the documentation and presentation of the five main notebooks: [Exploratory Feature Research](../feature_research/exploratory_feature_research.ipynb), [Feature Research](../feature_research/feature_research.ipynb), [Training Research](../feature_research/training_research.ipynb), [Black Box Cascade](../blackbox_pipeline/blackbox_cascade.ipynb) and [Glass Box Cascade](../glass_pipeline/glass_cascade.ipynb).
+  - Make the Markdown concise and remove redundant explanations.
+  - Add the corresponding Markdown cell wherever a code cell has none.
+  - Number the cells consistently, and use the same headings and formatting in all five.
+  - Check every statement against the code and the accepted results, and correct what is inaccurate or out of date.
+  - Preserve scientific behavior, accepted results, visualizations, historical reproduction and the identity bindings that apply. Change a bound notebook only together with its [bindings](pr49_planning.md#2-conflicts-with-the-repository), as in the item above, and never edit an executed copy. A notebook that is retired keeps its bytes, and the cleanup then applies to its replacement.
 - [ ] Correct two historical tests together with PR 47's identity check, which pins every file under `tests/` and both PR 39 cascade notebooks (`pr47_validation/history.py`): the notebook-manifest test that allows only two notebooks without an accepted execution, and the recovery fixture in `tests/corrected_cascade/test_step3b_recovery.py` that leaves its hook on `ILPRuleSelector` ([causes](../research_logs/pr48/README.md#commit-6--final-validation-and-handoff)). Then retire the registered exception in `selective_cascade/completion/regression.py` and PR 49's expectation for the same test; the Commit 6 record keeps the definitions it used.
 - [ ] Replace the rule in `selective_cascade/completion/comparison.py` that treats any `research_logs/` folder numbered 49 or higher as a test-side comparison. It must be settled before PR 51 writes its records.
 - [ ] Resolve the findings PR 49 leaves in sealed or shared files: solver child processes that outlive a timed-out worker on POSIX (`router_r4.py` and `router_outer.py`), the `g2dev-18` display defect in the historical Stage 2 notebook, and the packages used but not declared in `requirements.txt` (`nbclient`, `nbformat` and `threadpoolctl`) ([findings](pr49_planning.md#13-platforms)).

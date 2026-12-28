@@ -118,7 +118,7 @@ Before execution the engine shows the effective settings, which of them differ f
 
 ### Supported settings by stage
 
-This is the starting inventory. A setting stays editable only if a test shows that it reaches its estimator ([section 8](#8-training-path-validation)).
+This is the starting inventory. A setting stays editable only if a test shows that it reaches its estimator ([section 8](#8-training-path-validation)). The complete inventory, with the class, range and reader of every setting, is the [configuration reference](developer_configuration.md#glass-settings). It is written from the schema and replaces this table where they differ.
 
 | Stage | GLASS, fit-requiring | OPAQUE, fit-requiring | Frozen or unsupported |
 |---|---|---|---|
@@ -160,12 +160,19 @@ The refusal explains the reason and names the native policy as the available one
 | Identity | Covers | Leaves out |
 |---|---|---|
 | Configuration | Arm, architecture and every effective setting after inheritance | Profile name, notes |
-| Execution specification | Configuration, mode, contexts, population, partition, required parents, code, environment, seeds | Notebook or terminal, output location, time |
+| Execution specification | Configuration, kind of experiment, registered and effective Stage 2 contract, mode, contexts, population, partition, required parents, code, environment, seeds | Notebook or terminal, output location, time |
 | Attempt | One start of a specification, with a unique ID, machine, front end, times and end state | — |
 | Artifact | The content digest of one output | Its path |
 | Parent and resume | The artifacts an attempt read, and the attempt it continues | — |
 
 Two profiles with the same effective settings share one configuration identity. The same request from a notebook and from the terminal gives the same specification and two attempts. `research_records.new_run_id` has one-second resolution, so attempts add a random part and create their folder exclusively.
+
+Built in Step 3B: `steps.Blueprint` makes the specification and the contract of every step, and `history.py` keeps attempts and counts. Four rules were settled there:
+
+- **A result is found by its contract, never by its name.** The contract also names the results it was made from. An accepted parent is known by the receipt PR 47 sealed, a parent of an experiment by its contract, and a stored result is used only if it was made from the very receipts that are used now.
+- **An execution is a chain of attempts.** The first attempt starts it. An attempt that goes on belongs to the same one, and `fresh` starts another. The history enters a scoring once for each execution, before a label is read, so an interrupted evaluation is counted and its continuation is not counted again.
+- **A confirmation belongs to a specification, its fits and the finished results they read.** After an interruption it covers the steps that never finished, and each fit only once. What they read has to be what was reviewed, or what runs under the same code have made.
+- **The state of the gate is taken when the worker starts**, and stays with the results of that attempt.
 
 | Count | Rule |
 |---|---|
@@ -175,10 +182,15 @@ Two profiles with the same effective settings share one configuration identity. 
 | Resumed executions | A resume chain is one execution. Fits are charged to the attempt that ran them, and verified results are reused at no charge |
 | Outer-scoring events | One entry each time outer labels are used to evaluate a configuration, with its folds and policy. Displaying a sealed result adds none |
 | K | Distinct candidates of an arm that reached outer scoring, including failed, infeasible and unresolved ones. In PR 49 a candidate is one configuration identity; comparator locks are not candidates |
+| Fits | Every fit that was finished, by model, also those of steps that failed or were interrupted. The second group is shown apart |
 
 - A second scoring of the same configuration adds an event and leaves K unchanged. A resumed evaluation adds neither.
+- A configuration enters K when its outer labels are about to be read. One whose policy finds no cut in some folds is scored in the others and enters K. One without a cut in any fold has nothing to score and is refused first. The accepted reference is not scored again. Its refit is a configuration like any other once `evaluate` scores it.
+- The counts are derived from the history and the attempts together. If one of them is missing or altered, the count is refused instead of shown too low.
+- A changed Stage 2 floor gives a configuration a development contract, which alone accepts or refuses its router fits. The record of an experiment keeps the identity and the requirements of both contracts, and reports whether each router fit met the registered requirements, beside the experimental ones. The registered contract and its historical acceptance stay as they are.
 - PR 48's recorded count is closed at three candidates per arm. PR 49 reports its own development count beside it, together with inherited exposure such as the Step 5B grid. It never merges the two.
-- The ledger is append-only. No command resets it.
+- The ledger is append-only. No command resets it. Each event is a new file that carries the digest of the one before, so a missing or altered entry is noticed.
+- Each folder of experiments counts for itself. Experiments on synthetic rows are marked as such and never share a folder with others.
 
 ## 7. Artifact isolation
 
@@ -196,6 +208,10 @@ Experiments write to a configured root outside the repository. Protected locatio
 
 Acceptance (Step 3B) needs a test for every row, plus digests of the sealed files a test could reach, taken before and after. Junction tests must run on Windows; elsewhere they are reported as skipped. The PR 48 modules that hold these functions are imported, not edited.
 
+Built in `history.py`, with a test for every row in `tests/test_history.py`. A place that nobody configured is recognised by what it holds: node receipts, a checkout of the project, or the manifest or checksum list of a package together with files that it names. A file that only has such a name protects nothing, because many projects have a `MANIFEST.json`. A PR 48 backup states its folder as the destination in its manifest, so that folder is protected as a whole whatever else lies in it.
+
+**Links on Windows.** Any account can create a junction, so the junction tests run on the research machine, and pass there. Creating a symbolic link needs a privilege, or Developer Mode, which an administrator switches on once under *Settings, System, For developers*. Without it the symbolic-link tests cannot run on Windows and are reported as not run. On the research machine these are nine tests. They run on Linux, where every account may create one. The code has one path for both kinds: it asks the operating system for the real location and compares that. The environment itself never needs a privilege.
+
 ## 8. Training-path validation
 
 A successful replay says nothing about whether configurable training works, so training has its own checks.
@@ -206,11 +222,23 @@ A successful replay says nothing about whether configurable training works, so t
 | End-to-end training on bounded fixtures, both arms | Raw rows go through cross-fitting, Stage 3 locks, Stage 4 locks and outer scoring. Extends `tests/support/graph_world.py` and the Step 4A fixture | 3B |
 | Real solver | One small rule selection runs CBC, because the GLASS fixture scripts its rule search | 3B |
 | Corrected cross-fitting and parents | Changing the labels of excluded blocks changes no fitted value | 3B |
-| Settings reach their estimator | For every editable setting, a changed value appears in the fitted object and changes the identity. Reference values reproduce the sealed settings | 3B |
+| Settings reach their estimator | For every editable setting, a changed value shows in what was fitted, locked or decided, and changes the identity. Reference values reproduce the sealed settings | 3B |
 | Invalidation | The refit set equals the table below, by fit count | 3B |
 | Stale results | After a change, each dependent stage refuses its old parent and names what to rerun | 3B |
 | Real OPAQUE context | `outer_0` refitted (about 0.5 h); agreement reported by stage | 3B |
 | Real GLASS router | `outer_0` router refitted (about 40 min); rules, solver status and gap reported | 5B |
+
+**Accepted.** Every row of Step 3B was met on the research machine on 28 December 2026 (run `step3b_correction_20261228_142414`, [record](../cascade_workbench/records/step3b_acceptance.json)).
+
+| What | Result |
+|---|---|
+| Both arms from raw synthetic rows | Each repeats PR 47's own run exactly. GLASS does so with its scripted rule search, and other tests run the real solver |
+| Settings | All 118 editable settings reach what they should |
+| OPAQUE `outer_0` from the real raw rows | 111 MLP fits, 222 forests and 25 XGBoost fits in 30 minutes. All 30 inputs and all 39 compared fields equal the sealed ones, in 8 steps. The sealed Stage 4 gives all 6,406 rows the same score and call. No outer label was read |
+| Gate and accepted files | Both gate results stand, and all 1,868 files are unchanged |
+| Not run there | The nine symbolic-link tests ([section 7](#7-artifact-isolation)) |
+
+The refit is a labelled diagnostic of one context. It does not decide the gate, and it says nothing about GLASS, a whole cascade or another machine.
 
 | Change | Refitted | Reused |
 |---|---|---|
@@ -222,6 +250,8 @@ A successful replay says nothing about whether configurable training works, so t
 
 Stage 3 follows every upstream change because its lock reads Stage 1's out-of-fold flags and Stage 2's cross-fitted abstentions.
 
+Step 4A fits its classifier, chooses the class cut of OPAQUE and fits a reliability estimate in one go. In an experiment these are three steps: `stage4.fold0`, `class_cut.fold0` and `reliability.fold0`. So another class cut or policy finds a Stage 4 of your own again, as it finds the accepted one, and never fits a stage. Only a policy that orders calls by reliability needs a fit: the estimate for calls that PR 47 never made.
+
 **Stage 4 inputs.** For outer fold *k*, Stage 4 trains on each other block *j*, scored by the pair context that excluded both *j* and *k*. It then scores block *k* from `outer_k`. Stage 3's internal out-of-fold scores are never Stage 4 inputs, and the 917 cold-start rows are excluded.
 
 | Refitted contexts | Supports | Does not support |
@@ -231,6 +261,20 @@ Stage 3 follows every upstream change because its lock reads Stage 1's out-of-fo
 | All 15 development contexts | A pooled development result | Generalization or deployment claims |
 
 PR 49 validates the path with the bounded fixtures and the two real refits. It does not retrain all 15 contexts.
+
+**Where each check is.** All of it is below `cascade_workbench/tests/`.
+
+| Check | Test |
+|---|---|
+| End to end, both arms, and against PR 47's own code | `test_training.py`: PR 47's `run_graph`, Step 4A and Step 5B make a small sealed run (`sealed.py`), and the workbench repeats it bit by bit from raw rows |
+| Real solver | `test_training.py`: CBC against a search over every allowed set of rules, and a GLASS fold with the genuine search |
+| Corrected cross-fitting | `test_training.py`: labels turned round in excluded blocks, in the outer block, and in a fitted one |
+| Settings reach their estimator | `test_parameters.py`: one changed run for each setting, with the same run without the change beside it. The difference is read from what was fitted, locked, refused or decided |
+| Invalidation and stale results | `test_training.py`: every row of the table and the fixed choices, by the fits that were made |
+| Results on the accepted run | `test_sealed_results.py`: scores, final actions and cuts without a fit, and sealed stages to look at. Needs the store |
+| Real OPAQUE context | `experiment run opaque --context outer_0 --again everything`, then `experiment agreement` |
+
+A trained model is compared bit by bit, because PR 47's procedures are seeded and run on one thread. Two of them read a clock: the Stage 3 weighting rule, where it prefers the faster of two equally good options, and CBC, which stops after 300 seconds. The agreement report keeps both apart from the fits, and says what the rule would choose with PR 47's own fitting times.
 
 ## 9. Notebooks
 
@@ -299,9 +343,11 @@ The known parts come to about 90 MiB. Pair-context models are not needed: Stage 
 | PR 44 tests | Authentic, recorded | Authentic with fits blocked: 57 pass, 26 need a fit and were not assessed | None |
 | Replay, notebooks, artifact loading | PR 47 and PR 48 recorded | Needs the artifacts | Needs the artifacts |
 | GLASS fits | Authentic, recorded | Other solver binary; parity not expected | Static: PuLP 3.3.2 bundles CBC for Intel only |
+| Experiments (Step 3B) | Authentic, recorded: synthetic rows for both arms, one real OPAQUE context | Authentic on synthetic rows. OPAQUE models differ from Windows | None |
 
 - **Environment.** A fresh `requirements.txt` install gave newer numpy, pandas, scikit-learn and xgboost than the records used, so Step 2B publishes constraints.
 - **Undeclared packages.** `nbclient`, `nbformat` and `threadpoolctl` are used but missing from `requirements.txt`. PR 50 declares them. Until then the constraints file lists them.
+- **XGBoost across platforms.** With the same seed its Windows and Linux builds draw other rows and features for their trees, so Stages 3 and 4 of OPAQUE differ. The same synthetic rows show it on both systems. That sampling is the reason was found with the Windows build under Wine, a simulation: without sampling both builds gave the same model. The exact refit of Step 3B is a Windows result.
 - **PR 44 on POSIX** (static investigation). A timed-out worker in `router_r4.py` or `router_outer.py` is stopped without its solver child process. Both files are sealed and PR 49 does not run them, so PR 50 owns the fix.
 - **Fresh-clone prerequisites still open:** the artifacts, the recorded versions and a working CBC binary for GLASS fits.
 
@@ -327,9 +373,9 @@ Recorded Windows node times, Stages 1–3 only.
 | 6 | 4, 5 | One zero-fit policy grid; the research edition twice |
 | 7 | 6 | Full regression; artifact audit; fresh-clone acceptance |
 
-## 15. Evidence for this commit
+## 15. Evidence for Commit 1
 
-The commit changes three documentation files. The checks ran on Linux with Python 3.13, before and after the change, without a fit or a stored model. The code identities, reconciliation and commands were also checked on a simulated CRLF checkout.
+Commit 1 changed three documentation files. The checks ran on Linux with Python 3.13, before and after the change, without a fit or a stored model. The code identities, reconciliation and commands were also checked on a simulated CRLF checkout.
 
 | Check | Before | After |
 |---|---|---|
@@ -345,7 +391,7 @@ The commit changes three documentation files. The checks ran on Linux with Pytho
 
 The same 34 tests fail on the unmodified branch; 33 of them stop at the fit guard. The other PR 48 package tests were not run here.
 
-Windows confirmation is part of the application instructions for this commit.
+Windows confirmation was part of the application instructions of that commit.
 
 ## 16. Requirement traceability
 
@@ -391,13 +437,13 @@ The 25 items of the earlier PR 49 section, in its order, then the deferred items
 
 **Limitations**
 
-- Bitwise retraining is not expected: GLASS depends on time-limited solves, and OPAQUE's weighting rule can depend on fitting time.
+- Bitwise retraining is not promised. One OPAQUE context was repeated exactly on the research machine ([section 8](#8-training-path-validation)). GLASS depends on time-limited solves, OPAQUE's weighting rule can depend on fitting time, and XGBoost depends on the platform ([section 13](#13-platforms)).
 - Everything PR 49 produces is development evidence on rows already used by earlier PRs.
 - No selective policy covers new customers.
 - Sealed contracts bind code, environment and solver, so a sealed node can be read but not matched as a cache entry under today's code. The reuse overlay handles this without relaxing the seal.
 - Two sets of cascade notebooks exist until PR 50.
 
-**Decisions for the owner, none blocking Commit 2**
+**Decisions for the owner, none blocking Commit 4**
 
 | Decision | Needed by |
 |---|---|

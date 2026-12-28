@@ -12,12 +12,18 @@
     python -m cascade_workbench environment [--write]    this environment against the recorded one; --write publishes the recorded one
     python -m cascade_workbench phase1 [--store DIR] [--notebooks DIR] [--out FILE]
                                                          identity of the accepted Phase 1 reproduction; nothing is executed
+    python -m cascade_workbench config ACTION ...        configurations: look at them, change them, check, compare, preview and export them.
+                                                         `config --help` lists the actions; nothing is executed
+    python -m cascade_workbench experiment ACTION ...    experiments: review one, confirm and run it, look at its results, compare and list them.
+                                                         `experiment --help` lists the actions; only `run` can fit models, with a code
 
-Exit codes: 0 everything holds; 1 a check failed or a gate result is stale; 2 nothing failed, but something is missing."""
+Exit codes: 0 everything holds; 1 a check failed, a request was refused or a gate result is stale; 2 nothing failed, but something is
+missing."""
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -90,8 +96,11 @@ def _result(manifest: str, stores: R.Stores, opened: bool, files, loads, lost: s
 
 def _keep(path: Optional[Path], body: Any) -> None:
     if path:
-        with open(path, "x", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps(body, indent=1, sort_keys=True) + "\n")
+        try:
+            with open(path, "x", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(body, indent=1, sort_keys=True) + "\n")
+        except OSError as exc:
+            raise M.ManifestError(f"the result above was not written to a file: {exc}") from exc
 
 
 def _gate(a) -> int:
@@ -140,6 +149,275 @@ def _phase1(a) -> int:
     return dict(verified=0, failed=1).get(out["status"], 2)
 
 
+CONFIG = """Configurations of the corrected cascades. Nothing here fits a model, scores a row or writes a record.
+
+    config architectures                 the arms, the architectures and the preserved PR 48 designs
+    config profiles [glass|opaque]       the named profiles and what each needs
+    config describe SPEC [--stage N]     what a configuration is, or the settings of one stage (1 to 4, or policy)
+    config show SPEC                     every effective setting
+    config status SPEC                   provenance, exposure, qualification, adoption and uses
+    config validate SPEC                 check it against the registrations and the sealed configuration classes
+    config compare SPEC [EARLIER]        what differs, and what each difference needs (without EARLIER: from the reference)
+    config preview SPEC [--fold K] [--context C] [--again WHAT] [--check]
+                                         what would be reused and refitted, and what is known about the time
+    config export SPEC FILE              write it to a new JSON file
+
+SPEC is an arm (opaque), an arm and a profile (opaque:balanced), a PR 48 design (pr48.R-1) or an exported file (trial.json). Change it on
+the way with --set stage3.max_depth=4 (once per setting), --changes FILE or --bypass-stage2. Quote a value with a comma or a space:
+--set "stage4.class_cuts=[0.3, 0.5]"."""
+
+
+def _request(spec: str, a=None):
+    """The configuration a command line asks for. The changes apply to the first one only."""
+    from .configuration import ConfigurationError, WorkbenchConfig, changes_file
+    arm, _, profile = spec.partition(":")
+    if spec.lower().endswith(".json"):
+        config = WorkbenchConfig.load(spec)
+    elif spec.startswith("pr48."):
+        config = WorkbenchConfig.preserved(spec)
+    else:
+        config = WorkbenchConfig.profile(arm, profile or "reference")
+    if a is None:
+        return config
+    if a.bypass_stage2:
+        config = config.bypass_stage2(name=a.name, note=a.note)
+    asked: Dict[str, Dict[str, Any]] = changes_file(a.changes) if a.changes else {}
+    for given in a.set:
+        path, eq, text = given.partition("=")
+        section, dot, name = path.strip().partition(".")
+        if not (eq and dot and name):
+            raise ConfigurationError(f"--set {given}: write it as stage3.max_depth=4")
+        if name in asked.setdefault(section, {}):
+            raise ConfigurationError(f"{section}.{name} is given twice")
+        asked[section][name] = _value(text.strip())
+    return config.change(asked, name=a.name, note=a.note) if asked else config
+
+
+def _value(text: str) -> Any:
+    """A value typed on a command line: JSON where it is JSON, otherwise the word itself."""
+    words = dict(none=None, true=True, false=False)
+    if text.lower() in words:
+        return words[text.lower()]
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
+
+
+EXPERIMENT = """Experiments on the corrected cascades, in a folder of your own outside the repository.
+
+    experiment review SPEC PART [--stage S]              what a run would do now, and the code that confirms its fits. Nothing runs
+    experiment run SPEC PART [--stage S] [--confirm CODE]
+                                                         do it, in a worker process. It goes on where an interrupted run stopped
+    experiment result SPEC PART [--stage S]              the outcome, or one stage as it stands
+    experiment evaluate SPEC PART                        score it with the outer labels. This is counted
+    experiment compare SPEC PART [--with OTHER]          its settings, actions and measures beside another one (default: the reference)
+    experiment agreement SPEC PART                       how close a refit of the reference came to the sealed models
+    experiment list | show ATTEMPT | counts              earlier attempts, one of them, and what was tried and scored
+
+PART is --fold K for one fold, --context outer_0 for one diagnostic context, or nothing for all five folds. S is 1 to 4, features, scores or
+policy. --again WHAT computes again what a sealed result would save: scores, stage1 to stage4, or everything (once per part). --fresh does so
+for what an earlier attempt has done. --retry tries a step that failed once more and keeps everything that was finished.
+
+SPEC is an arm (opaque), an arm and a profile (opaque:balanced), a PR 48 design (pr48.R-1), an exported file (trial.json) or an earlier attempt
+(20270104-101500-3f9a1c), which goes on. Change it on the way with --set stage3.max_depth=4 (once per setting), --changes FILE or
+--bypass-stage2. The folder is --folder DIR or $CASCADE_WORKBENCH_EXPERIMENTS."""
+ATTEMPT = re.compile(r"\d{8}-\d{6}-[0-9a-f]{6}")
+
+
+#: The views and refusals name the Python calls. This is how a command line writes them.
+TYPED = ((r'describe\(stage="?(\w+)"?, detail=True\)', r"config describe {spec} --stage \1 --detail"),
+         (r'describe\(stage="?(\w+)"?\)', r"config describe {spec} --stage \1"), (r"\b(describe|preview|status)\(\)", r"config \1 {spec}"),
+         (r"\bpreview\(fold=(\d)\)", r"config preview {spec} --fold \1"), (r"\bgive fold=(\d)", r"give --fold \1"),
+         (r'\bcontext="(\w+)"', r"--context \1"), (r"\bcheck=True\b", "--check"),
+         (r"WorkbenchConfig\.reference\(\.\.\.\)", "glass or opaque"), (r"Use override\(\.\.\.\)", "Use --set"),
+         (r"\bfresh=True\b", "--fresh"), (r"\bretry=True\b", "--retry"), (r'\bagain="(\w+)"', r"--again \1"), (r"\bstore=\.\.\.", "--store DIR"))
+#: The calls of an experiment, each with its arguments.
+CALLS = re.compile(r"\b(review|run|evaluate|result|compare|agreement|stage)\(([^()]*)\)")
+
+
+def _called(m, spec: str) -> str:
+    """``run(stage=3, confirm='3f9a1c2b7d10')`` as a command."""
+    name, options = m[1], []
+    for given in filter(None, (g.strip() for g in m[2].split(","))):
+        key, eq, value = given.partition("=")
+        key, value = (key, value.strip("\"'")) if eq else ("stage", key.strip("\"'").removeprefix("stage"))
+        options.append(f"--{key}" if value == "True" else f"--{key} {'S' if value == '...' else value}")
+    return " ".join(["experiment", "result" if name == "stage" else name, spec, *options])
+
+
+def _typed(text: Any, a, refused: bool = False) -> str:
+    """The same words for a command line, with the configuration and the changes that were typed. Advice after a refusal leaves the changes
+    out: with them it would be refused as well."""
+    quoted = lambda word: f'"{word}"' if re.search(r"[\s,]", word) else word
+    words = [str(getattr(a, "spec", "SPEC"))]
+    if not refused:
+        words += ["--bypass-stage2"] * getattr(a, "bypass_stage2", False)
+        words += ["--changes", str(a.changes)] if getattr(a, "changes", None) else []
+        words += [w for given in getattr(a, "set", ()) for w in ("--set", given)]
+    text, spec = str(text), " ".join(map(quoted, words))
+    if a.command == "experiment":
+        part = [f"--{k} {getattr(a, k)}" for k in ("fold", "context") if getattr(a, k, None) is not None]
+        part += [f"--again {w}" for w in getattr(a, "again", ())]
+        text = CALLS.sub(lambda m: _called(m, " ".join([spec, *part])), text)
+    for call, command in TYPED:
+        text = re.sub(call, lambda m: m.expand(command.replace("{spec}", "\0")).replace("\0", spec), text)
+    return text
+
+
+def _config(a) -> int:
+    from .configuration import ConfigurationError, architectures, profiles
+    try:
+        if a.action == "architectures":
+            out = architectures()
+        elif a.action == "profiles":
+            out = profiles(a.arm)
+        else:
+            c = _request(a.spec, a)
+            if a.action == "export":
+                print(f"written: {c.export(a.file)}, identity {c.identity}")
+                return 0
+            out = (c.describe(stage=a.stage, detail=a.detail) if a.action == "describe" else c.describe(detail=True) if a.action == "show" else
+                   c.compare(_request(a.earlier or c.arm)) if a.action == "compare" else c.preview(
+                       a.scope, fold=a.fold, context=a.context, check=a.check, detail=a.detail, stores=R.Stores.find(a.store) if a.check else None,
+                       again=a.again)
+                   if a.action == "preview" else getattr(c, a.action)())
+    except ConfigurationError as exc:
+        print(f"refused: {_typed(exc, a, refused=True)}", file=sys.stderr)
+        return 1
+    print(json.dumps(out.data, indent=1, sort_keys=True) if a.json else _typed(out, a))
+    _keep(a.out, out.data)
+    found = (out.data.get("availability") or {}).get("status") if a.action == "preview" else None
+    return dict(refused=1, missing=2).get(found, 0)
+
+
+def _experiment(a) -> int:
+    from .configuration import ConfigurationError
+    from .experiments import Experiments, MissingResults
+    from .history import COMPLETED, ExperimentError, allowed
+    try:
+        lab = Experiments(a.folder, store=a.store)
+        lab.front_end = "terminal"
+        if a.out:
+            allowed(a.out, lab.folder.stores)                        # results stay out of the protected places, in this form too
+        say = lambda line: print(_typed(line, a), flush=True, file=sys.stderr if a.json else sys.stdout)
+        if a.action in ("list", "counts"):
+            out = getattr(lab, a.action)()
+        elif a.action == "show":
+            out = lab.attempt(a.attempt)
+        else:
+            x = _of(lab, a.spec, a)
+            if a.action == "review":
+                out = x.review(a.stage, fresh=a.fresh, retry=a.retry)
+            elif a.action == "run":
+                out = x.run(a.stage, confirm=a.confirm, fresh=a.fresh, retry=a.retry, say=say)
+            elif a.action == "evaluate":
+                out = x.evaluate(fresh=a.fresh, retry=a.retry, say=say)
+            elif a.action == "compare":
+                out = x.compare(_of(lab, a.other, a, changed=False) if a.other else "reference")
+            else:
+                out = x.agreement() if a.action == "agreement" else x.stage(a.stage) if a.stage else x.result()
+    except (ConfigurationError, ExperimentError, M.ManifestError, R.AccessError) as exc:
+        print(f"refused: {_typed(exc, a)}", file=sys.stderr)
+        return 2 if isinstance(exc, (MissingResults, R.MissingArtifact)) else 1
+    except KeyboardInterrupt:
+        return 130
+    print(json.dumps(out.data, indent=1, sort_keys=True) if a.json else _typed(out, a))
+    _keep(a.out, out.data)
+    return 1 if a.action in ("run", "evaluate") and out.data.get("state", COMPLETED) != COMPLETED else 0
+
+
+def _of(lab, spec: str, a, changed: bool = True):
+    """The experiment a command line names: a configuration on a part of the data, or an earlier attempt."""
+    from .configuration import ConfigurationError
+    if ATTEMPT.fullmatch(spec):
+        if changed and (a.set or a.changes or a.bypass_stage2 or a.again or a.fold is not None or a.context):
+            raise ConfigurationError(f"{spec} is an attempt, so its settings and its part of the data are known. Leave the other options out")
+        return lab.open(spec)
+    return lab.experiment(_request(spec, a if changed else None), a.scope, fold=a.fold, context=a.context, again=a.again if changed else ())
+
+
+def _changes_options(q) -> None:
+    q.add_argument("--set", action="append", default=[], metavar="STAGE.SETTING=VALUE", help="change one setting; repeat for more")
+    q.add_argument("--changes", type=Path, metavar="FILE", help='a JSON file of changes, for example {"stage3": {"max_depth": 4}}')
+    q.add_argument("--bypass-stage2", action="store_true", help="leave the router out")
+    q.add_argument("--name", default="", help="a name for the changed configuration")
+    q.add_argument("--note", default="", help="a note to keep with it")
+
+
+def _part_options(q) -> None:
+    q.add_argument("--fold", type=int, help="one complete fold, 0 to 4")
+    q.add_argument("--context", help="one diagnostic context, for example outer_0")
+    q.add_argument("--again", action="append", default=[], metavar="WHAT", help="compute again what a sealed result would save: scores, stage1 to "
+                                                                               "stage4 or everything; repeat for more")
+
+
+def _experiment_parser(sub) -> None:
+    q = sub.add_parser("experiment", help="experiments: review, confirm, run, compare and list them", description=EXPERIMENT,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    action = q.add_subparsers(dest="action", required=True, metavar="ACTION")
+    for name, what in (("review", "what a run would do now, and the code that confirms its fits"), ("run", "run it, or go on with it"),
+                       ("result", "the outcome, or one stage as it stands"), ("evaluate", "score it with the outer labels, which is counted"),
+                       ("compare", "beside another experiment, or beside the reference"),
+                       ("agreement", "how close a refit of the reference came to the sealed models"),
+                       ("list", "every attempt"), ("show", "one attempt"), ("counts", "what was tried and scored")):
+        q = action.add_parser(name, help=what, description=what + ". `experiment --help` explains SPEC and PART")
+        if name == "show":
+            q.add_argument("attempt", metavar="ATTEMPT", help="its ID, or the start or end of it")
+        elif name not in ("list", "counts"):
+            q.add_argument("spec", metavar="SPEC", help="glass, opaque:balanced, pr48.R-1, trial.json or an attempt")
+            _changes_options(q)
+            _part_options(q)
+            q.set_defaults(scope="development")
+        if name in ("review", "run", "result"):
+            q.add_argument("--stage", help="one stage alone: 1 to 4, features, scores or policy")
+        if name in ("review", "run", "evaluate"):
+            q.add_argument("--fresh", action="store_true", help="do it again although an earlier attempt has done it")
+            q.add_argument("--retry", action="store_true", help="try a step that failed once more")
+        if name == "run":
+            q.add_argument("--confirm", metavar="CODE", help="the code that review shows. Without it nothing is fitted")
+        if name == "compare":
+            q.add_argument("--with", dest="other", metavar="OTHER", help="another SPEC on the same part (default: the sealed reference)")
+        q.add_argument("--folder", type=Path, help="the folder of the experiments (default: $CASCADE_WORKBENCH_EXPERIMENTS)")
+        q.add_argument("--store", type=Path, help=f"the artifact store (default: ${R.STORE_ENV}, else the repository)")
+        q.add_argument("--json", action="store_true", help="print the content as JSON")
+        q.add_argument("--out", type=Path, help="also write the content to a new JSON file")
+
+
+def _config_parser(sub) -> None:
+    q = sub.add_parser("config", help="configurations: describe, change, compare, preview, export", description=CONFIG,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    action = q.add_subparsers(dest="action", required=True, metavar="ACTION")
+    add = lambda name, what: action.add_parser(name, help=what, description=what + ". `config --help` explains SPEC")
+    shown = [add("architectures", "the arms, the architectures and the PR 48 designs"), add("profiles", "the named profiles")]
+    shown[1].add_argument("arm", nargs="?", help="glass or opaque (default: both)")
+    for name, what in (("describe", "what a configuration is, or one of its stages"), ("show", "every effective setting"),
+                       ("status", "provenance, exposure, qualification, adoption and uses"), ("validate", "check a configuration"),
+                       ("compare", "what differs between two configurations"), ("preview", "what would be reused and refitted"),
+                       ("export", "write a configuration to a new file")):
+        q = add(name, what)
+        q.add_argument("spec", metavar="SPEC", help="glass, opaque:balanced, pr48.R-1 or trial.json")
+        if name == "compare":
+            q.add_argument("earlier", nargs="?", metavar="EARLIER", help="another SPEC (default: the reference of the same arm)")
+        if name == "export":
+            q.add_argument("file", type=Path, metavar="FILE", help="a new .json file")
+        _changes_options(q)
+        if name == "describe":
+            q.add_argument("--stage", help="1, 2, 3, 4 or policy")
+        if name in ("describe", "preview"):
+            q.add_argument("--detail", action="store_true", help="more technical information")
+        if name == "preview":
+            q.add_argument("--scope", default="development", help="development (default) or full_population")
+            _part_options(q)
+            q.add_argument("--check", action="store_true", help="hash the files it would reuse, and read the state of the gate")
+            q.add_argument("--store", type=Path, help=f"with --check: the artifact store (default: ${R.STORE_ENV}, else the repository)")
+        if name != "export":
+            shown.append(q)
+    for q in shown:
+        q.add_argument("--json", action="store_true", help="print the content as JSON")
+        q.add_argument("--out", type=Path, help="also write the content to a new JSON file")
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m cascade_workbench", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -167,12 +445,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     q.add_argument("--store", type=Path, help=f"the artifact store (default: ${R.STORE_ENV}, else the repository)")
     q.add_argument("--notebooks", type=Path, help="the folder of the four recorded notebook copies")
     q.add_argument("--out", type=Path, help="the full result as JSON, a new file")
+    _config_parser(sub)
+    _experiment_parser(sub)
     a = ap.parse_args(argv)
     try:
         if getattr(a, "out", None) and a.out.exists():
             raise M.ManifestError(f"{a.out} exists already: a result is never overwritten")
-        if a.command in ("gate", "environment", "phase1"):
-            return dict(gate=_gate, environment=_environment, phase1=_phase1)[a.command](a)
+        if getattr(a, "out", None) and not a.out.absolute().parent.is_dir():
+            raise M.ManifestError(f"{a.out}: the folder does not exist, so nothing was run")
+        if a.command in ("gate", "environment", "phase1", "config", "experiment"):
+            return dict(gate=_gate, environment=_environment, phase1=_phase1, config=_config, experiment=_experiment)[a.command](a)
         if a.command == "manifest":
             body = M.write() if a.write else M.current()
             print(f"{'published' if a.write else 'up to date'}: {len(body['systems'])} systems, content {body['content_sha256']}")
