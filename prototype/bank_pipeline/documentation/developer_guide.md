@@ -2,7 +2,7 @@
 
 How to use the cascade research environment, step by step. You need no knowledge of the project's history. The [configuration reference](developer_configuration.md) explains every single setting; this page shows how to work with them.
 
-**What works today:** choose a cascade, look at its settings, change them, compare, save, see what a change would cost, run it stage by stage in a folder of your own, and look at the results. This guide grows with the environment, and it shows only what works.
+**What works today:** choose a cascade, look at its settings, change them, compare, save, see what a change would cost, run it stage by stage in a folder of your own, look at the results as text, diagrams and figures, and go through the whole OPAQUE cascade in a [notebook](#16-work-in-the-opaque-notebook). This guide grows with the environment, and it shows only what works.
 
 **Nothing is trained by accident.** Only two calls in this guide do any work: `run` and `evaluate`. A `run` that would train a model first needs a code, and you get the code by looking at the plan. Examples that train something say so in their first line.
 
@@ -20,12 +20,14 @@ How to use the cascade research environment, step by step. You need no knowledge
 12. [Earlier experiments, and what is counted](#12-earlier-experiments-and-what-is-counted)
 13. [Read a refusal](#13-read-a-refusal)
 14. [Special configurations](#14-special-configurations)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Words used here](#16-words-used-here)
+15. [See it as diagrams, figures and tables](#15-see-it-as-diagrams-figures-and-tables)
+16. [Work in the OPAQUE notebook](#16-work-in-the-opaque-notebook)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Words used here](#18-words-used-here)
 
 ## 1. Start
 
-You need Git and Python. The accepted results were made with Python 3.14.3 on Windows 11, and the [constraints file](../cascade_workbench/records/reference_constraints.txt) lists the package versions. For chapters 2 to 8 a fresh clone is enough: no trained models, no other files. Running an experiment needs the accepted results as well ([chapter 9](#9-run-an-experiment)).
+You need Git and Python. The accepted results were made with Python 3.14.3 on Windows 11, and the [constraints file](../cascade_workbench/records/reference_constraints.txt) lists the package versions. For chapters 2 to 8 and most of chapter 15 a fresh clone is enough: no trained models, no other files. Running an experiment needs the accepted results as well ([chapter 9](#9-run-an-experiment)).
 
 Install once, from the root of the repository:
 
@@ -859,6 +861,8 @@ Together: no fit, and other policy cuts. preview() gives the exact plan against 
 
 `compare()` sets it beside the reference: the settings, the actions row by row, and the measures. Rows, labels and folds have to be the same in both, and every row has to stand once and at the same place. Otherwise it refuses and says why. With another experiment in the brackets, it compares with that one. It names no winner.
 
+[Chapter 15](#15-see-it-as-diagrams-figures-and-tables) shows the same results as figures.
+
 ```powershell
 # Goes on from the run above
 python -m cascade_workbench experiment result opaque:balanced --fold 0
@@ -1156,7 +1160,672 @@ python -m cascade_workbench config describe pr48.R-1
 python -m cascade_workbench config compare glass glass:legacy
 ```
 
-## 15. Troubleshooting
+## 15. See it as diagrams, figures and tables
+
+One module draws everything, in one style for both cascades:
+
+```python
+from cascade_workbench import presentation as show
+```
+
+Every function returns an *exhibit*: the numbers, what they are about, and usually a figure drawn from them. In a notebook, name it in the last line of a cell and you see the figure with its table. In a terminal you see the text, as on this page. `figure()` gives you the Matplotlib figure, and `save("name.png")` writes it. Nothing else writes a file.
+
+**Looking is safe.** No function here fits a model, starts a run, reads a held-out row or scores an experiment with outer labels.
+
+| You want to see | Function | From an arm's name | From an experiment |
+|---|---|---|---|
+| How the cascade is put together | `show.architecture` | yes | yes, also from a configuration |
+| One stage in a few lines | `show.stage(..., 3)` | yes | yes |
+| How well the scores rank | `show.ranking` | table | curves, for the accepted reference |
+| Whether a probability holds | `show.calibration` | no | for the accepted reference |
+| How a score is distributed | `show.scores` | no | yes |
+| Where Stage 2 sends the rows | `show.routes` | yes | yes |
+| How the router of a fold decides | `show.router` | no | yes |
+| Native calls and final actions | `show.decisions` | yes | yes |
+| What Stage 4 changes after Stage 3 | `show.changes` | yes | yes |
+| What abstaining gives and costs | `show.risk_coverage` | yes | after `evaluate` |
+| What a configuration changes | `show.settings` | no | yes, also from a configuration |
+| Fits, time and memory | `show.cost` | yes | yes |
+| One customer from the raw row to the action | `show.customer` | no | yes |
+
+With `"glass"` or `"opaque"` you see the accepted reference over all five folds, as PR 47 recorded it. A fresh clone is enough for that. An experiment needs the accepted results or its own.
+
+[Chapter 16](#16-work-in-the-opaque-notebook) runs the stages of OPAQUE one by one. Such a `run` has the rows, the features and the models at hand, so more can be shown. `e` is `run.evidence()`, its fresh rows:
+
+| You want to see | Call |
+|---|---|
+| What the run stands on: rows, files, gate and standing | `show.status(run)` |
+| From the source table to the rows that are scored | `show.population(run)` |
+| What was known on each contact day | `show.history(run, 0)` |
+| The forms in which the stages read a row, and every feature | `show.representations(run, 0)` |
+| How features are distributed | `show.distributions(run)` |
+| The network of Stage 1 and its training | `show.network(run, 0)` |
+| Who is on which route | `show.route_profiles(run)` |
+| What the fitting rows decided in Stage 3 or 4 | `show.choices(run, 3)` |
+| The inputs of Stage 4 and where they come from | `show.meta_features(run)` |
+| What each input adds, for one customer | `show.contributions(run, 3, row)` |
+| The same as a mean over a fixed sample | `show.mean_contributions(run, 3)` |
+| Every measure of the decisions with its counts | `show.tally(e)` |
+| Uncertain, negative, positive, abstain, no final action | `show.states(e)` |
+| One customer: what is known before the first stage | `show.customer_inputs(run, row)` |
+| One customer in words | `show.in_words(run, row)` |
+| One customer: what happened in the end | `show.outcome(run, row)` |
+| One example for each way through the cascade | `show.examples(run, config)` |
+| A new customer, from words to a raw row | `show.new_row(lab, {...})` |
+| What the frozen cascade says about it | `show.inference(frozen, new, found)` |
+| Steps, fits and accounts of the run | `show.spent(run)` |
+| The one real refit that was accepted | `show.refit("opaque")` |
+
+### How the cascade is put together
+
+```python
+show.architecture("opaque")
+```
+
+```text
+OPAQUE: how the cascade is put together
+
+  OPAQUE reference, every row takes this way.
+  Numbers: drawn from the description of the implementation, and no model was opened.
+
+  - Stages 1, 2 and 3 score every row, each from features of its own. No row leaves early, whatever its route. Dashed:
+    read only while Stage 3 is fitted, to choose its class weights, on fitting rows and out of fold.
+  - Uncertain is a route of Stage 2. Only the decision policy can make a row abstain.
+```
+
+The diagram is drawn from the code's own description of the cascade: solid arrows are read whenever a row is scored, and dashed ones only while Stage 3 is fitted. It follows your configuration, so `show.architecture(glass.bypass_stage2())` shows a cascade without a router. `.frame("flows")` lists the arrows.
+
+### Inspect a stage
+
+```python
+show.stage("opaque", 3)
+```
+
+```text
+OPAQUE, Stage 3: XGBoost
+
+  OPAQUE reference, outer rows of all 5 folds, 32,033 rows, 3,697 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: sealed result.
+
+  Purpose   A second score for every row, and a probability made from it
+  Reads     13 features as of the contact day
+  Settings  16, all as in the reference
+  Cut       0.51 to 0.55, one for each fold
+  Ranking   Average precision 0.4268, ROC AUC 0.7915
+  Calls     5,583 positive, 40.8% of them right. 61.6% of all subscribers found
+
+  - Diagnostics of one stage are no result of the cascade.
+```
+
+The summary stays short on purpose. The rest is in the same exhibit:
+
+| You want | Ask for |
+|---|---|
+| The features by name, the fitting rows, how the cut was chosen, what was fitted | `.only("details")` |
+| Every setting with its meaning | `.only("settings")` |
+| Every step with its state, fits and time | `.only("steps")` |
+
+### Routes, calls and actions
+
+```python
+show.routes("opaque")
+```
+
+```text
+OPAQUE: where Stage 2 sends the rows
+
+  OPAQUE reference, outer rows of all 5 folds, 32,033 rows, 3,697 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: sealed result.
+
+Routes
+
+  Route                   Rows    Of all rows  Subscribers  Subscribed  Of all subscribers
+  Pass 1, leans negative  13,323  41.6%        541          4.1%        14.6%
+  Pass 2, leans positive  7,516   23.5%        2,417        32.2%       65.4%
+  Uncertain               11,194  34.9%        739          6.6%        20.0%
+
+Measures of the router
+
+  Measure                                      Value  Rows    Of      Which are
+  Routed at all                                65.1%  20,839  32,033  all rows
+  Pass 1: rows that are right (NPV)            95.9%  12,782  13,323  Pass 1 rows
+  Pass 1: subscribers it catches (leakage)     14.6%  541     3,697   all subscribers
+  Pass 2: rows that are right (precision)      32.2%  2,417   7,516   Pass 2 rows
+  Pass 2: subscribers found, of those it sees  76.6%  2,417   3,156   subscribers not routed by Pass 1 (eligible after
+                                                                      Pass 1 precedence)
+  Pass 2: subscribers found, of all            65.4%  2,417   3,697   all subscribers
+  Uncertain rows: subscriber rate              6.6%   739     11,194  uncertain rows
+
+  - A route is evidence for Stage 4 and removes no row: every row is scored by Stages 3 and 4, whatever its route.
+    Uncertain is a route of Stage 2, and abstain is a final action. One does not lead to the other.
+```
+
+Every share names what it is a share of. *Uncertain* is a route of Stage 2 and *abstain* a final action, and they have different colours in every figure. If counts do not add up, you get an error and no figure. If a pass took no row, its precision is undefined, and the exhibit says so.
+
+```python
+show.changes("opaque")
+```
+
+```text
+OPAQUE: what Stage 4 changes after Stage 3
+
+  OPAQUE reference, outer rows of all 5 folds, 32,033 rows, 3,697 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: sealed result.
+
+Calls that Stage 4 changed
+
+  Route                   Rows    Same call  Now positive  of them right  Now negative  of them right
+  Pass 1, leans negative  13,323  13,322     0             0              1             1
+  Pass 2, leans positive  7,516   7,412      44            5              60            50
+  Uncertain               11,194  11,082     24            2              88            81
+
+Measures
+
+  Measure               Stage 3  Stage 4  Difference
+  Precision at its cut  0.4082   0.4124   +0.0042
+  Recall at its cut     0.6164   0.6137   -0.0027
+  Average precision     0.4268   0.4166   -0.0102
+  ROC AUC               0.7915   0.7848   -0.0067
+
+Counts
+
+           TP     FP     FN     TN      Positive calls
+  Stage 3  2,279  3,304  1,418  25,032  5,583
+  Stage 4  2,269  3,233  1,428  25,103  5,502
+  Change   -10    -71    10     71      -81
+
+  - Every stage is shown at its own cut. So a changed call can come from the cut alone and is no sign of more
+    information. Average precision and ROC AUC do not depend on a cut. Shown as it is, without an interval, so no
+    difference here is a finding.
+```
+
+Each stage has a cut of its own. A changed call can come from the cut alone, so this is no evidence that a stage adds or lacks information.
+
+### Curves and calibration
+
+These need the labels of the rows that the fold kept out. For the accepted reference the evaluation is on record, so they can be drawn:
+
+```python
+# Reads the accepted results. Fits nothing
+accepted = show.read(lab.experiment(opaque, fold=0))
+show.ranking(accepted).only("summary")
+```
+
+```text
+OPAQUE: how the scores rank
+
+  OPAQUE reference, outer rows of fold 0, 278 rows, 50 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: synthetic fixture, made-up rows.
+
+  Score                ROC AUC  Average precision  Precision  Recall  Positive calls  Base rate
+  Stage 1 probability  0.6575   0.2723             0.1799     1.0000  278             0.1799
+  Stage 3 raw score    0.8521   0.6500             0.4333     0.7800  90              0.1799
+  Stage 4 score        0.8344   0.6066             0.5000     0.7200  72              0.1799
+
+  - Average precision is the step-wise sum over the curve, not a trapezoidal area. Precision, recall and the dots are
+    the calls of a stage at its own cut.
+```
+
+For any other experiment, using the labels is an evaluation. Only `evaluate` does that, and it is counted ([chapter 12](#12-earlier-experiments-and-what-is-counted)). So a figure refuses:
+
+```python
+# Goes on from the run above
+show.ranking(policy)
+```
+
+```text
+PresentationError: A ranking needs the labels of the outer rows. The labels of these rows are not used here. For an experiment that is an evaluation, which evaluate() makes and counts. It stores measures and no curve.
+```
+
+What needs no label is still shown: routes, calls, actions, scores. After `evaluate`, `show.decisions` and `show.risk_coverage` also give the measures it stored.
+
+A policy can fail to find a cut in a fold, for example if Stage 4 calls no fitting row positive. The rows of that fold then have a native call and *no final action*. `show.decisions` counts them apart, and `show.customer` ends with the native call and says why. This is no abstention: nothing was decided about these rows.
+
+`show.read(x, folds=[0, 3])` looks at some folds of an experiment that has several. Name each fold once.
+
+`show.calibration` accepts `"stage1"` and `"stage3"`, the two outputs that are probabilities. Raw scores, the Stage 4 score and margins rank rows and claim no probability, so it refuses them.
+
+### How the router chose its cuts
+
+```python
+# Goes on from the run above
+show.router(accepted).only("subscribers")
+```
+
+```text
+OPAQUE: how the router of fold 0 decides
+
+  OPAQUE reference, router of outer_0, on its fitting rows.
+  Numbers: read from stored results, and no model ran. Standing: synthetic fixture, made-up rows.
+
+Subscribers in the two bands
+
+  Pass    Measure  Subscribers taken  Of   Which are                               Share  Asked for
+  Pass 1  leakage  32                 219  all subscribers among the fitting rows  14.6%  at most 15.0%
+  Pass 2  recall   188                219  all subscribers among the fitting rows  85.8%  no floor
+
+  - Out-of-fold scores of the fitting rows. Right: did not subscribe in Pass 1, subscribed in Pass 2. Each cut takes the
+    largest band that keeps its requirements, so what is reached here is optimistic for other rows.
+  - Pass 2 has fitting rows of its own. Each was let through by a Pass 1 that was learned without its label, and not by
+    the Pass 1 shown here. So these rows and the rows that Pass 1 takes need not add up to all fitting rows.
+  - Leakage and recall are both shares of all subscribers among the fitting rows.
+```
+
+The two passes of the forest router have a cut each, chosen on fitting rows. Whose subscribers count for the recall of Pass 2 is a setting, `stage2.recall_denominator`, and the exhibit follows it: `global` counts all subscribers among the fitting rows, and `remainder` those among the rows that Pass 2 learned on. The leakage of Pass 1 is a share of all of them in both cases. `.only("populations")` shows the rows that each pass learned on. In the reference they need not add up to all fitting rows, and the exhibit says why.
+
+### What abstaining gives and costs
+
+```python
+show.risk_coverage("opaque")
+```
+
+```text
+OPAQUE: risk and coverage
+
+  OPAQUE reference, outer rows of all 5 folds, 32,033 rows, 3,697 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: sealed result.
+
+Operating points
+
+  Operating point                Coverage  Selective risk  Calls that are right  Precision  NPV     Effective recall
+  native calls, every row        100.0%    0.1901          0.8545                0.4124     0.9462  0.6137
+  selective reference 0.80x0.70  73.4%     0.1789          0.8592                0.4517     0.9531  0.5375
+  preset conservative            60.0%     0.1518          0.8855                0.5091     0.9557  0.4157
+  preset balanced                83.2%     0.1741          0.8677                0.4517     0.9500  0.5375
+  preset aggressive              91.3%     0.1796          0.8640                0.4368     0.9479  0.5669
+
+  - Locked: cuts chosen on the fitting rows of each fold and applied once to its outer rows.
+  - Selective risk is (FP + 2 FN) / rows with a call, by registration a count of errors and no cost. Effective recall
+    counts every subscriber without a call as not found, so a low risk can come from answering few subscribers. The cuts
+    of the folds are never averaged, and none of these policies has a cut for new customers. Shaded: a coverage below
+    one half, which PR 47 registered as diagnostic only.
+```
+
+*Locked* points used cuts from the fitting rows. `exploratory=True` adds a curve whose cuts were chosen on the rows that are shown. It describes these rows, and nobody could use it as a policy.
+
+### Compare configurations, and see what they take
+
+```python
+trial = opaque.override(stage3={"max_depth": 4}, name="shallow trees")
+show.settings(trial)
+```
+
+```text
+OPAQUE shallow trees: what changes and what follows
+
+  OPAQUE shallow trees, compared with OPAQUE reference. Plan for the complete development evaluation: 15 contexts, 5
+  folds.
+  Numbers: read from the configurations and the plan, and nothing was run.
+
+Changed settings
+
+  Setting           Before  Now  Needs
+  stage3.max_depth  5       4    refit of Stages 3 and 4
+
+What follows
+
+  Stage    What happens    Accepted results reused  Fits needed  PR 47's time for them
+  Stage 1  reuse           15                       0            -
+  Stage 2  reuse           30                       0            -
+  Stage 3  refit           0                        375          22 min
+  Stage 4  refit           0                        185          99 s
+  Policy   native, no cut  0                        0            -
+
+  - Refit and reuse are stated against the sealed run of PR 47. Expected time is unknown: stage3.max_depth can change
+    how long a fit takes.
+  - Fits start only after review() and run(confirm=...). This view authorizes none.
+```
+
+A second configuration in the brackets compares with that one. `fold=0` or `context="outer_0"` plans a part of the data, and `.only("all")` lists every effective setting.
+
+```python
+show.cost("opaque")
+```
+
+```text
+OPAQUE: fits and time
+
+  OPAQUE reference, learning the whole cascade from the raw rows.
+  Numbers: read from stored records, and no model ran. Standing: sealed result.
+
+By stage
+
+  Step      Models                Fits planned  Recorded time  Peak memory, MB
+  Features  none                  0             13 min         299
+  Stage 1   1,665 neural network  1,665         2.7 h          299
+  Stage 2   3,330 random forest   3,330         3.2 h          325
+  Stage 3   375 XGBoost           375           22 min         299
+  Scoring   none                  0             5 min          304
+  Stage 4   185 Stage 4           185           99 s           -
+
+What a complete refit of the reference takes
+
+  Part of the data         Contexts  Fits   Recorded time  What it can show
+  one context              1         358    29 min         diagnostics of Stages 1 to 3, and never a result of the
+                                                           cascade
+  one fold, five contexts  5         1,827  2.1 h          a development result for that fold
+  all 15 contexts          15        5,555  6.5 h          a pooled development result
+
+  - Recorded by PR 47 on Windows with one thread for each step. Nothing was fitted for this view.
+  - Computing only. No cost of a wrong or a missing call is part of it.
+```
+
+**One context or one fold?** A stage is learned in one context. A result of the whole cascade needs the five contexts of a fold, because Stage 4 learns from rows that the earlier stages did not see. For an experiment, `show.cost(x)` puts planned and made fits, recorded and measured time side by side, also before it has run.
+
+### Follow one customer
+
+```python
+# Goes on from the run above
+row = int(accepted.frame["row"][0])
+show.customer(accepted, row)
+```
+
+```text
+OPAQUE, one customer: positive
+
+  OPAQUE reference, row 4633, kept out by fold 0.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+  Step             What it gives  Value   Rule                             So
+  Stage 1          probability    0.1687  positive at 0.05 or more         own call: positive
+  Stage 2, Pass 1  forest score   0.8287  takes the row below ~0.4218      goes on to Pass 2
+  Stage 2, Pass 2  forest score   0.6143  takes the row above -5e-324      leans positive
+  Stage 3          raw score      0.8518  positive at ~0.43 or more        own call: positive
+  Stage 3          probability    0.6866  read by Stage 4
+  Stage 4          score          0.8478  positive at 0.5 or more          native call: positive
+  Policy           no condition   -       every row keeps its native call  final action: positive
+
+  - The mark under a scale is the cut of the step.
+  - Policy: every row gets its native call. Uncertain is a route of Stage 2, and abstain is a final action. One does not
+    lead to the other.
+  - The forests, the network and the boosted trees are shown by what they read and give. No contribution of a single
+    input is stated, because these models have no terms of their own that add up to the score.
+```
+
+The stored models score this row again, and the result has to agree with the stored scores. Otherwise nothing is shown. `.frame("features")` gives its features as of the contact day, and `outcome=True` adds what the customer did, where labels may be used. For GLASS there are also the exact terms of the EBM and of the formula, which add up to the score. The models of OPAQUE have no such terms of their own, so this exhibit shows their inputs and outputs and claims no contribution. For its boosted trees, [chapter 16](#choose-a-customer-and-see-what-each-input-added) divides the raw margin among the inputs by a named method.
+
+Such an exhibit holds the raw row of a customer. Keep it, and any notebook that shows it, out of what you share.
+
+### The numbers behind a figure
+
+```python
+routes = show.routes("opaque")
+routes.frame("routes")[["route", "rows", "subscribers", "subscriber_rate"]]
+```
+
+```text
+       route   rows  subscribers  subscriber_rate
+0      pass1  13323          541         0.040606
+1      pass2   7516         2417         0.321581
+2  uncertain  11194          739         0.066018
+```
+
+`frame` gives you a copy at full precision, and rounding happens only in what is shown. `routes.tables` names all tables of an exhibit.
+
+To check that two runs of a notebook agree, collect its exhibits and compare. Every number and every text has to be the same, with no tolerance. Times, attempt names, durations, paths and memory are kept apart as `metadata`:
+
+```python
+one, two = (show.collect([show.routes("opaque"), show.changes("opaque")]) for _ in range(2))
+show.differences(one, two)
+```
+
+```text
+[]
+```
+
+**How the numbers came about** is the second line of every exhibit. The words are those of the [roadmap](research_roadmap.md):
+
+| Exhibits say | What happened | `review` calls it |
+|---|---|---|
+| read from stored results | No model ran | replay, inspection, features or evaluation |
+| replay | The stored models scored the rows again. Nothing was fitted | inference |
+| inference | A frozen cascade scored new raw rows, as in cell 10.9 of the notebook | nothing: no experiment does this |
+| training | Fitted in this experiment | training |
+
+## 16. Work in the OPAQUE notebook
+
+[`opaque_cascade.ipynb`](../cascade_workbench/notebooks/opaque_cascade.ipynb) runs the corrected OPAQUE cascade from the raw rows to the final action, one stage at a time, with the models that are stored. *Run All* fits nothing. On the research machine it took five minutes and 1 GB of memory. Everything in it also works from Python, as this chapter shows.
+
+### Open and run it
+
+* **What it needs:** the accepted results ([chapter 9](#9-run-an-experiment)) and the recorded packages. `python -m cascade_workbench gate status` says whether this computer has already repeated the accepted results. If it has not, the notebook still runs, and cell 1.3 says so.
+* **Open it** in VS Code, choose the `.venv` of the repository as its kernel, and use *Run All*.
+* **Keep its outputs to yourself.** They hold rows of customers, so the notebook in Git has none. Save your copy beside it as `opaque_cascade_executed.ipynb`: Git ignores that name.
+
+| You want to | Go to cell |
+|---|---|
+| choose the configuration, its folds and your folder for experiments | 1.2 |
+| see whether files, gate and packages are as recorded | 1.3 |
+| change a setting and see what follows from it | 3.5 to 3.7 |
+| look at one stage and run it again | Sections 05 to 08 |
+| check the whole run against the accepted results | 8.10 |
+| see what each input added to a score | 7.8 and 8.9 on average, 10.4 and 10.5 for one customer |
+| apply a decision policy | 9.1 |
+| follow another customer | 10.1, then the cells after it |
+| train a changed configuration | 11.2 to 11.4 |
+
+A cell that reads something missing or outdated stops and names the cell to run first. After a change in cell 1.2, run it and everything below it again. No other cell reads `ACTIVE`, `ONLY` or `FOLDER`, so a line that was changed and not run changes nothing.
+
+### The same from Python
+
+```python
+# Runs the stored models. Fits nothing
+from cascade_workbench import replay
+run = replay.Replay(lab.experiment(opaque, fold=0))      # without fold=0 all five folds
+_ = run.open(), run.features()                           # rows and models, then the features as of each contact day
+run.stage1()
+```
+
+```text
+OPAQUE: Stage 1 computed, no fit
+
+  OPAQUE reference, outer rows of fold 0, 668 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+Against the stored result
+
+  Fold  Rows  Fields  Values compared  Not bit-equal  Largest difference  Result
+  0     668   2       1,336            0              0.0                 the same bits
+
+  - Every value was made in this run, from the raw rows and the stored models. only("fields") lists the fields with
+    their rules.
+  - Not stored by PR 47, and so not compared: network.
+```
+
+Each call computes one step for every row of the chosen folds and compares it with the stored values. A value that breaks the registered rule stops the step with a `Mismatch`, and no stored value takes its place. The others follow in the same way, and `verify` makes the comparisons of the reproduction gate on this run:
+
+```python
+# Goes on from the stages above
+_ = run.stage2(), run.stage3(), run.meta_features(), run.stage4()
+run.verify()
+```
+
+```text
+OPAQUE: does this run repeat the accepted cascade?
+
+  OPAQUE reference, outer rows of fold 0, 668 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+  Folds in which the single stages and PR 47's path in one call give the same bits  1 of 1
+  Registered comparisons that hold on the values of this run                        3 of 3
+  Values in them                                                                    95,772
+  Largest difference in them                                                        2.22e-16
+  Scores whose recorded ranking measures come out again                             4 of 4
+
+  - The first line compares two ways of computing the same thing here, so nothing may differ. The others compare this
+    run with what PR 47 stored, under the rules that the reproduction gate registered.
+  - The gate is a run of its own. This neither replaces it nor changes its result.
+  - only("comparisons") lists every comparison, and only("fields") every field.
+```
+
+### Look inside a stage, and run it again
+
+| You want | Ask for |
+|---|---|
+| the raw rows of a fold | `run.rows(0)` |
+| what a stage reads | `run.frame(3, 0)` |
+| what a stage gave, with the values on the way | `run.output(3, 0)` |
+| the stored models and their cuts | `run.models(0)`, `run.cuts(0)` |
+| all rows with everything that was said about them | `run.table()` |
+| any exhibit of chapter 15, made of these values | `show.stage(run.evidence(), 3)`, `show.ranking(run.evidence(), 1)` |
+
+`run.stage3()` computes Stage 3 again. If it gives the same values, what follows from it stays valid. If it gives others, the next step refuses and names the call that puts it right.
+
+**When a step fails**, for whatever reason, it has no result until it has been run again. Stage 4 and everything else that was made from it are refused with it. Neither the earlier values nor the stored ones stand in, while Stages 1 and 2 stay as they are. `run.failed` has the error, the values computed so far and their comparison. Under `earlier` it keeps what the step had given before, to compare with. The same holds for `run.open()` and for `run.verify()`: after a failed verification no exhibit calls the values a repeated result, and no curve gets labels.
+
+A run belongs to one experiment. Another configuration, other folds or another folder need another run. If you run the experiment again while the notebook has it open, `run` notices and asks for `open()`.
+
+### Choose a customer, and see what each input added
+
+```python
+# Goes on from the stages above
+row = run.choose(0, route="uncertain")                   # the first one, in an order that depends on the ids alone
+show.contributions(run, 4, row).only("inputs", "stages")  # without .only(...) also a figure, and the way to the call
+```
+
+```text
+OPAQUE, Stage 4: how customer 9709 got a margin of -0.108
+
+  OPAQUE reference, outer rows of fold 0, 668 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+What each input adds
+
+  Input           From     Its value  Adds to the margin
+  stage2_proba    Stage 2  -          +0.2737
+  stage3_proba    Stage 3  0.1116     -0.2553
+  stage1_proba    Stage 1  0.2349     -0.1749
+  stage2_abstain  Stage 2  1.0        +0
+  stage2_pass1    Stage 2  0.0        +0
+  stage2_pass2    Stage 2  0.0        +0
+
+Added up by stage. The same total
+
+  From     Adds to the margin
+  Stage 1  -0.1749
+  Stage 2  +0.2737
+  Stage 3  -0.2553
+  Bias     +0.0483
+
+  - The parts add up to the raw margin, on the log-odds scale. They do not add up to a score or a probability, and they
+    are no cause: they say how this model came to this number.
+  - The four router inputs are one route in four forms. They cannot vary on their own, so how their effect is split
+    among them says little, and their sum says more. No stage is judged by it.
+```
+
+The parts are XGBoost's own TreeSHAP values. Together with the bias they add up to the raw margin, and not to the score or a probability. They say how this model came to this number. They are no cause, and no proof that an input or a stage is needed: inputs that say the same share their effect, and the four router inputs are one route in four forms.
+
+XGBoost adds in 32-bit numbers, so the parts and the margin meet only up to rounding. They are shown if they meet within a rule of the workbench. It is one of four things that are easily mixed up:
+
+| Question | Answered by | Seen in |
+|---|---|---|
+| Do the parts meet the margin of the model? | **a rule for contributions**: the gap may be up to trees × 2⁻²⁴ × the sum of the sizes of the parts. It rests on trials with made-up rows and is no proven bound of the error | 7.8 and 8.9, *Accepted there* |
+| How far apart are they here? | **the gap that was found**, a measurement of this run | 7.8 and 8.9, *Largest gap found* |
+| Does this run repeat the accepted cascade? | **the registered tolerances** of the reproduction gate, field by field. Routes, calls and counts have none | every cell that runs a stage, and 8.10 |
+| Do two clean runs agree? | **equality**, without any tolerance, also for the parts and the gaps | [the check of two runs](#check-that-it-is-reproducible) |
+
+`show.contributions(run, 3, row)` does the same for the features of Stage 3, and `show.in_words(run, row)` tells the whole way in sentences. The network and the forests have no such parts, so their inputs, scores and cuts are shown.
+
+### Change it, review it, train it
+
+The cells of Section 11 are the steps of chapters 5, 8 and 9:
+
+| Step | Cell | More |
+|---|---|---|
+| change a setting | 3.5: `TRIAL = run.config.override(...)` | [Chapter 5](#5-change-a-configuration) |
+| see what has to learn again | 3.7: `TRIAL.preview(fold=FOLD)` | [Chapter 8](#8-preview-the-work) |
+| review one stage and get its code | 11.2 | [Chapter 9](#9-run-an-experiment) |
+| train this stage | 11.3: put the code between the quotes | |
+| train the rest | 11.4, with a code of its own from another review | |
+| go on after a stop | run the same cell again with the same code | [Stop and go on](#stop-and-go-on) |
+| see the whole notebook with your cascade | 1.2, as the next heading says | |
+
+Both training cells come with an empty code. *Run All* is refused there and fits nothing. Give `FOLDER` a folder of your own in 1.2 before you train, and run 1.2, 3.5, 11.1 and 11.2 again. Without one the results go to a temporary folder.
+
+### From one fold to the whole notebook
+
+The trial of Section 11 is an experiment on **one fold**. What cell 1.2 runs by default is the accepted reference on **all five**:
+
+| | The trial, one fold | The default, five folds |
+|---|---|---|
+| Models | of this fold alone | of every fold |
+| Rows | the outer rows of this fold, about a fifth of all | every development row, once |
+| What it can say | a diagnostic of one fold, without a pooled result | the measures of each fold and of all together |
+| Compared with | its own stored results, and PR 47's path in one call | the accepted results, by the registered comparisons |
+
+When the trial is complete, change three lines of cell 1.2 and run everything from there on:
+
+1. **`ACTIVE`**: the settings of the trial. `TRIAL.export(Path.home() / "shallow-trees.json")` saves them, and `WorkbenchConfig.load(Path.home() / "shallow-trees.json")` reads them again. The folder of the notebook is refused, because it holds code.
+2. **`ONLY`**: the number of its fold. With `None`, all five folds of the experiment have to be run first. `lab.experiment(TRIAL).review()` shows what that takes.
+3. **`FOLDER`**: the folder of the trial.
+
+Nothing is fitted for that. A trial that is not complete is refused, and no model of the reference stands in for it. The cells with curves and counts of subscribers also need `evaluate()` of the trial, and then `curves.enter(trial)`. Both are counted.
+
+**Curves of your own experiment.** `evaluate()` stores measures and no curves. A curve needs the outcome of every outer row once more, so this use is entered in the history too, as another outer scoring. K stays, because the configuration was scored already.
+
+* **Only a finished evaluation allows it.** One that broke off or failed is in the history and stays counted, and it allows nothing. `evaluate()` goes on with it.
+* **Only its rows have labels here.** Rows of other folds, rows without enough history and ids that are named twice are refused. A fold in which no cut met the policy is no part of an evaluation, so it has no curve either.
+* **It is about the present results.** After they were made again, they need an evaluation of their own.
+
+Here for the experiment of [chapter 10](#10-look-at-the-results):
+
+```python
+# Goes on from the run above
+from cascade_workbench import curves
+show.ranking(curves.evidence(policy), 4)                 # enters this use of the outcomes first
+```
+
+```text
+OPAQUE: how the scores rank
+
+  OPAQUE balanced, outer rows of fold 0, 278 rows, 50 subscribers.
+  Numbers: read from stored results, and no model ran. Standing: synthetic fixture, made-up rows.
+
+  Score          ROC AUC  Average precision  Precision  Recall  Positive calls  Base rate
+  Stage 4 score  0.8344   0.6066             0.5000     0.7200  72              0.1799
+
+  - Average precision is the step-wise sum over the curve, not a trapezoidal area. Precision, recall and the dots are
+    the calls of a stage at its own cut.
+```
+
+### Check that it is reproducible
+
+```powershell
+python -m cascade_workbench.kernels opaque_cascade --folder $HOME\notebook_check
+```
+
+This runs the notebook twice, each time in a new Python process, and then compares every value: rows, features, scores, routes, actions, measures, contributions, every table and the data of every figure. No difference is tolerated. The two processes are set up differently on purpose, with other thread limits and another order of hashing. The last lines say whether the runs agree, and the exit code is 0 if they do. A finished run is used again as long as the notebook, the code, the packages and the gate result stay the same.
+
+The pages are compared as well. On them only times of day, names of attempts, durations, paths and memory readings may be others, and each of them alone: a changed count beside a time is a difference. Every cell also has to show the figures and texts that the inventory of the notebook names for it, in their order. The bytes of a picture may differ, its data and its place may not.
+
+| In the folder | What it is |
+|---|---|
+| `first`, `second` | One folder for each run: the executed notebook, every output with its values, and `run.json` with the state |
+| `first\problem.txt` | Only if a run did not finish: the whole text of the error, or what is missing |
+| `comparison.json` | What was compared, and where something differs |
+
+**These files hold rows of customers. Keep them on your computer.** With `--outside FOLDER` the command also writes what may be shared: digests, counts, the outcome of every comparison, and a few tables of sums. After a failure it has the cell, the step, the fold, the kind of error, and how many values of which field differ. The message of an error is never part of it, because it can repeat a value of a customer.
+
+Agreement of two runs and agreement with the accepted cascade are two questions. The first allows no difference. The second is answered by cell 8.10 and by the [reproduction gate](../cascade_workbench/README.md#the-reproduction-gate), under the tolerances that were registered.
+
+### What the numbers may be used for
+
+*Standing* on every exhibit says it:
+
+| Standing | Means |
+|---|---|
+| sealed result, repeated here from the raw rows | The accepted cascade. Each step was compared with PR 47's stored values |
+| accepted experimental evidence | An experiment of yours that ran under a passed gate. It qualifies nothing |
+| labelled diagnostic | One context, an incomplete experiment, or one without a passed gate |
+| synthetic fixture | Made-up rows. It shows that the code works, and nothing else |
+
+All of it is about development rows that earlier work has used many times. None of it is a promise for new customers.
+
+## 17. Troubleshooting
 
 | Problem | Reason and remedy |
 |---|---|
@@ -1184,9 +1853,26 @@ python -m cascade_workbench config compare glass glass:legacy
 | *the worker runs in another environment* | A package was installed or changed since the plan was made. Restart the notebook kernel and look at `review()` again |
 | *the worker ended with code ... and gave no reason* | The process was killed, for example by a full memory. `worker.log` in the folder of the attempt has its last words. `run` goes on from the last finished step |
 | *a sealed record or registration does not authenticate* | A tracked research record was changed. `git status` shows which one. Restore it |
+| `plt.show()` shows nothing in a notebook | Loading a cascade switches Matplotlib to a mode without a display. Run `%matplotlib inline` again after that cell. The figures of [chapter 15](#15-see-it-as-diagrams-figures-and-tables) do not depend on it |
+| *needs the labels of the outer rows* | Curves and calibration exist for the accepted reference. For your own experiment, `evaluate()` stores the measures, and after it `curves.evidence(x)` allows [curves](#from-one-fold-to-the-whole-notebook) |
+| *is entered in the history and has no valid result* | The evaluation broke off or failed. `evaluate()` goes on with it, and after a failure `evaluate(retry=True)`. It is not counted again |
+| *were not evaluated, so they have no label here* | You asked for rows that no evaluation of this experiment has scored. The message counts them by the reason |
+| *reads Stage 2, and this run has none yet* | The cells ran in another order. Run the one that the message names, and what follows it |
+| *has no valid result: its last run ended with* ... | This step failed when it was run last, so neither it nor what hangs on it counts. `run.failed` says why. Run it again |
+| *somebody has changed it*, *was made from other values* | A value of this run was changed or is older than what it was made from. Run the named step again |
+| *not complete* in cell 12.3 | An output was not made, or a step failed or gave other values after it was made. `keep.missing()` names it with the reason. Run its cell again |
+| *are no scored rows of fold* ... | `FOLD` was changed, and the rows are still those of the fold before. Run cell 4.3 again |
+| *that are no longer its present ones* | The experiment was run again while the notebook had it open. Run cell 4.1 and what follows it |
+| *does not repeat the stored result* | A step gave other values than PR 47 stored. `run.failed` has them, with the comparison. Look at `gate status`: the models, the code or the packages are not those of the accepted run |
+| *Its calls would come from other models* | This configuration differs from the one of the run in a stage, and not only in its policy. Set it in cell 1.2, and run that cell and what follows it |
+| *has no complete set of models* | The configuration in cell 1.2 is an experiment that has not finished, or not in all folds. `review()` shows what is left. If a fold is complete, the message names it: set `ONLY` to it |
+| *PR 47 has locked no cut for this policy* | A policy needs cuts that were chosen on fitting rows. An experiment with this policy chooses them without a fit |
+| *the table ... has the columns ...*, *is not in the inventory of ...* | You changed what a cell of the notebook keeps. `keep` allows only what `opaque_cascade.outputs.json` lists. In your own copy, look at the exhibit without `keep` |
+| *and the inventory has* ..., *is kept and not shown as it is* | A cell shows another figure or text than the inventory says, or one too few. `problem.txt` names the cell |
+| *The two runs do NOT agree* | `comparison.json` names every output that differs, with the tables, columns and folds, and every cell that shows something else. Two runs on one computer have to agree bit by bit, so this is a real finding |
 | *made from other registrations* or *written for schema ...* when loading | The file belongs to another version of the repository. Make the configuration again from its changes, which are listed under `steps` |
 
-## 16. Words used here
+## 18. Words used here
 
 | Word | Meaning |
 |---|---|
@@ -1206,9 +1892,13 @@ python -m cascade_workbench config compare glass glass:legacy
 | Experiment | A configuration on a part of the data |
 | Attempt | One run of an experiment, with a folder and records of its own |
 | Step | The smallest piece of work with a stored result, such as the Stage 1 model of one context |
-| Outer rows | The rows a fold keeps out. Their labels are read by `evaluate` alone |
+| Outer rows | The rows a fold keeps out. For an experiment, their labels are read by `evaluate`, and after it by `curves`. Both are counted |
+| Replay | Stored models score development rows again. Nothing is fitted |
+| Raw margin | What a boosted model adds up, on the log-odds scale, before it makes a score of it |
+| Contribution | What one input adds to the raw margin of one row, by TreeSHAP. It explains the model and no customer |
 | K | How many configurations were scored with those labels |
+| Exhibit | What a function of chapter 15 returns: numbers, their description, and a figure drawn from them |
 
 ---
 
-**Maintaining this page.** The examples are run by the tests, and their outputs are compared with this page. After a change, run `python -m cascade_workbench.tests.examples --write` and read the difference before you commit it. That fits nothing: an example whose first line says *Fits models*, *Reads the accepted results* or *Goes on from the run above* is left out. With `--small` added, these run too, on synthetic rows with small models, which takes some minutes. New functions for developers are added here in the same commit, and nothing is described before it works.
+**Maintaining this page.** The examples are run by the tests, and their outputs are compared with this page. After a change, run `python -m cascade_workbench.tests.examples --write` and read the difference before you commit it. That fits nothing: an example whose first line says *Fits models*, *Reads the accepted results* or *Goes on from the run above* is left out. With `--small` added, these run too, on synthetic rows with small models, which takes some minutes. The examples of [chapter 16](#16-work-in-the-opaque-notebook) that run the stages need `--stages` and a whole accepted run of made-up rows, which takes about ten minutes to make. New functions for developers are added here in the same commit, and nothing is described before it works.

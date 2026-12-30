@@ -1,0 +1,2099 @@
+{
+ "format": "cascade_workbench.outputs/1",
+ "notebook": "opaque_cascade",
+ "outputs": [
+  {
+   "name": "status",
+   "section": 1,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "what the run stands on",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "status": [
+     "what",
+     "value"
+    ],
+    "identities": [
+     "what",
+     "value"
+    ]
+   },
+   "outside": [
+    "status",
+    "identities"
+   ]
+  },
+  {
+   "name": "architecture",
+   "section": 2,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "how the cascade is put together",
+   "display": [
+    "figure"
+   ],
+   "tables": {
+    "parts": [
+     "part",
+     "kind",
+     "name",
+     "text"
+    ],
+    "flows": [
+     "source",
+     "target",
+     "carries",
+     "when"
+    ]
+   },
+   "picture": true
+  },
+  {
+   "name": "architecture.flows",
+   "section": 2,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "what flows between the stages, and when",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "parts": [
+     "part",
+     "kind",
+     "name",
+     "text"
+    ],
+    "flows": [
+     "source",
+     "target",
+     "carries",
+     "when"
+    ]
+   }
+  },
+  {
+   "name": "config",
+   "section": 3,
+   "stage": "",
+   "kind": "report",
+   "what": "the active configuration",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "config.stage3",
+   "section": 3,
+   "stage": "",
+   "kind": "report",
+   "what": "the settings of Stage 3",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "config.status",
+   "section": 3,
+   "stage": "",
+   "kind": "report",
+   "what": "provenance and standing of the configuration",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "config.profiles",
+   "section": 3,
+   "stage": "",
+   "kind": "report",
+   "what": "the named profiles",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "trial.settings",
+   "section": 3,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "what the trial changes",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "changed": [
+     "setting",
+     "before",
+     "after",
+     "before_shown",
+     "after_shown",
+     "needs"
+    ],
+    "stages": [
+     "stage",
+     "state",
+     "changed",
+     "reused",
+     "fits",
+     "recorded_seconds"
+    ],
+    "all": [
+     "setting",
+     "value",
+     "reference",
+     "changed",
+     "meaning",
+     "stage"
+    ],
+    "identities": [
+     "what",
+     "identity"
+    ]
+   }
+  },
+  {
+   "name": "trial.preview",
+   "section": 3,
+   "stage": "",
+   "kind": "report",
+   "what": "what the trial needs for one fold",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "opened",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the rows and the stored models of every fold",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "refused",
+     "learned",
+     "stage1",
+     "stage2",
+     "stage3",
+     "stage4"
+    ],
+    "receipts": [
+     "fold",
+     "model",
+     "receipt"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "raw",
+    "refused",
+    "rows"
+   ],
+   "not_by_row": [
+    "refused"
+   ]
+  },
+  {
+   "name": "population",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "from the source table to the scored rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "population": [
+     "what",
+     "rows",
+     "subscribers",
+     "why",
+     "share"
+    ],
+    "folds": [
+     "fold",
+     "block",
+     "refused",
+     "rows",
+     "subscribers",
+     "share",
+     "learned"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   },
+   "outside": [
+    "population",
+    "folds",
+    "checks"
+   ]
+  },
+  {
+   "name": "raw_rows",
+   "section": 4,
+   "stage": "",
+   "kind": "table",
+   "what": "five raw rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "table": [
+     "index",
+     "age",
+     "job",
+     "marital",
+     "education",
+     "default",
+     "housing",
+     "loan",
+     "contact",
+     "month",
+     "day_of_week",
+     "campaign",
+     "previous",
+     "emp.var.rate",
+     "cons.price.idx",
+     "cons.conf.idx",
+     "euribor3m",
+     "nr.employed",
+     "contact_day"
+    ]
+   },
+   "changed": "the cell turns its rows into columns"
+  },
+  {
+   "name": "features",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the as-of features of Stages 1 to 3",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "fallback1",
+    "fallback2",
+    "fallback3",
+    "features1",
+    "features2",
+    "features3",
+    "history1",
+    "history2",
+    "history3"
+   ],
+   "may_be_empty": [
+    "fields"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "history",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the earlier rows behind every contact day",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "days": [
+     "contact_day",
+     "rows",
+     "stage1",
+     "others",
+     "lowest_rate",
+     "highest_rate"
+    ],
+    "spans": [
+     "what",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "representations",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the forms that the stages read",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "stages": [
+     "form",
+     "columns",
+     "values",
+     "made"
+    ],
+    "features": [
+     "feature",
+     "stage1",
+     "stage2",
+     "stage3",
+     "past",
+     "says"
+    ],
+    "bins": [
+     "feature",
+     "bin",
+     "above",
+     "up_to",
+     "on"
+    ]
+   }
+  },
+  {
+   "name": "distributions",
+   "section": 4,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "how six features are distributed",
+   "display": [
+    "figure"
+   ],
+   "tables": {
+    "quantiles": [
+     "stage",
+     "feature",
+     "distinct",
+     "lowest",
+     "quarter",
+     "median",
+     "three_quarters",
+     "highest"
+    ],
+    "bins": [
+     "stage",
+     "feature",
+     "low",
+     "high",
+     "rows"
+    ]
+   }
+  },
+  {
+   "name": "stage1.network",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "exhibit",
+   "what": "the fitted network, its training, map and cut",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "training": [
+     "fold",
+     "rows",
+     "learned",
+     "stopped_on",
+     "epochs",
+     "kept",
+     "auc",
+     "a",
+     "b",
+     "cut"
+    ],
+    "layers": [
+     "layer",
+     "units",
+     "activation",
+     "parameters"
+    ],
+    "weights": [
+     "layer",
+     "source",
+     "target",
+     "weight"
+    ],
+    "inputs": [
+     "input"
+    ]
+   }
+  },
+  {
+   "name": "stage1.by_hand",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "table",
+   "what": "Stage 1 by hand for five rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "table": [
+     "index",
+     "network",
+     "probability",
+     "call"
+    ]
+   }
+  },
+  {
+   "name": "stage1",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "exhibit",
+   "what": "the outputs of Stage 1 for every row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "network",
+    "stage1_flag",
+    "stage1_proba"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "stage1.summary",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "exhibit",
+   "what": "the summary of Stage 1",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "what",
+     "value"
+    ],
+    "details": [
+     "what",
+     "value"
+    ],
+    "settings": [
+     "setting",
+     "value",
+     "reference",
+     "changed",
+     "meaning"
+    ],
+    "steps": [
+     "step",
+     "state",
+     "fits",
+     "facts"
+    ]
+   }
+  },
+  {
+   "name": "stage1.ranking",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "exhibit",
+   "what": "ranking curves of Stage 1",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "channel",
+     "stage",
+     "name",
+     "rows",
+     "subscribers",
+     "base_rate",
+     "roc_auc",
+     "average_precision",
+     "distinct_scores",
+     "undefined",
+     "positive_calls",
+     "precision",
+     "effective_recall",
+     "false_positive_rate"
+    ],
+    "roc": [
+     "false_positive_rate",
+     "true_positive_rate",
+     "cut",
+     "channel"
+    ],
+    "precision_recall": [
+     "recall",
+     "precision",
+     "cut",
+     "channel"
+    ],
+    "cuts": [
+     "fold",
+     "channel",
+     "cut",
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "stage1.calibration",
+   "section": 5,
+   "stage": "Stage 1",
+   "kind": "exhibit",
+   "what": "calibration of the Stage 1 probability",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "name",
+     "calibration_error",
+     "brier",
+     "log_loss",
+     "mean_probability",
+     "base_rate"
+    ],
+    "bins": [
+     "low",
+     "high",
+     "rows",
+     "subscribers",
+     "mean_probability",
+     "subscriber_rate",
+     "gap"
+    ],
+    "scores": [
+     "low",
+     "high",
+     "rows",
+     "subscribers",
+     "others"
+    ],
+    "cuts": [
+     "fold",
+     "channel",
+     "cut",
+     "name"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   }
+  },
+  {
+   "name": "stage2.router",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "exhibit",
+   "what": "how the router of one fold was made",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "bands": [
+     "step",
+     "rule",
+     "cut",
+     "rows",
+     "of",
+     "right",
+     "least",
+     "stopped"
+    ],
+    "subscribers": [
+     "step",
+     "measure",
+     "taken",
+     "of",
+     "share",
+     "denominator",
+     "which",
+     "limit",
+     "asked"
+    ],
+    "populations": [
+     "step",
+     "learned_on",
+     "rows",
+     "subscribers",
+     "subscriber_rate"
+    ],
+    "sweeps": [
+     "step",
+     "share_routed",
+     "right",
+     "subscribers",
+     "denominator",
+     "cut",
+     "allowed"
+    ],
+    "chosen": [
+     "step",
+     "share_routed"
+    ]
+   }
+  },
+  {
+   "name": "stage2.by_hand",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "table",
+   "what": "Stage 2 by hand for five rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "table": [
+     "index",
+     "pass1",
+     "pass1_cut",
+     "pass2",
+     "pass2_cut",
+     "route"
+    ]
+   }
+  },
+  {
+   "name": "stage2",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "exhibit",
+   "what": "the outputs of Stage 2 for every row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "rf_p1",
+    "rf_p2",
+    "router_base_rate",
+    "router_score",
+    "stage2_confidence",
+    "stage2_decision",
+    "stage2_pred"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "stage2.summary",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "exhibit",
+   "what": "the summary of Stage 2",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "what",
+     "value"
+    ],
+    "details": [
+     "what",
+     "value"
+    ],
+    "settings": [
+     "setting",
+     "value",
+     "reference",
+     "changed",
+     "meaning"
+    ],
+    "steps": [
+     "step",
+     "state",
+     "fits",
+     "facts"
+    ]
+   }
+  },
+  {
+   "name": "stage2.routes",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "exhibit",
+   "what": "routes and measures of the router",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "passes": [
+     "step",
+     "sees",
+     "routes",
+     "share_of_seen",
+     "share_of_all"
+    ],
+    "routes": [
+     "route",
+     "rows",
+     "share_of_rows",
+     "subscribers",
+     "subscriber_rate",
+     "share_of_subscribers",
+     "name"
+    ],
+    "measures": [
+     "measure",
+     "what",
+     "value",
+     "numerator",
+     "denominator",
+     "of"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   },
+   "picture": true
+  },
+  {
+   "name": "stage2.profiles",
+   "section": 6,
+   "stage": "Stage 2",
+   "kind": "exhibit",
+   "what": "who is on which route",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "routes": [
+     "route",
+     "name",
+     "rows",
+     "share",
+     "age",
+     "mobile",
+     "before",
+     "contacts",
+     "rate",
+     "probability",
+     "subscribed"
+    ]
+   }
+  },
+  {
+   "name": "stage3.by_hand",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "table",
+   "what": "Stage 3 by hand for five rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "table": [
+     "index",
+     "raw_margin",
+     "raw_score",
+     "call",
+     "probability"
+    ]
+   }
+  },
+  {
+   "name": "stage3",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "the outputs of Stage 3 for every row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "stage3_calibrated",
+    "stage3_flag",
+    "stage3_margin",
+    "stage3_raw"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "stage3.summary",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "the summary of Stage 3",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "what",
+     "value"
+    ],
+    "details": [
+     "what",
+     "value"
+    ],
+    "settings": [
+     "setting",
+     "value",
+     "reference",
+     "changed",
+     "meaning"
+    ],
+    "steps": [
+     "step",
+     "state",
+     "fits",
+     "facts"
+    ]
+   }
+  },
+  {
+   "name": "stage3.choices",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "class weights, map and cut of every fold",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "choices": [
+     "fold",
+     "weights",
+     "because",
+     "map",
+     "cut"
+    ]
+   }
+  },
+  {
+   "name": "stage3.ranking",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "ranking curves of Stage 3",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "channel",
+     "stage",
+     "name",
+     "rows",
+     "subscribers",
+     "base_rate",
+     "roc_auc",
+     "average_precision",
+     "distinct_scores",
+     "undefined",
+     "positive_calls",
+     "precision",
+     "effective_recall",
+     "false_positive_rate"
+    ],
+    "roc": [
+     "false_positive_rate",
+     "true_positive_rate",
+     "cut",
+     "channel"
+    ],
+    "precision_recall": [
+     "recall",
+     "precision",
+     "cut",
+     "channel"
+    ],
+    "cuts": [
+     "fold",
+     "channel",
+     "cut",
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "stage3.calibration",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "calibration of the Stage 3 probability",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "name",
+     "calibration_error",
+     "brier",
+     "log_loss",
+     "mean_probability",
+     "base_rate"
+    ],
+    "bins": [
+     "low",
+     "high",
+     "rows",
+     "subscribers",
+     "mean_probability",
+     "subscriber_rate",
+     "gap"
+    ],
+    "scores": [
+     "low",
+     "high",
+     "rows",
+     "subscribers",
+     "others"
+    ],
+    "cuts": [
+     "fold",
+     "cut"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   },
+   "may_be_empty": [
+    "cuts"
+   ]
+  },
+  {
+   "name": "stage3.contributions",
+   "section": 7,
+   "stage": "Stage 3",
+   "kind": "exhibit",
+   "what": "mean size of the feature contributions to the margin of Stage 3",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "inputs": [
+     "input",
+     "mean_size",
+     "share",
+     "raises"
+    ],
+    "check": [
+     "fold",
+     "rows",
+     "trees",
+     "largest_gap",
+     "criterion_there",
+     "largest_share_of_criterion",
+     "link_gap",
+     "link_criterion"
+    ]
+   },
+   "outside": [
+    "check"
+   ]
+  },
+  {
+   "name": "stage4.inputs",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "the six inputs of Stage 4 for every row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "meta"
+   ],
+   "may_be_empty": [
+    "fields"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "stage4.origins",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "where these inputs come from",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "inputs": [
+     "input",
+     "name",
+     "stage",
+     "made",
+     "missing",
+     "different",
+     "lowest",
+     "mean",
+     "highest"
+    ]
+   }
+  },
+  {
+   "name": "stage4.by_hand",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "table",
+   "what": "Stage 4 by hand for five rows",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "table": [
+     "index",
+     "stage1_proba",
+     "stage2_proba",
+     "stage2_pass1",
+     "stage2_pass2",
+     "stage2_abstain",
+     "stage3_proba",
+     "raw_margin",
+     "score",
+     "call"
+    ]
+   }
+  },
+  {
+   "name": "stage4",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "the outputs of Stage 4 for every row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "work": [
+     "fits"
+    ]
+   },
+   "arrays": [
+    "R.confidence",
+    "R.cut",
+    "R.decision",
+    "R.score",
+    "R.u",
+    "action"
+   ],
+   "outside": [
+    "folds",
+    "fields"
+   ]
+  },
+  {
+   "name": "stage4.summary",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "the summary of Stage 4",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "what",
+     "value"
+    ],
+    "details": [
+     "what",
+     "value"
+    ],
+    "settings": [
+     "setting",
+     "value",
+     "reference",
+     "changed",
+     "meaning"
+    ],
+    "steps": [
+     "step",
+     "state",
+     "fits",
+     "facts"
+    ]
+   }
+  },
+  {
+   "name": "stage4.choices",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "the parameters that won in every fold",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "choices": [
+     "fold",
+     "rows",
+     "won",
+     "trees",
+     "depth",
+     "rate",
+     "cut",
+     "found"
+    ]
+   }
+  },
+  {
+   "name": "stage4.ranking",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "ranking curves of Stages 1, 3 and 4",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "channel",
+     "stage",
+     "name",
+     "rows",
+     "subscribers",
+     "base_rate",
+     "roc_auc",
+     "average_precision",
+     "distinct_scores",
+     "undefined",
+     "positive_calls",
+     "precision",
+     "effective_recall",
+     "false_positive_rate"
+    ],
+    "roc": [
+     "false_positive_rate",
+     "true_positive_rate",
+     "cut",
+     "channel"
+    ],
+    "precision_recall": [
+     "recall",
+     "precision",
+     "cut",
+     "channel"
+    ],
+    "cuts": [
+     "fold",
+     "channel",
+     "cut",
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "stage4.changes",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "calls that Stage 4 changed",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "changes": [
+     "route",
+     "rows",
+     "to_positive",
+     "to_negative",
+     "subscribers_found",
+     "false_positives_added",
+     "false_positives_removed",
+     "subscribers_lost",
+     "unchanged",
+     "name"
+    ],
+    "measures": [
+     "measure",
+     "what",
+     "stage3",
+     "stage4",
+     "difference"
+    ],
+    "cells": [
+     "stage",
+     "tp",
+     "fp",
+     "fn",
+     "tn",
+     "positive_calls"
+    ],
+    "cuts": [
+     "fold",
+     "channel",
+     "cut",
+     "name"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   },
+   "picture": true
+  },
+  {
+   "name": "stage4.contributions",
+   "section": 8,
+   "stage": "Stage 4",
+   "kind": "exhibit",
+   "what": "mean size of the contributions to the margin of Stage 4",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "inputs": [
+     "input",
+     "mean_size",
+     "share",
+     "raises"
+    ],
+    "stages": [
+     "stage",
+     "mean_size"
+    ],
+    "check": [
+     "fold",
+     "rows",
+     "trees",
+     "largest_gap",
+     "criterion_there",
+     "largest_share_of_criterion",
+     "link_gap",
+     "link_criterion"
+    ]
+   },
+   "outside": [
+    "check"
+   ]
+  },
+  {
+   "name": "verification",
+   "section": 8,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the whole run against PR 47",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "summary": [
+     "what",
+     "value"
+    ],
+    "comparisons": [
+     "unit",
+     "comparison",
+     "fields",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ],
+    "fields": [
+     "unit",
+     "comparison",
+     "field",
+     "rule",
+     "values",
+     "differing",
+     "largest",
+     "result"
+    ]
+   },
+   "outside": [
+    "summary",
+    "comparisons",
+    "fields"
+   ]
+  },
+  {
+   "name": "policy",
+   "section": 9,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the final actions of every row under the kept policy",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "folds": [
+     "fold",
+     "rows",
+     "positive_cut",
+     "negative_cut",
+     "positive",
+     "native_positive",
+     "negative",
+     "native_negative",
+     "abstained",
+     "without",
+     "coverage"
+    ]
+   },
+   "arrays": [
+    "action"
+   ],
+   "outside": [
+    "folds"
+   ]
+  },
+  {
+   "name": "policy.actions",
+   "section": 9,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "native calls and final actions by route",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "actions": [
+     "action",
+     "native_calls",
+     "rows",
+     "native_positive",
+     "native_negative",
+     "share"
+    ],
+    "by_route": [
+     "route",
+     "action",
+     "rows",
+     "native_positive",
+     "native_negative",
+     "subscribers",
+     "name"
+    ],
+    "measures": [
+     "measure",
+     "what",
+     "native",
+     "final"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   },
+   "picture": true
+  },
+  {
+   "name": "policy.tally",
+   "section": 9,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "measures with their denominators",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "measures": [
+     "measure",
+     "what",
+     "of",
+     "native_top",
+     "native_low",
+     "native",
+     "final_top",
+     "final_low",
+     "final"
+    ],
+    "cells": [
+     "cell",
+     "what",
+     "native",
+     "final",
+     "change"
+    ],
+    "checks": [
+     "check",
+     "total"
+    ]
+   }
+  },
+  {
+   "name": "policy.states",
+   "section": 9,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "five things that are said about a row",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "states": [
+     "state",
+     "by",
+     "means",
+     "rows"
+    ]
+   },
+   "outside": [
+    "states"
+   ]
+  },
+  {
+   "name": "policy.landscape",
+   "section": 9,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "risk and coverage from the record of PR 47",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "points": [
+     "point",
+     "look",
+     "coverage",
+     "selective_risk",
+     "selective_accuracy",
+     "precision",
+     "npv",
+     "effective_recall"
+    ],
+    "curves": [
+     "line",
+     "look",
+     "requested",
+     "coverage",
+     "selective_risk",
+     "selective_accuracy",
+     "precision",
+     "npv",
+     "effective_recall"
+    ]
+   }
+  },
+  {
+   "name": "customer.inputs",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "one customer before the first stage",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "raw": [
+     "about",
+     "column",
+     "what",
+     "value"
+    ],
+    "history": [
+     "stage",
+     "day",
+     "earlier",
+     "refused"
+    ],
+    "features": [
+     "stage",
+     "feature",
+     "value",
+     "says"
+    ],
+    "bins": [
+     "bin",
+     "feature",
+     "says"
+    ]
+   }
+  },
+  {
+   "name": "customer.features",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the features of this customer",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "raw": [
+     "about",
+     "column",
+     "what",
+     "value"
+    ],
+    "history": [
+     "stage",
+     "day",
+     "earlier",
+     "refused"
+    ],
+    "features": [
+     "stage",
+     "feature",
+     "value",
+     "says"
+    ],
+    "bins": [
+     "bin",
+     "feature",
+     "says"
+    ]
+   }
+  },
+  {
+   "name": "customer.way",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the way of this customer",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "path": [
+     "step",
+     "what",
+     "value",
+     "rule",
+     "outcome",
+     "leans",
+     "low",
+     "high",
+     "cut",
+     "kind"
+    ],
+    "inputs": [
+     "column",
+     "value"
+    ],
+    "features": [
+     "stage",
+     "feature",
+     "value"
+    ],
+    "history": [
+     "stage",
+     "earlier_rows"
+    ],
+    "stage4_inputs": [
+     "input",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "customer.stage3",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "contributions to this customer's margin in Stage 3",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "inputs": [
+     "input",
+     "value",
+     "adds"
+    ],
+    "chain": [
+     "what",
+     "value",
+     "how"
+    ],
+    "check": [
+     "key",
+     "what",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "customer.stage4",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "contributions to this customer's margin in Stage 4",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "inputs": [
+     "input",
+     "stage",
+     "value",
+     "adds",
+     "name"
+    ],
+    "chain": [
+     "what",
+     "value",
+     "how"
+    ],
+    "stages": [
+     "stage",
+     "adds"
+    ],
+    "check": [
+     "key",
+     "what",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "customer.words",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the way in words",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "steps": [
+     "step",
+     "says"
+    ]
+   }
+  },
+  {
+   "name": "customer.outcome",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "what this customer did",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "outcome": [
+     "what",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "customer.examples",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "one customer for each way",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "examples": [
+     "what",
+     "rows",
+     "row",
+     "fold",
+     "stage1",
+     "route",
+     "stage3",
+     "stage4",
+     "native",
+     "final"
+    ]
+   }
+  },
+  {
+   "name": "inference",
+   "section": 10,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "a made-up new customer",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "answer": [
+     "row",
+     "step",
+     "what",
+     "value"
+    ],
+    "customer": [
+     "about",
+     "column",
+     "what",
+     "value",
+     "row"
+    ],
+    "exact": [
+     "row",
+     "stage1_proba",
+     "stage3_raw",
+     "stage3_calibrated",
+     "R.score"
+    ]
+   }
+  },
+  {
+   "name": "trial.validation",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "the check of the trial",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "trial.review",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "the review of Stage 3 of the trial",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "trial.stage3",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "Stage 3 of the trial as it stands",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "trial.result",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "the outcome of the trial as it stands",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "trial.comparison",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "the trial against the reference",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "refit",
+   "section": 11,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "the accepted refit of Commit 3",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "refit": [
+     "what",
+     "value"
+    ],
+    "counts": [
+     "what",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "counts",
+   "section": 11,
+   "stage": "",
+   "kind": "report",
+   "what": "the accounts of the experiment folder",
+   "display": [
+    "text"
+   ]
+  },
+  {
+   "name": "cost",
+   "section": 12,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "fits and recorded time of a refit",
+   "display": [
+    "figure",
+    "text"
+   ],
+   "tables": {
+    "stages": [
+     "stage",
+     "kinds",
+     "fits_planned",
+     "fits_made",
+     "recorded_seconds",
+     "peak_memory_mb"
+    ],
+    "scopes": [
+     "scope",
+     "contexts",
+     "fits",
+     "recorded_seconds",
+     "supports"
+    ]
+   }
+  },
+  {
+   "name": "spent",
+   "section": 12,
+   "stage": "",
+   "kind": "exhibit",
+   "what": "steps, fits and accounts of this run",
+   "display": [
+    "text"
+   ],
+   "tables": {
+    "steps": [
+     "step",
+     "rows",
+     "fits"
+    ],
+    "total": [
+     "what",
+     "value"
+    ]
+   },
+   "outside": [
+    "steps",
+    "total"
+   ]
+  }
+ ],
+ "cells": {
+  "1.1": [],
+  "1.2": ["text"],
+  "1.3": ["text"],
+  "2.1": ["figure"],
+  "2.2": ["text"],
+  "3.1": ["text"],
+  "3.2": ["text"],
+  "3.3": ["text"],
+  "3.4": ["text"],
+  "3.5": ["figure", "text"],
+  "3.6": ["print"],
+  "3.7": ["text"],
+  "4.1": ["text"],
+  "4.2": ["text"],
+  "4.3": ["text"],
+  "4.4": ["text"],
+  "4.5": ["figure", "text"],
+  "4.6": ["text"],
+  "4.7": ["text", "text", "text"],
+  "4.8": ["figure"],
+  "5.1": ["figure", "text"],
+  "5.2": ["text"],
+  "5.3": ["text"],
+  "5.4": ["text"],
+  "5.5": ["text"],
+  "5.6": ["figure", "text"],
+  "5.7": ["figure", "text"],
+  "6.1": ["figure", "text"],
+  "6.2": ["text"],
+  "6.3": ["text"],
+  "6.4": ["text"],
+  "6.5": ["text"],
+  "6.6": ["figure", "text"],
+  "6.7": ["text"],
+  "7.1": ["text"],
+  "7.2": ["text"],
+  "7.3": ["text"],
+  "7.4": ["text"],
+  "7.5": ["text"],
+  "7.6": ["figure", "text"],
+  "7.7": ["figure", "text"],
+  "7.8": ["figure", "text"],
+  "8.1": ["text"],
+  "8.2": ["text"],
+  "8.3": ["text"],
+  "8.4": ["text"],
+  "8.5": ["text"],
+  "8.6": ["text"],
+  "8.7": ["figure", "text"],
+  "8.8": ["figure", "text"],
+  "8.9": ["figure", "text"],
+  "8.10": ["text"],
+  "9.1": ["text"],
+  "9.2": ["figure", "text"],
+  "9.3": ["text"],
+  "9.4": ["text"],
+  "9.5": ["figure", "text"],
+  "10.1": ["text"],
+  "10.2": ["text"],
+  "10.3": ["figure", "text"],
+  "10.4": ["figure", "text"],
+  "10.5": ["figure", "text"],
+  "10.6": ["text"],
+  "10.7": ["text"],
+  "10.8": ["text"],
+  "10.9": ["text"],
+  "11.1": ["text"],
+  "11.2": ["text"],
+  "11.3": ["print"],
+  "11.4": ["print"],
+  "11.5": ["text"],
+  "11.6": ["text"],
+  "11.7": ["text"],
+  "11.8": ["text"],
+  "11.9": ["text"],
+  "12.1": ["figure", "text"],
+  "12.2": ["text"],
+  "12.3": ["text"]
+ }
+}

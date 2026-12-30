@@ -99,17 +99,23 @@
 
 #### Step 4A — Shared diagnostics and figures
 
-- [ ] Consolidate the existing PR 46–48 plotting and reporting functions behind one style. Add architecture diagrams, stage summaries, calibration and ranking panels, route and action tables, risk–coverage views, configuration comparison, and runtime tables.
+*Accepted on the research machine on 28 December 2026 (run `step4a_20261228_215041`).* [Acceptance](../cascade_workbench/records/step4a_acceptance.json) · [How exhibits are built](../cascade_workbench/README.md#presentation)
+
+- [x] Consolidate the existing PR 46–48 plotting and reporting functions behind one style. Add architecture diagrams, stage summaries, calibration and ranking panels, route and action tables, risk–coverage views, configuration comparison, and runtime tables.
 
 #### Step 4B — OPAQUE cascade notebook
 
-- [ ] Execute the corrected MLP, two-pass RF router, XGBoost and Meta-XGBoost stage by stage from raw training rows, using the as-of features. Default to zero-fit replay, and offer the genuine training and cross-fitting path on confirmation. Mark replay, inference and training on every result.
-- [ ] Use the [twelve-section structure](pr49_planning.md#9-notebooks). Keep each stage in its own cells, so it can be inspected, configured and executed on its own where supported. Do not hide the cascade behind one orchestration cell.
-- [ ] Show feature and voter contributions, router bands, stage-level diagnostics and changes against Stage 3. Keep Stage 2 `uncertain` distinct from final `abstain`. Trace individual customers from features to action. Show calibration only for probability outputs.
-- [ ] Give each stage one concise summary, with technical detail optional. Label a one-context refit as a diagnostic: a system-level result for one fold needs five contexts.
-- [ ] Extend the [developer guide](developer_guide.md) with the OPAQUE notebook: open it, replay it without a fit, change a stage and refit it.
+*Accepted on the research machine on 29 December 2026 (run `step4b_20261229_141314`, and `step4b_20261229_151240` for failures).* [Acceptance](../cascade_workbench/records/step4b_acceptance.json) · [Notebook](../cascade_workbench/notebooks/opaque_cascade.ipynb) · [How it is built](../cascade_workbench/README.md#the-notebook-and-its-stages)
+
+- [x] Execute the corrected MLP, two-pass RF router, XGBoost and Meta-XGBoost stage by stage from raw training rows, using the as-of features. Default to zero-fit replay, and offer the genuine training and cross-fitting path on confirmation. Mark replay, inference and training on every result.
+- [x] Use the [twelve-section structure](pr49_planning.md#9-notebooks). Keep each stage in its own cells, so it can be inspected, configured and executed on its own where supported. Do not hide the cascade behind one orchestration cell.
+- [x] Show feature and voter contributions, router bands, stage-level diagnostics and changes against Stage 3. Keep Stage 2 `uncertain` distinct from final `abstain`. Trace individual customers from features to action. Show calibration only for probability outputs.
+- [x] Give each stage one concise summary, with technical detail optional. Label a one-context refit as a diagnostic: a system-level result for one fold needs five contexts.
+- [x] Extend the [developer guide](developer_guide.md) with the OPAQUE notebook: open it, replay it without a fit, change a stage and refit it.
 
 **Acceptance.** The zero-fit replay passes the gate. Two clean-kernel executions agree exactly on every scientific output: tables, predictions, routes, actions, metrics and figure data. Only declared metadata, such as timestamps, run IDs and times, may differ, and it is stored separately.
+
+*Met: without a fit, the single stages repeat all 22 registered comparisons from the raw rows. The largest difference is 3.3 × 10⁻¹⁶, in sums of the network and the forests. Two clean kernels gave the same 4,007,974 values, the same 21 figures, and the same text in all 78 cells but for a time or a path.* [Evidence](pr49_planning.md#9-notebooks)
 
 ### Commit 5 — GLASS Notebook and Stage 2 Development Environment
 

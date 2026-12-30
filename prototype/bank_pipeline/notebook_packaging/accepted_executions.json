@@ -32,6 +32,10 @@
   "prototype/bank_pipeline/research_logs/pr48/final_evidence.ipynb": {
    "current": null,
    "reason": "PR 48 evidence notebook, output-free by design; its two clean-kernel executions are part of the Commit 6 evidence archive, and its record is research_logs/pr48/c6_<run>/exit_matrix.json"
+  },
+  "prototype/bank_pipeline/cascade_workbench/notebooks/opaque_cascade.ipynb": {
+   "current": null,
+   "reason": "PR 49 OPAQUE cascade notebook, output-free by design; its executed copies hold rows of customers and stay on the research machine, and PR 49 Step 7B registers an accepted execution"
   }
  },
  "executions": {

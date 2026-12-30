@@ -1,0 +1,266 @@
+{
+ "accepted_state": {
+  "committed": "no. Steps 4A and 4B belong to one commit",
+  "files": {
+   "README.md": "0df84079c3b43f9a062ddca56300a5f18814276a",
+   "prototype/bank_pipeline/cascade_workbench/README.md": "b8c21182c755ba3556561843a4637b419b6046a9",
+   "prototype/bank_pipeline/cascade_workbench/attribution.py": "085b9ee9c20616d0beb885568955675608c0098a",
+   "prototype/bank_pipeline/cascade_workbench/curves.py": "df7191be26c6a50922533b105e34479abf65b121",
+   "prototype/bank_pipeline/cascade_workbench/failures.py": "10dad2f20ab20dcb9713f3817c04dc01a510143f",
+   "prototype/bank_pipeline/cascade_workbench/kernels.py": "2168b23f588c5aebca65c8df2d7bd1c462d77461",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/opaque_cascade.ipynb": "7b38c3ab9b2bcf159e1740ab20576eca51c43420",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/opaque_cascade.outputs.json": "2760954b77bcc0851d42a86f024af1bd058aa0bf",
+   "prototype/bank_pipeline/cascade_workbench/outputs.py": "116505895f802166ac8fe494ffbaa5752d081b88",
+   "prototype/bank_pipeline/cascade_workbench/presentation/__init__.py": "c283f8c35ed8735c9e939fda277bb1c89d40053c",
+   "prototype/bank_pipeline/cascade_workbench/presentation/explained.py": "0dae3c86a9aaec9e33515ef5bc7fb03592ce165d",
+   "prototype/bank_pipeline/cascade_workbench/presentation/inputs.py": "abf606b0e902b54cebeef0436e8698e21dc1742a",
+   "prototype/bank_pipeline/cascade_workbench/presentation/inside.py": "d3de9f0280fc1b90b746885f9bce9f77f328fad3",
+   "prototype/bank_pipeline/cascade_workbench/presentation/running.py": "ca00e6bc028db60c924bc2bb313767acd7a705e8",
+   "prototype/bank_pipeline/cascade_workbench/presentation/walkthrough.py": "6708be740b4676a371110d41dbdcf80cc8b1acc6",
+   "prototype/bank_pipeline/cascade_workbench/records/step4a_acceptance.json": "d444c7e14874121c4054e24cc307c09d5d9c49aa",
+   "prototype/bank_pipeline/cascade_workbench/replay.py": "41f626d6b49e2e44b5ae3fcc09f7424f95ed9bb5",
+   "prototype/bank_pipeline/cascade_workbench/replay_checks.py": "770cc9b9ec3fd4a2f0dfed0cbe4661f75f01247e",
+   "prototype/bank_pipeline/cascade_workbench/replay_steps.py": "d1d03ac6ca59e0c10c97036c74f41fef44df810a",
+   "prototype/bank_pipeline/cascade_workbench/tests/accepted.py": "e63f7a495ce323f144067eea67d1072093d74954",
+   "prototype/bank_pipeline/cascade_workbench/tests/conftest.py": "335a578d8bb11cc41670bd49ef6c2fbe8dad2f41",
+   "prototype/bank_pipeline/cascade_workbench/tests/examples.py": "94a2cf833321ea18b25b7966518baff860a84111",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_attribution.py": "bee32a892fbbb5dcea06f10ff447cf88d3d66602",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_curves.py": "ac45fd486b6a4f1a52b3abd4a9196b1148d43e92",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_kernels.py": "8c1dce0aa5a770d8f5847f242cece925a2d05179",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_opaque_notebook.py": "0653140bf2d62e4bb716639751d54d33460180a2",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_outputs.py": "6f9fb72239b280b555136e7de847c666f4327a39",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_presentation.py": "e6997f37da3e3c936e299e94e4cde6d48d31c623",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_presentation_runs.py": "bd27a75a34b051bb664b83b679a076839e1e5416",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_real_rows.py": "8124a21772659b878278eda01a786503fdfe7363",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_replay.py": "f36b3dd65dc6b7f9952b26129419707f57b9416d",
+   "prototype/bank_pipeline/documentation/developer_configuration.md": "5f498aa56283d604f850379e8b83e24d1368a88b",
+   "prototype/bank_pipeline/documentation/developer_guide.md": "2857f13d5e61a19eb3c2c24c216a7a6489e85828",
+   "prototype/bank_pipeline/documentation/notebook_map.md": "88cb4a3a6a0b98ab9aead5438dbb5b807cac6410",
+   "prototype/bank_pipeline/documentation/pr49_planning.md": "e9721fd770381456ff50df08a0c69cddaeb26c31",
+   "prototype/bank_pipeline/documentation/research_roadmap.md": "8ee3f943cc5de4a0b404e87d67fa71da090e32ea",
+   "prototype/bank_pipeline/notebook_packaging/accepted_executions.json": "5649fa278ecf692e48237c439a8a464ee924278b"
+  },
+  "head": "05d4706172446a576a96228eb7184eeea8485860",
+  "patches": {
+   "step_4b": "5abbf64f5547820874bca51ee2336677880cd22c20531da72c1ec5f89878fb9d"
+  }
+ },
+ "checks": {
+  "both runs agree on every value, without a tolerance": "passed",
+  "code identity of experiments: the accepted refit stays usable": "passed",
+  "comparison of both runs": "passed",
+  "every cell shows the same text, but for what may differ": "passed",
+  "every expected figure is in its place, and no other one": "passed",
+  "every step repeats what is stored in every fold": "passed",
+  "first run of the notebook": "passed",
+  "gate, glass: unchanged": "passed",
+  "gate, opaque: unchanged": "passed",
+  "known test on the list of notebooks, as things are": "passed",
+  "known test on the list of notebooks, once Git tracks it": "passed",
+  "no fit, no attempt, no outer scoring, K stays 0": "passed",
+  "no output of the inventory is missing": "passed",
+  "no stored file was added, removed or changed": "passed",
+  "notebook and packaging tests, without the known PR 50 exception": "passed",
+  "published manifest": "passed",
+  "sealed packages, tests, records and old notebooks are unchanged": "passed",
+  "second run of the notebook": "passed",
+  "small accepted run for the tests, of made-up rows": "passed",
+  "tests of clean kernels": "passed",
+  "tests of contributions, outputs and curves": "passed",
+  "tests of the exhibits of Step 4A that import the changed package": "passed",
+  "tests of the features on real rows": "passed",
+  "tests of the notebook": "passed",
+  "tests of the pages and of the import boundaries": "passed",
+  "tests of the stages, one by one": "passed",
+  "the contributions add up to the margins, by their own rule": "passed",
+  "the recorded ranking measures come out again": "passed",
+  "the rows are the development rows": "passed",
+  "the run repeats the accepted cascade within the registered rules": "passed",
+  "the run stood on a passed gate": "passed",
+  "the runs used the accepted results": "passed",
+  "the single stages give the bits of PR 47 in one call": "passed"
+ },
+ "content_sha256": "555caa2f3d9f5c387103dcfe682155c913d6662e477d1e9f0365d1fda3f80810",
+ "contributions": {
+  "largest_share_of_the_criterion": {
+   "stage3": 0.03210007903748218,
+   "stage4": 0.1891861943195056
+  },
+  "rows_for_each_fold_and_stage": 400,
+  "rule": "an acceptance criterion that rests on trials, no proven bound"
+ },
+ "environment": {
+  "differs_from_the_recorded_one": [],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3"
+ },
+ "evidence": {
+  "file": "step4b_20261229_141314.zip",
+  "files": 40,
+  "kept": "outside the repository",
+  "sha256": "e3e0f287ba0df9e7c037c8bd03b1919f658a5731ff0a98121e3b830a4f385ead"
+ },
+ "experiment_code": "7ed1747709db",
+ "failures": {
+  "entries_with_a_made_up_value": 0,
+  "errors": [
+   "AttributionError",
+   "AuthenticationError",
+   "ManifestError",
+   "Mismatch",
+   "MissingArtifact",
+   "OutOfOrder",
+   "OutputError",
+   "ValueError"
+  ],
+  "evidence": {
+   "file": "step4b_20261229_151240.zip",
+   "files": 20,
+   "kept": "outside the repository",
+   "sha256": "add0bdc6e1ae718bd9d546cace72535cd917d8213cc2568dbef9763b0b1b3040"
+  },
+  "run": "step4b_20261229_151240",
+  "what": "The notebook ended once with each kind of error. Messages, facts and printed text named a made-up customer. The package names cell, kind, stage, fold and field"
+ },
+ "format": "pr49.step4b_acceptance/1",
+ "gate": {
+  "glass": {
+   "result": "36ca0c832ce64665fcbfb130e80ecbba8fe6401a8395cff5175778252279d26b",
+   "state": "passed within registered tolerances"
+  },
+  "opaque": {
+   "result": "c876eb9d9d134b49c227081b67d42d32ec8929c3336c3528c769c884a7d5c19b",
+   "state": "passed within registered tolerances"
+  }
+ },
+ "manifest": "dd301008c30c64764796b4d6bfb788f050861e57c6d0519ebb5c5c4a54b55936",
+ "not_covered": {
+  "tests": [
+   "test_presentation_measures",
+   "test_presentation_results",
+   "test_configuration_interfaces, except 8 of its tests"
+  ],
+  "why": "Step 4B changed what they import. On the final files they ran on Linux only. The closeout script runs them on the research machine, and Commit 4 waits for it"
+ },
+ "note": "Documents the acceptance of Step 4B, and with Step 4A of Commit 4, on one machine and after an independent review of its evidence. Everything in it is development evidence about OPAQUE on rows that earlier work has used. It authorizes nothing, promotes no profile, and says nothing about GLASS.",
+ "notebook": {
+  "cells": 78,
+  "cells_with_another_duration_or_path": [
+   "11.2",
+   "11.9",
+   "12.2"
+  ],
+  "clean_kernels": 2,
+  "executed_copies": {
+   "kept": "on the research machine, because they hold rows of customers",
+   "sha256": {
+    "first": "45827c4b785c96a379e5b4efab6e7798356fe80334314a36b1e48e0ae6f32679",
+    "second": "47fc0f9b3d65af1df04e4882ae8e3cfbcde3c1ac022092113dfd9631bd299e3d"
+   }
+  },
+  "figures": 21,
+  "file": "cascade_workbench/notebooks/opaque_cascade.ipynb",
+  "inventory_sha256": "153ae87039cfe4626ee59f010571c6cba7cea0caf53161671fea065f3dc6590b",
+  "outputs": 68,
+  "peak_memory_mb": [
+   1009,
+   1025
+  ],
+  "seconds": [
+   289.0,
+   280.7
+  ],
+  "settings": {
+   "first": "with the registered settings of a worker",
+   "second": "as an editor starts it, without caps and with another hash seed"
+  },
+  "sha256": "b8579581f99b447ece449a7702067dccc97fc79d7f78dc02cbbfef1bd9daf0f6",
+  "values": 4007974,
+  "values_sha256": "7538c3c5d20987a2b1bdbbe3490beea3980d70e2843ba5ca49cf2b06b2f25612",
+  "values_that_differ": 0
+ },
+ "preservation": {
+  "compared": "size and time of every stored file in the repository before the first check and after the last one. The folder of the refit of Step 3B was not looked at",
+  "inventoried": 3247,
+  "protected_paths": 41,
+  "status": "preserved"
+ },
+ "reproduction": {
+  "development_rows": 32033,
+  "fields_that_are_not_bit_equal": {
+   "meta": 8.326672684688674e-17,
+   "rf_p1": 3.3306690738754696e-16,
+   "rf_p2": 3.3306690738754696e-16,
+   "stage1_proba": 8.326672684688674e-17
+  },
+  "folds_whose_stages_give_the_bits_of_one_call": "5 of 5",
+  "kept_policy": {
+   "abstained": 8536,
+   "name": "margin@0.80x0.70",
+   "negative": 19098,
+   "positive": 4399
+  },
+  "largest_difference": 3.3306690738754696e-16,
+  "native_calls": {
+   "negative": 26531,
+   "positive": 5502
+  },
+  "recorded_ranking_measures": "4 of 4",
+  "refused_rows": 917,
+  "registered_comparisons": "22 of 22",
+  "rows_that_no_router_pass_took": 11194,
+  "subscribers": 3697,
+  "values": 4742819
+ },
+ "review": {
+  "compared_again_from_the_packages": [
+   "the digests of all 68 outputs and 78 cells of both kernels",
+   "every registered comparison under its own rule",
+   "files of both steps against the delivered ones",
+   "counts, coverage, precision, recall, NPV and all ten cuts of the kept policy against PR 47 Step 5B",
+   "the package of the simulated failures for made-up customer values, and the packed tables of the accepted run for columns of single customers"
+  ],
+  "specification_of_the_accepted_refit": "unchanged: the final code and the recorded environment give the one of Step 3B"
+ },
+ "run": "step4b_20261229_141314",
+ "tests": {
+  "clean kernels": {
+   "passed": 38,
+   "seconds": 116
+  },
+  "curves, contributions and outputs": {
+   "passed": 113,
+   "seconds": 299
+  },
+  "exhibits that a fresh clone can show": {
+   "passed": 41,
+   "seconds": 93
+  },
+  "features on real rows": {
+   "passed": 3,
+   "seconds": 26
+  },
+  "notebook": {
+   "passed": 36,
+   "seconds": 390
+  },
+  "notebooks and packaging": {
+   "passed": 74,
+   "seconds": 35
+  },
+  "pages and import boundaries": {
+   "passed": 8,
+   "seconds": 47
+  },
+  "stages, one by one": {
+   "passed": 123,
+   "seconds": 207
+  }
+ },
+ "zero_fit": {
+  "attempts": 0,
+  "k": 0,
+  "models_fitted": 0,
+  "outer_scoring_events": 0
+ }
+}

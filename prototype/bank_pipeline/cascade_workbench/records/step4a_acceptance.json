@@ -1,0 +1,87 @@
+{
+ "accepted_state": {
+  "committed": "no. Steps 4A and 4B belong to one commit",
+  "files": {
+   "prototype/bank_pipeline/cascade_workbench/README.md": "649b7c14ec08229dbc0625237cb5bb02c44fc000",
+   "prototype/bank_pipeline/cascade_workbench/presentation/__init__.py": "ad606ef069f57470b6cd4a4d335877d831689a6e",
+   "prototype/bank_pipeline/cascade_workbench/presentation/customers.py": "0b6f03e0c98fa0e06c0bfaca9350e59147cfaf6b",
+   "prototype/bank_pipeline/cascade_workbench/presentation/diagrams.py": "5d9b85bb31f4aea69ab3948b9a17af756f800d5d",
+   "prototype/bank_pipeline/cascade_workbench/presentation/evidence.py": "3bc220dd0e9fd8d5f63edbbfa43967a3298e1488",
+   "prototype/bank_pipeline/cascade_workbench/presentation/exhibit.py": "2baa767ada6f22a57568c087b7e2986130db7f82",
+   "prototype/bank_pipeline/cascade_workbench/presentation/exhibits.py": "04726012ddacf0d149388a0cbcc7a42b3a7ac88f",
+   "prototype/bank_pipeline/cascade_workbench/presentation/measures.py": "7a2ad4bee6e9cfca6451e8602bbf7b8d409695fc",
+   "prototype/bank_pipeline/cascade_workbench/presentation/panels.py": "86e6050d80f5d41da9ee00771094cd4d81af980e",
+   "prototype/bank_pipeline/cascade_workbench/presentation/stages.py": "6b5ca320f8adf6fbaa9fdd08591342f788f40d33",
+   "prototype/bank_pipeline/cascade_workbench/presentation/style.py": "e3529fc545b70f5c1597cdfaff9333b1c9a69588",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_presentation.py": "658cf9f6bc41d7dbad4d81160642a9dcc3892bbd",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_presentation_measures.py": "9977475609b6939dc68631e72534bba239660950",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_presentation_results.py": "c8381a7c4d578579e286eed0d23e09bbf9c81900",
+   "prototype/bank_pipeline/documentation/developer_guide.md": "e7d2708a4be5b62f9594d56fa2bdb4662eedc5c4"
+  },
+  "head": "05d4706172446a576a96228eb7184eeea8485860",
+  "patches": {
+   "step_4a": "ddca4d327782fde2395d840bc47a11bf12744a8ad0185bc0cce8bd777cbf9d27"
+  }
+ },
+ "checks": {
+  "both processes give the same scientific values": "passed",
+  "code identity of experiments: the accepted refit stays usable": "passed",
+  "exhibits of the accepted results, process 1": "passed",
+  "exhibits of the accepted results, process 2": "passed",
+  "gate, glass: unchanged": "passed",
+  "gate, opaque: unchanged": "passed",
+  "no stored file was added, removed or changed": "passed",
+  "notebook and packaging tests, without the known PR 50 exception": "passed",
+  "published manifest": "passed",
+  "tests of the pages and of the import boundaries": "passed",
+  "tests of the shared exhibits": "passed"
+ },
+ "content_sha256": "1b3972b485ccbfa93e58cda33d9dfa5aa7e866769ac0153916f46ee5d773b129",
+ "evidence": {
+  "file": "step4a_20261228_215041.zip",
+  "files": 12,
+  "kept": "outside the repository",
+  "sha256": "1fbd938e7201505e5496e0fe07011863190c46f9296d4c8c738cd6021da421d6"
+ },
+ "exhibits": {
+  "exhibits": 72,
+  "figures": 53,
+  "processes": 2,
+  "sha256": "410338211d70513a85b3d3cdd3ca5ec5d1537e4adc744cc207fa8b3707f9c241",
+  "values_that_differ": 0
+ },
+ "experiment_code": "7ed1747709db",
+ "format": "pr49.step4a_acceptance/1",
+ "gate": {
+  "glass": {
+   "result": "36ca0c832ce64665fcbfb130e80ecbba8fe6401a8395cff5175778252279d26b",
+   "state": "passed within registered tolerances"
+  },
+  "opaque": {
+   "result": "c876eb9d9d134b49c227081b67d42d32ec8929c3336c3528c769c884a7d5c19b",
+   "state": "passed within registered tolerances"
+  }
+ },
+ "manifest": "dd301008c30c64764796b4d6bfb788f050861e57c6d0519ebb5c5c4a54b55936",
+ "note": "Documents the acceptance of Step 4A on one machine, after an independent review of its evidence. The figures and tables describe accepted results and add none. It authorizes nothing, and says nothing about Step 4B.",
+ "preservation": {
+  "compared": "every stored file before the first check and after the last one",
+  "inventoried": 3246,
+  "status": "preserved"
+ },
+ "run": "step4a_20261228_215041",
+ "tests": {
+  "exhibits and figures": {
+   "passed": 211,
+   "seconds": 1052
+  },
+  "notebooks and packaging": {
+   "passed": 74,
+   "seconds": 40
+  },
+  "pages and import boundaries": {
+   "passed": 8,
+   "seconds": 49
+  }
+ }
+}

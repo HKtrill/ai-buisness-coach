@@ -6,7 +6,7 @@ This page has two parts. The first is the [PR 49 configuration layer](#pr-49-con
 
 ## PR 49 configuration layer
 
-**What it does:** describe, change, check, compare, save, plan and [run](#experiments) a configuration, in Python and in the terminal.
+**What it does:** describe, change, check, compare, save, plan and [run](#experiments) a configuration, in Python, in the terminal and in the [OPAQUE notebook](developer_guide.md#16-work-in-the-opaque-notebook).
 
 [Architectures](#architectures) · [Profiles](#profiles) · [Classes](#classes-of-settings) · [Consequences](#what-a-change-leads-to) · [No router](#leaving-out-the-router) · [Stage 2 contracts](#stage-2-contracts) · [Decision policy](#decision-policy) · [GLASS settings](#glass-settings) · [OPAQUE settings](#opaque-settings) · [Commands](#commands) · [Experiments](#experiments) · [Files and identity](#files-and-identity) · [Limits](#limits)
 
@@ -776,6 +776,7 @@ Python: `from cascade_workbench.configuration import WorkbenchConfig`. Terminal:
 | Try a step that failed again, and keep the rest | `x.run(retry=True, confirm=code)` | `--retry` |
 | Look at it, also at the accepted results it uses | `x.result()`, `x.stage(3)`, `x.table(0)`, `x.load("outer_0.mlp")` | `result opaque PART --stage 3` |
 | Score it with the outer labels | `x.evaluate()` | `evaluate opaque PART` |
+| Once that has finished, the rows that it scored with their labels, for ranking and calibration curves. This counts as another outer scoring | `curves.evidence(x)` | – |
 | Compare | `x.compare()`, `x.compare(other)` | `compare opaque PART --with other.json` |
 | Refit of the reference against the accepted models | `x.agreement()` | `agreement opaque PART` |
 | Earlier attempts | `lab.list()`, `lab.attempt(id)`, `lab.open(id)`, `lab.counts()` | `list`, `show ID`, `counts`. An ID also stands for its experiment |

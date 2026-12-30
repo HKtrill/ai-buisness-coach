@@ -10,7 +10,11 @@ example is its output. Files go to a temporary home folder.
 **Checking the page fits nothing.** An example that fits models, reads the accepted results or goes on from such a run says so in its first line
 (``HELD``), and is left out. With ``--small`` every example runs on the small sealed OPAQUE run of the tests (``sealed``), and the held ones are
 the ones compared or written. That fits small models on synthetic rows and takes some minutes. The numbers there mean nothing, so only the
-words of an output are compared."""
+words of an output are compared.
+
+Some examples run the stages of a cascade one by one (``STAGES``). They need a whole accepted run, and with ``--stages`` they get the one of
+``accepted``, which takes about ten minutes to make. Its scores decide some words too, such as a route, and another computer can come to other
+scores. So of these outputs only the first line is compared, and that there is no error and no refusal."""
 from __future__ import annotations
 
 import ast
@@ -34,10 +38,15 @@ FENCE = re.compile(r"^```(python|powershell)\n(.*?)^```\n(?:\n```text\n(.*?)^```
 COMMAND = re.compile(r"python -m cascade_workbench (config|experiment) ")
 #: The first line of an example that is not run when the page is checked.
 HELD = re.compile(r"# (Fits models|Reads the accepted results|Goes on from the run above)")
+#: The first line of an example that runs the stages of a cascade.
+STAGES = re.compile(r"# (Runs the stored models|Goes on from the stages above)")
 CODE = re.compile(r"(--confirm |confirm=['\"])([0-9a-f]{12})")
 #: What differs between two machines or two runs: digests, codes, attempts, times and, on the small run, every number and the space it takes.
 VARIES = re.compile(r"\b[0-9a-f]{64}\b|\d{8}-\d{6}-[0-9a-f]{6}|(?<=Continues )[0-9a-f]{6}|" + CODE.pattern)
 NUMBERS = re.compile(r"[~+-]?\d[\w.,:%+-]*(?: (?:s|min|h)\b)*|\s+|-{2,}")
+
+
+REFUSED = re.compile(r"^(refused|stopped|Traceback|\w*Error|Mismatch|OutOfOrder|Unconfirmed)\b", re.M)
 
 
 class Example(NamedTuple):
@@ -50,12 +59,18 @@ class Example(NamedTuple):
     def held(self) -> bool:
         return bool(HELD.match(self.code))
 
+    @property
+    def stages(self) -> bool:
+        return bool(STAGES.match(self.code))
+
     def agrees(self, output: str) -> bool:
         """Whether the page shows this output, apart from what differs between two machines, or on the small run between two sets of rows. An example
         without an output on the page must not end in a refusal or an error."""
-        loose = lambda said: NUMBERS.sub(" ", VARIES.sub("", said)).split() if self.held else VARIES.sub("", said)
+        loose = lambda said: NUMBERS.sub(" ", VARIES.sub("", said)).split() if self.held or self.stages else VARIES.sub("", said)
         if self.shown is None:
-            return not re.search(r"^(refused|stopped|Traceback|\w*Error)\b", output, re.M)
+            return not REFUSED.search(output)
+        if self.stages:
+            return not REFUSED.search(output) and loose(self.shown.partition("\n")[0]) == loose(output.partition("\n")[0])
         return "Traceback" not in output and loose(self.shown) == loose(output)
 
 
@@ -102,9 +117,16 @@ def outputs(text: str, world=None) -> List[tuple]:
     """The examples of a page with the outputs they give now: those that are not held, or with the small sealed run ``world`` the held ones. What a
     review says about the environment differs between machines, so here it always is the recorded one. ``test_experiments`` looks at that row."""
     from cascade_workbench.experiments import Experiment
-    names: Dict[str, Any] = {}
+    names, found = {}, [e for e in examples(text) if not e.stages]
     with home() as folder, small(world) if world else contextlib.nullcontext(), mock.patch.object(Experiment, "_environment", lambda x, w: "the recorded one"):
-        return [(e, said) for e, said in ((e, run(e, names, folder)) for e in examples(text) if world or not e.held) if e.held == bool(world)]
+        return [(e, said) for e, said in ((e, run(e, names, folder)) for e in found if world or not e.held) if e.held == bool(world)]
+
+
+def stage_outputs(text: str) -> List[tuple]:
+    """The examples that run the stages of a cascade, with the outputs they give now. The run of ``accepted`` has to be the registered one already."""
+    names: Dict[str, Any] = {}
+    with home() as folder:
+        return [(e, said) for e, said in ((e, run(e, names, folder)) for e in examples(text) if not e.held) if e.stages]
 
 
 @contextlib.contextmanager
@@ -122,9 +144,9 @@ def small(world) -> Iterator[None]:
         yield
 
 
-def write(path: Path, world=None) -> None:
+def write(path: Path, found: List[tuple]) -> None:
     text = path.read_text(encoding="utf-8")
-    now = {e.line: output for e, output in outputs(text, world)}
+    now = {e.line: output for e, output in found}
 
     def filled(m):
         line = text[:m.start()].count("\n") + 1
@@ -134,13 +156,17 @@ def write(path: Path, world=None) -> None:
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as made:
-        run_of_the_tests = None
-        if "--small" in sys.argv:
+        run_of_the_tests, look = None, stage_outputs if "--stages" in sys.argv else lambda text: outputs(text, run_of_the_tests)
+        if "--stages" in sys.argv:
+            from cascade_workbench.tests import accepted
+            accepted.made(Path(made) / "store")
+            accepted.enter(Path(made) / "store")
+        elif "--small" in sys.argv:
             from cascade_workbench.tests import sealed as made_by
             run_of_the_tests = made_by.made(Path(made) / "store", "opaque")
         if "--write" in sys.argv:
-            write(GUIDE, run_of_the_tests)
-        wrong = [e.line for e, output in outputs(GUIDE.read_text(encoding="utf-8"), run_of_the_tests) if not e.agrees(output)]
+            write(GUIDE, look(GUIDE.read_text(encoding="utf-8")))
+        wrong = [e.line for e, output in look(GUIDE.read_text(encoding="utf-8")) if not e.agrees(output)]
     print(f"{GUIDE.name}: " + (f"the examples in lines {wrong} give something else than the page shows, or an error. --write brings the outputs up to date"
                                if wrong else "every output is current"))
     sys.exit(bool(wrong))

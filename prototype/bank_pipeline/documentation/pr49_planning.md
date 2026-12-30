@@ -38,9 +38,12 @@ Each row is a point where the plan and the code disagree, with the smallest corr
 | **An OPAQUE refit can also change its decision.** The XGBoost weighting rule (`feature_research/stage3_weighting.py`) breaks near-ties by measured fitting time. All 16 sealed locks chose `balanced`, but a refit under other load can differ | Report the lock under measured times and under the sealed times. `xgb_training_lock` already accepts `fit_times` |
 | **GLASS Stage 4 settings are not an argument.** `corrected_stage4.step4a.fit_formula` reads the constant `stage4_nested.FORMULA` | Pass custom values to `Formula.fit` directly, and require the reference values to reproduce the sealed locks |
 | **A `research_logs/pr49/` folder fails PR 48's completion check.** `selective_cascade/completion/comparison.py` takes any research-log folder numbered 49 or higher as a possible test-side comparison. With one present, the `comparison` command stops and 36 PR 48 tests fail or cannot start (tested) | This page lives in `documentation/`. PR 49 tracks its later records in `cascade_workbench/records/`. PR 50 replaces the folder-name rule before PR 51 needs its own folder |
-| **New notebooks change a known test failure.** PR 48's regression tool recognises the manifest test's failure by its exact message. A listed notebook without an accepted execution changes that message, and the tool then reports an unknown failure. Registering the execution restores it (both simulated) | PR 49 states its own expected message until Step 7B registers the executions. PR 48's file stays unchanged |
+| **New notebooks change a known test failure.** PR 48's regression tool recognises the manifest test's failure by its exact message. A listed notebook without an accepted execution changes that message, and the tool then reports an unknown failure. Registering the execution restores it (both simulated) | PR 49 states its own expected message until Step 7B registers the executions. PR 48's file stays unchanged. For the OPAQUE notebook it is, before Git tracks the file: one item, *manifest notebook … `opaque_cascade.ipynb` is not a tracked notebook*. After that: three notebooks without an accepted execution instead of none, this one and the two of PR 48. Any other message is a real failure |
 | **The touched PR 44 files are sealed.** PR 47's Stage 3 calls five PR 44 modules (`stage3_r5`, `stage3_r6`, `stage3_weighting`, `stage3_optimization` and `stage3_simplification`). All of `feature_research/` is part of the PR 47 code identity, so a fix inside it breaks that identity | Fix a reproducible blocker at the workbench boundary with a focused check. Hand PR 50 whatever cannot be fixed there |
 | **The developer page forbade moving Stage 2 thresholds**, while the roadmap asks for exactly that experiment | The rule still binds registered policies and presets. A `custom` experiment gets a new identity and development status |
+| **The roadmap asks for voter contributions, and the models of OPAQUE have no terms of their own.** The accepted customer trace therefore states none | Step 4B uses XGBoost's own TreeSHAP values for the two boosted stages, and only there ([section 9](#9-notebooks)). The network and the router show inputs, scores, cuts and bands |
+| **An evaluation keeps measures and no curves**, and `steps.py` belongs to the identity of every stored experiment | `curves.py` enters one more outer scoring through the same function of the history, for a finished evaluation of the present results. No identity changes, and K stays |
+| **PR 47 added up its forests in several threads.** The last digit of such a sum depends on the order. Two runs that have to agree in every bit cannot work that way | The notebook uses one job, as the gate does. Its values differ from the stored ones by rounding, within the registered tolerance |
 
 ## 3. Reproduction gate
 
@@ -185,6 +188,7 @@ Built in Step 3B: `steps.Blueprint` makes the specification and the contract of 
 | Fits | Every fit that was finished, by model, also those of steps that failed or were interrupted. The second group is shown apart |
 
 - A second scoring of the same configuration adds an event and leaves K unchanged. A resumed evaluation adds neither.
+- Curves of an experiment are such a second use of the outer labels: one event for each evaluation they belong to, with its folds and its policy. An event says that labels were about to be read, and not that anything came of it. So one of an evaluation that broke off stays counted and allows no curve. Only the finished evaluation of the present results does, for the rows that it has scored.
 - A configuration enters K when its outer labels are about to be read. One whose policy finds no cut in some folds is scored in the others and enters K. One without a cut in any fold has nothing to score and is refused first. The accepted reference is not scored again. Its refit is a configuration like any other once `evaluate` scores it.
 - The counts are derived from the history and the attempts together. If one of them is missing or altered, the count is refused instead of shown too low.
 - A changed Stage 2 floor gives a configuration a development contract, which alone accepts or refuses its router fits. The record of an experiment keeps the identity and the requirements of both contracts, and reports whether each router fit met the registered requirements, beside the experimental ones. The registered contract and its historical acceptance stay as they are.
@@ -280,13 +284,36 @@ A trained model is compared bit by bit, because PR 47's procedures are seeded an
 
 **Structure.** Both notebooks use twelve sections: identity and status, architecture, configuration, population and features, Stages 1 to 4 (one section each), decisions, one customer, experiment, and cost and limits. Each stage has its own cells, a short explanation, a summary and optional detail. The shared engine holds the logic; the cells keep the steps visible.
 
+**Stage by stage.** `replay.Replay` calls the functions that PR 47's `infer` itself calls, one stage in one cell, from the raw rows on. The features are built once and handed on, where `infer` builds them for every stage. `Replay.verify` runs `infer` as well and requires the same bits. Each step is compared with the stored values under the gate's contract before anything reads it, and a value that breaks it stops the notebook. The router gives both passes and the route in one call, because Pass 2 scores only what Pass 1 leaves.
+
+**Two rules for two questions.** Whether a run repeats the accepted cascade is decided by the registered tolerances. Whether two clean kernels agree has no tolerance.
+
+**A step that fails has no result.** As soon as a step runs again, its earlier result no longer counts. If it fails, it and everything made from it are refused, and independent steps stay. After opening the models anew, a step stays valid only if the receipts and cuts of the models that it uses, the rows and the stored values are the same.
+
+**Completeness.** `opaque_cascade.outputs.json` lists every output with its tables, columns and arrays, and for every cell the figures and texts that it shows, in their order. An output that is not listed is refused. One that is missing, or a figure that is missing, too many or in another place, fails the run before the comparison. So nothing passes because both runs left it out.
+
 **Deterministic equality.** Two clean-kernel executions must agree exactly on:
 
 - predictions, scores, routes, flags and actions;
 - metrics and every table value;
 - the data behind each figure, compared as data and not as pixels.
 
-Timestamps, attempt IDs, durations, host paths and memory readings go to a separate metadata block, which is the only thing excluded. The list is closed. Rounding, reordering or masking a scientific value to make two runs agree is not allowed.
+Timestamps, attempt IDs, durations, host paths and memory readings go to a separate metadata block, which is the only thing excluded. The list is closed. Rounding, reordering or masking a scientific value to make two runs agree is not allowed. The displayed text of every cell is compared as well. Where it shows such an element, a word stands in the place of that element alone, and the rest of the cell, table or sentence has to be the same. An explanation that names an attempt counts as text: only the ID in it is left out.
+
+**Contributions.** The values are XGBoost's `pred_contribs` for the stored Stage 3 and Stage 4 models. They have to add up to the raw margin, and its logistic function has to give the score. The gap may be up to trees × 2⁻²⁴ × the sum of the absolute parts. That is an acceptance criterion: its form follows the growth of rounding in 32-bit sums, and its size rests on trials with made-up rows, where the largest gap was 19% of it. It is no proven bound of the error. The gap that was found is reported beside it. On the accepted models it was at most 3.2% of the criterion in Stage 3 and 18.9% in Stage 4, for 400 rows of every fold. No comparison with the accepted cascade uses it, and two clean runs have to agree on contributions exactly. For Stage 4 the parts are also added up by the stage an input comes from. The four router inputs are one route in four forms, so only their sum is read as the router's part. None of it is a cause, an independent value or a reason to remove a stage.
+
+**Privacy.** Executed copies, all outputs, the comparison and every error message stay on the machine that made them, outside the repository. What may leave it is chosen by name: digests, counts, outcomes of comparisons, and the tables and pictures of sums that the inventory marks. After a failure these are the cell, the step, the fold, the kind of error, registered field names, and how many values differ by which order of magnitude. No kind of error is trusted to have a harmless message.
+
+**Accepted run of the OPAQUE notebook** (`step4b_20261229_141314`, Windows, [record](../cascade_workbench/records/step4b_acceptance.json)).
+
+| Question | Result |
+|---|---|
+| Do the single stages repeat PR 47? | 22 of 22 registered comparisons hold. Features, routes, calls, actions, and the scores of Stages 3 and 4 have the same bits. The probability of Stage 1, also as an input of Stage 4, and the two forest scores differ in their last digits, by at most 3.3 × 10⁻¹⁶ |
+| Are the single stages PR 47's own path? | The same bits as `infer` and `trace` in one call, in all five folds |
+| Do two clean kernels agree? | 68 outputs with 4,007,974 values, 21 figures and the text of 78 cells. None differs. One kernel had the settings of a worker, the other free threads and another hash seed |
+| Was anything fitted or scored? | No fit, no attempt, no outer scoring, K stays 0 |
+| Do calls and counts fit PR 47's own record? | 5,502 positive and 26,531 negative calls. Under the kept policy 4,399 positive, 19,098 negative and 8,536 withheld, with the coverage, precision, recall and NPV that Step 5B recorded |
+| What does a failure say outside? | Cell, kind of error, stage, fold and field. Eight kinds of errors named a made-up customer, and no entry of the package did (`step4b_20261229_151240`) |
 
 **Inherited defect.** `research_logs/pr48/glass_stage2_development.ipynb`, cell `g2dev-18`, calls `dict(fold=k, **d)` twice. Each generation record already holds `fold`, so both calls raise a `TypeError`. The error was reproduced from the tracked G-2 and R-1 locks, and all 20 records (10 each) agree with their enclosing fold. The integration checks that agreement and stops on a contradiction. Acceptance is in Step 5B. The notebook and the sealed helpers stay unchanged.
 
@@ -341,7 +368,7 @@ The known parts come to about 90 MiB. Pair-context models are not needed: Stage 
 |---|---|---|---|
 | Identity and fit-free checks | Authentic, recorded | Authentic. CRLF checkouts are a simulation | None |
 | PR 44 tests | Authentic, recorded | Authentic with fits blocked: 57 pass, 26 need a fit and were not assessed | None |
-| Replay, notebooks, artifact loading | PR 47 and PR 48 recorded | Needs the artifacts | Needs the artifacts |
+| Replay, notebooks, artifact loading | Authentic, recorded: PR 47, PR 48, and the OPAQUE notebook in two clean kernels (Step 4B) | Needs the artifacts. The OPAQUE notebook agreed with itself on made-up rows | Needs the artifacts |
 | GLASS fits | Authentic, recorded | Other solver binary; parity not expected | Static: PuLP 3.3.2 bundles CBC for Intel only |
 | Experiments (Step 3B) | Authentic, recorded: synthetic rows for both arms, one real OPAQUE context | Authentic on synthetic rows. OPAQUE models differ from Windows | None |
 
@@ -373,6 +400,8 @@ Recorded Windows node times, Stages 1–3 only.
 | 6 | 4, 5 | One zero-fit policy grid; the research edition twice |
 | 7 | 6 | Full regression; artifact audit; fresh-clone acceptance |
 
+One run of the OPAQUE notebook on the accepted results took 289 and 281 seconds and at most 1.0 GB of memory.
+
 ## 15. Evidence for Commit 1
 
 Commit 1 changed three documentation files. The checks ran on Linux with Python 3.13, before and after the change, without a fit or a stored model. The code identities, reconciliation and commands were also checked on a simulated CRLF checkout.
@@ -397,41 +426,43 @@ Windows confirmation was part of the application instructions of that commit.
 
 The 25 items of the earlier PR 49 section, in its order, then the deferred items and the requirements added at adoption.
 
-| # | Requirement | Step |
-|---|---|---|
-| 1 | Concise stage summaries | 4B, 5A |
-| 2 | Shared plotting and diagnostics | 4A |
-| 3 | Architecture diagrams, contributions, performance | 4A, 4B, 5A |
-| 4 | Routing shown separately from the final action | 4B, 5A |
-| 5 | Coverage, calibration and stage diagnostics | 4B, 5A |
-| 6 | Labelled controls with their dispositions | 2A |
-| 7 | Consolidated Training Research; tables for PR 51 | 6B |
-| 8 | Phase 1 reproduction | 2B, 7A |
-| 9 | Artifact manifests and loaders | 2A |
-| 10 | Clean-kernel executions and verified reproduction | 4B, 5B, 7A |
-| 11 | Three- and four-stage configuration, traces, preset status | 3A |
-| 12 | Freeze and tag | 7B |
-| 13 | Corrected execution for both arms | 4B, 5A |
-| 14 | Stage 2 development notebook integrated | 5B |
-| 15 | Direct parameters and rejection reporting | 3A, 5B |
-| 16, 23 | Isolated experimental artifacts | 3B |
-| 17 | Reproduction gate | 2B |
-| 18 | Historical path kept and labelled | 2A, 7B |
-| 19 | Qualifying PR 48 architectures | 7B, closed as an empty set |
-| 20 | One configuration layer for notebook and terminal | 3A, 3B |
-| 21 | Six named profiles | 3A |
-| 22 | Experiment tracking | 3B |
-| 24 | Bounded searches, with selection on fitting-side inner out-of-fold evidence only | 6A |
-| 25 | Safeguards against overfitting and multiplicity: no outer feedback, matched effort, no promotion without registration | 3B, 6A |
-| Deferred | Cross-platform compatibility | 2B, 6C |
-| Deferred | Lightweight GLASS utility | Optional. Step 3B covers running and history |
-| Added | `g2dev-18` correction | 5B |
-| Added | Training-path validation | 3B, 5B |
-| Added | Separate identities and counts | 3B |
-| Added | Isolation through aliases, interruptions and concurrency | 3B |
-| Added | Deterministic equality | 4B, 5B, 7A |
-| Added | Artifact audit and fresh-clone acceptance | 7B |
-| Added | New notebooks as the primary entry points | 7B |
+*State* is the one after Commit 4. *Done* rests on the acceptance records of Steps [2B](../cascade_workbench/records/step2b_acceptance.json), [3B](../cascade_workbench/records/step3b_acceptance.json), [4A](../cascade_workbench/records/step4a_acceptance.json) and [4B](../cascade_workbench/records/step4b_acceptance.json), and for Step 2A on the run that the roadmap names. A cell with two halves names what is still missing.
+
+| # | Requirement | Step | State |
+|---|---|---|---|
+| 1 | Concise stage summaries | 4B, 5A | OPAQUE done, GLASS open |
+| 2 | Shared plotting and diagnostics | 4A | Done |
+| 3 | Architecture diagrams, contributions, performance | 4A, 4B, 5A | OPAQUE done. For GLASS the diagram, the performance, the rules and the terms of one customer are done, and the notebook is open |
+| 4 | Routing shown separately from the final action | 4B, 5A | OPAQUE done, GLASS open |
+| 5 | Coverage, calibration and stage diagnostics | 4B, 5A | OPAQUE done, GLASS open |
+| 6 | Labelled controls with their dispositions | 2A | Done |
+| 7 | Consolidated Training Research; tables for PR 51 | 6B | Open |
+| 8 | Phase 1 reproduction | 2B, 7A | Identity verified. Step 7A repeats it |
+| 9 | Artifact manifests and loaders | 2A | Done |
+| 10 | Clean-kernel executions and verified reproduction | 4B, 5B, 7A | OPAQUE done. GLASS, the Stage 2 laboratory and the final repetition are open |
+| 11 | Three- and four-stage configuration, traces, preset status | 3A | Done |
+| 12 | Freeze and tag | 7B | Open |
+| 13 | Corrected execution for both arms | 4B, 5A | OPAQUE done, GLASS open |
+| 14 | Stage 2 development notebook integrated | 5B | Open |
+| 15 | Direct parameters and rejection reporting | 3A, 5B | Parameters done, rejection reporting open |
+| 16, 23 | Isolated experimental artifacts | 3B | Done |
+| 17 | Reproduction gate | 2B | Done |
+| 18 | Historical path kept and labelled | 2A, 7B | Kept and labelled. Step 7B reconciles the entry points |
+| 19 | Qualifying PR 48 architectures | 7B, closed as an empty set | Open until then |
+| 20 | One configuration layer for notebook and terminal | 3A, 3B | Done |
+| 21 | Six named profiles | 3A | Done |
+| 22 | Experiment tracking | 3B | Done |
+| 24 | Bounded searches, with selection on fitting-side inner out-of-fold evidence only | 6A | Open |
+| 25 | Safeguards against overfitting and multiplicity: no outer feedback, matched effort, no promotion without registration | 3B, 6A | Counting and isolation done, search open |
+| Deferred | Cross-platform compatibility | 2B, 6C | Paths and line endings of the new code checked, evaluation open |
+| Deferred | Lightweight GLASS utility | Optional. Step 3B covers running and history | Not planned here |
+| Added | `g2dev-18` correction | 5B | Open |
+| Added | Training-path validation | 3B, 5B | Both arms on synthetic rows and one real OPAQUE context done. One real GLASS router context is open |
+| Added | Separate identities and counts | 3B | Done |
+| Added | Isolation through aliases, interruptions and concurrency | 3B | Done |
+| Added | Deterministic equality | 4B, 5B, 7A | OPAQUE done, the others open |
+| Added | Artifact audit and fresh-clone acceptance | 7B | Open |
+| Added | New notebooks as the primary entry points | 7B | Open |
 
 ## 17. Known limitations and open decisions
 
@@ -443,10 +474,11 @@ The 25 items of the earlier PR 49 section, in its order, then the deferred items
 - Sealed contracts bind code, environment and solver, so a sealed node can be read but not matched as a cache entry under today's code. The reuse overlay handles this without relaxing the seal.
 - Two sets of cascade notebooks exist until PR 50.
 
-**Decisions for the owner, none blocking Commit 4**
+**Decisions for the owner, none blocking the start of Commit 5**
 
 | Decision | Needed by |
 |---|---|
+| Explicit authorization of the one real refit of a GLASS router context | End of Step 5B |
 | Licence terms for the code and the fitted models | Step 7B |
 | Whether to publish the prepared assets, and where | After Step 7B |
 | Whether a macOS machine is available. Without one, macOS stays unvalidated | Step 6C |

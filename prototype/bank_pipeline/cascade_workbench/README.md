@@ -20,6 +20,13 @@ The layer PR 49 builds on. It lists every system PR 49 compares or explains, ope
 | `steps.py` | The steps of an experiment, what each one depends on, and the worker that computes them with the sealed procedures |
 | `history.py` | The folder of the experiments: what may be written where, attempts, receipts, history and counts |
 | `results.py`, `agreement.py` | What came out, what it is worth, and how close a refit came to the accepted models |
+| `presentation/` | [Diagrams, figures and tables](#presentation) of configurations, stages, results and single customers |
+| `notebooks/` | The [notebooks](#the-notebook-and-its-stages), without outputs, and beside each the inventory of what it has to give |
+| `replay.py`, `replay_steps.py`, `replay_checks.py` | `Replay`: the stages of OPAQUE one after another on stored models, what each of them computes, and how it is compared |
+| `attribution.py` | What each input adds to the raw margin of a boosted-tree model, checked for every row |
+| `outputs.py`, `kernels.py` | The outputs and pages of a notebook against its inventory, two clean runs of it, and their exact comparison |
+| `failures.py` | What a failure may say outside this computer: names from closed lists, counts and sizes, and never a message |
+| `curves.py` | The counted way to ranking and calibration curves of an experiment, once its evaluation has finished |
 | `local/` | Gate results of this machine. Ignored by Git |
 | `__main__.py` | The commands below |
 | `tests/` | [Tests](#tests) on the sealed records, on synthetic stores and with small models on synthetic rows |
@@ -38,6 +45,7 @@ python -m cascade_workbench environment                this environment against 
 python -m cascade_workbench phase1                     identity of the accepted Phase 1 reproduction
 python -m cascade_workbench config --help              describe, change, check, compare, preview and export configurations
 python -m cascade_workbench experiment --help          review, confirm, run, compare and list experiments
+python -m cascade_workbench.kernels --help             run a notebook twice in clean kernels, and compare every value
 ```
 
 Exit codes: 0 everything holds, 1 a check failed, a request was refused or a gate result is stale, 2 nothing failed but something is missing.
@@ -237,6 +245,62 @@ The [guide](../documentation/developer_guide.md#9-run-an-experiment) shows how t
 - **The gate decides about the standing, not about the run.** Its state is read when a run starts and kept with the results. Without a passed gate they are labelled diagnostics, and a later pass does not change that.
 - **Not part of the gate.** The gate process loads none of these modules, so its accepted results do not depend on them.
 
+## Presentation
+
+```python
+from cascade_workbench import presentation as show
+show.routes("opaque")                       # the accepted reference, from PR 47's record
+show.stage(x, 3)                            # one stage of an experiment
+```
+
+The [guide](../documentation/developer_guide.md#15-see-it-as-diagrams-figures-and-tables) shows what there is. This is how it is built:
+
+| Module | What it does | Whose definitions |
+|---|---|---|
+| `evidence.py` | Reads an experiment or the record of an arm. States how the numbers came about, what they are worth and whether labels may be used | `Experiment.table`, `load`, `stage`, `result`, and PR 47's `step5b_evaluation` |
+| `measures.py` | Turns rows or counts into frames, and checks that the counts add up | scikit-learn, `shared.metrics`, `shared.stage2.diagnostics`, `selective5b` |
+| `exhibits.py`, `stages.py`, `customers.py`, `diagrams.py` | One function for each exhibit | PR 47's graph, seal, `infer` and `trace`, and the planner |
+| `running.py`, `inputs.py`, `inside.py`, `explained.py`, `walkthrough.py` | The same for a run of the [stages](#the-notebook-and-its-stages): its steps, what goes in, the inside of a stage, contributions, and one customer in words | the stored models and rows of the run |
+| `panels.py`, `style.py` | Draw frames, and nothing else | Colours, inks and grid of `selective5b.figures` |
+| `exhibit.py` | The returned object: tables, text, HTML, figure, and the comparison of two runs | |
+
+- **Data, presentation and drawing are apart.** A panel gets the frames of its exhibit and nothing else, so what two runs compare is what the figure shows.
+- **Labels are not a shortcut.** Curves and calibration use the labels of the outer rows for the accepted reference alone, whose evaluation is on record. For every other experiment there are the measures that `evaluate` stored, and it counts. `curves` allows more after that, and counts too.
+- **No side effects.** Figures are made without pyplot. No backend is chosen, no setting stays, no file is written unless `save` is called. This is why the sealed plotting modules are not called: they switch the backend and the settings of the whole process. Their calculations and conventions are used.
+- **What comes in is checked before it is converted**: labels, calls, routes, actions, folds and counts. A message says how many values are wrong and repeats none of them, because they can belong to a customer.
+- **A share names its denominator.** Where a setting decides about it, as `stage2.recall_denominator` does, the exhibit follows the setting and counts again.
+- **An undefined measure stays undefined**, and the exhibit says why. Calibration exists only for the two outputs that PR 47 registered as probabilities.
+- **No final action is not an abstention.** If no cut met a policy in a fold, its rows are counted apart.
+- **Two runs of a notebook** are compared with `collect` and `differences`: every scientific value, without a tolerance. Times of day, attempt names, durations, paths and memory are metadata, and that list is closed ([specification](../documentation/pr49_planning.md#9-notebooks)).
+- **Not part of the gate or of an experiment's code identity.** A change here makes no gate result stale and no stored result unusable.
+
+## The notebook and its stages
+
+[`notebooks/opaque_cascade.ipynb`](notebooks/opaque_cascade.ipynb) runs the corrected OPAQUE cascade from the raw rows to the final action. The [guide](../documentation/developer_guide.md#16-work-in-the-opaque-notebook) shows how to work with it. This is how it is built:
+
+| Part | What does it | Whose code |
+|---|---|---|
+| Rows and models of a fold | `replay_steps.accepted_fold`, for an experiment `experiment_fold` | `reference.load`, or the experiment's own store. Every file is hashed before it is opened |
+| One stage | One call of `Replay`, which hands its rows to `replay_steps` | What PR 47's `infer` itself calls: the serving builders, the network, the router, the boosted trees and their maps |
+| The comparison of a step | `replay_checks.step`, right after the values are made | The gate's contract for an outer fold, field by field |
+| The comparison of the whole run | `Replay.verify` | PR 47's `infer` and `trace` in one call, bit by bit, then the gate's own comparisons for the outer folds, the policies and the operating points, and Step 5B's ranking measures |
+| Contributions | `attribution.explain` | XGBoost's own TreeSHAP values (`pred_contribs`) for the stored model |
+| Outputs | `outputs.Keeper` and `opaque_cascade.outputs.json` | the records of `presentation/exhibit.py` and its `differences`, extended by the arrays of every step |
+| Two clean kernels | `kernels` | `nbclient`, and the worker settings of `environment` |
+
+- **Computed, and then compared.** The notebook shows the values of its own run. A stored value is only ever the other side of a comparison. If one breaks its contract, the step stops with the stage, the fold and the field, and nothing takes its place.
+- **No fit can hide.** Every step runs under the fit meter of PR 47 and PR 48, and a step that fits anything is refused. The as-of features standardise their history rows, as in every accepted replay ([zero fits](#the-reproduction-gate)).
+- **State has one owner.** A run belongs to one experiment. Every step keeps the digests of what it made and of what it read: earlier values, and of the opened folds the rows, the receipts and cuts of the models that it uses, and the stored values that it was compared with. All of it is checked again before anything reads the step. A step that is missing, changed or older than its inputs is refused with the call that puts it right. If one model is another one after `open()`, the steps that use it are refused, and the others stay.
+- **A step that fails has no result.** It loses its earlier one as soon as it starts, and what was made from it is refused with it. `Replay.failed` keeps the error, the values so far and the earlier result, for looking and for nothing else. After a failed `verify`, exhibits say *NOT VERIFIED*, and no label comes along.
+- **One boundary is the router's.** Pass 2 scores only what Pass 1 leaves, so both passes, the route and its confidence come from one call.
+- **The training cells use the engine.** Their code is empty in the file, and `Experiment.run` refuses an empty one. No other cell calls `run`, `evaluate` or `enter`. Only cell 1.2 reads the configuration, the folds and the folder. The others ask the run.
+- **Contributions have a rule of their own.** They are shown if they meet the margin within trees × 2⁻²⁴ × the sum of their sizes. This is a criterion for accepting them that rests on trials with made-up rows. It is no proven bound of the error, and no comparison with the accepted cascade uses it.
+- **Two comparisons, two rules.** Against the accepted cascade the registered tolerances hold. Between two clean kernels nothing may differ, and the first thing checked is that no output of the inventory is missing. Times of day, attempt names, durations, paths and memory are kept apart, and that list is closed.
+- **Pages are compared too**, and strictly. An output that shows a time or a path is kept a second time with a word in its place. The comparison uses that, so everything around the time has to be the same. The inventory names the figures and texts of every cell in their order, and each run is checked against it. The bytes of a picture are only reported.
+- **No message of an error leaves the computer**, whatever kind of error it is. The code that fails hangs facts on the error, and `failures.safe` lets through what is on its lists.
+- **Curves are a counted use of labels.** `curves.evidence` puts one more scoring into the history, through the function that enters an evaluation, before a label is read. An entry alone allows nothing, because it is written before an evaluation starts. What counts is a finished evaluation of the present results, authenticated again, and only its rows get labels. K stays.
+- **Not part of the gate or of an experiment's code identity**, like the presentation.
+
 ## Tests
 
 ```powershell
@@ -244,11 +308,15 @@ python -m pytest cascade_workbench\tests -q --ignore=cascade_workbench\tests\tes
 python -m pytest cascade_workbench\tests\test_training.py cascade_workbench\tests\test_parameters.py -q
 ```
 
-The first line takes about half an hour. It authenticates the real records many times, runs the whole gate on a small synthetic run, and runs experiments whose fits take seconds. The second line trains both cascades on synthetic rows from raw rows to final actions, with a real solver, and gives every editable setting a fit of its own. That takes about three quarters of an hour. No test fits a model on real rows.
+The first line takes about an hour. It authenticates the real records many times, runs the whole gate on a small synthetic run, runs experiments whose fits take seconds, and executes the notebook several times on a small accepted run of made-up rows. The second line trains both cascades on synthetic rows from raw rows to final actions, with a real solver, and gives every editable setting a fit of its own. That takes about three quarters of an hour. No test fits a model on real rows.
 
 Tests that make a symbolic link are skipped on Windows unless the account may create one. Junctions need no privilege and are always tested there. Some tests need the accepted results and are skipped where the store does not have them, with the reason. On the machine that has them they are acceptance tests: they repeat PR 47's cuts, scores and final actions. `bench.py` says which parts of the synthetic runs are genuine. In short, everything is, except the GLASS rule search in tests that say *scripted*.
 
-After a change to the schema or the views, `python -m cascade_workbench.tables --write` and `python -m cascade_workbench.tests.examples --write` bring the documentation up to date.
+**The notebook.** `test_replay`, `test_presentation_runs`, `test_kernels`, `test_opaque_notebook`, `test_attribution`, `test_outputs` and `test_curves` belong to it. Four of them stand on a small accepted run: all five folds and the full population, made by PR 47's own code from made-up rows (`accepted.py`). Making it takes about ten minutes, once for each session, or once for all sessions that name the same folder in `CASCADE_WORKBENCH_SMALL_RUNS`. `test_real_rows` builds the features of a real outer fold from the raw table and compares them with PR 47's digests. The tests show that the notebook works. Whether it repeats the accepted cascade is shown by running it where the accepted results are.
+
+The three `test_presentation` files of figures and measures are part of the first line. On the research machine they took 18 minutes, with the small runs that they make. Where the accepted results are, they also compare the figures' numbers, made from the stored rows, with what PR 47 recorded about these rows.
+
+After a change to the schema or the views, `python -m cascade_workbench.tables --write` and `python -m cascade_workbench.tests.examples --write` bring the documentation up to date. A notebook that keeps another output needs it in its inventory first: the kernel check and the tests refuse one that is not listed, and one that is missing.
 
 ## Phase 1 identity
 
@@ -273,7 +341,9 @@ Nothing here scores, evaluates or returns a held-out row, and no held-out metric
 
 - **Loading proves identity, not reproduction.** Only a passed gate shows that the scores can be made again here.
 - **The gate has passed on one machine**, for the accepted artifacts of both arms ([acceptance](records/step2b_acceptance.json)). That record documents Step 2B and authorizes nothing: another machine or environment needs its own run.
+- **The stages can be replayed one by one for OPAQUE only.** GLASS follows with its notebook.
 - **Experiments were accepted on the same machine** ([acceptance](records/step3b_acceptance.json)). One real OPAQUE context was learned again there, and every compared value was the sealed one. It is a diagnostic of one context, and no refit of GLASS on real rows has been made here.
+- **The OPAQUE notebook was accepted on the same machine** ([acceptance](records/step4b_acceptance.json)). Its single stages repeated PR 47 from the raw rows within the registered tolerances, and two clean kernels agreed in every value. That says nothing about GLASS or about another machine. The figures and tables were accepted one step before ([acceptance](records/step4a_acceptance.json)).
 - **A gate result belongs to one machine and environment.** An operating system update makes it stale.
 - **Standalone comparators cannot be scored again.** PR 47 never stored their models.
 - **Held-out rows are recognised by their row id.** The same rows under new ids cannot be recognised.
