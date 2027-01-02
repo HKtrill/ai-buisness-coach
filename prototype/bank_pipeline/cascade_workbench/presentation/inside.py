@@ -1,5 +1,6 @@
-"""The exhibits about the inside of the stages of a run (``replay.Replay``): how its network is built, who is on which route, what Stage 4 reads, and what the
-decisions rest on. The numbers come from the models and rows of that run."""
+"""The exhibits about the inside of the stages of a run (``replay.Replay``): how its network is built, who is on which route, what the fitting rows decided,
+what Stage 4 of OPAQUE reads, and what the decisions rest on. The numbers come from the models and rows of that run. What only GLASS has is in ``regression``,
+``rules``, ``shapes`` and ``formula``."""
 from __future__ import annotations
 
 from types import MappingProxyType
@@ -15,11 +16,15 @@ from . import style
 from .customers import INPUTS
 from .evidence import NO_ACTION, ROUTES, Evidence
 from .exhibit import Exhibit, Table, need
+from .rules import solved
+from .style import NAME
+from .terms import DESIGNS
 
 
 # =========================================================================== Stage 1: the network
 def network(run, fold: int) -> Exhibit:
     """The network of a fold as it was fitted: its layers and weights, when its training stopped in every fold, and the map and cut behind it."""
+    need(run.arm == "opaque", "Stage 1 of GLASS is a regression and no network. regression(run, fold) shows it")
     net, stage, inputs = run.models(fold)[0].model.net_, run.models(fold)[0], list(run.frame(1, fold))
     sizes = [net.coefs_[0].shape[0], *(b.shape[0] for b in net.intercepts_)]
     need(sizes[0] == len(inputs), "the network reads another number of inputs than there are features")
@@ -104,12 +109,16 @@ def route_profiles(run) -> Exhibit:
     head = [("name", "Route"), ("rows", "Rows", "count"), ("share", "Of all", "share"), ("age", "Median age", "value"),
             ("mobile", "Mobile phone", "share"), ("before", "Contacted before", "share"), ("contacts", "Contacts, mean", "value"),
             ("rate", "Interest rate, median", "value"), ("probability", "Stage 1 probability, mean", "score")]
+    glass = run.arm == "glass"
     return Exhibit(
-        "route_profiles", "OPAQUE, Stage 2: who is on which route", e.scope("stage2"),
+        "route_profiles", f"{NAME[run.arm]}, Stage 2: who is on which route", e.scope("stage2"),
         dict(routes=Table(pd.DataFrame(out), [*head, *[("subscribed", "Subscribed", "share")] * (y is not None)])), notes=[
+            "Uncertain means that no rule matches. These rows go on like all others. In Stage 4 the router has no vote on them. That is not yet an abstention."
+            if glass else
             "Uncertain means that neither pass was sure enough. These rows go on like all others, and Stage 4 reads that no pass took them. That is not yet "
             "an abstention.",
-            "A description of the routes. It shows no reason for a route: that lies in the bins and the two forests."
+            "A description of the routes. The reason for a route is the rule that matched: rules_outer() counts them." if glass else
+            "A description of the routes. It shows no reason for a route: that lies in the bins and the two forests.", *solved(run) * glass
         ])
 
 
@@ -118,8 +127,10 @@ WEIGHTS = MappingProxyType({"balanced": "balanced: both classes count the same i
 
 
 def choices(run, stage: int) -> Exhibit:
-    """What was left to a rule on the fitting rows of each fold, and how it came out: in Stage 3 the class weights, the map and the cut, and in Stage 4 the
-    parameters and the cut."""
+    """What was left to a rule on the fitting rows of each fold, and how it came out. In Stage 3 the class weights of the boosted trees, or the pairs of
+    features of the EBM, then the map and the cut. In Stage 4 of OPAQUE the parameters and the cut. ``formula`` shows what Stage 4 of GLASS has learned."""
+    if run.arm == "glass":
+        return _designs(run, stage)
     need(stage in (3, 4), f"stage = {stage!r}: Stages 3 and 4 make such choices. network() and router() show what Stages 1 and 2 have learned")
     facts, lines = {s["step"]: s["facts"] for s in run.x.stage(stage).data["steps"]}, []
     for k in run.folds:
@@ -145,9 +156,37 @@ def choices(run, stage: int) -> Exhibit:
                    notes=[note, "No outer row took part in any of it."])
 
 
+#: What the registered rule says when it takes a design (``feature_research.stage3_r6``).
+BECAUSE = MappingProxyType({
+    "qualified simplification": "it was as good as the design with two pairs, within the registered margin, and it is simpler",
+    "simplification gate failed: fixed-two experimental fallback": "no simpler design passed the registered check, so both fixed pairs stay"})
+
+
+def _designs(run, stage: int) -> Exhibit:
+    """Which pairs of features the EBM of each fold may use, with its map and its cut."""
+    need(stage == 3, f"stage = {stage!r}: Stage 3 of GLASS makes such choices. regression(), rulebook() and formula() show what the other stages have learned")
+    facts, lines = {s["step"]: s["facts"] for s in run.x.stage(3).data["steps"]}, []
+    for k in run.folds:
+        producer, lock = run.models(k)[2], facts.get(f"outer_{k}.ebm_lock") or {}
+        pairs, said = producer.contract["pairs"], str(lock.get("because") or "")
+        name = lock.get("choice") or {0: "zero", 1: "campaign", 2: "fixed_two"}[len(pairs)]
+        lines.append(
+            dict(fold=k, design=DESIGNS.get(name, name), pairs="; ".join(" x ".join(p) for p in pairs) or "none", because=BECAUSE.get(said, said),
+                 map=("none: the error was within the limit") if producer.serving.calibrator is None else "isotonic", cut=run.cuts(k)["stage3"]))
+    return Exhibit(
+        "choices_stage3", "GLASS, Stage 3: what its fitting rows decided", run.scope("read from the stored models and their records"),
+        dict(choices=Table(pd.DataFrame(lines), (("fold", "Fold", "count"), ("design", "Terms"), ("pairs", "Pairs"), ("because", "Because"),
+                                                 ("map", "Map to a probability"), ("cut", "Cut", "value")))),
+        notes=[
+            "Three designs were compared on scores that were made out of fold: no pair, one, and two. The comparison reads the calls of Stage 1 and the "
+            "routes of Stage 2 for the fitting rows. That is the only way in which they reach Stage 3.", "No outer row took part in any of it."
+        ])
+
+
 # =========================================================================== Stage 4: where its inputs come from
 def meta_features(run) -> Exhibit:
-    """The six inputs of Stage 4 with the stage each comes from, how it is made, and what it was over these rows."""
+    """The six inputs of OPAQUE's Stage 4 with the stage each comes from, how it is made, and what it was over these rows."""
+    need(run.arm == "opaque", "Stage 4 of GLASS is a formula with three voters. formula() and ballots() show it")
     made = dict(stage1_proba="the calibrated probability of the network",
                 stage2_proba="the route's score: below the base rate for Pass 1, above it for Pass 2. Missing if "
                 "uncertain", stage2_pass1="1 if Pass 1 took the row", stage2_pass2="1 if Pass 2 took the row", stage2_abstain="1 if no pass took the row",
@@ -205,7 +244,7 @@ def tally(e: Evidence) -> Exhibit:
     table = pd.DataFrame(
         [dict(cell=k, what=w, native=counts["native"][k], final=counts["final"][k], change=counts["final"][k] - counts["native"][k]) for k, w in cells])
     return Exhibit(
-        "tally", "OPAQUE: calls and what they rest on", e.scope(),
+        "tally", f"{NAME[e.arm]}: calls and what they rest on", e.scope(),
         dict(
             measures=Table(measures, (("what", "Measure"), ("of", "Of"), ("native", "Native calls", "score"), ("native_top", "Counted", "count"),
                                       ("native_low", "Of", "count"), ("final", "Final actions", "score"), ("final_top", "Counted", "count"),
@@ -221,17 +260,19 @@ def tally(e: Evidence) -> Exhibit:
 def states(e: Evidence) -> Exhibit:
     """The five things that can be said about a row, which are easily mixed up, and how many rows each is true of here."""
     f = e.need_rows("This account")
-    native, final = f.native_call.to_numpy(), e.actions
-    lines = [("Uncertain", "Stage 2", "No pass of the router took the row. It goes on like the others, and Stage 4 reads that",
-              int((f.stage2_decision == "uncertain").sum())),
-             ("Native negative", "Stage 4", "The arbiter's score is below its cut", int((native == 0).sum())),
-             ("Native positive", "Stage 4", "The arbiter's score is at its cut or above it", int((native == 1).sum())),
-             ("Abstain", "Decision policy", "There is a native call, and the policy withholds it", int((final == -1).sum())),
-             (NO_ACTION[0].upper() + NO_ACTION[1:], "Decision policy",
-              "No cut met the policy on the fitting rows of the fold, so it says nothing about any row of it", int(np.isnan(final).sum()))]
+    native, final, glass = f.native_call.to_numpy(), e.actions, e.arm == "glass"
+    lines = [
+        ("Uncertain", "Stage 2", "No rule of the router matches. The row goes on like the others, and the router has no vote on it in Stage 4" if glass
+         else "No pass of the router took the row. It goes on like the others, and Stage 4 reads that", int((f.stage2_decision == "uncertain").sum())),
+        ("Native negative", "Stage 4", "The weighted margin is 0 or below" if glass else "The arbiter's score is below its cut", int((native == 0).sum())),
+        ("Native positive", "Stage 4", "The weighted margin is above 0" if glass else "The arbiter's score is at its cut or above it",
+         int((native == 1).sum())), ("Abstain", "Decision policy", "There is a native call, and the policy withholds it", int((final == -1).sum())),
+        (NO_ACTION[0].upper() + NO_ACTION[1:], "Decision policy",
+         "No cut met the policy on the fitting rows of the fold, so it says nothing about any row of it", int(np.isnan(final).sum()))
+    ]
     both = int(((f.stage2_decision == "uncertain") & (final == -1)).sum())
     return Exhibit(
-        "states", "OPAQUE: five things that are said about a row", e.scope(),
+        "states", f"{NAME[e.arm]}: five things that are said about a row", e.scope(),
         dict(states=Table(pd.DataFrame(lines, columns=["state", "by", "means", "rows"]), (("state", "State"), ("by", "Said by"), ("means", "It means"),
                                                                                           ("rows", "Rows here", "count")))),
         notes=[f"{both:,} rows are both uncertain in Stage 2 and without a call in the end. One does not follow from the other."], about=e.about())

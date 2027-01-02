@@ -519,7 +519,7 @@ def chapter():
 
 def test_the_examples_of_the_guide_that_run_the_stages_work(world):
     """On the small accepted run, one after another as a reader would type them."""
-    found = X.stage_outputs(X.GUIDE.read_text(encoding="utf-8"))
+    found = X.stage_outputs(X.GUIDE.read_text(encoding="utf-8"), "opaque")
     assert len(found) == 3 and sum(e.code in chapter() for e, _ in found) == 3
     for example, output in found:
         assert example.shown and example.agrees(output), f"line {example.line}: {output}. Run python -m cascade_workbench.tests.examples --write --stages"
@@ -543,7 +543,7 @@ def test_the_guide_explains_refusals_that_exist():
     said = " ".join(n.value for module in ("replay", "outputs", "kernels", "failures") for n in ast.walk(ast.parse(
         (M.BANK / "cascade_workbench" / f"{module}.py").read_text(encoding="utf-8"))) if isinstance(n, ast.Constant) and isinstance(n.value, str))
     text = X.GUIDE.read_text(encoding="utf-8")
-    help_ = text[text.index("## 17. Troubleshooting"):text.index("## 18. ")]
+    help_ = re.search(r"^## \d+\. Troubleshooting$.*?(?=^## )", text, flags=re.M | re.S)[0]
     for words in ("and this run has none yet", "somebody has changed it", "was made from other values", "does not repeat the stored result",
                   "Its calls would come from other models", "has no complete set of models", "PR 47 has locked no cut for this policy", "has the columns",
                   "is not in the inventory of", "The two runs do NOT agree"):

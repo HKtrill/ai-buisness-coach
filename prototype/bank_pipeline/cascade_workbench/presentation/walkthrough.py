@@ -1,5 +1,6 @@
 """One customer on the way through the cascade: what is known before the first stage, the way to the decision in words, further examples, and a new customer
-who is in no table. ``customer`` (Step 4A) draws the way itself, and ``explained`` shows what the inputs of the boosted trees add."""
+who is in no table. ``customer`` (Step 4A) draws the way itself, ``explained`` shows what the inputs of a stage add, and ``rules.fired`` goes through the rules
+of GLASS."""
 from __future__ import annotations
 
 import re
@@ -9,11 +10,14 @@ from typing import Any, Dict, List, Mapping, Tuple
 import pandas as pd
 
 from .. import attribution as A
+from .. import exact as X
+from .. import rulebook as B
 from ..views import listed
 from . import style
 from .evidence import ACTIONS, INFERENCE, MODES
 from .exhibit import Exhibit, Scope, Table, need
 from .inputs import FEATURES, bins
+from .rules import proofs, said as proved, solved_fold
 
 
 # =========================================================================== the raw row and what is known of it
@@ -103,16 +107,32 @@ def customer_inputs(run, row: int) -> Exhibit:
 def in_words(run, row: int, policy=None) -> Exhibit:
     """The way of one customer in plain sentences, each made from the values of this run. It gives no outcome. ``policy``: the configuration whose policy
     decides."""
-    from .. import procedures as P
     k = run.fold_of(row)
-    s1, s2, s3, s4 = (run.output(n, k).loc[row] for n in (1, 2, 3, 4))
-    cut, frame = run.cuts(k), run.evidence(policy).frame.set_index("row").loc[row]
-    call = lambda v: ACTIONS[int(v)]
-    side = lambda v, c: "at or above" if v >= c else "below"
+    s4, cut = run.output(4, k).loc[row], run.cuts(k)
     out: List[Tuple[str, str]] = [(
         "Before Stage 1",
         f"The contact was on day {int(run.rows(k).loc[row, 'contact_day'])}. The features may use {int(run.known(2, k)[run.rows(k).index.get_loc(row)]):,} "
         "rows of earlier days, and nothing of this day or later.")]
+    out += (_sums_said if run.arm == "glass" else _trees_said)(run, k, row, cut)
+    out.append(("Policy", _policy_said(run, k, policy or run.config, s4, run.evidence(policy).frame.set_index("row").loc[row])))
+    return Exhibit("in_words", f"Customer {row}: the way to the decision, in words", run.scope(fold=k),
+                   dict(steps=Table(pd.DataFrame(out, columns=["step", "says"]), (("step", ""), ("says", "")))),
+                   notes=["It says how the models came to their decision. It does not say why the customer would decide in one way or the other.", *(
+                       solved_fold(run, k) if run.arm == "glass" else [])])
+
+
+def _call(value: Any) -> str:
+    return ACTIONS[int(value)]
+
+
+def _side(value: float, cut: float) -> str:
+    return "at or above" if value >= cut else "below"
+
+
+def _trees_said(run, k: int, row: int, cut: Mapping[str, float]) -> List[Tuple[str, str]]:
+    """The four stages of OPAQUE for one row."""
+    s1, s2, s3, s4 = (run.output(n, k).loc[row] for n in (1, 2, 3, 4))
+    call, side, out = _call, _side, []
     out.append(
         ("Stage 1",
          f"The network gives a probability of {s1.stage1_proba:.3f}, {side(s1.stage1_proba, cut['stage1'])} its cut of {cut['stage1']:.3g}. Its own call "
@@ -136,26 +156,63 @@ def in_words(run, row: int, policy=None) -> Exhibit:
     out.append(
         ("Stage 4", f"The arbiter weighs both probabilities and the route. Its margin is {four.margin[0]:+.3f} ({said}), its score {s4['R.score']:.3f}, "
          f"{side(s4['R.score'], cut['stage4'])} the cut of {cut['stage4']:.3g}. The native call is {call(s4['R.decision'])}."))
-    config = policy or run.config
+    return out
+
+
+def _sums_said(run, k: int, row: int, cut: Mapping[str, float]) -> List[Tuple[str, str]]:
+    """The four stages of GLASS for one row. Its numbers are sums, so every part can be named."""
+    s1, s2, s3, s4 = (run.output(n, k).loc[row] for n in (1, 2, 3, 4))
+    one, three, b, terms = run.explain(1, k, [row]), run.explain(3, k, [row]), run.ballots(k, [row]).iloc[0], run.terms(4, k, [row]).iloc[0]
+    out: List[Tuple[str, str]] = []
+    out.append((
+        "Stage 1",
+        f"The regression adds up to {one.total[0]:+.3f} in log-odds. {_pushes(one)} Its map makes a probability of {s1.stage1_proba:.3f} of that, "
+        f"{_side(s1.stage1_proba, cut['stage1'])} its cut of {cut['stage1']:.3g}. Its own call would be {_call(s1.stage1_flag)}. Only the probability goes on."
+    ))
+    if int(s2["rule"]) >= 0:
+        r = run.rules(k)[int(s2["rule"])]
+        share = 1 - r.right if r.step == "pass1" else r.right
+        lean = (f"Rule {r.number} matches first: {r.says}. {B.NAMES[r.step]} takes the row: it leans {r.leans}. Where the rule was chosen, {share:.1%} of its "
+                f"rows subscribed, against {s2.router_base_rate:.1%} of all.")
+    else:
+        lean = "No rule matches, so the row is uncertain and the router has no vote."
+    out.append(("Stage 2", lean + " Whatever the route, Stages 3 and 4 score the row."))
+    out.append((
+        "Stage 3", f"The EBM adds up to {three.total[0]:+.3f} in log-odds. {_pushes(three)} That is a raw score of {s3.stage3_raw:.3f}, "
+        f"{_side(s3.stage3_raw, cut['stage3'])} its cut of {cut['stage3']:.3g}: its own call would be {_call(s3.stage3_flag)}. The probability made of the "
+        f"score is {s3.stage3_calibrated:.3f}."))
+    says = {1: "votes yes", 0: "votes no", -1: "has no vote"}
+    voters = [
+        f"{name} {says[int(b[v, 'vote'])]}" + (f" ({terms[v]:+.3f})" if int(b[v, "vote"]) >= 0 else "")
+        for v, name in zip(X.VOTERS, ("Stage 1", "Stage 3", "the router"))
+    ]
+    margin = float(s4["R.score"])
+    out.append(("Stage 4", f"{voters[0]}, {voters[1]}, and {voters[2]}. The parts add up to a margin of {margin:+.3f}, "
+                f"{'above' if margin > 0 else 'exactly' if margin == 0 else 'below'} 0. The native call is {_call(s4['R.decision'])}."))
+    return out
+
+
+def _policy_said(run, k: int, config, s4: pd.Series, frame: pd.Series) -> str:
+    """What the decision policy does with the native call of one row."""
+    from .. import procedures as P
     kept = "positive" if s4["R.decision"] else "negative"
     limit = run.limits(config, k)[kept]
     if config.values("policy")["family"] == "native":
-        out.append(("Policy", f"Every native call is kept. The final action is {call(frame.action)}."))
-    elif frame.action != frame.action:
-        out.append(("Policy", "No cut met the policy on the fitting rows of this fold. So there is no final action, and that is no abstention."))
-    else:
-        rule = f"This policy keeps a {kept} call from {limit:.3f} on. " if limit == limit else (
-            f"The rule of this policy: {P.policy_words(config.values('policy'))}. ")
-        out.append(("Policy", f"The score is {s4['R.confidence']:.3f} away from the cut of Stage 4. {rule}" + (
-            "So the call is withheld, and the final action is to abstain." if frame.action == -1 else f"So the final action is {call(frame.action)}.")))
-    return Exhibit("in_words", f"Customer {row}: the way to the decision, in words", run.scope(fold=k),
-                   dict(steps=Table(pd.DataFrame(out, columns=["step", "says"]), (("step", ""), ("says", "")))),
-                   notes=["It says how the models came to their decision. It does not say why the customer would decide in one way or the other."])
+        return f"Every native call is kept. The final action is {_call(frame.action)}."
+    if frame.action != frame.action:
+        return "No cut met the policy on the fitting rows of this fold. So there is no final action, and that is no abstention."
+    rule = f"This policy keeps a {kept} call from {limit:.3f} on. " if limit == limit else (
+        f"The rule of this policy: {P.policy_words(config.values('policy'))}. ")
+    far = f"The score is {s4['R.confidence']:.3f} away from the cut of Stage 4" if run.arm == "opaque" else (
+        f"Half the margin, {s4['R.confidence']:.3f}, says how sure the call is")
+    return f"{far}. {rule}" + ("So the call is withheld, and the final action is to abstain." if frame.action == -1 else
+                               f"So the final action is {_call(frame.action)}.")
 
 
-def _pushes(found: A.Explained) -> str:
-    """The inputs that raise and lower a margin most."""
-    order = sorted(zip(found.inputs, found.values[0]), key=lambda p: (-abs(p[1]), p[0]))
+def _pushes(found: Any) -> str:
+    """The inputs that raise and lower a sum most: of ``attribution.Explained`` or ``exact.Exact``."""
+    names = found.terms if isinstance(found, X.Exact) else found.inputs
+    order = sorted(zip(names, found.values[0]), key=lambda p: (-abs(p[1]), p[0]))
     up, down = ([f"{n} ({v:+.3f})" for n, v in order if (v > 0) == sign and v][:2] for sign in (True, False))
     return " ".join([f"Raised most by {listed(up)}."] * bool(up) + [f"Lowered most by {listed(down)}."] * bool(down))
 
@@ -176,11 +233,18 @@ def outcome(run, row: int, config=None) -> Exhibit:
 
 
 # =========================================================================== further examples
+#: What the examples of GLASS show beside the three routes and a call that is withheld: whom the native call goes against.
+OVERRULED = MappingProxyType({
+    "Pass 1 has the row, and the call is positive": MappingProxyType(dict(route="pass1", call="positive")),
+    "Pass 2 has the row, and the call is negative": MappingProxyType(dict(route="pass2", call="negative")),
+    "The call is not the one of Stage 3": MappingProxyType(dict(overruled=3))})
+
+
 def examples(run, config) -> Exhibit:
     """One customer for each thing that can happen on the way. Each is the first in the fixed order of ``Replay.customers`` that meets the condition, so
     nobody has picked them, and what they did in the end plays no part."""
-    asked = (("Pass 1 takes the row", dict(route="pass1")), ("Pass 2 takes the row", dict(route="pass2")), ("No pass takes the row", dict(route="uncertain")),
-             ("The policy withholds the call", dict(action="abstain", config=config)))
+    asked = [("Pass 1 takes the row", dict(route="pass1")), ("Pass 2 takes the row", dict(route="pass2")), ("No pass takes the row", dict(route="uncertain")),
+             *(OVERRULED.items() if run.arm == "glass" else ()), ("The policy withholds the call", dict(action="abstain", config=config))]
     frame, lines = run.evidence(config).frame.set_index("row"), []
     for what, condition in asked:
         found = run.customers(**condition)
@@ -191,12 +255,13 @@ def examples(run, config) -> Exhibit:
                 r.stage3_calibrated), stage4=float(r.stage4_score), native=ACTIONS[int(r.native_call)], final=ACTIONS[int(r.action)])
         lines.append(line)
     head = (("what", "Example of"), ("rows", "Such rows", "count"), ("row", "Row", "number"), ("fold", "Fold", "number"), ("stage1", "Stage 1", "value"),
-            ("route", "Route"), ("stage3", "Stage 3", "value"), ("stage4", "Stage 4 score", "value"), ("native", "Native call"), ("final", "Final action"))
+            ("route", "Route"), ("stage3", "Stage 3", "value"), ("stage4", "Margin" if run.arm == "glass" else "Stage 4 score",
+                                                                 "value"), ("native", "Native call"), ("final", "Final action"))
     return Exhibit(
-        "examples", "OPAQUE: one customer for each way", run.scope(), dict(examples=Table(pd.DataFrame(lines, columns=[c[0] for c in head]), head)),
-        notes=[
+        "examples", f"{style.NAME[run.arm]}: one customer for each way", run.scope(),
+        dict(examples=Table(pd.DataFrame(lines, columns=[c[0] for c in head]), head)), notes=[
             "Each is the first row that meets the condition, in an order that depends on nothing but the ids. Put its id into the cell that chooses "
-            "a customer to see its way."
+            "a customer to see its way.", *[proved(proofs(run))] * (run.arm == "glass")
         ])
 
 
@@ -213,28 +278,33 @@ def new_row(lab, asked: Mapping[str, Any]) -> pd.DataFrame:
 
 
 def inference(frozen, rows: pd.DataFrame, found: Mapping[str, Any]) -> Exhibit:
-    """What the frozen cascade says about new rows. ``frozen`` is ``reference.load("corrected_opaque", "inference")``, and ``found`` is what
-    ``replay.infer(frozen, rows)`` gave."""
+    """What the frozen cascade says about new rows. ``frozen`` is ``reference.load("corrected_opaque", "inference")``, or the same with ``corrected_glass``,
+    and
+    ``found`` is what ``replay.infer(frozen, rows)`` gave."""
     need(len(rows) == len(found["rows"]) and (rows.index == found["rows"]).all(), "these answers are for other rows")
-    steps = (("Stage 1", "probability", lambda i: f"{found['stage1_proba'][i]:.4f}"), ("Stage 2", "route", lambda i: style.ROUTE_NAMES[str(
-        found["stage2_decision"][i])]), ("Stage 3", "ranking score", lambda i: f"{found['stage3_raw'][i]:.4f}"), ("Stage 3", "probability", lambda i:
-                                                                                                           f"{found['stage3_calibrated'][i]:.4f}"),
-             ("Stage 4", "score", lambda i: f"{found['R.score'][i]:.4f}"), ("Stage 4", "native call", lambda i: ACTIONS[int(found["R.decision"][i])]))
+    arm, bundle = frozen.value.bundle["arm"], frozen.value.bundle
+    steps = (("Stage 1", "probability", lambda i: f"{found['stage1_proba'][i]:.4f}"), ("Stage 2", "route",
+                                                                                       lambda i: style.ROUTE_NAMES[str(found["stage2_decision"][i])]),
+             ("Stage 3", "ranking score", lambda i: f"{found['stage3_raw'][i]:.4f}"), ("Stage 3", "probability",
+                                                                                       lambda i: f"{found['stage3_calibrated'][i]:.4f}"),
+             ("Stage 4", "weighted margin" if arm == "glass" else "score",
+              lambda i: f"{found['R.score'][i]:.4f}"), ("Stage 4", "native call", lambda i: ACTIONS[int(found["R.decision"][i])]))
     lines = pd.DataFrame([dict(row=int(r), step=step, what=what, value=value(i)) for i, r in enumerate(rows.index) for step, what, value in steps])
     said = pd.concat([words(r).assign(row=int(i)) for i, r in rows.iterrows()])
     exact = pd.DataFrame([
         dict(row=int(r), **{c: float(found[c][i])
                             for c in ("stage1_proba", "stage3_raw", "stage3_calibrated", "R.score")}) for i, r in enumerate(rows.index)
     ])
-    fitted = int(frozen.value.bundle["upstream"][0].corrected_fit_record()["fitting_rows"])
+    first, router, producer = bundle["upstream"]
+    fitted = int(first.corrected_fit_record()["fitting_rows"] if arm == "opaque" else producer.identity["fitting_rows"])
     return Exhibit(
-        "inference", "OPAQUE: a new customer",
-        Scope("OPAQUE, frozen on all training rows", "invented, in no table", MODES[INFERENCE],
+        "inference", f"{style.NAME[arm]}: a new customer",
+        Scope(f"{style.NAME[arm]}, frozen on all training rows", "invented, in no table", MODES[INFERENCE],
               "a demonstration. It is no result and says nothing about anybody", len(rows)),
         dict(answer=Table(lines, (("row", "Row", "number"), ("step", "Step"), ("what", "What it gives"), ("value", "Value")), "The answer"),
              customer=Table(said, (("row", "Row", "number"), ("what", ""), ("value", "Value")), "The customer"), exact=Table(exact)), shown=["answer"],
         notes=[
             f"These four models learned on all {fitted:,} training rows that have enough history. Nobody has measured how well they do on new customers.",
             "The native call is the whole answer. A selective policy needs a cut that was chosen for these models, and none was registered. The cuts of the "
-            "five folds belong to other models."
+            "five folds belong to other models.", *[f"The router of this cascade. {B.proof(router).text}."] * (arm == "glass")
         ])

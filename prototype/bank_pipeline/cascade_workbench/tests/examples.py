@@ -12,9 +12,10 @@ example is its output. Files go to a temporary home folder.
 the ones compared or written. That fits small models on synthetic rows and takes some minutes. The numbers there mean nothing, so only the
 words of an output are compared.
 
-Some examples run the stages of a cascade one by one (``STAGES``). They need a whole accepted run, and with ``--stages`` they get the one of
-``accepted``, which takes about ten minutes to make. Its scores decide some words too, such as a route, and another computer can come to other
-scores. So of these outputs only the first line is compared, and that there is no error and no refusal."""
+Some examples run the stages of a cascade one by one (``STAGES``). They need a whole accepted run, and with ``--stages opaque`` or ``--stages glass``
+they get the one of ``accepted``, which takes about ten minutes to make. Those of the workshop also need the small arbiter of ``workshop`` (``--stages
+workshop``), which takes four more. Its scores decide some words too, such as a route, and another computer can come to other scores. So of these outputs
+only the first line is compared, and that there is no error and no refusal."""
 from __future__ import annotations
 
 import ast
@@ -35,11 +36,12 @@ from cascade_workbench import manifest as M
 GUIDE = M.BANK / "documentation" / "developer_guide.md"
 PAGES = (GUIDE, M.BANK / "documentation" / "developer_configuration.md", M.BANK / "cascade_workbench" / "README.md")
 FENCE = re.compile(r"^```(python|powershell)\n(.*?)^```\n(?:\n```text\n(.*?)^```\n)?", re.S | re.M)
-COMMAND = re.compile(r"python -m cascade_workbench (config|experiment) ")
+COMMAND = re.compile(r"python -m cascade_workbench (config|experiment|stage2) ")
 #: The first line of an example that is not run when the page is checked.
 HELD = re.compile(r"# (Fits models|Reads the accepted results|Goes on from the run above)")
-#: The first line of an example that runs the stages of a cascade.
-STAGES = re.compile(r"# (Runs the stored models|Goes on from the stages above)")
+#: The first line of an example that runs the stages of a cascade. Those of GLASS say so, because each cascade has a small accepted run of its own, and so do
+#: those of its workshop, which also reads the rows of PR 48.
+STAGES = re.compile(r"# (Runs the stored models|Goes on from the stages)( of GLASS)?( in the workshop)?")
 CODE = re.compile(r"(--confirm |confirm=['\"])([0-9a-f]{12})")
 #: What differs between two machines or two runs: digests, codes, attempts, times and, on the small run, every number and the space it takes.
 VARIES = re.compile(r"\b[0-9a-f]{64}\b|\d{8}-\d{6}-[0-9a-f]{6}|(?<=Continues )[0-9a-f]{6}|" + CODE.pattern)
@@ -60,8 +62,10 @@ class Example(NamedTuple):
         return bool(HELD.match(self.code))
 
     @property
-    def stages(self) -> bool:
-        return bool(STAGES.match(self.code))
+    def stages(self) -> Optional[str]:
+        """The cascade whose stages this example runs, or the workshop of GLASS, if it does."""
+        found = STAGES.match(self.code)
+        return None if found is None else "workshop" if found[3] else "glass" if found[2] else "opaque"
 
     def agrees(self, output: str) -> bool:
         """Whether the page shows this output, apart from what differs between two machines, or on the small run between two sets of rows. An example
@@ -122,11 +126,12 @@ def outputs(text: str, world=None) -> List[tuple]:
         return [(e, said) for e, said in ((e, run(e, names, folder)) for e in found if world or not e.held) if e.held == bool(world)]
 
 
-def stage_outputs(text: str) -> List[tuple]:
-    """The examples that run the stages of a cascade, with the outputs they give now. The run of ``accepted`` has to be the registered one already."""
+def stage_outputs(text: str, arm: str) -> List[tuple]:
+    """The examples that run the stages of a cascade, with the outputs they give now. The run of ``accepted`` for this cascade has to be the registered one
+    already."""
     names: Dict[str, Any] = {}
     with home() as folder:
-        return [(e, said) for e, said in ((e, run(e, names, folder)) for e in examples(text) if not e.held) if e.stages]
+        return [(e, said) for e, said in ((e, run(e, names, folder)) for e in examples(text) if not e.held and e.stages in (None, arm)) if e.stages]
 
 
 @contextlib.contextmanager
@@ -156,11 +161,13 @@ def write(path: Path, found: List[tuple]) -> None:
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as made:
-        run_of_the_tests, look = None, stage_outputs if "--stages" in sys.argv else lambda text: outputs(text, run_of_the_tests)
+        run_of_the_tests, look = None, lambda text: outputs(text, run_of_the_tests)
         if "--stages" in sys.argv:
-            from cascade_workbench.tests import accepted
-            accepted.made(Path(made) / "store")
-            accepted.enter(Path(made) / "store")
+            from cascade_workbench.tests import accepted, workshop
+            which = sys.argv[sys.argv.index("--stages") + 1]
+            look = lambda text: stage_outputs(text, which)
+            w = accepted.made(Path(made) / "store", "glass" if which == "workshop" else which)
+            (workshop if which == "workshop" else accepted).enter(w.root)
         elif "--small" in sys.argv:
             from cascade_workbench.tests import sealed as made_by
             run_of_the_tests = made_by.made(Path(made) / "store", "opaque")

@@ -38,11 +38,25 @@ Each row is a point where the plan and the code disagree, with the smallest corr
 | **An OPAQUE refit can also change its decision.** The XGBoost weighting rule (`feature_research/stage3_weighting.py`) breaks near-ties by measured fitting time. All 16 sealed locks chose `balanced`, but a refit under other load can differ | Report the lock under measured times and under the sealed times. `xgb_training_lock` already accepts `fit_times` |
 | **GLASS Stage 4 settings are not an argument.** `corrected_stage4.step4a.fit_formula` reads the constant `stage4_nested.FORMULA` | Pass custom values to `Formula.fit` directly, and require the reference values to reproduce the sealed locks |
 | **A `research_logs/pr49/` folder fails PR 48's completion check.** `selective_cascade/completion/comparison.py` takes any research-log folder numbered 49 or higher as a possible test-side comparison. With one present, the `comparison` command stops and 36 PR 48 tests fail or cannot start (tested) | This page lives in `documentation/`. PR 49 tracks its later records in `cascade_workbench/records/`. PR 50 replaces the folder-name rule before PR 51 needs its own folder |
-| **New notebooks change a known test failure.** PR 48's regression tool recognises the manifest test's failure by its exact message. A listed notebook without an accepted execution changes that message, and the tool then reports an unknown failure. Registering the execution restores it (both simulated) | PR 49 states its own expected message until Step 7B registers the executions. PR 48's file stays unchanged. For the OPAQUE notebook it is, before Git tracks the file: one item, *manifest notebook … `opaque_cascade.ipynb` is not a tracked notebook*. After that: three notebooks without an accepted execution instead of none, this one and the two of PR 48. Any other message is a real failure |
+| **New notebooks change a known test failure.** PR 48's regression tool recognises the manifest test's failure by its exact message. A listed notebook without an accepted execution changes that message, and the tool then reports an unknown failure. Registering the execution restores it (both simulated) | PR 49 states its own expected message until Step 7B registers the executions. PR 48's file stays unchanged. For the OPAQUE notebook it is, before Git tracks the file: one item, *manifest notebook … `opaque_cascade.ipynb` is not a tracked notebook*. After that: three notebooks without an accepted execution instead of none, this one and the two of PR 48. With the GLASS notebook it is the same message about `cascade_workbench/notebooks/glass_cascade.ipynb` before Git tracks it, and four notebooks after that. With the workshop of Step 5B it is that message twice, about `glass_cascade.ipynb` and `glass_stage2.ipynb`, and five notebooks after that. Any other message is a real failure |
+| **Two notebooks are called `glass_cascade.ipynb`**, the historical one of PR 39 and the new one. The archive of the latest executions puts every notebook at its root by its file name, so `notebook_packaging` refuses to build it once both have an accepted execution (tested) | Nothing to do now: the new one has none. Step 7B decides, before it registers one: a folder or another name in the archive, or no historical copy in it |
 | **The touched PR 44 files are sealed.** PR 47's Stage 3 calls five PR 44 modules (`stage3_r5`, `stage3_r6`, `stage3_weighting`, `stage3_optimization` and `stage3_simplification`). All of `feature_research/` is part of the PR 47 code identity, so a fix inside it breaks that identity | Fix a reproducible blocker at the workbench boundary with a focused check. Hand PR 50 whatever cannot be fixed there |
 | **The developer page forbade moving Stage 2 thresholds**, while the roadmap asks for exactly that experiment | The rule still binds registered policies and presets. A `custom` experiment gets a new identity and development status |
 | **The roadmap asks for voter contributions, and the models of OPAQUE have no terms of their own.** The accepted customer trace therefore states none | Step 4B uses XGBoost's own TreeSHAP values for the two boosted stages, and only there ([section 9](#9-notebooks)). The network and the router show inputs, scores, cuts and bands |
 | **An evaluation keeps measures and no curves**, and `steps.py` belongs to the identity of every stored experiment | `curves.py` enters one more outer scoring through the same function of the history, for a finished evaluation of the present results. No identity changes, and K stays |
+| **PR 47 keeps a rule as a set of conditions.** The order in which a set is read depends on the hash seed, so the sealed trace of a GLASS router lists them in another order from process to process | The conditions are sorted wherever a rule is shown, counted, digested or compared. The comparison of the outer traces sorts both sides first. Without that, two clean kernels gave another text (found with two hash seeds) |
+| **The seal and the stored router count the solver differently.** A router that was not proved was fitted twice, so the seal has 28 phases for it. The stored router has the 14 phases of its first fit | Each is shown for what it is. The bound and the rows come from the stored router, and the numbers over all contexts from the seal |
+| **The seal does not say whose gap it has.** It keeps one largest solver gap for each step, over the two phases of every search. The stored router has the gap of each phase | Where the router is open, both phases are shown with their own gaps. Where only the seal is at hand, its gap is shown and it is said that the phase is not on record |
+| **The recovery rules of PR 47 were not all used.** Rule R1 was registered for the router of `outer_1`. The seal shows that it was not needed: the new fit repeated itself and has the ordinary status `valid_unproven_documented`. Rule R2 was used in one fold each of the cross-fits of `pair_1_2`, `pair_1_3` and `pair_1_4` | The notebook, the guide and the review of an experiment say what the seal and the registered supplement say |
+| **The workbench cannot repeat those three cross-fits with the registered settings.** It is proved that no allowed inner Pass 1 exists there, and rule R2 is registered for named steps of PR 47's run | The engine keeps to the registered runners. A preview and a review say it before a code is given. A whole fold with a new search under the registered settings is possible for fold 0 alone, or with a fixed Stage 3 design, which is another experiment |
+| **The search of PR 47 asks a rule with two conditions for less than one with three.** It asks neither for the fewest rows nor for the share, and in Pass 2 not for the largest share of the rows either. The gates ask for the share later, and nobody asks for the rest | A rule counts as allowed if nothing refuses a rule of its length: the search, the evaluator and the gates. Every table of refusals says which question was not asked at a length |
+| **Settings of one pass reach the other.** The evaluator takes the smaller of the two supports for both passes, and the longest rule and the weight of the diversity are one setting. `stage2_dev.REQUIRES` of PR 48, written for its arbiter, does not say so | The workshop has a table of its own of what hangs on what. Two tests hold it against the router's code: each setting is changed once, and the three makers of the router say which settings they read |
+| **The forests that order the bins were not kept.** Without them a search cannot be made again with its own order | The bins are tried in one fixed order. That can only change which of several equally ranked rules is cut. Every search that is repeated is compared with its record, and a rule of the router that is not among the candidates is named |
+| **The rows of PR 48's arbiter lie outside the repository, under a name with a date** | They are looked for by the digest of their list of files, and then held against the tracked records row by row. Without them the workshop still runs, and says what is missing |
+| **The repository has two digests for arrays that look the same.** PR 47's store of nodes, in which PR 48 kept its runs, hashes the type and the shape with a stroke between them. PR 47's Stage 4 and the fits of PR 48 hash them without one. The first Windows run of Step 5B compared the outer streams of R-1 with the wrong one, and the fixture had the same mistake | Each record is compared by the function that wrote it. The fold of each outer row follows from tracked counts, so a test decides on the genuine record which digest and which order it has |
+| **The outer rows of PR 47 and PR 48 stand fold after fold, and not in the order of the population.** The manifest says so. Step 5B had put them into the other order, and the wrong digest had hidden it | The replay keeps the registered order, and holds the ids against PR 47's registration before it compares a stream |
+| **A generation record of PR 48 names only the reasons for which a rule was refused.** So made-up rows and PR 48's rows gave tables with other columns | The columns follow from the code of each search. A reason that this code does not know is an error |
+| **An experiment could fit all of Stage 2 or nothing.** The router that scores new rows took 39 minutes for `outer_0` in PR 47, and the cross-fit beside it 2 hours and 45 minutes | `stage="router"` limits a run to the one router. The code of the experiments (`steps.py`, `procedures.py`) is unchanged, so earlier results count as before |
 | **PR 47 added up its forests in several threads.** The last digit of such a sum depends on the order. Two runs that have to agree in every bit cannot work that way | The notebook uses one job, as the gate does. Its values differ from the stored ones by rounding, within the registered tolerance |
 
 ## 3. Reproduction gate
@@ -290,7 +304,7 @@ A trained model is compared bit by bit, because PR 47's procedures are seeded an
 
 **A step that fails has no result.** As soon as a step runs again, its earlier result no longer counts. If it fails, it and everything made from it are refused, and independent steps stay. After opening the models anew, a step stays valid only if the receipts and cuts of the models that it uses, the rows and the stored values are the same.
 
-**Completeness.** `opaque_cascade.outputs.json` lists every output with its tables, columns and arrays, and for every cell the figures and texts that it shows, in their order. An output that is not listed is refused. One that is missing, or a figure that is missing, too many or in another place, fails the run before the comparison. So nothing passes because both runs left it out.
+**Completeness.** The inventory beside each notebook (`opaque_cascade.outputs.json`, `glass_cascade.outputs.json`) lists every output with its tables, columns and arrays, and for every cell the figures and texts that it shows, in their order. An output that is not listed is refused. One that is missing, or a figure that is missing, too many or in another place, fails the run before the comparison. So nothing passes because both runs left it out.
 
 **Deterministic equality.** Two clean-kernel executions must agree exactly on:
 
@@ -300,7 +314,11 @@ A trained model is compared bit by bit, because PR 47's procedures are seeded an
 
 Timestamps, attempt IDs, durations, host paths and memory readings go to a separate metadata block, which is the only thing excluded. The list is closed. Rounding, reordering or masking a scientific value to make two runs agree is not allowed. The displayed text of every cell is compared as well. Where it shows such an element, a word stands in the place of that element alone, and the rest of the cell, table or sentence has to be the same. An explanation that names an attempt counts as text: only the ID in it is left out.
 
-**Contributions.** The values are XGBoost's `pred_contribs` for the stored Stage 3 and Stage 4 models. They have to add up to the raw margin, and its logistic function has to give the score. The gap may be up to trees × 2⁻²⁴ × the sum of the absolute parts. That is an acceptance criterion: its form follows the growth of rounding in 32-bit sums, and its size rests on trials with made-up rows, where the largest gap was 19% of it. It is no proven bound of the error. The gap that was found is reported beside it. On the accepted models it was at most 3.2% of the criterion in Stage 3 and 18.9% in Stage 4, for 400 rows of every fold. No comparison with the accepted cascade uses it, and two clean runs have to agree on contributions exactly. For Stage 4 the parts are also added up by the stage an input comes from. The four router inputs are one route in four forms, so only their sum is read as the router's part. None of it is a cause, an independent value or a reason to remove a stage.
+**Contributions of OPAQUE.** The values are XGBoost's `pred_contribs` for the stored Stage 3 and Stage 4 models. They have to add up to the raw margin, and its logistic function has to give the score. The gap may be up to trees × 2⁻²⁴ × the sum of the absolute parts. That is an acceptance criterion: its form follows the growth of rounding in 32-bit sums, and its size rests on trials with made-up rows, where the largest gap was 19% of it. It is no proven bound of the error. The gap that was found is reported beside it. On the accepted models it was at most 3.2% of the criterion in Stage 3 and 18.9% in Stage 4, for 400 rows of every fold. No comparison with the accepted cascade uses it, and two clean runs have to agree on contributions exactly. For Stage 4 the parts are also added up by the stage an input comes from. The four router inputs are one route in four forms, so only their sum is read as the router's part. None of it is a cause, an independent value or a reason to remove a stage.
+
+**Terms of GLASS.** Stages 1, 3 and 4 are sums, so what an input adds is a number of the model, and no method of attribution is used. The terms of the regression and the EBM come from PR 48's registered functions (`selective_cascade.model_evidence.contributions`), and those of the formula from the sealed formula. PR 48's limit of 1e-9 has this scope: the terms with the intercept against the model's own sum, in log-odds, and what is rebuilt from that sum, the probability of Stage 1 and the raw score of Stage 3, against the score of the stage. A call has to be the same unless its score lies within 1e-9 of the cut. The calibrated probability of the EBM is reported and decides nothing, because its map has steps. The margin of the formula is held to the same limit, and its call has none: positive only above 0. `Replay.verify` rebuilds the terms of Stages 1 and 3 for every row through `request_trace`, under the obligation that the gate has registered for it.
+
+**Rules and their solver.** Three groups of rows are kept apart: the fitting rows of Pass 1, those of Pass 2, which were left by a Pass 1 of another inner fold, and the outer rows. What the rules reached on the first two comes from the evidence that PR 47 stored with the router, and the counts are made again from the stored bins and have to agree. Leakage and recall are shares of all fitting subscribers, as PR 37 registered them. Which rows Pass 2 was chosen on is decided by one function from the records of the fit, for every exhibit. Contradicting records are refused, and missing ones are reported as missing. Wherever a router is shown, its solver is too, for each of its two objectives by itself: proved, or stopped with the gap that CBC recorded, or without a recorded gap. For the first objective, most rows, the bound and the open share stand beside it. The open share is (bound − rows) / bound, the measure of PR 47's rule R1, and it says nothing about the second objective, the best among equal sets. The seal has one largest gap for both. For the five routers of the accepted run it is between 0.25 and 0.91, and none of them is proved optimal.
 
 **Privacy.** Executed copies, all outputs, the comparison and every error message stay on the machine that made them, outside the repository. What may leave it is chosen by name: digests, counts, outcomes of comparisons, and the tables and pictures of sums that the inventory marks. After a failure these are the cell, the step, the fold, the kind of error, registered field names, and how many values differ by which order of magnitude. No kind of error is trusted to have a harmless message.
 
@@ -315,14 +333,62 @@ Timestamps, attempt IDs, durations, host paths and memory readings go to a separ
 | Do calls and counts fit PR 47's own record? | 5,502 positive and 26,531 negative calls. Under the kept policy 4,399 positive, 19,098 negative and 8,536 withheld, with the coverage, precision, recall and NPV that Step 5B recorded |
 | What does a failure say outside? | Cell, kind of error, stage, fold and field. Eight kinds of errors named a made-up customer, and no entry of the package did (`step4b_20261229_151240`) |
 
-**Inherited defect.** `research_logs/pr48/glass_stage2_development.ipynb`, cell `g2dev-18`, calls `dict(fold=k, **d)` twice. Each generation record already holds `fold`, so both calls raise a `TypeError`. The error was reproduced from the tracked G-2 and R-1 locks, and all 20 records (10 each) agree with their enclosing fold. The integration checks that agreement and stops on a contradiction. Acceptance is in Step 5B. The notebook and the sealed helpers stay unchanged.
+**Accepted run of the GLASS notebook** (`step5a_20261230_123811`, Windows, [record](../cascade_workbench/records/step5a_acceptance.json)).
+
+| Question | Answer |
+|---|---|
+| Do the single stages repeat PR 47? | 27 of 27 registered comparisons hold. The largest difference is 1.8 × 10⁻¹⁵. The terms of Stages 1 and 3 add up to the scores without any difference |
+| Do two clean kernels agree? | 79 outputs with 4,783,158 values, 29 figures and the text of 89 cells. None differs |
+| Is the solver reported as it ended? | 62 of 70 phases of the five routers are proved, and none of the five routers in both phases of all its searches. The largest gap of each equals the sealed one |
+| What about OPAQUE on the changed code? | The same 68 digests as in Step 4B, with 4,007,974 values |
+| Was anything fitted or scored? | No fit, no attempt, no outer scoring, K stays 0 |
+| What does a failure say outside? | Nine kinds of errors named a made-up customer, and no entry of the package did (`step5a_20261230_142953`) |
+
+**Inherited defect.** `research_logs/pr48/glass_stage2_development.ipynb`, cell `g2dev-18`, calls `dict(fold=k, **d)` twice. Each generation record already holds `fold`, so both calls raise a `TypeError`. The error was reproduced from the tracked G-2 and R-1 locks, and all 20 records (10 each) agree with their enclosing fold. The integration (`stage2/archive.py`) reads both, and stops with both folds in its message where they differ. Tests cover all 20 tracked records, a contradictory one, and missing and malformed entries. The notebook and the sealed helpers are unchanged.
 
 ## 10. GLASS Stage 2 laboratory
 
-- **Two populations.** The main cascade's router sees the whole fitting pool. R-1 sees only what an EBM filter leaves unresolved, and its frontier does not transfer. Every output names its population and base profile.
-- **Extraction.** The sealed routers should hold the Pass 2 remainder mask, which gives the main cascade's population without a fit. Confirm this on the Windows store. If it is absent, each outer context needs a confirmed router refit of 28–50 minutes.
-- **Inputs.** The R-1 replay also needs PR 48's zero-fit extraction, which lies in the evidence folder outside Git.
-- **Solver.** All 32 sealed GLASS router nodes contain time-limited phases (248 of 2,682 unproven), so a refit may select other rules.
+`cascade_workbench/stage2/` and [`glass_stage2.ipynb`](../cascade_workbench/notebooks/glass_stage2.ipynb), accepted on Windows in Step 5B ([acceptance record](../cascade_workbench/records/step5b_acceptance.json)). [How it is built](../cascade_workbench/README.md#the-workshop-of-the-glass-router).
+
+- **Two populations.** The main cascade's router sees the whole fitting pool. R-1 sees only what an EBM filter leaves unresolved, and its frontier does not transfer. Every output names its system, baseline, fold and rows, and a comparison across them is refused.
+- **Rows of Pass 2.** The sealed routers hold them as a mask. It is checked as Step 5A does, and then made again: the features of the inner folds from the raw rows, the stored inner rules, and what these leave. No fit is needed for it. If the evidence were missing, one fit of the router of that context would make it again.
+- **PR 48's rows.** The replay of R-1 needs PR 48's zero-fit extraction, which lies in the evidence folder outside Git. It is found by its digest and only read.
+- **What runs without a fit.** The candidates of both passes, by PR 37's generator. Every set of up to three of them, counted in full. R-1's rows, rules, routes, measures, lock, candidates and outer decisions, each against its record.
+- **What needs a confirmation.** PR 47's solver, one search at a time and at most 10 minutes for each. The analysis of both passes, which makes 40 to 75 lists of candidates. A fit, which is an experiment.
+- **Solver.** All 32 sealed GLASS router nodes contain time-limited phases (248 of 2,682 unproven), so a refit may select other rules. The report of a refit counts what differs and applies no tolerance, because none is registered.
+
+**Does a more careful Pass 1 help Pass 2?** Three answers are there without a new search. They follow from the accepted run by arithmetic:
+
+- The final Pass 1 takes 2,121 to 5,252 rows in the five folds, and at least 95 of 100 have to be non-subscribers. So it loses at most 106 to 262 of about 2,960 subscribers, 3.6% to 8.9%. No inner Pass 1 loses more than 9.0%. All 30 searches are proved in both phases, and the limit does not touch the candidates. So under a limit of 10% or 12.5% no allowed set is better than the recorded one, and the workbench uses it again. That is no promise about a new fit: nobody has counted whether other sets are as good, an inner one of those could take other rows of the fold that it had not seen, and the search of Pass 2 ended by the clock in every fold. In `outer_1` the same fit once more gave other rules for Pass 2.
+- A limit of 7.5% can matter in fold 0 alone. One of 5% can matter in every fold, in fold 1 only for the inner Pass 1. A larger share of non-subscribers can matter everywhere. The fitting counts below measure the effect of each change separately.
+- PR 48 answered it for its own rows with the solver. With no Pass 1 at all, the best Pass 2 found 3 to 6 subscribers more, in the three folds where both answers are proved. That is about other rows and does not transfer.
+
+**Windows evidence, 1 January 2027.** Two clean executions of each notebook agreed exactly on the scientific outputs. The workshop reused the completed kernels after the validator authenticated the extraction remark and its contents. Both cascade notebooks also matched the Step 5A outputs. Runtime and paths are separate.
+
+| Notebook | Cells | Figures | Values compared | Differences |
+|---|---:|---:|---:|---:|
+| GLASS | 89 | 29 | 4,783,158 | 0 |
+| OPAQUE | 78 | 21 | 4,007,974 | 0 |
+| Stage 2 workshop | 52 | 13 | 63,877 | 0 |
+
+The workshop matched 192 of 192 R-1 comparisons with one fold’s searches. The full command matched 232 of 232 across all five folds, with zero fits and zero solver starts. All 25 recorded rules were regenerated. The enumeration up to three rules recovered six of ten recorded sets. It does not reproduce every choice of a time-limited solver.
+
+**Main GLASS, fitting rows only.** The separate interaction run changed one control at a time. It counted 15 settings including reference rows and the diagnostic without Pass 1, across five overlapping fitting pools. It used recorded solutions where justified and otherwise counted sets of up to three rules. All 30 applicable proved searches matched. No fit or solver ran. These are mean counts per fold, with changes relative to the reference. Precision is the mean observed share among rows taken by Pass 2.
+
+| Single change | Net subscribers found by Pass 2 | Range by fold | Precision | Rows uncertain |
+|---|---:|---:|---:|---:|
+| Reference (15% leakage cap, 95% NPV floor, 30% precision floor) | 0 | 0 to 0 | 30.3% | 34.3% |
+| Pass 1 leakage cap 7.5% | +0.8 | 0 to +4 | 30.4% | 34.2% |
+| Pass 1 leakage cap 5% | +26.6 | −5 to +75 | 30.2% | 34.5% |
+| Pass 2 precision floor 27.5% | +52.8 | +13 to +103 | 28.3% | 30.4% |
+| Pass 2 precision floor 25% | +115.0 | +13 to +217 | 26.1% | 28.2% |
+| Without Pass 1 | −27.4 | −68 to +16 | 30.1% | 39.7% |
+
+At 5%, the Pass 2 pool gained 1,917 rows including 97 subscribers and lost 18.4 rows including 2.6 subscribers on average. Pass 2 took 33.2 of the newly available subscribers. Changes among retained rows brought the net gain to 26.6. The five net changes were +54, +2, −5, +75 and +7. Tightening Pass 1 can help, but the effect varied by fold.
+
+The 95.5% NPV floor left fold 1 without a router in this enumeration. At 95.7% this happened in folds 1–4. These five missing results are undefined. A larger set might work. The diagnostic without Pass 1 separately counts the full pool. The [record](../cascade_workbench/records/step5b_acceptance.json) lists every setting in fold order. These observations establish neither a joint optimum nor a gain in final decisions. Keep the reference unchanged. PR 53 can test the trade-off under a registered selection procedure.
+
+**Separate diagnostic refit.** For `outer_0`, the stored refit matched all seven ordered rule sets, their solver states and gaps, all 25,627 fitting routes and the 20,946 rows used to choose Pass 2. Both fits stopped four of 28 phases at the time limit. Native calls and margins agreed on all 6,406 outer rows without reading outer labels. The original comparison collapsed lowercase routes into `uncertain`. Discard that outer table. The closeout compares the models again, checks sealed routes against the stored stream and records the corrected cross-tabulation separately. This single refit does not establish repeatability across folds.
 
 ## 11. Reference artifact distribution
 
@@ -368,7 +434,7 @@ The known parts come to about 90 MiB. Pair-context models are not needed: Stage 
 |---|---|---|---|
 | Identity and fit-free checks | Authentic, recorded | Authentic. CRLF checkouts are a simulation | None |
 | PR 44 tests | Authentic, recorded | Authentic with fits blocked: 57 pass, 26 need a fit and were not assessed | None |
-| Replay, notebooks, artifact loading | Authentic, recorded: PR 47, PR 48, and the OPAQUE notebook in two clean kernels (Step 4B) | Needs the artifacts. The OPAQUE notebook agreed with itself on made-up rows | Needs the artifacts |
+| Replay, notebooks, artifact loading | Authentic, recorded: PR 47, PR 48, and the OPAQUE notebook in two clean kernels (Step 4B) | Needs the artifacts. Both notebooks agreed with themselves on made-up rows | Needs the artifacts |
 | GLASS fits | Authentic, recorded | Other solver binary; parity not expected | Static: PuLP 3.3.2 bundles CBC for Intel only |
 | Experiments (Step 3B) | Authentic, recorded: synthetic rows for both arms, one real OPAQUE context | Authentic on synthetic rows. OPAQUE models differ from Windows | None |
 
@@ -396,11 +462,11 @@ Recorded Windows node times, Stages 1–3 only.
 | 2 | 1 | Gate for both arms (the 50 scoring requests took 9 minutes of node time); Phase 1 identity check |
 | 3 | 2 | Fixture training; isolation cases, including junctions; XGBoost-only change; OPAQUE `outer_0` refit |
 | 4 | 3 | OPAQUE notebook in two clean kernels |
-| 5 | 3, 4 | GLASS notebook twice; Stage 2 extraction and R-1 replay; one GLASS router refit |
+| 5 | 3, 4 | GLASS notebook twice, and OPAQUE twice again on the changed shared code; Stage 2 extraction and R-1 replay; one GLASS router refit |
 | 6 | 4, 5 | One zero-fit policy grid; the research edition twice |
 | 7 | 6 | Full regression; artifact audit; fresh-clone acceptance |
 
-One run of the OPAQUE notebook on the accepted results took 289 and 281 seconds and at most 1.0 GB of memory.
+One run of the OPAQUE notebook on the accepted results took 289 and 281 seconds and at most 1.0 GB of memory, and one of the GLASS notebook 295 and 297 seconds and at most 0.9 GB.
 
 ## 15. Evidence for Commit 1
 
@@ -426,25 +492,25 @@ Windows confirmation was part of the application instructions of that commit.
 
 The 25 items of the earlier PR 49 section, in its order, then the deferred items and the requirements added at adoption.
 
-*State* is the one after Commit 4. *Done* rests on the acceptance records of Steps [2B](../cascade_workbench/records/step2b_acceptance.json), [3B](../cascade_workbench/records/step3b_acceptance.json), [4A](../cascade_workbench/records/step4a_acceptance.json) and [4B](../cascade_workbench/records/step4b_acceptance.json), and for Step 2A on the run that the roadmap names. A cell with two halves names what is still missing.
+*State* follows Step 5B. *Done* rests on the acceptance records of Steps [2B](../cascade_workbench/records/step2b_acceptance.json), [3B](../cascade_workbench/records/step3b_acceptance.json), [4A](../cascade_workbench/records/step4a_acceptance.json), [4B](../cascade_workbench/records/step4b_acceptance.json) [5A](../cascade_workbench/records/step5a_acceptance.json) and [5B](../cascade_workbench/records/step5b_acceptance.json), and for Step 2A on the run that the roadmap names. A cell with two halves names what is still missing.
 
 | # | Requirement | Step | State |
 |---|---|---|---|
-| 1 | Concise stage summaries | 4B, 5A | OPAQUE done, GLASS open |
+| 1 | Concise stage summaries | 4B, 5A | Done |
 | 2 | Shared plotting and diagnostics | 4A | Done |
-| 3 | Architecture diagrams, contributions, performance | 4A, 4B, 5A | OPAQUE done. For GLASS the diagram, the performance, the rules and the terms of one customer are done, and the notebook is open |
-| 4 | Routing shown separately from the final action | 4B, 5A | OPAQUE done, GLASS open |
-| 5 | Coverage, calibration and stage diagnostics | 4B, 5A | OPAQUE done, GLASS open |
+| 3 | Architecture diagrams, contributions, performance | 4A, 4B, 5A | Done |
+| 4 | Routing shown separately from the final action | 4B, 5A | Done |
+| 5 | Coverage, calibration and stage diagnostics | 4B, 5A | Done |
 | 6 | Labelled controls with their dispositions | 2A | Done |
 | 7 | Consolidated Training Research; tables for PR 51 | 6B | Open |
 | 8 | Phase 1 reproduction | 2B, 7A | Identity verified. Step 7A repeats it |
 | 9 | Artifact manifests and loaders | 2A | Done |
-| 10 | Clean-kernel executions and verified reproduction | 4B, 5B, 7A | OPAQUE done. GLASS, the Stage 2 laboratory and the final repetition are open |
+| 10 | Clean-kernel executions and verified reproduction | 4B, 5A, 5B, 7A | Done for all three notebooks. Step 7A repeats them |
 | 11 | Three- and four-stage configuration, traces, preset status | 3A | Done |
 | 12 | Freeze and tag | 7B | Open |
-| 13 | Corrected execution for both arms | 4B, 5A | OPAQUE done, GLASS open |
-| 14 | Stage 2 development notebook integrated | 5B | Open |
-| 15 | Direct parameters and rejection reporting | 3A, 5B | Parameters done, rejection reporting open |
+| 13 | Corrected execution for both arms | 4B, 5A | Done |
+| 14 | Stage 2 development notebook integrated | 5B | Done |
+| 15 | Direct parameters and rejection reporting | 3A, 5B | Done |
 | 16, 23 | Isolated experimental artifacts | 3B | Done |
 | 17 | Reproduction gate | 2B | Done |
 | 18 | Historical path kept and labelled | 2A, 7B | Kept and labelled. Step 7B reconciles the entry points |
@@ -456,11 +522,13 @@ The 25 items of the earlier PR 49 section, in its order, then the deferred items
 | 25 | Safeguards against overfitting and multiplicity: no outer feedback, matched effort, no promotion without registration | 3B, 6A | Counting and isolation done, search open |
 | Deferred | Cross-platform compatibility | 2B, 6C | Paths and line endings of the new code checked, evaluation open |
 | Deferred | Lightweight GLASS utility | Optional. Step 3B covers running and history | Not planned here |
-| Added | `g2dev-18` correction | 5B | Open |
-| Added | Training-path validation | 3B, 5B | Both arms on synthetic rows and one real OPAQUE context done. One real GLASS router context is open |
+| Added | `g2dev-18` correction | 5B | Done on tracked records with matching and contradictory fold tests |
+| Added | Training-path validation | 3B, 5B | Done on fixtures for both cascades and on one real OPAQUE context and one real GLASS router |
 | Added | Separate identities and counts | 3B | Done |
 | Added | Isolation through aliases, interruptions and concurrency | 3B | Done |
-| Added | Deterministic equality | 4B, 5B, 7A | OPAQUE done, the others open |
+| Added | Deterministic equality | 4B, 5A, 5B, 7A | Done for all three notebooks. Final repetition in Step 7A |
+| Added | Solver status wherever a router is shown, and PR 47's recovery explained before a code is given | 5A | Done |
+| Added | Whether a more careful Pass 1 helps Pass 2, answered without a search for settings | 5B | Done on fitting rows. See [section 10](#10-glass-stage-2-laboratory) |
 | Added | Artifact audit and fresh-clone acceptance | 7B | Open |
 | Added | New notebooks as the primary entry points | 7B | Open |
 

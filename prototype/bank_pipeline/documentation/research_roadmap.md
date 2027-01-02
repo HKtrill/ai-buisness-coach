@@ -105,7 +105,7 @@
 
 #### Step 4B — OPAQUE cascade notebook
 
-*Accepted on the research machine on 29 December 2026 (run `step4b_20261229_141314`, and `step4b_20261229_151240` for failures).* [Acceptance](../cascade_workbench/records/step4b_acceptance.json) · [Notebook](../cascade_workbench/notebooks/opaque_cascade.ipynb) · [How it is built](../cascade_workbench/README.md#the-notebook-and-its-stages)
+*Accepted on the research machine on 29 December 2026 (run `step4b_20261229_141314`, and `step4b_20261229_151240` for failures).* [Acceptance](../cascade_workbench/records/step4b_acceptance.json) · [Notebook](../cascade_workbench/notebooks/opaque_cascade.ipynb) · [How it is built](../cascade_workbench/README.md#the-notebooks-and-their-stages)
 
 - [x] Execute the corrected MLP, two-pass RF router, XGBoost and Meta-XGBoost stage by stage from raw training rows, using the as-of features. Default to zero-fit replay, and offer the genuine training and cross-fitting path on confirmation. Mark replay, inference and training on every result.
 - [x] Use the [twelve-section structure](pr49_planning.md#9-notebooks). Keep each stage in its own cells, so it can be inspected, configured and executed on its own where supported. Do not hide the cascade behind one orchestration cell.
@@ -121,17 +121,21 @@
 
 #### Step 5A — GLASS cascade notebook
 
-- [ ] Execute the corrected LR, two-pass symbolic router, EBM and weighted formula in the same structure. Show fired rules, EBM terms, formula contributions and the reconstructed decision, with the registered trace tolerance.
-- [ ] Report solver status and gap wherever a router is shown. Explain the PR 47 recovery rules before training a context that needed them.
+*Accepted on the research machine on 30 December 2026 (run `step5a_20261230_123811`, and `step5a_20261230_142953` for failures).* [Acceptance](../cascade_workbench/records/step5a_acceptance.json) · [Notebook](../cascade_workbench/notebooks/glass_cascade.ipynb) · [How it is built](../cascade_workbench/README.md#the-notebooks-and-their-stages) · [Guide](developer_guide.md#17-work-in-the-glass-notebook)
+
+- [x] Execute the corrected LR, two-pass symbolic router, EBM and weighted formula in the same structure. Show fired rules, EBM terms, formula contributions and the reconstructed decision, with the registered trace tolerance.
+- [x] Report solver status and gap wherever a router is shown. Explain the PR 47 recovery rules before training a context that needed them.
 
 #### Step 5B — Stage 2 development environment
 
-- [ ] Integrate the [PR 48 Stage 2 development notebook](../research_logs/pr48/glass_stage2_development.ipynb) through its existing functions: Pass 1 and Pass 2 controls, zero-fit replay, the exhaustive frontier, optional ILP solving, and fitting-side experiments only on explicit confirmation.
-- [ ] Correct its inherited display defect in the new integration. In cell `g2dev-18`, two uses of `dict(fold=k, **d)` raise a `TypeError` because the generation records already contain `fold`. Check that each recorded fold agrees with its enclosing fold and stop on a contradiction. Leave the historical notebook and sealed helpers unchanged.
-- [ ] Extract the main cascade's Pass 2 population from the sealed routers. Keep it separate from the GLASS-A0 filter remainder on every output. R-1's frontier describes the latter and does not transfer.
-- [ ] Report rejected candidates by gate with G-1's recorder, together with rule coverage, overlap, subscriber leakage and the complete-candidate versus locked-policy result. Check score-predicate edges against outer calibrated scores.
-- [ ] Support manual exploration around Pass 2 union precision 0.25–0.33 and Pass 1 union NPV 0.95–0.957, showing the active baseline beside each value. The main cascade uses 0.30 and 0.95, GLASS-A0 0.33 and 0.957, and R-1 0.20 and 0.95. These are examples, not adopted settings ([R-1 outcome](../research_logs/pr48/step4a/glass_r1.md#167-what-r-1-establishes)).
-- [ ] Extend the [developer guide](developer_guide.md) with the GLASS notebook and the Stage 2 development environment.
+*Accepted on Windows on 1 January 2027.* See the [acceptance record](../cascade_workbench/records/step5b_acceptance.json) and [results by setting](pr49_planning.md#10-glass-stage-2-laboratory). [Notebook](../cascade_workbench/notebooks/glass_stage2.ipynb) · [How it is built](../cascade_workbench/README.md#the-workshop-of-the-glass-router) · [Guide](developer_guide.md#18-work-on-the-rules-of-glass)
+
+- [x] Integrate the [PR 48 Stage 2 development notebook](../research_logs/pr48/glass_stage2_development.ipynb) through its existing functions: Pass 1 and Pass 2 controls, zero-fit replay, the exhaustive frontier, optional ILP solving, and fitting-side experiments only on explicit confirmation.
+- [x] Correct its inherited display defect in the new integration. In cell `g2dev-18`, two uses of `dict(fold=k, **d)` raise a `TypeError` because the generation records already contain `fold`. Check that each recorded fold agrees with its enclosing fold and stop on a contradiction. Leave the historical notebook and sealed helpers unchanged.
+- [x] Extract the main cascade's Pass 2 population from the sealed routers. Keep it separate from the GLASS-A0 filter remainder on every output. R-1's frontier describes the latter and does not transfer.
+- [x] Report rejected candidates by gate with G-1's recorder, together with rule coverage, overlap, subscriber leakage and the complete-candidate versus locked-policy result. Check score-predicate edges against outer calibrated scores.
+- [x] Support manual exploration around Pass 2 union precision 0.25–0.33 and Pass 1 union NPV 0.95–0.957, showing the active baseline beside each value. The main cascade uses 0.30 and 0.95, GLASS-A0 0.33 and 0.957, and R-1 0.20 and 0.95. These are examples, not adopted settings ([R-1 outcome](../research_logs/pr48/step4a/glass_r1.md#167-what-r-1-establishes)).
+- [x] Extend the [developer guide](developer_guide.md) with the GLASS notebook and the Stage 2 development environment.
 
 **Acceptance.** The notebook meets the Commit 4 criteria. In addition:
 

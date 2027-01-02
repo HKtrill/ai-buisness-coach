@@ -113,10 +113,11 @@ class Evidence:
 
     def __init__(self, arm: str, title: str, folds: Sequence[int], *, x=None, frame: Optional[pd.DataFrame] = None, y: Optional[np.ndarray] = None,
                  why: str = "", worth: str = "", because: str = "", result: Optional[Mapping[str, Any]] = None, modes: Mapping[str, str] = MappingProxyType(
-                     {}), population: str = "", recorded: Optional[Mapping[str, Any]] = None):
+                     {}), population: str = "", recorded: Optional[Mapping[str, Any]] = None, proofs: Optional[Mapping[int, Any]] = None):
         self.arm, self.title, self.folds, self.x, self.why, self.worth, self.because = arm, title, _distinct_folds(folds), x, why, worth, because
         self.population, self.modes, self.result, self.recorded, self._stagewise = population, dict(modes), result or {}, recorded, None
         self._frame, self._y = frame, y
+        self.proofs = proofs                                         # what the solver has proved about each router of GLASS, where the routers are open
         if frame is not None:
             self._look()
 

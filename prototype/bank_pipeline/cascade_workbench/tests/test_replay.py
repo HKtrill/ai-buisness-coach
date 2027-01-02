@@ -629,9 +629,8 @@ def test_the_comparison_record_for_outside_has_no_row_and_no_value_of_one(done):
 
 # =========================================================================== configurations and policies
 def test_what_a_run_cannot_replay_is_refused_with_a_reason(lab):
-    for x, said in ((ACTIVE, "needs an experiment and not a WorkbenchConfig"), (lab.experiment(W.reference("glass"), fold=0), "covers the stages of OPAQUE"), (
-            lab.experiment(ACTIVE, context="outer_0"), "one context has no Stage 4"), (lab.experiment(ACTIVE.without_stage2(), fold=0) if hasattr(
-                ACTIVE, "without_stage2") else ACTIVE, "leaves out Stage 2|not a WorkbenchConfig")):
+    for x, said in ((ACTIVE, "needs an experiment and not a WorkbenchConfig"), (lab.experiment(ACTIVE, context="outer_0"), "one context has no Stage 4"), (
+            lab.experiment(ACTIVE.without_stage2(), fold=0) if hasattr(ACTIVE, "without_stage2") else ACTIVE, "leaves out Stage 2|not a WorkbenchConfig")):
         with pytest.raises(ReplayError, match=said):
             Replay(x)
 

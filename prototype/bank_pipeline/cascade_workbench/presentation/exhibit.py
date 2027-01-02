@@ -83,8 +83,9 @@ class Scope(NamedTuple):
 
 
 class Column(NamedTuple):
-    """How a column is shown: its heading, and ``text``, ``count``, ``signed``, ``share``, ``score``, ``value``, ``number`` or ``time`` for its cells. A cell
-    without a content is *undefined* where a ratio or a count has none, and ``-`` where nothing was recorded (``value``, ``number`` and ``time``)."""
+    """How a column is shown: its heading, and ``text``, ``count``, ``signed``, ``share``, ``score``, ``value``, ``number``, ``part``, ``mean`` or ``time``
+    for its cells. A cell without a content is *undefined* where a ratio or a count has none, and ``-`` where nothing was recorded (``value``, ``time``,
+    ``mean``, which is a mean of counts, ``number``, which is a count otherwise, and ``part``, which is a share)."""
     key: str
     head: str
     kind: str = "text"
@@ -95,15 +96,17 @@ def cell(value: Any, kind: str) -> str:
     if isinstance(value, np.generic):
         value = value.item()
     if value is None or value is pd.NA or isinstance(value, float) and math.isnan(value):
-        return "" if kind == "text" else "-" if kind in ("time", "value", "number") else UNDEFINED
+        return "" if kind == "text" else "-" if kind in ("time", "value", "number", "part", "mean") else UNDEFINED
     if isinstance(value, float) and math.isinf(value):               # the cut at the start of a curve, which lets no row through
         return "infinite" if value > 0 else "minus infinite"
     if kind in ("count", "number"):
         return f"{value:,.0f}"
     if kind == "signed":
         return f"{value:+,.0f}" if float(value).is_integer() else f"{value:+.4f}"
-    if kind == "share":
+    if kind in ("share", "part"):
         return f"{value:.1%}"
+    if kind == "mean":
+        return f"{round(value, 1) + 0.:,.1f}"                        # no minus in front of a zero
     if kind == "score":
         return f"{value:.4f}"
     if kind == "time":

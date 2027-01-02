@@ -41,11 +41,21 @@ two as if they came from the same features.
 | How to use it | [Phase 1 contracts](#4-phase-1-notebook-contracts), the [reproduction record](pr49_planning.md#4-phase-1-reproduction) and its [identity check](../cascade_workbench/README.md#phase-1-identity) | [`cascade_workbench`](../cascade_workbench/README.md): the comparison manifest, authenticated loaders and the reproduction gate |
 
 The new layer lists the historical files too, and checks them by their bytes only: they also hold held-out labels,
-predictions or metrics. The first notebook on this layer is
-[`cascade_workbench/notebooks/opaque_cascade.ipynb`](../cascade_workbench/notebooks/opaque_cascade.ipynb). It runs the corrected OPAQUE
-cascade stage by stage from its stored models ([guide](developer_guide.md#16-work-in-the-opaque-notebook)), and was accepted on
-Windows ([record](../cascade_workbench/records/step4b_acceptance.json)). The one for GLASS is a later step of PR 49. Until PR 49 closes,
-G and B stay the documented entry points of Phase 1.
+predictions or metrics. Three notebooks stand on this layer. Two run their corrected cascade stage by stage from the stored models, and
+the third is the workshop of the GLASS router. None of them fits anything by itself:
+
+- [`cascade_workbench/notebooks/opaque_cascade.ipynb`](../cascade_workbench/notebooks/opaque_cascade.ipynb)
+  ([guide](developer_guide.md#16-work-in-the-opaque-notebook)), accepted on Windows
+  ([record](../cascade_workbench/records/step4b_acceptance.json));
+- [`cascade_workbench/notebooks/glass_cascade.ipynb`](../cascade_workbench/notebooks/glass_cascade.ipynb)
+  ([guide](developer_guide.md#17-work-in-the-glass-notebook)), accepted on Windows
+  ([record](../cascade_workbench/records/step5a_acceptance.json)). It shares its file name with G and nothing else: G is
+  `glass_pipeline/glass_cascade.ipynb`, the historical path;
+- [`cascade_workbench/notebooks/glass_stage2.ipynb`](../cascade_workbench/notebooks/glass_stage2.ipynb)
+  ([guide](developer_guide.md#18-work-on-the-rules-of-glass)), accepted on Windows in PR 49 Step 5B ([acceptance record](../cascade_workbench/records/step5b_acceptance.json)). It takes the place of
+  `research_logs/pr48/glass_stage2_development.ipynb` for work on the rules. The historical notebook stays unchanged.
+
+Until PR 49 closes, G and B stay the documented entry points of Phase 1.
 
 ---
 
@@ -140,7 +150,9 @@ The output-free PR 46 sections read the authenticated checkpoint. The [research 
 
 ### 2.3 GLASS Cascade (PR 48)
 
-Planned as PR 48 and now part of PR 49. The cells below are the historical path (section 1.1).
+Planned as PR 48 and now part of PR 49, whose notebook of the corrected cascade is `cascade_workbench/notebooks/glass_cascade.ipynb`,
+with `glass_stage2.ipynb` beside it for the rules.
+The cells below are the historical path (section 1.1).
 
 **Responsibilities:** the final interpretable cascade architecture, stage responsibilities,
 inference behavior, diagnostics, and presentation.
@@ -298,7 +310,7 @@ PR 42, Step 6B. A notebook exists in three forms:
 | F | one copy per accepted PR 42 run (`research_logs/pr42/feature_contract_recommendations.md`, section 1), named `<run_id>_feature_research_executed.ipynb` except the first three (below). The current one is the manifest's `current` for F: Step 6C's final run once it is registered | `C:\Users\phill\projects\notebook_outputs\pr42\` (outside the repository) | the run's record in `research_logs/pr42/<run_id>/`, intact against its sidecar, with the run id in the notebook's saved outputs |
 | `feature_research/training_research.ipynb` | one copy per PR's final clean-kernel run, named `<run_id>_training_research_executed.ipynb`: PR 43 `c2_20261126_231759`, PR 44 `c6_20261130_151231`, PR 45 its Commit 6 freeze run. PR 46 reserves `c6_20261208_153446_training_research_executed.ipynb` for a successful full Windows clean-kernel execution against the accepted Step 6A checkpoint. Register it as current and in snapshot `pr46` after validation | `C:\Users\phill\projects\notebook_outputs\` (outside the repository) | the run's record (`nested_references`, `f10_evaluation`, `artifact_freeze` or `pr46_checkpoint`): its run id and content digest |
 | `research_logs/pr48/final_evidence.ipynb` (PR 48 evidence, fits nothing) and `research_logs/pr48/glass_stage2_development.ipynb` (Stage 2 development) | none | — | output-free by design, listed with the reason. PR 48 Commit 6 executes the first one twice in clean kernels; the copy is in that run's evidence archive |
-| `cascade_workbench/notebooks/opaque_cascade.ipynb` (PR 49, fits nothing) | none yet | — | output-free by design, listed with the reason. `python -m cascade_workbench.kernels` executes it twice in clean kernels. The copies hold rows of customers and stay on the machine that made them. PR 49 Step 7B registers an accepted execution |
+| `cascade_workbench/notebooks/opaque_cascade.ipynb`, `glass_cascade.ipynb` and `glass_stage2.ipynb` there (PR 49, fit nothing) | none yet | — | output-free by design, listed with the reason. `python -m cascade_workbench.kernels` executes each twice in clean kernels. The copies hold rows of customers and stay on the machine that made them. PR 49 Step 7B registers accepted executions |
 | `prototype/churn_pipeline/notebooks/*.ipynb` | none | — | listed with the reason they have none |
 
 The validation commands of the first three PR 42 runs named their copies differently (Step 6C). The records

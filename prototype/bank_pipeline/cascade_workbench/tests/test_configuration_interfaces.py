@@ -289,10 +289,11 @@ def test_the_guide_covers_what_a_developer_can_do_and_nothing_that_does_not_exis
         assert hasattr(Experiments, name), name
     for name in re.findall(r"\b(?:policy|trees|whole)\.(\w+)\(", code):
         assert hasattr(Experiment, name), name
-    # whatever fits, reads the accepted results or follows from it says so in its first line, and is left out here
+    # whatever fits, starts a solver, reads the accepted results or follows from it says so in its first line, and is left out here
     for e in found:
-        assert e.held or not re.search(r"\.(run|evaluate)\(.*confirm|\.evaluate\(|experiment (run|evaluate)", e.code), f"line {e.line}"
-        assert e.code.startswith("# Fits models: ") or "--confirm" not in e.code and "confirm=" not in e.code, f"line {e.line}"
+        solves = e.stages == "workshop" and "starts the solver" in e.code.partition("\n")[0]
+        assert e.held or solves or not re.search(r"\.(run|evaluate)\(.*confirm|\.evaluate\(|experiment (run|evaluate)", e.code), f"line {e.line}"
+        assert e.code.startswith("# Fits models: ") or solves or "--confirm" not in e.code and "confirm=" not in e.code, f"line {e.line}"
     assert sum(e.code.startswith("# Fits models: ") for e in found) >= 2
 
 

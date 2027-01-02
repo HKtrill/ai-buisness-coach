@@ -19,6 +19,7 @@ import json
 import os
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Optional, Sequence
 from unittest import mock
 
 import numpy as np
@@ -129,15 +130,24 @@ def scripted() -> EX.Settings:
         k: dict(v, rule_search=list(SEGMENTS), provider=provider) if isinstance(v, dict) else provider for k, v in out.describe.items()})
 
 
-def narrow() -> EX.Settings:
-    """``settings``, with the genuine rule search and CBC on 9 of the 29 bins (``COLUMNS``). A router fit then takes seconds and not half a minute, so
-    every setting of the router can have a fit of its own."""
+def narrow(columns: Optional[Sequence[str]] = None) -> EX.Settings:
+    """``settings``, with the genuine rule search and CBC on a few of the 29 bins (``COLUMNS`` are 9). A router fit then takes seconds and not half a
+    minute, so every setting of the router can have a fit of its own."""
     import glass_pipeline.glass_router.pipeline.crossfit as crossfit
+    out, provider, columns = settings(), f"{HERE}:narrow", tuple(columns or COLUMNS)
+    crossfit.GlassRouterPipeline = narrow_class(columns)
+    return dataclasses.replace(out, provider=provider, describe={
+        k: dict(v, bins=list(columns), provider=provider) if isinstance(v, dict) else provider for k, v in out.describe.items()})
+
+
+def narrow_class(columns: Sequence[str]) -> type:
+    """The router pipeline of PR 47 that reads these bins alone. One class per process for each choice, so that its fits can be stored and read."""
     from glass_pipeline.glass_router.pipeline import GlassRouterPipeline
-    if "NarrowGlass" not in globals():
+    name = "NarrowGlass" if tuple(columns) == COLUMNS else "NarrowGlass_" + "_".join(sorted(columns))
+    if name not in globals():
         class NarrowGlass(GlassRouterPipeline):
             def fit(self, X_train, y_train, X_val=None, y_val=None, *, inner_features=None):
-                keep, given = list(COLUMNS), inner_features
+                keep, given = list(columns), inner_features
 
                 class Kept:
                     provenance = given.provenance
@@ -147,12 +157,9 @@ def narrow() -> EX.Settings:
                 self.rf_model = self.feature_ranker_factory(X_train[keep], y_train)
                 self.rule_generator = self._new_generator()
                 return super().fit(X_train[keep], y_train, inner_features=Kept())
-        NarrowGlass.__module__, NarrowGlass.__qualname__ = HERE, "NarrowGlass"
-        globals()["NarrowGlass"] = NarrowGlass
-    crossfit.GlassRouterPipeline = globals()["NarrowGlass"]
-    out, provider = settings(), f"{HERE}:narrow"
-    return dataclasses.replace(out, provider=provider, describe={
-        k: dict(v, bins=list(COLUMNS), provider=provider) if isinstance(v, dict) else provider for k, v in out.describe.items()})
+        NarrowGlass.__module__, NarrowGlass.__name__, NarrowGlass.__qualname__ = HERE, name, name
+        globals()[name] = NarrowGlass
+    return globals()[name]
 
 
 COLUMNS = ("behav_cold", "behav_baseline", "behav_warm", "behav_hot", "campaign_fresh", "campaign_moderate", "campaign_heavy", "nsd_warm", "dow_mid")

@@ -2,9 +2,9 @@
 
 How to use the cascade research environment, step by step. You need no knowledge of the project's history. The [configuration reference](developer_configuration.md) explains every single setting; this page shows how to work with them.
 
-**What works today:** choose a cascade, look at its settings, change them, compare, save, see what a change would cost, run it stage by stage in a folder of your own, look at the results as text, diagrams and figures, and go through the whole OPAQUE cascade in a [notebook](#16-work-in-the-opaque-notebook). This guide grows with the environment, and it shows only what works.
+**What works today:** choose a cascade, look at its settings, change them, compare, save, see what a change would cost, run it stage by stage in a folder of your own, look at the results as text, diagrams and figures, and go through a whole cascade in a notebook, [OPAQUE](#16-work-in-the-opaque-notebook) or [GLASS](#17-work-in-the-glass-notebook). The rules of GLASS have [a workshop of their own](#18-work-on-the-rules-of-glass). This guide grows with the environment, and it shows only what works.
 
-**Nothing is trained by accident.** Only two calls in this guide do any work: `run` and `evaluate`. A `run` that would train a model first needs a code, and you get the code by looking at the plan. Examples that train something say so in their first line.
+**Nothing is trained by accident.** Only two calls in this guide do any work: `run` and `evaluate`. A `run` that would train a model or start a solver first needs a code, and you get the code by looking at the plan. Examples that train something say so in their first line.
 
 1. [Start](#1-start)
 2. [Choose a cascade](#2-choose-a-cascade)
@@ -22,8 +22,10 @@ How to use the cascade research environment, step by step. You need no knowledge
 14. [Special configurations](#14-special-configurations)
 15. [See it as diagrams, figures and tables](#15-see-it-as-diagrams-figures-and-tables)
 16. [Work in the OPAQUE notebook](#16-work-in-the-opaque-notebook)
-17. [Troubleshooting](#17-troubleshooting)
-18. [Words used here](#18-words-used-here)
+17. [Work in the GLASS notebook](#17-work-in-the-glass-notebook)
+18. [Work on the rules of GLASS](#18-work-on-the-rules-of-glass)
+19. [Troubleshooting](#19-troubleshooting)
+20. [Words used here](#20-words-used-here)
 
 ## 1. Start
 
@@ -1190,7 +1192,7 @@ Every function returns an *exhibit*: the numbers, what they are about, and usual
 
 With `"glass"` or `"opaque"` you see the accepted reference over all five folds, as PR 47 recorded it. A fresh clone is enough for that. An experiment needs the accepted results or its own.
 
-[Chapter 16](#16-work-in-the-opaque-notebook) runs the stages of OPAQUE one by one. Such a `run` has the rows, the features and the models at hand, so more can be shown. `e` is `run.evidence()`, its fresh rows:
+[Chapter 16](#16-work-in-the-opaque-notebook) runs the stages of a cascade one by one. Such a `run` has the rows, the features and the models at hand, so more can be shown. `e` is `run.evidence()`, its fresh rows:
 
 | You want to see | Call |
 |---|---|
@@ -1199,10 +1201,10 @@ With `"glass"` or `"opaque"` you see the accepted reference over all five folds,
 | What was known on each contact day | `show.history(run, 0)` |
 | The forms in which the stages read a row, and every feature | `show.representations(run, 0)` |
 | How features are distributed | `show.distributions(run)` |
-| The network of Stage 1 and its training | `show.network(run, 0)` |
+| The network of Stage 1 and its training, OPAQUE | `show.network(run, 0)` |
 | Who is on which route | `show.route_profiles(run)` |
 | What the fitting rows decided in Stage 3 or 4 | `show.choices(run, 3)` |
-| The inputs of Stage 4 and where they come from | `show.meta_features(run)` |
+| The inputs of Stage 4 and where they come from, OPAQUE | `show.meta_features(run)` |
 | What each input adds, for one customer | `show.contributions(run, 3, row)` |
 | The same as a mean over a fixed sample | `show.mean_contributions(run, 3)` |
 | Every measure of the decisions with its counts | `show.tally(e)` |
@@ -1214,7 +1216,25 @@ With `"glass"` or `"opaque"` you see the accepted reference over all five folds,
 | A new customer, from words to a raw row | `show.new_row(lab, {...})` |
 | What the frozen cascade says about it | `show.inference(frozen, new, found)` |
 | Steps, fits and accounts of the run | `show.spent(run)` |
-| The one real refit that was accepted | `show.refit("opaque")` |
+| The real OPAQUE context accepted in Step 3B | `show.refit("opaque")` |
+
+The models of GLASS can be taken apart, so a `run` of GLASS has some more ([chapter 17](#17-work-in-the-glass-notebook)):
+
+| You want to see | Call |
+|---|---|
+| The coefficients, the intercept, the map and the cut of Stage 1 | `show.regression(run, 0)` |
+| The rules of Stage 2 on the rows they were chosen on, with their requirements | `show.rulebook(run, 0)` |
+| The same rules on the rows they have not seen | `show.rules_outer(run, 0)` |
+| The rules of all folds beside each other | `show.rule_sets(run)` |
+| What the solver has proved about the choice of the rules | `show.searches(run)` |
+| What PR 47 had to recover in Stage 2, also without a run | `show.recovery()` |
+| How large the terms of the EBM are | `show.importance(run)` |
+| The curves and surfaces that the EBM has learned | `show.shapes(run, 0)` |
+| The cuts and weights of the formula, and what it reads | `show.formula(run, 0)` |
+| Every combination of votes and what came of it | `show.ballots(run)` |
+| Whom the native call overrules | `show.overruled(run)` |
+| What happens at a margin of 0 | `show.boundary(run)` |
+| Every rule for one customer | `show.fired(run, row)` |
 
 ### How the cascade is put together
 
@@ -1543,7 +1563,7 @@ OPAQUE, one customer: positive
     input is stated, because these models have no terms of their own that add up to the score.
 ```
 
-The stored models score this row again, and the result has to agree with the stored scores. Otherwise nothing is shown. `.frame("features")` gives its features as of the contact day, and `outcome=True` adds what the customer did, where labels may be used. For GLASS there are also the exact terms of the EBM and of the formula, which add up to the score. The models of OPAQUE have no such terms of their own, so this exhibit shows their inputs and outputs and claims no contribution. For its boosted trees, [chapter 16](#choose-a-customer-and-see-what-each-input-added) divides the raw margin among the inputs by a named method.
+The stored models score this row again, and the result has to agree with the stored scores. Otherwise nothing is shown. `.frame("features")` gives its features as of the contact day, and `outcome=True` adds what the customer did, where labels may be used. For GLASS there are also the exact terms of the EBM and of the formula, which add up to the score ([chapter 17](#take-one-decision-apart)). The models of OPAQUE have no such terms of their own, so this exhibit shows their inputs and outputs and claims no contribution. For its boosted trees, [chapter 16](#choose-a-customer-and-see-what-each-input-added) divides the raw margin among the inputs by a named method.
 
 Such an exhibit holds the raw row of a customer. Keep it, and any notebook that shows it, out of what you share.
 
@@ -1825,7 +1845,919 @@ Agreement of two runs and agreement with the accepted cascade are two questions.
 
 All of it is about development rows that earlier work has used many times. None of it is a promise for new customers.
 
-## 17. Troubleshooting
+## 17. Work in the GLASS notebook
+
+[`glass_cascade.ipynb`](../cascade_workbench/notebooks/glass_cascade.ipynb) does the same for GLASS, in the same twelve sections. *Run All* fits nothing and searches for no rules. [Chapter 16](#16-work-in-the-opaque-notebook) holds for it too: how to open it, what a failed step means, how a finished trial becomes the configuration of the whole notebook, and how two clean kernels are compared (`python -m cascade_workbench.kernels glass_cascade --folder ...`). This chapter has what is different. The models of GLASS can be taken apart, and its rules come from a solver.
+
+| You want to | Go to cell |
+|---|---|
+| choose the configuration, its folds and your folder | 1.2 |
+| see the coefficients of Stage 1, and its terms | 5.1 and 5.8 |
+| read the rules, and see what they reached where they were chosen | 6.1 |
+| know whether the rules are the best ones | 6.2 |
+| know what was special about PR 47's run | 6.3 |
+| see how the rules do on rows they have not seen | 6.8 |
+| see the learned curves of Stage 3 | 7.7 |
+| see the votes of Stage 4, and whom they overrule | 8.2, 8.6 and 8.8 |
+| check the whole run against the accepted results | 8.12 |
+| take the decision about one customer apart | 10.1 to 10.8 |
+| train a changed configuration | 11.2 to 11.4 |
+| see what a change of the rules would take | 11.8 |
+
+### The stages from Python
+
+```python
+# Runs the stored models of GLASS. Fits nothing
+from cascade_workbench import replay
+clear = replay.Replay(lab.experiment(glass, fold=0))     # without fold=0 all five folds
+_ = clear.open(), clear.features(), clear.stage1(), clear.stage2(), clear.stage3()
+clear.votes()                                            # where OPAQUE has meta_features()
+```
+
+```text
+GLASS: the votes of Stage 4 computed, no fit
+
+  GLASS reference, outer rows of fold 0, 310 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+The votes
+
+  Fold  Rows  Stage 1 votes yes  Stage 3 votes yes  Router votes yes  Router has a vote  Router has none
+  0     310   163                78                 77                261                49
+
+  - Every vote was made in this run, from the outputs of Stages 1 to 3 and the cuts and weights of the formula. PR 47
+    did not store the single votes. So the next step compares: the sealed formula has to give each vote the part that is
+    shown here for it.
+  - The router of fold 0. Its rules are proved optimal, in all 14 solver phases.
+```
+
+Stage 4 of GLASS is a vote of three: Stage 1, Stage 3 and the router. `votes()` makes them from the outputs of the stages, and `stage4()` puts these outputs through the sealed formula, which has to give each vote the same part. Then the whole run can be checked:
+
+```python
+# Goes on from the stages of GLASS
+_ = clear.stage4()
+clear.verify()
+```
+
+```text
+GLASS: does this run repeat the accepted cascade?
+
+  GLASS reference, outer rows of fold 0, 310 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+  Folds in which the single stages and PR 47's path in one call give the same bits  1 of 1
+  Registered comparisons that hold on the values of this run                        4 of 4
+  Values in them                                                                    49,844
+  Largest difference in them                                                        4.44e-16
+  Scores whose recorded ranking measures come out again                             4 of 4
+
+  - The first line compares two ways of computing the same thing here, so nothing may differ. The others compare this
+    run with what PR 47 stored, under the rules that the reproduction gate registered.
+  - The gate is a run of its own. This neither replaces it nor changes its result.
+  - only("comparisons") lists every comparison, and only("fields") every field.
+```
+
+Beside the comparisons that OPAQUE has, the terms of Stages 1 and 3 are rebuilt for every row by the function that PR 48 registered for them, and compared with the sealed scores.
+
+### Read the rules
+
+A rule names one to three yes-or-no bins and says what each has to be. The second table has the limits of these bins. All conditions of a rule have to hold, in whatever order you read them. The rules are tried one after another, and the first one that matches takes the row: those of Pass 1 lean negative, those of Pass 2 positive. A row that no rule matches is *uncertain*.
+
+```python
+# Goes on from the stages of GLASS
+show.rulebook(clear, 0).only("rules", "bins", "passes")  # without .only(...) also a figure, and what the solver has proved
+```
+
+```text
+GLASS, Stage 2: the rules of fold 0 where they were chosen
+
+  GLASS reference, router of outer_0, on its fitting rows.
+  Numbers: read from stored results, and no model ran. Standing: synthetic fixture, made-up rows.
+
+The rules, in the order in which they are tried
+
+  Rule  Pass    Matches where                              Leans     Matches  Of its rows  Takes  Alone  Subscribers matched  Of all of them  Right  Rule needs
+  1     Pass 1  behav_cold = 1 and campaign_heavy = 0      negative  331      27.8%        331    331    4                    3.4%            98.8%  95.0%
+  2     Pass 1  behav_hot = 0 and campaign_heavy = 1       negative  269      22.6%        269    269    3                    2.6%            98.9%  95.0%
+  3     Pass 1  behav_baseline = 1 and campaign_heavy = 0  negative  147      12.4%        147    147    6                    5.2%            95.9%  95.0%
+  4     Pass 2  behav_hot = 1 and campaign_heavy = 0       positive  244      55.7%        244    125    80                   69.0%           32.8%  20.0%
+  5     Pass 2  behav_baseline = 0 and campaign_fresh = 1  positive  162      37.0%        43     43     57                   49.1%           35.2%  20.0%
+
+The bins in these rules
+
+  Bin             Is 1 for                                         The feature says
+  behav_cold      behavioral_favorability up to 0.3                weighted share of five good signs: mobile phone, a
+                                                                   good month, an earlier contact, no default, age 50 or
+                                                                   more
+  behav_baseline  behavioral_favorability above 0.3 and up to 0.4
+  behav_hot       behavioral_favorability above 0.5
+  campaign_fresh  campaign up to 2                                 contacts in this campaign, this one included
+  campaign_heavy  campaign above 5
+
+The two passes
+
+  Pass    Chosen on                           Rows   Subscribers  Taken together  Of its rows  By two rules or more  Right  Of its subscribers  Of all subscribers  Asked of the pass
+  Pass 1  all fitting rows                    1,190  116          747             62.8%        0                     98.3%  11.2%               11.2%               right in 95% or more, 125 rows
+                                                                                                                                                                    or more, 17 subscribers at
+                                                                                                                                                                    most
+  Pass 2  rows that an inner Pass 1 has left  438    101          287             65.5%        119                   30.3%  86.1%               75.0%               right in 30% or more, 75 rows
+                                                                                                                                                                    or more
+
+  - Its rules are proved optimal, in all 14 solver phases.
+  - The first rule that matches takes the row, and Pass 2 is asked only about rows that Pass 1 leaves. A row that no
+    rule matches is uncertain. The conditions of a rule have no order. They are sorted here.
+  - Matches: rows on which all conditions hold. Takes: rows that no earlier rule of the pass matches. Alone: rows that
+    no other rule of the pass matches. Only what the rules take adds up. Right: did not subscribe in Pass 1 (NPV),
+    subscribed in Pass 2 (precision).
+  - The share of all subscribers that a rule or a pass has is leakage in Pass 1, and recall in Pass 2. The requirements
+    count it against all fitting subscribers, in both passes.
+  - Pass 2 has fitting rows of its own. Each was let through by a Pass 1 that was learned without its label, and not by
+    the Pass 1 shown here. So these rows and the rows that Pass 1 takes need not add up to all fitting rows.
+  - These rows chose the rules, so what is reached here is optimistic for other rows.
+```
+
+| Column | Counts |
+|---|---|
+| Matches | every row on which the rule holds. Rules overlap, so these do not add up |
+| Takes | the rows that no earlier rule of the pass has. These add up |
+| Alone | the rows that no other rule of the pass matches: what would be lost without it |
+| Right | the share that did not subscribe (Pass 1, its NPV) or did (Pass 2, its precision), of the rows that match |
+| Of all of them | the share of all fitting subscribers that match: leakage in Pass 1, recall in Pass 2 |
+
+**Three groups of rows, and they never mix.** Pass 1 was chosen on all fitting rows. Pass 2 was chosen on rows that some Pass 1 had left without knowing their labels. `rulebook` is about these two, and it is optimistic, because these rows chose the rules. `rules_outer` is about the rows that the fold kept out.
+
+**Which rows Pass 2 was chosen on** is read in one place, `cascade_workbench.rulebook.pass2_population`, and it is never assumed. PR 37 knows two populations: `oof_remainder`, the registered one, and `full`, where both passes learn on all fitting rows. The configuration, the router, the report of the fit and its evidence have to name the same one. For rows of its own the record has one truth value for each fitting row, and its length, its counts, its shares and the row numbers have to agree.
+
+| It says | It means |
+|---|---|
+| *rows that an inner Pass 1 has left*, *all fitting rows* | The record names them, and everything that is stored about them agrees |
+| *not recorded* | No record says which rows they were. The rules of Pass 2 are listed, and nothing is counted on rows that somebody would have to guess |
+| `EvidenceError` | The record contradicts itself, its settings or its rows. `run.open()` stops, so no later step uses this router |
+
+`run.rules(0)` gives the rules as data, with their conditions in one fixed order. `show.rule_sets(run)` has a digest of the rules of every fold: two routers with the same digest have the same rules.
+
+### Are they the best rules?
+
+An integer programme chooses the rules, with two objectives one after the other: take as many rows as the requirements allow (**most rows**), and among the sets that take as many, one with little overlap and good rules (**best among equal sets**). The solver gets 300 seconds for each. Every view of the router says how both ended, also the summary of Stage 2 and the view of a customer.
+
+| It says | It means |
+|---|---|
+| *proved optimal* | Both objectives have a proof: no allowed set is better, among the candidate rules and on the fitting rows |
+| *stopped at the time limit with 5,899 rows, and at most 6,352 are possible (7.1% open, solver gap 7.7%)* | The rules are allowed. Between them and the bound of the solver a better set may lie, or none |
+| *is proved to take the most rows. The choice among sets that take as many is not proved (solver gap 90.6%)* | The first objective has a proof, the second has none. Nothing is open, and still nobody may call these rules the best |
+| *no gap recorded* | The solver stated none, for example because it had no set in time. None is estimated |
+| *was accepted because it was repeated and gave the same rules* | The search can be repeated. It proves no optimum |
+| *not recorded* | Nobody can say |
+
+**Two measures, and they are not the same.** *Open* is (bound − rows) / bound. It belongs to the first objective alone, and it is 0 where that one is proved. The *solver gap* is what the solver states for each objective: the distance to the bound, divided by the objective. For the first one that is a little more than the open share. In the second one it is about overlap and quality, so 90% there does not mean that 90% of the rows could be won.
+
+**Where only the seal of PR 47 speaks**, for instance in a clone without the models, there is one largest gap for each router. The seal does not say to which objective it belongs, and the workbench says so.
+
+**In the accepted run no router of the five folds is proved optimal.** So write *the rules of the reference*, and not *the best rules*.
+
+### What PR 47 had to recover
+
+Four rule searches of PR 47's authoritative run had stopped. A registered supplement completed them:
+
+```python
+show.recovery().only("stopped", "folds")
+```
+
+```text
+GLASS, Stage 2: what PR 47 had to recover
+
+  GLASS reference, Stage 2 of PR 47's authoritative run.
+  Numbers: read from stored results, and no model ran. Standing: a registered exception of that run, and no result.
+
+What had stopped
+
+  Fit                      Why it stopped                                                                                                            Rule for it  How it ended                                                                             Without a proof
+  outer_1.glass_router     Pass 2 ended at the time limit, and the same fit once more gave other rules: 5,899 rows and 5,871, both within 7.6% of    R1           The new fit repeated itself, so it was accepted by the ordinary rule. R1 was not needed  4 of 28 solver phases, solver
+                           the bound                                                                                                                                                                                                                       gap up to 25.1%, its phase not
+                                                                                                                                                                                                                                                           recorded
+  pair_1_2.glass_crossfit  In fold 0 of its cross-fit an inner Pass 1 is impossible, and that is proved: 95% right are required, and the best rule   R2           R2 used in fold 0. The other 4 folds accepted by the ordinary rule                       18 of 138 solver phases,
+                           has 94.90%                                                                                                                                                                                                                      solver gap up to 82.1%, its
+                                                                                                                                                                                                                                                           phase not recorded
+  pair_1_3.glass_crossfit  In fold 3 of its cross-fit an inner Pass 1 is impossible, and that is proved: 95% right are required, and the best rule   R2           R2 used in fold 3. The other 4 folds accepted by the ordinary rule                       14 of 138 solver phases,
+                           has 94.91%                                                                                                                                                                                                                      solver gap up to 86.6%, its
+                                                                                                                                                                                                                                                           phase not recorded
+  pair_1_4.glass_crossfit  In fold 0 of its cross-fit an inner Pass 1 is impossible, and that is proved: 95% right are required, and the best rule   R2           R2 used in fold 0. The other 4 folds accepted by the ordinary rule                       18 of 138 solver phases,
+                           has 94.92%                                                                                                                                                                                                                      solver gap up to 81.4%, its
+                                                                                                                                                                                                                                                           phase not recorded
+
+Which folds it reaches
+
+  Fold  Its own router   Stage 4 learned from recovered scores of
+  0     as first fitted  none
+  1     made again       block 2, block 3 and block 4
+  2     as first fitted  block 1
+  3     as first fitted  block 1
+  4     as first fitted  block 1
+
+  - Reading it: a recovered fit is a new fit under the same requirements. Its rules are used like any others, and their
+    status says that no optimum was proved. Where a Pass 1 takes no row, more rows go to Pass 2. That happened in cross-
+    fits only, whose routes help to choose the design of Stage 3.
+  - Repeating it: these rules belong to that run. The workbench does not use them. With the registered settings a new
+    fit of the three cross-fits stops again, because it is proved that no allowed Pass 1 exists there. The router of
+    outer_1 can stop or not: its search reads a clock.
+  - Registered as pr47-step3b-recovery 1.0.3, 91b29d7961d5a9ef.
+```
+
+`show.recovery()` has the two rules in full, and what they left alone. For your own work, this counts:
+
+- **The supplement belongs to that run.** The workbench does not use it. With the registered settings the three cross-fits stop again, because it is proved that no allowed Pass 1 exists there.
+- **You are told before you confirm.** If your plan runs one of these searches again, `preview` and `review` name it, say why it stopped, and say what will happen here. The code of a review comes after that.
+- **Fold 0 has none of them.** Folds 1 to 4 have.
+
+### Look at the terms
+
+| Stage | Adds up | In | To |
+|---|---|---|---|
+| 1 | the intercept, and coefficient × scaled feature for each of 3 features | log-odds | the linear predictor. A sigmoid map makes the probability of it |
+| 3 | the intercept, and the value on the curve of each of 13 features, with a surface for each pair if the design has any | log-odds | the log-odds of the raw score. An isotonic map makes the probability |
+| 4 | weight × confidence for each vote, plus for yes and minus for no | units of the margin | the margin. Above 0 the call is positive, and at 0 it is negative |
+
+These are numbers of the models themselves, so they are exact. No method of attribution is used, as OPAQUE needs one. `run.terms(3, 0)` has them for all rows of a fold, and `run.explain(3, 0, rows)` for some, with the intercept, the total and the checks. A sum that misses the score of the model by more than 1e-9 is an error, and then nothing is shown. That limit is the one PR 48 registered for these terms.
+
+Terms of Stages 1 and 3 do not add up to a probability. And no term is a cause: it says how the model came to its number.
+
+**How much a feature matters** has two answers. `show.importance` gives the mean size of a term over all customers, and `show.shapes` what the model has learned for every value. `show.contributions` gives the term of one customer. A large term moves many scores. Whether the model would be worse without it is another question.
+
+### Take one decision apart
+
+```python
+# Goes on from the stages of GLASS
+row = clear.choose(0, route="pass2")                     # the first one, in an order that depends on the ids alone
+show.contributions(clear, 4, row).only("inputs", "chain")
+```
+
+```text
+GLASS, Stage 4: how customer 4903 got a weighted margin of +0.121
+
+  GLASS reference, outer rows of fold 0, 310 rows.
+  Numbers: replay: stored models scored these rows again, and none was fitted. Standing: synthetic fixture, made-up
+  rows.
+
+What each vote adds
+
+  Voter                         Its estimate  Its cut or base rate  Votes  Confidence  Weight here  Adds, in units of the margin
+  Stage 1, logistic regression  0.131         0.0749                yes    0.05611     0.2691       +0.0151
+  Stage 3, EBM                  0.2121        0.1552                yes    0.05695     0.3623       +0.0206
+  Stage 2, router               0.3279        0.09748               yes    0.2304      0.3686       +0.0849
+
+From the sum to the call
+
+                      Value
+  All terms together  0.1206  the bars
+  Weighted margin     0.1206  their sum, in units of the margin
+  Boundary            0.0000  above it: native call positive. A margin of exactly 0 is a negative call
+
+  - Exact: these are the terms of the formula, and they add up to the margin. Each is the weight of the voter times its
+    confidence, positive for a vote of yes.
+  - A term says how the model came to its number. It is no cause, and no proof that the input is useful.
+  - The router of fold 0. Its rules are proved optimal, in all 14 solver phases.
+```
+
+The same call with stage 1 or 3 has the terms of the regression or the EBM, `show.fired(clear, row)` goes through the rules, and `show.in_words(clear, row)` tells the whole way in sentences. You can also add up the votes yourself:
+
+```python
+# Goes on from the stages of GLASS
+parts = clear.terms(4, 0, [row])                         # one column for each voter
+parts.assign(margin=parts.sum(axis=1), call=parts.sum(axis=1) > 0)
+```
+
+```text
+            lr       ebm    router    margin  call
+4903  0.015098  0.020634  0.084918  0.120649  True
+```
+
+`clear.choose(0, overruled=3)` finds a customer for whom the call is not the one of Stage 3. With `overruled=2` it goes against the route.
+
+### Change a stage of GLASS
+
+| You change | What learns again | What PR 47 needed for one fold |
+|---|---|---|
+| the formula, `stage4` | Stage 4 | under a second |
+| the EBM, `stage3` | Stages 3 and 4 | 20 to 23 minutes |
+| the regression, `stage1` | Stages 1, 3 and 4 | about an hour |
+| the rules, `stage2` | Stages 2, 3 and 4 | 17 to 20 hours |
+| the policy | nothing | nothing |
+
+`preview(fold=...)` says it for your change. What is not touched is used again, as in every experiment ([chapter 11](#11-what-is-used-again-and-what-is-not)). Here a change of the rules on fold 1, one of the folds that PR 47 had to recover:
+
+```python
+glass.override(stage2={"max_pass2_rules": 12}, name="more rules").preview(fold=1)
+```
+
+```text
+Plan for GLASS more rules, fold 1: its outer context and four pair contexts
+
+  Architecture  four_stage
+  Starts from   reference
+  Changed       stage2.max_pass2_rules = 12 (reference: 8)
+
+  Stage 1        reuse
+  Stage 2        refit in all 5 contexts: cross-fit and router
+  Router fits    accepted by the registered Stage 2 contract, pr37-stage2-primary 1.0.0
+  Stage 3        refit in all 5 contexts: interaction choice and model
+  Stage 4        refit in fold 1
+  Policy         native full coverage. Nothing to lock
+  Final actions  positive or negative. No row abstains
+
+  Fits               30 rule router fits, 180 ranking forest fits, 185 EBM fits and 4 formula fits, which train no
+                     estimator
+  Recorded time      19.5 h: 19.2 h for Stage 2, 21 min for Stage 3, under 0.1 s for Stage 4 and 54 s to score 5 blocks
+                     again
+  Expected time      unknown. stage2.max_pass2_rules can change how long a fit takes, and no such fit was ever timed
+  Not included       opening and checking reused files, policy locks and evaluation
+  Fit authorization  required
+
+  - Recorded time is the sum of PR 47's own times for these steps, with the reference settings, on Windows with one
+    thread each. Up to two steps ran at once.
+  - One fold is a system result for that fold. A pooled result needs all five.
+  - A router fit has to meet the registered contract and PR 38's other rules for a fit. One that does not stops its
+    context and is never scored.
+  - Recovery: 4 of the rule searches in this plan had stopped in PR 47's own run. pair_1_2, pair_1_3 and pair_1_4: in
+    one fold of each cross-fit no allowed inner Pass 1 exists, and that is proved. 95% right are required, and the best
+    rule has 94.90% to 94.92%. outer_1: Pass 2 ended at the time limit, and the same fit once more gave other rules:
+    5,899 rows and 5,871, both within 7.6% of the bound.
+  - PR 47 completed them under a registered supplement (pr47-step3b-recovery 1.0.3). Rule R2: such a Pass 1 takes no
+    row, and Pass 2 gets all of them. Rule R1 accepts a search that stopped near its bound. It was not needed, because
+    the new fit repeated itself. The requirements, the solver, its time limit and the folds stayed as they were.
+  - That supplement covers PR 47's run alone, and this workbench does not use it. The proof is about the registered
+    settings of Stage 2. Where yours leave Pass 1 as it is, pair_1_2, pair_1_3 and pair_1_4 will stop again. The router
+    of outer_1 can go through or stop. Its search ends by the clock, and PR 38 refuses a fit that does not repeat
+    itself.
+
+This is a plan. Nothing was run, and nothing was written. check=True looks whether the files are here.
+```
+
+**A search for rules can end without rules.** Each of these is recorded as a failed step with its evidence, and the steps that need it do not run:
+
+| What happened | What you can do |
+|---|---|
+| The set of rules does not meet the contract | Change the requirements. They then form a development contract of your own ([chapter 14](#14-special-configurations)) |
+| The solver stopped, and the same fit gave other rules or none | PR 38 refuses such a router. `fresh=True` tries once more, and the clock decides again |
+| It is proved that no allowed set exists | The same settings end in the same way. Change them |
+
+Stopping and going on works as for every experiment ([Stop and go on](#stop-and-go-on)): finished steps count, and a search that was cut off starts from its beginning. Two finished experiments are compared with `compare` ([chapter 10](#10-look-at-the-results)). If both have models of their own, open each in a `Replay` and put `show.rule_sets` or `show.importance` of both side by side.
+
+## 18. Work on the rules of GLASS
+
+The [fitting counts](pr49_planning.md#10-glass-stage-2-laboratory) and [acceptance record](../cascade_workbench/records/step5b_acceptance.json) come from the Windows run. When comparing a stored refit, read the outer table by row for the sealed route and by column for the refit. The checker requires one of `pass1`, `pass2` or `uncertain` per row and checks the sealed routes against the stored decisions before counting changes. These routes precede the final action. A single context measures agreement only.
+
+[`glass_stage2.ipynb`](../cascade_workbench/notebooks/glass_stage2.ipynb) is the workshop of the router. The [GLASS notebook](#17-work-in-the-glass-notebook) shows what the rules do. The workshop shows where they come from, what was refused and why, what was possible at all, and what another setting would do. *Run All* replays. It fits nothing, starts no solver and tries no other setting.
+
+| You want to | Go to cell |
+|---|---|
+| choose the fold, your folder and the place of PR 48's rows | 1.2 |
+| see every setting by what it is a requirement for | 3.1 |
+| know on which rows each pass has learned | 4.1 to 4.3 |
+| see the rules and candidates of a pass, and what holds it back | 5.2 to 5.5, 6.1 to 6.3 |
+| know why a rule was refused | 7.1 to 7.4 |
+| see what was possible at all | 8.1 to 8.3 |
+| try another setting | 11.2 to 11.5 |
+| ask what a more careful Pass 1 does for Pass 2 | 11.6 and 11.7 |
+| repeat R-1 of PR 48 | 12.1 |
+| see what a refit of one router takes | 12.3 |
+
+### Two systems, never mixed
+
+Two systems have a router with two passes, and they stand on different rows:
+
+| | Corrected cascade | Arbiter of PR 48 |
+|---|---|---|
+| Which | the GLASS reference, PR 47 | GLASS-A0, G-2 and R-1 |
+| Pass 1 learned on | all fitting rows of a fold, about 25,600 | the rows that an EBM left open, 6,800 to 10,100 |
+| Subscribers there | about 12 in 100 | about 7 in 100 |
+| Pass 2 learned on | what five inner Pass 1 have left | the same, among the open rows |
+| A rule can ask for | bins of raw features | the same, and thirds of two scores |
+| Open it with | `desk.study(0)` | `kept.study("R-1", 0)`, once PR 48's rows are found |
+
+A requirement, a candidate, a result of the solver or a proof belongs to the rows it was made on. `populations.same_rows` decides whether two results may stand side by side, and the workshop asks it before it compares anything.
+
+### Open a router with its rows
+
+```python
+# Runs the stored models of GLASS in the workshop. Fits nothing
+from cascade_workbench import replay
+from cascade_workbench.stage2 import exhibits
+from cascade_workbench.stage2.desk import Desk
+run = replay.Replay(lab.experiment(glass))               # all five folds, because PR 48 needs them
+_ = run.open()
+desk = Desk(run)
+one = desk.study(0)                                      # the router of fold 0 with its rows
+exhibits.populations([one])
+```
+
+```text
+The rows of both passes
+
+  GLASS reference (corrected cascade), fitting rows of fold 0.
+  Numbers: made again here from rows and stored rules. No fit and no solver. Standing: synthetic fixture, made-up rows.
+
+  Fold  Rows of Pass 1  Subscribers  Share  Taken away  Subscribers lost  Right  Rows of Pass 2  Subscribers  Share
+  0     1,190           116          9.7%   752         15                98.0%  438             101          23.1%
+
+  - Taken away and left add up to the rows of Pass 1. Right is the share of non-subscribers among the rows that were
+    taken away.
+```
+
+Nothing of this is taken on trust. `one.checks` lists what was looked at: the bins are made again from the raw rows, and the stored inner rules are asked once more. What they leave has to be the stored rows of Pass 2, row for row.
+
+**Do not filter the rows by the final rules of Pass 1.** Pass 2 did not learn on what these leave. It learned on what five other Pass 1 left, each fitted without one inner fold. `exhibits.other_way([one])` counts how many rows would be wrong.
+
+```python
+# Goes on from the stages of GLASS in the workshop
+exhibits.rules(one, "pass2")
+```
+
+```text
+Pass 2 as it is
+
+  GLASS reference (corrected cascade), rows of Pass 2 in fold 0, 438 rows, 101 subscribers.
+  Numbers: made again here from rows and stored rules. No fit and no solver. Standing: synthetic fixture, made-up rows.
+
+Each rule
+
+  Rule  Conditions                                 Matches  Subscribers  Finds  Takes in its turn  Subscribers there  Matches alone
+  4     behav_hot = 1 and campaign_heavy = 0       244      32.8%        69.0%  244                32.8%              125
+  5     behav_baseline = 0 and campaign_fresh = 1  162      35.2%        49.1%  43                 16.3%              43
+
+All its rules together
+
+  Rules  Rows of the pass  Its set takes  Matched twice  Subscribers  Asked  Finds  Subscribers before  Subscribers after
+  2      438               287            119            30.3%        30.0%  75.0%  23.1%               9.3%
+
+Rows that two rules share
+
+  Rule  Rule   Rows of both
+  4     5      119
+
+  - Finds is a share of all 116 subscribers among the fitting rows, for both passes.
+  - Matches overlap and do not add up. What the rules take in their turn does.
+  - Both passes were chosen on these rows. On new rows they do less well.
+```
+
+### See why a rule was refused
+
+A list of candidates is made in seconds, by the generator that the router was fitted with. The forests that ordered the bins in the real fit are not kept, so the bins are tried in a fixed order. That can only change which of several equally good rules is cut.
+
+```python
+# Goes on from the stages of GLASS in the workshop
+made = desk.generated(one, "pass2")
+exhibits.funnel(one, "pass2", made)
+```
+
+```text
+Pass 2: how its candidates came about
+
+  GLASS reference (corrected cascade), rows of Pass 2 in fold 0, 438 rows, 101 subscribers.
+  Numbers: made again here from rows and stored rules. No fit and no solver. Standing: synthetic fixture, made-up rows.
+
+In the search, one check after the other: the reasons add up
+
+  Conditions  Check                                    Asked at this length  Asked of  Refused  Passed
+  2           Each feature is used once                yes                   48        0        48
+  2           At least one bin that rules are made of  yes                   48        0        48
+  2           Fewest rows                              no                    -         -        -
+  2           Largest share of the rows                no                    -         -        -
+  2           Share of the right class                 no                    -         -        -
+  2           Smallest share of the subscribers        no                    -         -        -
+  2           Largest share of the subscribers         no                    -         -        -
+
+At the gates of the selector: one rule can fail several
+
+  Conditions  Gate            Asks  Asked of  Refused  First reason  Only reason
+  2           precision_low   0.2   24        16       16            14
+  2           precision_high  1.0   24        0        0             0
+  2           recall_low      0.01  24        2        0             0
+  2           recall_high     1.0   24        0        0             0
+
+  - Rules without a single row are looked at and counted nowhere else. A rule that is reached from two shorter ones is
+    looked at twice, and different counts it once.
+  - Where Asked at this length is no, the search did not look at the requirement, so nothing is known from it. The gates
+    ask it later. The gates coverage_high and coverage_low have no threshold in any configuration, and are never asked.
+```
+
+| It says | It means |
+|---|---|
+| *Refused* in the search | The first question that the rule failed. Each rule is counted once, so these add up |
+| *Asked at this length*: no, and dashes | The search did not ask this question of a rule of this length. So nothing is known from it. A gate may ask it later. *0* is another thing: the question was asked, and refused nobody |
+| *Refused* at the gates | All gates are asked, so one rule can fail several. *Only reason* counts those that would get through without this gate |
+| *cut by the beam* | The rule was allowed, and 100 others of its length were ranked higher |
+| *never made* | No shorter rule of it was in the beam, so nobody looked at it |
+
+One rule on its way:
+
+```python
+# Goes on from the stages of GLASS in the workshop
+exhibits.follow(one, "pass2", made, made.candidates.rule.iloc[-1])
+```
+
+```text
+The way of a rule: behav_baseline = 1 and campaign_heavy = 0
+
+  GLASS reference (corrected cascade), rows of Pass 2 in fold 0, 438 rows, 101 subscribers.
+  Numbers: made again here from rows and stored rules. No fit and no solver. Standing: synthetic fixture, made-up rows.
+
+  Station                                          Asks                       The rule has
+  search: each feature is used once                                                           passed
+  search: at least one bin that rules are made of                                             passed
+  search: fewest rows                              20                         15              not asked at this length
+  search: largest share of the rows                0.99                       0.03425         not asked at this length
+  search: share of the right class                 0.2 to 1                   0               not asked at this length
+  search: smallest share of the subscribers        0.01149                    0               not asked at this length
+  search: largest share of the subscribers         1                          0               not asked at this length
+  beam                                             every accepted rule stays  place 24 of 24  kept
+  gate: precision_low                              0.2                        0               refused
+  gate: precision_high                             1                          0               passed
+  gate: recall_low                                 0.01                       0               refused
+  gate: recall_high                                1                          0               passed
+  gate: coverage_low                                                          0.01261         no threshold
+  gate: coverage_high                                                         0.01261         no threshold
+
+  - Pass 2. A station that was not asked says nothing about the rule. Recall and coverage are shares of the rows that
+    the search had, and at the gates shares of all fitting rows.
+```
+
+### Know what was possible
+
+```python
+# Goes on from the stages of GLASS in the workshop
+exhibits.limits(desk, [one])
+```
+
+```text
+What keeps Pass 2 from more rows
+
+  GLASS reference (corrected cascade), rows of Pass 2 of fold 0.
+  Numbers: made here: the best of all sets of up to three rules. No fit and no solver. Standing: synthetic fixture,
+  made-up rows.
+
+  Fold  Rows taken  Subscribers  Asked  What holds it back    How the search ended                          Bound  Allowed rules  For the solver  Cut by the beam  Never made  Subscribers in reach  So at most
+  0     287         30.3%        30.0%  share of subscribers  proved: these candidates allow no larger set  287    14             8               0                0           101                   336
+
+  - What holds it back: without this requirement alone, another set of up to three rules of the same candidates takes
+    more rows.
+  - Bound: no set of the candidates that this search had takes more rows. It says nothing about rules outside of them.
+    What the rules would change that were cut or never made is unknown, and only another search can tell.
+  - Subscribers in reach are matched by some allowed rule of the whole language. A set that keeps its share cannot take
+    more rows than So at most, whichever rules it has. That holds without a solver, and no set has to come near it.
+```
+
+| The solver ended with | It means | It does not mean |
+|---|---|---|
+| *proved* | Its candidates allow no larger set | that no other rule could help |
+| *time limit*, with a gap | The set is allowed. At most so much more is possible | that a larger set exists |
+| *time limit*, without a set | Nobody knows | that no set exists |
+| *proved: no set* | These candidates cannot meet the requirements | that others could not |
+
+The solver works in two phases, first the most rows and then the least overlap, and each has a gap of its own. Where a record has only one number for both, the workbench says so and does not divide it.
+
+### Try another setting
+
+```python
+# Goes on from the stages of GLASS in the workshop
+change = desk.trial(one, glass.override(stage2={"min_union_precision_pass2": 0.275}))
+change.review()
+```
+
+```text
+Trial on GLASS reference, fold 0
+
+  Setting                    Now  Trial
+  min_union_precision_pass2  0.3  0.275
+
+  Part                      Is     Because it
+  The candidates of Pass 1  kept
+  The set of Pass 1         kept
+  The rows of Pass 2        kept
+  The candidates of Pass 2  kept
+  The set of Pass 2         again  reads min_union_precision_pass2
+
+  Search                       What is known
+  Pass 1                       settled
+  Pass 1 without inner fold 0  settled
+  Pass 1 without inner fold 1  settled
+  Pass 1 without inner fold 2  settled
+  Pass 1 without inner fold 3  settled
+  Pass 1 without inner fold 4  settled
+  Pass 2                       at least so many rows
+
+  Rows             1,190 fitting rows of the corrected cascade, 438 of them for Pass 2 today
+  Baseline         GLASS reference, fold 0
+  Candidates       6 bins and predicates, tried in one fixed order
+  Pass 2 asks      0.275 subscribers at least, 75 rows at least, 1 to 8 rules, 0.05 of the rows of a rule are its own
+  Objective        phase 1: the most rows. Phase 2: the least overlap among as many rows, then the best rules
+  Solver           CBC 2e17077752aa, two phases of at most 300 s for each search, until a proof or the limit
+  Settled already  Pass 1, Pass 1 without inner fold 0, Pass 1 without inner fold 1, Pass 1 without inner fold 2, Pass 1
+                   without inner fold 3 and Pass 1 without inner fold 4
+  To solve         Pass 2
+  Time             at most 10 min for the solver, and some seconds for each list of candidates. One fit of this router
+                   with all 7 searches took 3.1 s
+
+  - No model is fitted, and no outer label is read. The solver starts only with the code below.
+  - What comes out is a trial on fitting rows. A fit orders the bins by a forest, and can find other rules (experiments,
+    stage="router").
+  - Settled: no allowed set is better than the recorded one, so it is used again. A new search could return another one
+    that is as good.
+  - An interrupted run keeps every search that was finished, and the next run goes on from there. PR 47's recovery rules
+    are registered for its own run, and are not used here.
+
+Nothing was run. To look without the solver: look(). To solve: run(confirm='1bb61ae5e96e')
+```
+
+The review starts nothing. It says what follows from a change, because the parts of the router hang on one another:
+
+| You change | It is made again | It is used again |
+|---|---|---|
+| a requirement for the set of Pass 2 | the choice of Pass 2 | its rows, all candidates, Pass 1 |
+| a requirement for a single rule of Pass 2 | its candidates and its choice | its rows, Pass 1 |
+| a requirement for the set of Pass 1 | six choices of Pass 1, the rows of Pass 2, all of Pass 2 | the candidates of Pass 1 |
+| a requirement for a single rule of Pass 1, or `min_support_pass2` | everything. The smaller of both supports counts for both passes | nothing |
+| the forest that orders the bins | everything, by a fit | nothing. A trial cannot show it |
+
+Often a finished search has the answer already. A set that is proved to be the largest one, and that meets a stricter requirement too, is the largest one there as well.
+
+`look()` answers without the solver. It counts every set of up to three rules and takes the one with the most rows. A larger set may take more rows. Those are not always more subscribers, so this is no bound for what the solver would find.
+
+```python
+# Goes on from the stages of GLASS in the workshop
+exhibits.outcome(change.look())
+```
+
+```text
+Trial: min_union_precision_pass2 = 0.275 instead of 0.3
+
+  GLASS reference (corrected cascade), all fitting rows of fold 0, 1,190 rows, 116 subscribers.
+  Numbers: made here: the best of all sets of up to three rules. No fit and no solver. Standing: synthetic fixture,
+  made-up rows.
+
+The searches
+
+  Search                       Answered by        Ended with                        Rules  Rows before  Rows now  Subscribers  Right  What is known
+  Pass 1                       settled            proved set                        3      747          747       13           98.3%  the requirement is the same
+  Pass 2                       up to three rules  allowed set of up to three rules  2      287          302       87           28.8%  a larger set can take more
+                                                                                                                                      rows
+  Pass 1 without inner fold 0  settled            proved set                        3      594          594       10           98.3%  the requirement is the same
+  Pass 1 without inner fold 1  settled            proved set                        3      591          591       11           98.1%  the requirement is the same
+  Pass 1 without inner fold 2  settled            proved set                        3      600          600       11           98.2%  the requirement is the same
+  Pass 1 without inner fold 3  settled            proved set                        3      603          603       10           98.3%  the requirement is the same
+  Pass 1 without inner fold 4  settled            proved set                        3      610          610       13           97.9%  the requirement is the same
+
+The rows of Pass 2, against those before
+
+  Rows that  Rows  Subscribers  Share
+  stay       438   101          23.1%
+  added      0     0            -
+  removed    0     0            -
+
+Pass 2, one change after the other
+
+  Pass 2 with          Its rows  Subscribers  Share  Takes  Subscribers there  Share   Of all subscribers
+  old rules, old rows  438       101          23.1%  287    87                 30.3%   75.0%
+  old rules, new rows  438       101          23.1%  287    87                 30.3%   75.0%
+  new rules, new rows  438       101          23.1%  302    87                 28.8%   75.0%
+
+All fitting rows, through both passes
+
+  Route      Rows before  Rows now  Subscribers before  Subscribers now
+  Pass 1     747          747       13                  13
+  Pass 2     287          287       87                  87
+  Uncertain  156          156       16                  16
+
+The rules now
+
+  Pass    Rule                                       Right on its rows
+  Pass 1  behav_cold = 1 and campaign_heavy = 0      98.8%
+  Pass 1  behav_hot = 0 and campaign_heavy = 1       98.9%
+  Pass 1  behav_baseline = 1 and campaign_heavy = 0  95.9%
+  Pass 2  behav_warm = 0 and campaign_heavy = 0      30.9%
+  Pass 2  behav_baseline = 0 and campaign_fresh = 1  35.2%
+
+  - Pass 2 has the same rows as before, so the difference comes from the setting alone.
+  - Both passes were chosen on these rows. On new rows they do less well. A trial is no fitted router and no result of
+    the cascade.
+```
+
+The second table says which rows of Pass 2 stay, are added and are removed. They are counted row by row, because another Pass 1 can also take rows that the old one left. The third counts Pass 2 in three steps: the old rules on the old rows, the old rules on the new rows, and the new rules on the new rows. So a change of the rows is not taken for a merit of the setting.
+
+**Without a set there is no router.** The table of the searches says how each one ended:
+
+| *Ended with* | A router can go on | What it means |
+|---|---|---|
+| *proved set* | yes | No allowed set is better. Another one can be as good |
+| *time limit with an allowed set*, *time limit with the set of the greedy search* | yes | A better one may exist |
+| *allowed set of up to three rules* | yes | The solver was not asked |
+| *no rule, by recovery R2 of PR 47* | yes | The record of an accepted router has it. PR 47 registered it for that very step |
+| *proved: no allowed set* | no | PR 37's fit stops here |
+| *no allowed set of up to three rules*, *time limit without an allowed set* | no | Nobody knows whether one exists |
+
+If Pass 1 or one of its five inner searches has none, Pass 2 has no rows, and the trial stops there with a dash in every number behind it. The rows of that inner fold are not handed to Pass 2 as if the setting had left them.
+
+`run` starts PR 47's solver for what is still open, one search after the other, with 300 seconds for each of its two phases. It needs the code of the review.
+
+```python
+# Goes on from the stages of GLASS in the workshop, and starts the solver
+exhibits.outcome(change.run(confirm="3f9a1c2b7d10"))
+```
+
+```text
+GLASS reference, fold 0: Pass 2: started
+GLASS reference, fold 0: Pass 2: done in 2 s
+Trial: min_union_precision_pass2 = 0.275 instead of 0.3
+
+  GLASS reference (corrected cascade), all fitting rows of fold 0, 1,190 rows, 116 subscribers.
+  Numbers: PR 47's solver ran here. No model was fitted. Standing: synthetic fixture, made-up rows.
+
+The searches
+
+  Search                       Answered by  Ended with  Rules  Rows before  Rows now  Subscribers  Right  What is known
+  Pass 1                       settled      proved set  3      747          747       13           98.3%  the requirement is the same
+  Pass 2                       solver       proved set  2      287          302       87           28.8%  Pass 2 is proved optimal
+  Pass 1 without inner fold 0  settled      proved set  3      594          594       10           98.3%  the requirement is the same
+  Pass 1 without inner fold 1  settled      proved set  3      591          591       11           98.1%  the requirement is the same
+  Pass 1 without inner fold 2  settled      proved set  3      600          600       11           98.2%  the requirement is the same
+  Pass 1 without inner fold 3  settled      proved set  3      603          603       10           98.3%  the requirement is the same
+  Pass 1 without inner fold 4  settled      proved set  3      610          610       13           97.9%  the requirement is the same
+
+The rows of Pass 2, against those before
+
+  Rows that  Rows  Subscribers  Share
+  stay       438   101          23.1%
+  added      0     0            -
+  removed    0     0            -
+
+Pass 2, one change after the other
+
+  Pass 2 with          Its rows  Subscribers  Share  Takes  Subscribers there  Share   Of all subscribers
+  old rules, old rows  438       101          23.1%  287    87                 30.3%   75.0%
+  old rules, new rows  438       101          23.1%  287    87                 30.3%   75.0%
+  new rules, new rows  438       101          23.1%  302    87                 28.8%   75.0%
+
+All fitting rows, through both passes
+
+  Route      Rows before  Rows now  Subscribers before  Subscribers now
+  Pass 1     747          747       13                  13
+  Pass 2     287          287       87                  87
+  Uncertain  156          156       16                  16
+
+The rules now
+
+  Pass    Rule                                       Right on its rows
+  Pass 1  behav_cold = 1 and campaign_heavy = 0      98.8%
+  Pass 1  behav_hot = 0 and campaign_heavy = 1       98.9%
+  Pass 1  behav_baseline = 1 and campaign_heavy = 0  95.9%
+  Pass 2  behav_warm = 0 and campaign_heavy = 0      30.9%
+  Pass 2  behav_baseline = 0 and campaign_fresh = 1  35.2%
+
+  - Pass 2 has the same rows as before, so the difference comes from the setting alone.
+  - Both passes were chosen on these rows. On new rows they do less well. A trial is no fitted router and no result of
+    the cascade.
+```
+
+What the solver has found is kept in your folder for experiments. The same search is not solved twice, and a trial that was stopped goes on with the next one. If a run fails, the trial has no `outcome`, and an earlier one does not take its place. `exhibits.compare(a.outcome, b.outcome)` puts two trials side by side and says which columns can be compared.
+
+**A trial is no fitted router and no result.** Everything is counted on rows on which the rules were chosen too. Whether a setting is better on new rows needs a fit and an evaluation ([chapter 9](#9-run-an-experiment)).
+
+### Would a more careful Pass 1 help Pass 2?
+
+Pass 1 takes some subscribers away, and they are lost for Pass 2. If more is asked of Pass 1, it leaves some of them, and many other rows with them. This command tries the examples of the planning record one by one, each beside the reference. First it only says what that takes:
+
+```powershell
+# Goes on from the stages of GLASS in the workshop
+python -m cascade_workbench stage2 interaction --fold 0
+```
+
+```text
+Other requirements for Pass 1 and Pass 2, one at a time
+
+  Rows        GLASS reference, fold 0, each with its own fitting rows, about 1,190
+  Settings    max_union_leakage_rate_pass1 at 0.05, 0.075, 0.1, 0.125 and 0.15; min_union_npv_pass1 at 0.95, 0.9525,
+              0.955 and 0.957; min_union_precision_pass2 at 0.25, 0.275, 0.3, 0.325 and 0.33
+  Candidates  7 lists for the reference settings that nobody has made here yet, and at most 5 more on other rows of Pass
+              2
+  Time        up to 3 min on one core for rows like PR 47's, and less with several
+  Solver      does not run
+  Fits        none
+
+  - Every value is tried by itself, beside the reference. Nothing is combined, ranked or adopted.
+  - Everything is counted on fitting rows. No outer label is read.
+
+Nothing was run. To start: the same command with --confirm 58158bd7492e
+```
+
+With `--confirm` and the code it counts, for every value: which rows are added to Pass 2 and which are removed, how many of the added ones are subscribers, how many of these Pass 2 takes, and how many subscribers it finds in all, more or fewer. Where a setting gives no router in some fold, there is no mean over the folds. No solver runs and nothing is fitted. No value is combined with another one, ranked or adopted. `interplay.settled(desk, desk.studies())` shows which recorded sets no allowed set can beat under another requirement, without any counting. They are used again. That is no promise that a new fit would choose the very same rules.
+
+### Repeat R-1 of PR 48
+
+The fitting rows of PR 48's arbiter are in an extraction outside the repository. It is known by its digest, and never by its name or its date. If it is not below `$HOME\projects\research_evidence`, set `$env:CASCADE_WORKBENCH_PR48_EXTRACTION` to its folder.
+
+```powershell
+# Goes on from the stages of GLASS in the workshop
+python -m cascade_workbench stage2 find
+python -m cascade_workbench stage2 replay R-1
+```
+
+```text
+PR 48's extraction, as registered: pr48_g2_extract_20270101_000000, digest of its list of files 3b9676be9950
+
+/home/claude/small_runs/arbiter_e0799cb5853405d8/pr48_g2_extract_20270101_000000
+All 34 checks hold: its files, and its rows against the records that PR 48 tracks. Nothing was written there.
+R-1 of PR 48 once more, from pr48_g2_extract_20270101_000000 and PR 47's sealed scores
+
+  Part               Compared  Agree  Differ by ties  Contradict
+  rows               10        10     0               0
+  rules              28        28     0               0
+  sets               20        20     0               0
+  routes             15        15     0               0
+  points             30        30     0               0
+  lock               5         5      0               0
+  searches           40        40     0               0
+  gates              10        10     0               0
+  PR 48's replay     5         5      0               0
+  frontier           20        20     0               0
+  outer              24        24     0               0
+  outer, row by row  20        20     0               0
+
+  - No model was fitted and no solver ran, counted here and in every process of the searches.
+  - No outer label was read.
+  - That the sets of R-1 are the best ones was proved by the solver in its own run. That is recorded, and was not
+    repeated.
+  - The rows are made up. Nothing here is a result.
+
+R-1 is reproduced: nothing contradicts its record.
+```
+
+Every number is made again and held against its record: rows, rules, what they take, routes, measures on fitting rows, the lock, the candidates, and the decisions on all outer rows by their digests, with their ids, their order, their types and shapes beside them. No model is fitted, and no solver runs. The command counts both while it works, also in the processes of its searches, and says NOT VERIFIED if one of them has not counted. Whether R-1 agrees and what was fitted are two answers. That a set of rules was the best one is a proof of PR 48's own run, and it stays recorded. The search on both groups of rows in all five folds takes some minutes.
+
+### Fit one router again
+
+A trial has no forests. Only a fit gives the router itself. This is an experiment for one context and only its router, without the cross-fit that Stage 4 learns from:
+
+```powershell
+# Goes on from the stages of GLASS in the workshop
+python -m cascade_workbench experiment review glass --context outer_0 --again stage2 --stage router
+```
+
+```text
+Review of GLASS reference, one diagnostic context: outer_0: The router alone
+
+  Architecture  four_stage
+  Starts from   reference
+  Changed       nothing
+  Again         Stage 2 is fitted again, and everything after it
+
+  Stage 1      reuse
+  Stage 2      refit in outer_0: cross-fit and router
+  Router fits  accepted by the registered Stage 2 contract, pr37-stage2-primary 1.0.0
+  Stage 3      refit in outer_0: interaction choice and model
+  Stage 4      not part of one context
+  Policy       not part of one context
+
+  Mode            training: models are fitted
+  Specification   156d8d73cc3f7cb0f95f12e39b3ee23038e09f90c3828a35eff99c082b8a8426
+  Destination     $HOME\cascade_experiments
+  Already done    nothing
+  To do now       1 step: Stage 2 1
+  Sealed parents  1: outer_0.pool
+  Fits now        1 to 2 rule router fits and 6 to 12 ranking forest fits
+  Time            The small sealed run recorded 3.1 s for these steps. Expect about as much on a machine like that one.
+                  One step runs at a time
+  Environment     not the recorded one, so the fits can differ from PR 47's: os Linux instead of Windows, platform
+                  Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39 instead of Windows-11-10.0.26300-SP0 and another CBC
+                  solver
+
+Their effective settings. A star marks a change from the reference
+
+  Stage 2  min_union_npv_pass1 0.95, max_union_leakage_rate_pass1 0.15, min_union_support_pass1 125, min_pass1_rules 1,
+           max_pass1_rules 8, min_union_precision_pass2 0.3, min_union_support_pass2 75, min_pass2_rules 2,
+           max_pass2_rules 8, min_precision_not_subscribe 0.93, max_precision_not_subscribe 1.0,
+           max_subscriber_leakage_rate 0.05, max_subscriber_leakage_absolute 800, min_support_pass1 120,
+           min_precision_subscribe 0.2, max_precision_subscribe 1.0, min_recall_subscribe 0.01, max_recall_subscribe
+           0.35, min_support_pass2 25, max_complexity 3, max_leakage_rate_depth2 0.9, max_leakage_fraction_depth2 0.9,
+           diversity_weight 0.35, enable_novelty_constraints true, min_novelty_ratio_pass1 0.2, min_novelty_ratio_pass2
+           0.25, ranker_n_estimators 650, ranker_max_depth 6, ranker_min_samples_leaf 12, ranker_max_features ~0.3999,
+           ranker_minority_weight ~1.3
+
+  - Fits start only with the code below. It stands for this specification, these fits and the results they read.
+  - One context gives Stage 1 to 3 diagnostics. Passing its scores to the sealed Stage 4 would be a labelled diagnostic,
+    because that Stage 4 was fitted on other scores.
+  - A router fit has to meet the registered contract and PR 38's other rules for a fit. One that does not stops its
+    context and is never scored.
+  - The rows are synthetic. Nothing here is a result.
+
+Nothing was run. To start: experiment run glass --context outer_0 --again stage2 --stage router --confirm df82ba616a29
+```
+
+On the accepted rows it takes about 40 minutes, because PR 47 repeats a fit that is not proved. The same command with `run` and `--confirm CODE` starts it. Then `python -m cascade_workbench stage2 agreement --context outer_0` puts the new router beside the sealed one: every rule with its place, the rows that both sets take, how each phase of the solver ended, the routes of all rows, and how many calls would change with the sealed Stage 4 behind it.
+
+**Other rules are no failure.** A search that is stopped by the clock ends with the best set it has by then, and another computer is faster or slower. The report names the first cause that the records allow, and says so where they do not show one. PR 47 has registered no tolerance for a refit, so the report applies none.
+
+## 19. Troubleshooting
 
 | Problem | Reason and remedy |
 |---|---|
@@ -1866,13 +2798,26 @@ All of it is about development rows that earlier work has used many times. None 
 | *does not repeat the stored result* | A step gave other values than PR 47 stored. `run.failed` has them, with the comparison. Look at `gate status`: the models, the code or the packages are not those of the accepted run |
 | *Its calls would come from other models* | This configuration differs from the one of the run in a stage, and not only in its policy. Set it in cell 1.2, and run that cell and what follows it |
 | *has no complete set of models* | The configuration in cell 1.2 is an experiment that has not finished, or not in all folds. `review()` shows what is left. If a fold is complete, the message names it: set `ONLY` to it |
+| *the terms do not lead to what the stage gave* | The terms of a stage of GLASS do not add up to its score, so nothing is shown. A model or a value was changed after it was computed. Run the stage again, and `run.verify()` |
+| *The record of the rows that Pass 2 was chosen on cannot be used* | What is stored with a router about its fitting rows contradicts itself, its settings or its rows. The message says where. The stored model is not the one that PR 37 fitted, so look at `gate status` |
+| *this router has rules and no forests*, *has two forests and no rules* | The call belongs to the other cascade. `run.rules(fold)` is for GLASS, `run.forests(fold)` for OPAQUE |
+| *lets the stages vote*, *reads these six numbers* | The step before Stage 4 is `run.votes()` in GLASS and `run.meta_features()` in OPAQUE |
+| *is about one group of rows* ..., *was chosen on other rows* | You compared two routers, or two passes, that stand on different rows. Nothing of one holds for the other ([chapter 18](#two-systems-never-mixed)) |
+| *is not the code of this trial as it is now* | Since the review the rows, a setting, the solver or the code has changed. Look at `review()` again |
+| *this trial has no outcome* | Nothing was run yet, or the last run failed or was stopped. An earlier outcome does not take its place. The message says which one it was. Run it again: what was solved is kept |
+| *ended without a result (exit code* ... | The process of a search was killed, for example by a full memory. Set `Desk(run, at_once=1)`, so that one search runs at a time, and start it again |
+| *this configuration gives no router on these rows* | A search of Pass 1, of one of its inner folds or of Pass 2 has no allowed set. The message names it and says whether that is proved. Ask for less, or let the solver look for a larger set |
+| *does not hold them. Only a fit of that arbiter could say it* | You changed Pass 1 of PR 48's arbiter. Its extraction has no features of the inner folds, so nobody can find its new rows of Pass 2. A change of Pass 2 can be tried |
+| *a trial cannot show what it changes. A fit can* | The setting belongs to the forest that orders the bins, and a trial has none. Use an experiment ([Fit one router again](#fit-one-router-again)) |
+| *the extraction* ... *of PR 48 is not below* ... | The rows of PR 48's arbiter are not where they were looked for. The message has the command that finds them. Then set `CASCADE_WORKBENCH_PR48_EXTRACTION` to their folder |
+| *does not say on which rows Pass 2 was chosen* | A router was stored without that evidence. The message names the review of the one fit that would make it again |
 | *PR 47 has locked no cut for this policy* | A policy needs cuts that were chosen on fitting rows. An experiment with this policy chooses them without a fit |
-| *the table ... has the columns ...*, *is not in the inventory of ...* | You changed what a cell of the notebook keeps. `keep` allows only what `opaque_cascade.outputs.json` lists. In your own copy, look at the exhibit without `keep` |
+| *the table ... has the columns ...*, *is not in the inventory of ...* | You changed what a cell of the notebook keeps. `keep` allows only what the inventory beside the notebook lists (`opaque_cascade.outputs.json`, `glass_cascade.outputs.json`, `glass_stage2.outputs.json`). In your own copy, look at the exhibit without `keep` |
 | *and the inventory has* ..., *is kept and not shown as it is* | A cell shows another figure or text than the inventory says, or one too few. `problem.txt` names the cell |
 | *The two runs do NOT agree* | `comparison.json` names every output that differs, with the tables, columns and folds, and every cell that shows something else. Two runs on one computer have to agree bit by bit, so this is a real finding |
 | *made from other registrations* or *written for schema ...* when loading | The file belongs to another version of the repository. Make the configuration again from its changes, which are listed under `steps` |
 
-## 18. Words used here
+## 20. Words used here
 
 | Word | Meaning |
 |---|---|
@@ -1896,9 +2841,13 @@ All of it is about development rows that earlier work has used many times. None 
 | Replay | Stored models score development rows again. Nothing is fitted |
 | Raw margin | What a boosted model adds up, on the log-odds scale, before it makes a score of it |
 | Contribution | What one input adds to the raw margin of one row, by TreeSHAP. It explains the model and no customer |
+| Term | The same in GLASS, as a number of the model itself. No method stands in between |
+| Rule | One to three conditions of the GLASS router that all have to hold, and the direction in which such a row leans |
+| Vote, weighted margin | What Stage 1, Stage 3 and the router of GLASS say in Stage 4, and what their votes add up to |
+| Bound, open | The most rows that the solver still holds possible, and the part of it that the chosen rules do not reach |
 | K | How many configurations were scored with those labels |
 | Exhibit | What a function of chapter 15 returns: numbers, their description, and a figure drawn from them |
 
 ---
 
-**Maintaining this page.** The examples are run by the tests, and their outputs are compared with this page. After a change, run `python -m cascade_workbench.tests.examples --write` and read the difference before you commit it. That fits nothing: an example whose first line says *Fits models*, *Reads the accepted results* or *Goes on from the run above* is left out. With `--small` added, these run too, on synthetic rows with small models, which takes some minutes. The examples of [chapter 16](#16-work-in-the-opaque-notebook) that run the stages need `--stages` and a whole accepted run of made-up rows, which takes about ten minutes to make. New functions for developers are added here in the same commit, and nothing is described before it works.
+**Maintaining this page.** The examples are run by the tests, and their outputs are compared with this page. After a change, run `python -m cascade_workbench.tests.examples --write` and read the difference before you commit it. That fits nothing: an example whose first line says *Fits models*, *Reads the accepted results* or *Goes on from the run above* is left out. With `--small` added, these run too, on synthetic rows with small models, which takes some minutes. The examples of chapters [16](#16-work-in-the-opaque-notebook) and [17](#17-work-in-the-glass-notebook) that run the stages need `--stages opaque` or `--stages glass`, and a whole accepted run of made-up rows, which takes about ten minutes to make. New functions for developers are added here in the same commit, and nothing is described before it works.

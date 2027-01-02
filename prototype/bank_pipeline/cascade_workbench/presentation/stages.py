@@ -11,9 +11,10 @@ import pandas as pd
 
 from ..schema import frozen
 from ..views import listed, short
+from .. import rulebook as B
 from . import exhibits as X
 from . import measures as D
-from . import panels, style
+from . import panels, rules, style
 from .diagrams import MODELS
 from .evidence import CHANNELS, LEFT_OUT, MODES, ROUTES, STANDINGS, STORED, TRAINING, Evidence, _distinct_folds, outline, read
 from .exhibit import Column, Exhibit, Scope, Table, count, need
@@ -133,7 +134,7 @@ def _span(values: Sequence[float]) -> str:
 
 def _rule(e: Evidence, section: str) -> List[Tuple[str, str]]:
     if section == "stage2":
-        return [("Rule", "Pass 1 sees every row, and Pass 2 what Pass 1 left")]
+        return [("Rules", rules.short(e))] if e.arm == "glass" else [("Rule", "Pass 1 sees every row, and Pass 2 what Pass 1 left")]
     if section == "stage4" and e.arm == "glass":
         return [("Rule", "Positive where the weighted margin is above 0")]
     c = X.cuts(e)
@@ -143,7 +144,8 @@ def _rule(e: Evidence, section: str) -> List[Tuple[str, str]]:
 def _how(e: Evidence, section: str) -> List[Tuple[str, str]]:
     """Where the cut comes from."""
     if section == "stage2":
-        return [("Its cuts", "router() shows the cuts or rules of a fold, and what they were chosen from. A row that no pass takes is uncertain")]
+        solver = [("Solver", rules.said(rules.proofs(e)))] * (e.arm == "glass")
+        return [*solver, ("Its cuts", "router() shows the cuts or rules of a fold, and what they were chosen from. A row that no pass takes is uncertain")]
     if section == "stage4":
         return [] if e.arm == "glass" else [("Its cut", "a row is positive at or above it")]
     return [("Its cut", ("on the raw score, " if section == "stage3" else "") + "chosen on fitting rows by its F-score")]
@@ -241,20 +243,19 @@ def router(source: Any, fold: Optional[int] = None) -> Exhibit:
     need(fold is not None or len(e.folds) == 1, f"every fold has a router of its own. Say which: fold = {listed(e.folds)}")
     k = e.folds[0] if fold is None else _distinct_folds(fold)[0]
     need(k in e.folds, f"fold = {fold!r}: this evidence has {listed(e.folds)}")
-    found = e.x.load(f"outer_{k}.{KINDS[e.arm]['stage2'][1]}", "router").router
+    found = e.x.load(f"outer_{k}.{KINDS[e.arm]['stage2'][1]}", "router")
     scope = Scope(e.title, f"router of outer_{k}, on its fitting rows", MODES[TRAINING if e.modes["stage2"] == TRAINING else STORED], e.scope().standing)
     title = f"{style.NAME[e.arm]}: how the router of fold {k} decides"
-    return (_rules if e.arm == "glass" else _bands)(found, title, scope, e)
+    return _rules(found, title, scope, e) if e.arm == "glass" else _bands(found.router, title, scope, e)
 
 
 #: The two registered denominators of the recall of a Pass 2 forest (``OperatingConstraints.recall_denominator``), in words.
 DENOMINATORS = frozen({"global": ("all", "all subscribers among the fitting rows"), "remainder": ("own", "the subscribers among Pass 2's own fitting rows")})
 
 
-def _learned_on(rows: int, subscribers: float, own_rows: Optional[int], own_subscribers: Optional[int]) -> pd.DataFrame:
-    """The rows each pass was chosen on. ``own``: the rows that Pass 2 learned on, if they are not all fitting rows."""
-    out = [("Pass 1", "all fitting rows", rows, subscribers), ("Pass 2", "all fitting rows", rows, subscribers) if own_rows is None else (
-        "Pass 2", "its own fitting rows", own_rows, own_subscribers)]
+def _learned_on(rows: int, subscribers: float, own_rows: int, own_subscribers: int) -> pd.DataFrame:
+    """The rows each pass of the forests was chosen on. ``own``: those that Pass 2 learned on. For the rules of GLASS it is ``rules.learned``."""
+    out = [("Pass 1", "all fitting rows", rows, subscribers), ("Pass 2", "its own fitting rows", own_rows, own_subscribers)]
     out = pd.DataFrame(out, columns=["step", "learned_on", "rows", "subscribers"])
     out["rows"], out["subscribers"] = [count(v, "a number of fitting rows") for v in out.rows], [_near(v) for v in out.subscribers]
     return out.assign(subscriber_rate=[D.ratio(a, b) for a, b in zip(out.subscribers, out.rows)])
@@ -268,29 +269,22 @@ def _near(value: float) -> int:
 
 POPULATIONS = (("step", "Pass"), ("learned_on", "Learned on"), ("rows", "Rows", "count"), ("subscribers", "Subscribers", "count"), (
     "subscriber_rate", "Subscribed", "share"))
-OWN_ROWS = ("Pass 2 has fitting rows of its own. Each was let through by a Pass 1 that was learned without its label, and not by the Pass 1 shown here. So "
-            "these rows and the rows that Pass 1 takes need not add up to all fitting rows.")
 
 
-def _rules(r, title: str, scope: Scope, e: Evidence) -> Exhibit:
-    """The conditions of a rule are a set. They are sorted here, because their order would change with the hash seed of the process."""
-    rows, report = [], r.fit_report_ or {}
-    for name, group in (("Pass 1", r.pass1_rules), ("Pass 2", r.pass2_rules)):
-        for rule in group:
-            rows.append(
-                dict(number=len(rows) + 1, step=name, conditions=" and ".join(f"{c} = {int(v)}" for c, v in sorted(rule.segment)),
-                     leans="negative" if name == "Pass 1" else "positive", precision=float(r._get_rule_precision(rule))))
-    own = report.get("pass2_population") == "oof_remainder"
-    fitting = len(report["remainder_mask"]) if own else None
+def _rules(fit, title: str, scope: Scope, e: Evidence) -> Exhibit:
+    """The rules with what the solver has proved about them. ``rulebook`` has more, for a run. The conditions of a rule are a set, so ``rulebook.rules`` puts
+    them into one order, which does not change with the hash seed of the process."""
+    r, (populations, notes) = fit.router, rules.learned(fit)
+    rows = [dict(number=q.number, step=B.NAMES[q.step], conditions=q.says, leans=q.leans, precision=q.right) for q in B.rules(r)]
     tables = dict(rules=Table(pd.DataFrame(rows), (("number", "Rule", "count"), ("step", "Pass"), ("conditions", "Matches where"), ("leans", "Leans"), (
-        "precision", "Right, where it was chosen", "share")), "Rules, in the order they are tried"))
-    if own:
-        tables["populations"] = Table(_learned_on(fitting, float(r.training_base_rate) * fitting, report["remainder_rows"], report["remainder_positives"]),
-                                      POPULATIONS, "What each pass learned on")
+        "precision", "Right, where it was chosen", "share")), "Rules, in the order they are tried"), populations=populations)
+    tables["searches"] = rules._searches_table((B.searches(fit) or B.unrecorded(r))[:2], "What the solver has proved")
     return Exhibit(
         "router", title, scope, tables, notes=[
+            f"{B.proof(fit).text}.",
             "The first rule that matches decides the route. A row that no rule matches is uncertain. Right: did not subscribe in Pass 1, subscribed in Pass "
-            "2, among the rows that the rule matches where its pass was chosen.", *[OWN_ROWS] * own], about=e.about())
+            "2, among the rows that the rule matches where its pass was chosen.", *notes
+        ], about=e.about())
 
 
 def _bands(r, title: str, scope: Scope, e: Evidence) -> Exhibit:
@@ -346,7 +340,7 @@ def _bands(r, title: str, scope: Scope, e: Evidence) -> Exhibit:
         draw=partial(panels.router, arm=e.arm), shown=["bands", "subscribers", "populations"], notes=[
             "Out-of-fold scores of the fitting rows. Right: did not subscribe in Pass 1, subscribed in Pass 2. Each cut takes the largest band that keeps "
             "its requirements, so what is reached here is optimistic for other rows.",
-            OWN_ROWS if nested else "Pass 2 learned on the fitting rows that the cut of Pass 1 leaves.",
+            rules.OWN_ROWS if nested else "Pass 2 learned on the fitting rows that the cut of Pass 1 leaves.",
             "Leakage and recall are both shares of all subscribers among the fitting rows." if code == "all" else
             f"Leakage is a share of all subscribers among the fitting rows, and recall is set here to be a share of {words}. These are two denominators."
         ], about=e.about())

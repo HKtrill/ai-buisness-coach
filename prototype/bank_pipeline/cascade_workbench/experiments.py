@@ -53,7 +53,9 @@ from .planning import KEEP
 from .views import Report, bullets, counted, duration, listed, short, table
 
 NAMED = dict(features="Features", stage1="Stage 1", stage2="Stage 2", stage3="Stage 3", scores="Scores", stage4="Stage 4", policy="Policy",
-             evaluation="Evaluation")
+             evaluation="Evaluation", router="The router")
+#: A part of Stage 2 that a run can be limited to: the one router that scores new rows, without the cross-fit that Stage 4 learns from.
+ROUTER, ROUTERS = "router", ("glass_router", "rf_router")
 STEP_FITS = dict(PL.FITS, stage4_fits="Stage 4", reliability_fits="reliability estimate")
 #: What a run does. A review shows it, and every attempt records it.
 MODES = dict(inspection="nothing is left to run", features="rows and features are prepared, and no model is fitted",
@@ -205,7 +207,7 @@ class Experiment:
         made from counts too. A repeated attempt (``fresh``) makes the results it asks for itself."""
         b, stage, chain = self.blueprint, _stage(stage), [] if fresh else self._chain()
         names = list(b.actions)
-        asked = lambda of: {n for n in names if (T.group(n) == of if of else n != T.EVALUATION)}
+        asked = lambda of: {n for n in names if (n.split(".")[-1] in ROUTERS if of == ROUTER else T.group(n) == of if of else n != T.EVALUATION)}
         own = asked(stage) if fresh else asked(chain[0].start["request"]["stage"]) if chain and chain[0].start["request"]["fresh"] else set()
         known = H.earlier(self.lab.folder, {n: b.digests[n] for n in names}, first=[a.id for a in chain[::-1]])
         found, damaged = self._found(known, chain, own)
@@ -408,7 +410,8 @@ class Experiment:
     def run(self, stage: Union[None, int, str] = None, *, confirm: Optional[str] = None, fresh: bool = False, retry: bool = False,
             say: Callable[[str], None] = print) -> Report:
         """Do what ``review`` shows, in a worker process: everything that is left, or one stage (1 to 4, ``"features"``, ``"scores"`` or
-        ``"policy"``). Fits need the code from ``review``. An interrupted run keeps what it finished, and the next ``run`` goes on from there.
+        ``"policy"``), or of Stage 2 only the ``"router"`` that scores new rows, without the cross-fit that Stage 4 learns from. Fits need the code from
+        ``review``. An interrupted run keeps what it finished, and the next ``run`` goes on from there.
         ``fresh`` computes again what an earlier attempt has already done, as a repeated attempt. If that is interrupted, ``run`` without ``fresh``
         goes on with it. ``retry`` tries a step that failed once more, and keeps everything that was finished."""
         stage = self._its(stage)
@@ -550,7 +553,8 @@ class Experiment:
     def stage(self, stage: Union[int, str], context: Optional[str] = None) -> Report:
         """One stage as it stands: its settings, what it read, what it learned, its locks and where each result is."""
         from . import results
-        return results.stage(self, self._its(stage), context)
+        stage = self._its(stage)
+        return results.stage(self, "stage2" if stage == ROUTER else stage, context)
 
     def load(self, step: str, key: Optional[str] = None) -> Any:
         """The stored result of a step, such as ``outer_0.xgb_producer``, hashed first and read for this call alone: a fitted object, or a table
@@ -584,7 +588,8 @@ def _stage(stage: Union[None, int, str]) -> Optional[str]:
     if stage is None:
         return None
     name = f"stage{stage}" if str(stage) in ("1", "2", "3", "4") else str(stage)
-    need(name in T.GROUPS and not isinstance(stage, bool), f'stage = {stage!r}: unknown. Use 1, 2, 3, 4, "features", "scores" or "policy"')
+    need(name in (*T.GROUPS, ROUTER) and not isinstance(stage, bool), f'stage = {stage!r}: unknown. Use 1, 2, 3, 4, "features", "scores", "policy" or '
+         '"router"')
     return name
 
 

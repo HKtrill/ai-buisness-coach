@@ -8,11 +8,16 @@ from typing import Any, Dict, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from .. import rulebook as B
 from ..views import counted, listed
 from . import measures as D
 from .evidence import MODES, REPLAY, STANDINGS
 from .exhibit import Exhibit, Scope, Table, need
+from .rules import brief, solved
+from .style import NAME
 
+CASCADES = MappingProxyType(dict(opaque="OPAQUE, the black-box cascade: the corrected four stages of PR 47",
+                                 glass="GLASS, the interpretable cascade: the corrected four stages of PR 47"))
 #: How a comparison ended, in words. The names are those of ``contracts``.
 ENDED = MappingProxyType({"exact": "the same bits", "tolerance-qualified": "within the registered tolerance", "failed": "does not repeat it",
                           "missing": "not made"})
@@ -47,7 +52,7 @@ def status(run) -> Exhibit:
     said, passed = STANDINGS.get(worth, worth), gate.permits(receipt["state"], gate.EVIDENCE)
     lines = [
         ("Project", "ChurnBot. Which bank customers subscribe to a term deposit after a call"),
-        ("Cascade", "OPAQUE, the black-box cascade: the corrected four stages of PR 47"),
+        ("Cascade", CASCADES[arm]),
         ("Configuration", f"{run.config.title}, {run.config.identity[:16]}"),
         ("Training rows", f"{identity['rows']:,}, {identity['rows_sha256'][:16]}"),
         ("This run", run.where()),
@@ -56,38 +61,72 @@ def status(run) -> Exhibit:
         ("Stored models", f"{len(found) - len(lost)} of {len(found)} files are here with their registered bytes" +
          f". Missing or changed: {listed(lost[:3])}" * bool(lost)),
         ("Reproduction gate", receipt["state"] + (f", result {receipt['result'][:16]}" if receipt["result"] else "") +
-         ". python -m cascade_workbench gate status opaque says why" * (not passed)),
+         f". python -m cascade_workbench gate status {arm} says why" * (not passed)),
         ("Python and packages", "not as recorded: " + listed([f"{d['item']} {d['here'] or 'missing'}" for d in differ[:4]]) if differ else "as recorded"),
         ("Standing", said)]
+    if arm == "glass" and run.accepted:
+        lines.insert(-2, ("Rules of Stage 2", _searched(run.folds)))
     whole = [("Configuration", run.config.identity), ("Training rows", identity["rows_sha256"]), ("Labels", identity["labels_sha256"]),
              ("Inputs", identity["inputs_sha256"]), ("Gate result", receipt["result"] or ""), ("Gate binding", receipt["binding"] or "")]
     pairs = lambda rows, head="": Table(pd.DataFrame(rows, columns=["what", "value"]), (("what", ""), ("value", head)))
-    return Exhibit("status", "OPAQUE cascade: what this notebook runs",
+    return Exhibit("status", f"{NAME[arm]} cascade: what this notebook runs",
                    Scope(run.config.title, run.where(), "read from records and files. No stage has run yet", said),
                    dict(status=pairs(lines), identities=pairs(whole, "SHA-256")), shown=["status"],
                    notes=["Development evidence on rows that earlier work has already used. It says nothing about new customers."])
 
 
+def _searched(folds: Sequence[int]) -> str:
+    """How many of the routers rest on rules that a solver has proved to be the best choice, and the largest gap that it left, from PR 47's seal."""
+    found = [B.sealed_proof(f"outer_{k}") for k in folds]
+    proved, gaps = sum(p.optimal for p in found), [p.gap for p in found if not p.optimal and p.gap == p.gap]
+    if proved == len(folds):
+        return "proved optimal in every fold"
+    return (f"proved optimal in {proved} of {len(folds)} folds" if proved else f"proved optimal in none of the {len(folds)} folds" if len(folds) > 1 else
+            "not proved optimal") + ". Their searches ended at a time limit, " + (
+                f"with a solver gap of up to {max(gaps):.1%} in one of their two phases" if gaps else "and no gap is recorded") + " (Section 6)"
+
+
 # =========================================================================== the steps
+def _parts_of(run, k: int) -> Dict[str, str]:
+    """What the four models of a fold are made of, in a few words each."""
+    first, router, producer, last = run.models(k)
+    if run.arm == "opaque":
+        sizes = [first.model.net_.coefs_[0].shape[0], *(b.shape[0] for b in first.model.net_.intercepts_)]
+        return dict(stage1="-".join(map(str, sizes)), stage2=" + ".join(f"{f.n_estimators:,}" for f in run.forests(k)), stage3=_trees(
+            producer.serving.model), stage4=_trees(last))
+    pairs, rules, weights = sum(len(t) > 1 for t in producer.serving.model.term_features_), run.rules(k), last["weights"]
+    chosen = B.proof(router)
+    return dict(stage1=str(int(np.size(first.model.coef_))), stage2=" + ".join(str(sum(r.step == p for r in rules)) for p in B.PASSES),
+                solver=brief(chosen),
+                stage3=f"{len(producer.serving.model.term_features_) - pairs} + {pairs}", stage4=" / ".join(
+                    f"{weights[n]:.2f}" for n in ("lr", "ebm", "glass")))
+
+
+#: The heads of these columns for each cascade.
+PARTS = MappingProxyType(
+    dict(
+        opaque=(("stage1", "Stage 1: units"), ("stage2", "Stage 2: trees"), ("stage3", "Stage 3: trees"), ("stage4", "Stage 4: trees")),
+        glass=(("stage1", "Stage 1: coefficients"), ("stage2", "Stage 2: rules of Pass 1 + 2"), ("solver", "Their choice"),
+               ("stage3", "Stage 3: features + pairs"), ("stage4", "Stage 4: weights of LR / EBM / router"))))
+
+
 def opened(run) -> Computed:
     """The models and rows of every fold after they were opened, with the receipts of the models."""
     lines, receipts = [], []
     for k in run.folds:
-        network, _, producer, arbiter = run.models(k)
-        sizes = [network.model.net_.coefs_[0].shape[0], *(b.shape[0] for b in network.model.net_.intercepts_)]
-        lines.append(dict(fold=k, rows=len(run.rows(k)), refused=len(run.refused(k)), learned=run.fitting_rows(k), stage1="-".join(map(str, sizes)),
-                          stage2=" + ".join(f"{f.n_estimators:,}" for f in run.forests(k)), stage3=_trees(producer.serving.model),
-                          stage4=_trees(arbiter)))
+        lines.append(dict(fold=k, rows=len(run.rows(k)), refused=len(run.refused(k)), learned=run.fitting_rows(k), **_parts_of(run, k)))
         receipts += [dict(fold=k, model=n, receipt=r) for n, r in run.receipts(k).items()]
     names = (("fold", "Fold", "count"), ("rows", "Rows to score", "count"), ("refused", "Refused", "count"), ("learned", "Models learned on", "count"),
-             ("stage1", "Stage 1: units"), ("stage2", "Stage 2: trees"), ("stage3", "Stage 3: trees"), ("stage4", "Stage 4: trees"))
+             *PARTS[run.arm])
     return Computed(
-        "opened", "OPAQUE: the stored models of each fold, and the rows they may score", run.scope("read from the stored models, and nothing was scored yet"),
-        dict(folds=Table(pd.DataFrame(lines), names), receipts=Table(pd.DataFrame(receipts), (("fold", "Fold", "count"), ("model", "Model"),
-                                                                                              ("receipt", "Receipt, SHA-256")), "Receipts"),
-             work=_work(run, "models")), shown=["folds"], arrays=_arrays(run, "models"), notes=[
-                 "Every fold has models of its own, which learned on rows of the other four blocks. No model here has learned on a row that it scores.",
-                 "only(\"receipts\") names the receipt of every model. Each file was hashed against it before it was opened."])
+        "opened", f"{NAME[run.arm]}: the stored models of each fold, and the rows they may score",
+        run.scope("read from the stored models, and nothing was scored yet"),
+        dict(folds=Table(pd.DataFrame(lines), names), receipts=Table(
+            pd.DataFrame(receipts), (("fold", "Fold", "count"), ("model", "Model"), ("receipt", "Receipt, SHA-256")), "Receipts"), work=_work(
+                run, "models")), shown=["folds"], arrays=_arrays(run, "models"), notes=[
+                    "Every fold has models of its own, which learned on rows of the other four blocks. No model here has learned on a row that it scores.",
+                    "only(\"receipts\") names the receipt of every model. Each file was hashed against it before it was opened."
+                ])
 
 
 def _trees(model: Any) -> str:
@@ -98,9 +137,9 @@ def _trees(model: Any) -> str:
 
 def computed(run, name: str) -> Computed:
     """What a step has made in every fold, and how it compares with what is stored."""
-    from ..replay import STEPS
     from ..replay_checks import NOTHING
-    step, part = STEPS[name], run.part(name)
+    from ..replay_steps import BESIDE
+    step, part = run.steps[name], run.part(name)
     lines, fields, stored = [], {}, True
     for k, b in part.blocks.items():
         stored = b["status"] != NOTHING
@@ -120,11 +159,37 @@ def computed(run, name: str) -> Computed:
         fields=Table(pd.DataFrame(each, columns=["field", "rule", "values", "differing", "largest", "result"]),
                      (("field", "Field"), ("rule", "Registered rule"), count("values", "Values"), count("differing", "Not bit-equal"),
                       value("largest", "Largest difference"), ("result", "Result")), "Every field, all folds together"), work=_work(run, name))
+    if set(part.arrays[run.folds[0]]) <= set(BESIDE[run.arm]):       # the votes of GLASS: PR 47 stored what they lead to, and not the votes
+        return _voted(run, name)
     said = "Every value was made in this run, from the raw rows and the stored models." + (
         "" if stored else " For an experiment of your own nothing is stored for this step, so there is nothing to compare it with.")
-    return Computed(f"computed_{name}", f"OPAQUE: {step.what} computed, no fit", run.scope(), tables, shown=["folds"], arrays=_arrays(run, name), notes=[
-        said + " only(\"fields\") lists the fields with their rules.", *[f"Not stored by PR 47, and so not compared: {listed(beside)}."] * bool(
-            beside and stored and run.accepted)])
+    return Computed(
+        f"computed_{name}", f"{NAME[run.arm]}: {step.what} computed, no fit", run.scope(), tables, shown=["folds"], arrays=_arrays(run, name), notes=[
+            said + " only(\"fields\") lists the fields with their rules.",
+            *[f"Not stored by PR 47, and so not compared: {listed(beside)}."] * bool(beside and stored and run.accepted),
+            *(solved(run) if run.arm == "glass" and name == "stage2" else [])
+        ])
+
+
+def _voted(run, name: str) -> Computed:
+    """The votes of GLASS's formula, counted. They are a step on the way that nobody stored, so there is no comparison to show here."""
+    lines = []
+    for k, a in run.part(name).arrays.items():
+        yes = (a["vote"] == 1).sum(axis=0)
+        lines.append(dict(fold=k, rows=len(a["vote"]), lr=int(yes[0]), ebm=int(yes[1]), router=int(yes[2]), routed=int((a["vote"][:, 2] >= 0).sum()),
+                          without=int((a["vote"][:, 2] < 0).sum())))
+    count = lambda key, head: (key, head, "count")
+    return Computed(
+        f"computed_{name}", f"{NAME[run.arm]}: {run.steps[name].what} computed, no fit", run.scope(),
+        dict(
+            folds=Table(pd.DataFrame(lines),
+                        (count("fold", "Fold"), count("rows", "Rows"), count("lr", "Stage 1 votes yes"), count("ebm", "Stage 3 votes yes"),
+                         count("router", "Router votes yes"), count("routed", "Router has a vote"), count("without", "Router has none")), "The votes"),
+            work=_work(run, name)), shown=["folds"], arrays=_arrays(run, name),
+        notes=[
+            "Every vote was made in this run, from the outputs of Stages 1 to 3 and the cuts and weights of the formula. PR 47 did not store the single "
+            "votes. So the next step compares: the sealed formula has to give each vote the part that is shown here for it.", *solved(run)
+        ])
 
 
 def _worst(fields: Sequence[Mapping[str, Any]]) -> str:
@@ -139,6 +204,10 @@ def _work(run, name: str) -> Table:
 
 
 # =========================================================================== the final actions
+#: The registered confidence of GLASS lies on a scale from 0 to 1, on which its boundary is at one half.
+HALF = ", on PR 47's scale from 0 to 1. That is half the weighted margin"
+
+
 def decided(run, config) -> Computed:
     """The final action of every row under a decision policy, counted in each fold, with the cuts of that fold."""
     from .. import procedures as P
@@ -158,11 +227,11 @@ def decided(run, config) -> Computed:
             count("abstained", "Abstain"), *[count("without", "No final action")] * bool(lines.without.any()), ("coverage", "Coverage", "share")]
     words, whose = P.policy_words(policy), "PR 47" if run.accepted else "This experiment"
     notes = ["Every native call is kept, so there is an action for every row."] if policy["family"] == "native" else [
-        f"The margin is the distance of the score from the cut of Stage 4. {whose} chose these cuts on the fitting rows of each fold. They are not averaged, "
-        "and are used for no other rows.", "A policy withholds calls. It never turns a call into the other one."
+        f"The margin is the distance of the score from the cut of Stage 4{HALF * (run.arm == 'glass')}. {whose} chose these cuts on the fitting rows of each "
+        "fold. They are not averaged, and are used for no other rows.", "A policy withholds calls. It never turns a call into the other one."
     ]
     notes += ["No final action: no cut met the policy on the fitting rows of that fold. That is no abstention."] * bool(lines.without.any())
-    return Computed("decided", f"OPAQUE: the final actions. {words[0].upper()}{words[1:]}", run.scope(), dict(folds=Table(lines, head)), arrays={
+    return Computed("decided", f"{NAME[run.arm]}: the final actions. {words[0].upper()}{words[1:]}", run.scope(), dict(folds=Table(lines, head)), arrays={
         f"fold{k}.action": a for k, a in actions.items()}, notes=notes)
 
 
@@ -202,7 +271,8 @@ def compared(run) -> Exhibit:
         "This is an experiment of your own, so there is no accepted result to compare it with. Its own stored values were compared at each stage."
     ]
     pair = pd.DataFrame(summary, columns=["what", "value"])
-    return Exhibit("compared", "OPAQUE: does this run repeat the accepted cascade?" if run.accepted else "OPAQUE: do the single stages agree with one call?",
+    name = NAME[run.arm]
+    return Exhibit("compared", f"{name}: does this run repeat the accepted cascade?" if run.accepted else f"{name}: do the single stages agree with one call?",
                    run.scope(), dict(summary=Table(pair, (("what", ""), ("value", ""))), comparisons=Table(pd.DataFrame(lines), (
                        ("unit", ""), ("comparison", "Comparison"), count("fields", "Fields"), *tail), "Every comparison"), fields=Table(
                            pd.DataFrame(fields), (("unit", ""), ("comparison", "Comparison"), ("field", "Field"), ("rule", "Rule"), *tail), "Every field")),
@@ -220,7 +290,7 @@ def spent(run) -> Exhibit:
              ("Attempts in the experiment folder", f"{counts['attempts']:,}"), ("Evaluations with outer labels there", f"{counts['outer_scorings']:,}"),
              ("K, configurations scored on outer rows there", f"{counts['K']:,}")]
     return Exhibit(
-        "spent", "OPAQUE: what this run took", run.scope(),
+        "spent", f"{NAME[run.arm]}: what this run took", run.scope(),
         dict(
             steps=Table(work, (("step", "Step"), ("rows", "Rows", "count"), ("fits", "Fits", "count"), ("seconds", "Time here", "time")),
                         "The steps of this run", variable=("seconds", )),

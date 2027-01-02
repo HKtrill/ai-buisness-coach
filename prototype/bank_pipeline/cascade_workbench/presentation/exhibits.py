@@ -11,7 +11,7 @@ import pandas as pd
 
 from ..views import listed
 from . import measures as D
-from . import panels, style
+from . import panels, rules, style
 from .evidence import CHANNELS, LEFT_OUT, NO_ACTION, RECORDED, ROUTES, Evidence, channel, read
 from .exhibit import Column, Exhibit, Table, need
 
@@ -229,6 +229,7 @@ def routes(source: Any) -> Exhibit:
     out = e.modes.get("stage2") == LEFT_OUT
     notes = ["Stage 2 is left out of this configuration, so every row counts as uncertain and no pass ran."] if out else [
         "A route is evidence for Stage 4 and removes no row: every row is scored by Stages 3 and 4, whatever its route. " + UNCERTAIN_IS_NOT_ABSTAIN]
+    notes += rules.solved(e) if e.arm == "glass" and not out else []
     notes += empty_passes(rows) if subscribers is not None and not out else [e.why] * bool(e.why and subscribers is None)
     return Exhibit("routes", f"{style.NAME[e.arm]}: where Stage 2 sends the rows", e.scope("stage2"), tables,
                    draw=None if out else partial(panels.routes, arm=e.arm), shown=["routes"] if out else ["routes", *["measures"] * (subscribers is not None)],
@@ -277,7 +278,7 @@ def decisions(source: Any) -> Exhibit:
                                    "Measures")
     tables["checks"] = Table(check.frame(), title="Sums")
     notes = [f"Policy: {policy}. A native call is what Stage 4 says at its cut. Only the policy can withhold it. " + UNCERTAIN_IS_NOT_ABSTAIN]
-    notes += without_action(e) + [_not_measured(e)] * (measured is None)
+    notes += without_action(e) + [_not_measured(e)] * (measured is None) + (rules.solved(e) if e.arm == "glass" else [])
     return Exhibit("decisions", f"{style.NAME[e.arm]}: final actions by Stage 2 route", e.scope(), tables, draw=partial(panels.decisions, arm=e.arm),
                    shown=["actions", *["measures"] * (measured is not None)], notes=notes, about=e.about())
 
@@ -363,7 +364,7 @@ def changes(source: Any) -> Exhibit:
         OWN_CUT + " So a changed call can come from the cut alone and is no sign of more information. Average precision and ROC AUC do not depend on a cut. "
         "Shown as it is, without an interval, so no difference here is a finding."
     ]
-    notes += [e.why] * (measured is None)
+    notes += [e.why] * (measured is None) + (rules.solved(e) if e.arm == "glass" else [])
     return Exhibit("changes", f"{style.NAME[e.arm]}: what Stage 4 changes after Stage 3", e.scope("stage3", "stage4"), tables, draw=partial(
         panels.changes, arm=e.arm), shown=["changes", *["measures", "cells"] * (measured is not None)], notes=notes, about=e.about())
 

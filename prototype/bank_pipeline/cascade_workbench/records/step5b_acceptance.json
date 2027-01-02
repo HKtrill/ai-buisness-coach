@@ -1,0 +1,790 @@
+{
+ "accepted_state": {
+  "before_closeout": {
+   "README.md": "afb71df1875157e4ed693f58f2a467726ab1d2dd",
+   "prototype/bank_pipeline/cascade_workbench/README.md": "05c106625be3a7716e25129e69831aa2ab211630",
+   "prototype/bank_pipeline/cascade_workbench/__main__.py": "a7e1c923c8e05641ced24cbb9152fe95238afddd",
+   "prototype/bank_pipeline/cascade_workbench/exact.py": "55d94c43f465f9b68d63c39bca63a408728f6dbf",
+   "prototype/bank_pipeline/cascade_workbench/experiments.py": "e6ab7bcaab5a50f662f9462474f6d5dfee562f04",
+   "prototype/bank_pipeline/cascade_workbench/failures.py": "7af0810c36ff75774b3c64728f8cf586edc2beab",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/glass_cascade.ipynb": "26262f61cdbcb3dab4e8bb9c2106256c96f4562c",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/glass_cascade.outputs.json": "ceb74e8744e754365dc1be274e303c7273ddccda",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/glass_stage2.ipynb": "6207f75c394b4603cac8648709689bd68e71b347",
+   "prototype/bank_pipeline/cascade_workbench/notebooks/glass_stage2.outputs.json": "7c461a785fe2207e4455a9e2f308232c117b941b",
+   "prototype/bank_pipeline/cascade_workbench/planning.py": "62ca53d84f1400e13c6431989a971b02efc911bc",
+   "prototype/bank_pipeline/cascade_workbench/presentation/__init__.py": "e114afcb03a9f4d884652c0189e3456d58e8d723",
+   "prototype/bank_pipeline/cascade_workbench/presentation/customers.py": "c268f27e4ad38ab0eb491256194aea6b02d7ec6c",
+   "prototype/bank_pipeline/cascade_workbench/presentation/evidence.py": "3520ef695e4d77e566eba15e4d97954368423f61",
+   "prototype/bank_pipeline/cascade_workbench/presentation/exhibit.py": "a857c7a498ea8c146af168a0871891c2f2f8ceaf",
+   "prototype/bank_pipeline/cascade_workbench/presentation/exhibits.py": "6b8cc2ba4e4491ff478766ec6fbfa826881b486c",
+   "prototype/bank_pipeline/cascade_workbench/presentation/explained.py": "84ee7055ee29d58177bbedff71cdd41b0cf45cd9",
+   "prototype/bank_pipeline/cascade_workbench/presentation/formula.py": "27bcae4b7a598b17d27a3bf818abdf6ff67a9134",
+   "prototype/bank_pipeline/cascade_workbench/presentation/inputs.py": "51679685ac8d6dcb26fc6c94911ec88e5759a631",
+   "prototype/bank_pipeline/cascade_workbench/presentation/inside.py": "2d72c7faa4c6d1a0191f09e3db2e30f277fc4a10",
+   "prototype/bank_pipeline/cascade_workbench/presentation/rules.py": "cff7d17636d9c6b631ab629c835f9849b8585e97",
+   "prototype/bank_pipeline/cascade_workbench/presentation/running.py": "93d4a59c8096c2130bc55c4032c6821981060443",
+   "prototype/bank_pipeline/cascade_workbench/presentation/stages.py": "41bd70364465a77d9e22a77212da73ea75227bf6",
+   "prototype/bank_pipeline/cascade_workbench/presentation/terms.py": "88fd4945cff5202301b6078fe0051c80e45ecea4",
+   "prototype/bank_pipeline/cascade_workbench/presentation/walkthrough.py": "7f3e1d4f94e487bc48250214360995a57fbaecd7",
+   "prototype/bank_pipeline/cascade_workbench/records/step5a_acceptance.json": "ae0b0aac6538f7b96c103c8e19dd4dbc3cc00df6",
+   "prototype/bank_pipeline/cascade_workbench/replay.py": "d4a0fe961a940179b36668f535cb20aa3c48077e",
+   "prototype/bank_pipeline/cascade_workbench/replay_checks.py": "a77448820678bb4e9b002ca3b935b19fe7d60732",
+   "prototype/bank_pipeline/cascade_workbench/replay_steps.py": "8686f0704fa9a392494a2b2bd76bb394eee784c7",
+   "prototype/bank_pipeline/cascade_workbench/results.py": "fd3f6514c3253a6844ba5a99a04eb4954b5cf190",
+   "prototype/bank_pipeline/cascade_workbench/rulebook.py": "4e3e9e0c1f4ab3b08dc5ac5a8fcaf26913877d12",
+   "prototype/bank_pipeline/cascade_workbench/stage2/__init__.py": "46b99d88525a7ebadd5137796f45e3782852cf84",
+   "prototype/bank_pipeline/cascade_workbench/stage2/agreement.py": "a45f64f6a557cf8c635474dc9334912de829805e",
+   "prototype/bank_pipeline/cascade_workbench/stage2/archive.py": "1f03cdbece6ab9f45f9ba828670a42a91d1d01ea",
+   "prototype/bank_pipeline/cascade_workbench/stage2/command.py": "c814b6af58a1961eb0321337bcac0d19f52ce631",
+   "prototype/bank_pipeline/cascade_workbench/stage2/desk.py": "807cb2487afaec4c01ca439063a5db863364301a",
+   "prototype/bank_pipeline/cascade_workbench/stage2/exhibits.py": "dd4879ae0ff5e5b88793bb668f6c047f81bf6ed0",
+   "prototype/bank_pipeline/cascade_workbench/stage2/frontier.py": "85cad3aff3750b60dfcbcf2f0a4a9dc13fb1be0b",
+   "prototype/bank_pipeline/cascade_workbench/stage2/generation.py": "a963c170aeacf119dc1c4f63872f23a406c791ab",
+   "prototype/bank_pipeline/cascade_workbench/stage2/interplay.py": "269b8e3f34591f37c78e2a72b5b70c88b0a88a30",
+   "prototype/bank_pipeline/cascade_workbench/stage2/populations.py": "0103ea004276643e9dfee8561703bad89bdde185",
+   "prototype/bank_pipeline/cascade_workbench/stage2/replays.py": "6bb0f71c37b16b02df044a047be533fb94634fad",
+   "prototype/bank_pipeline/cascade_workbench/stage2/trials.py": "03529247d60f38c6f9929ed397e00b54ca3c58b7",
+   "prototype/bank_pipeline/cascade_workbench/stage2/work.py": "aeecfe5bea5107cc7dc9cb97d80c7ea412a2e4db",
+   "prototype/bank_pipeline/cascade_workbench/tests/accepted.py": "3342419a6cabd8d48619201cb7ff3aace8ddd70c",
+   "prototype/bank_pipeline/cascade_workbench/tests/bench.py": "96d8bbe5a31dc772aade1226eb03d04595edf535",
+   "prototype/bank_pipeline/cascade_workbench/tests/conftest.py": "501ee4c6f1df833afeab693fc0daf9afd775aa10",
+   "prototype/bank_pipeline/cascade_workbench/tests/examples.py": "c00acccc29f4958c81a3fb335c8e1f1a70d9bc97",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_configuration_interfaces.py": "2d827a0bf7cc09678f9eb768d68d05e01aea3011",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_glass_notebook.py": "919b6636f613f338464c7ad8c06f49272c59f93c",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_glass_presentation.py": "c316ffee8fc9af8139345711b94fbf52a45eab1c",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_glass_replay.py": "03d1df206dca455d9bfda92bcac8bc3979ab355c",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_opaque_notebook.py": "fb394cef6bcda92139c3ac5a9aaf2646fe2c1c15",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_planning.py": "cb973d24f00d4f6e17d2a8abc635b335208ff8d1",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_replay.py": "c9c705ab4f6a1d2c05f92fe0e316d646902451bf",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_rulebook.py": "efee8bde034aef8beb6e15b870bf37edd217d8fb",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_candidates.py": "56dea2e3958cc475e76a9fd4f3eeca8058e089db",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_notebook.py": "a55babe7daf37c2e72eade30738c3e88e866a4e1",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_populations.py": "b73c4214ba0bc12297aa58a0d4f5bba8ed0ee3f1",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_records.py": "a44bdfbb751d69db58271fbe1152eef0d5072eb7",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_replays.py": "07c057f439ceadd8bc79e29d530a7d5dbcad3792",
+   "prototype/bank_pipeline/cascade_workbench/tests/test_stage2_trials.py": "8a2315013926651fcebc16697b13fcda2809084c",
+   "prototype/bank_pipeline/cascade_workbench/tests/workshop.py": "ae89792912247b0bb5b5f29c0d23084fbb96367e",
+   "prototype/bank_pipeline/documentation/developer_configuration.md": "dde9e3c156c72ecc2560aa50c06c8b68d9220bb2",
+   "prototype/bank_pipeline/documentation/developer_guide.md": "96814031321c0c42b531893697c87af6ae60b113",
+   "prototype/bank_pipeline/documentation/notebook_map.md": "d05eca02cb4b7fee0cbc9077cf86ed3ab6a4e385",
+   "prototype/bank_pipeline/documentation/pr49_planning.md": "92fa56f5d4ae41ed4c00d248800accbf86274364",
+   "prototype/bank_pipeline/documentation/research_roadmap.md": "dfcd5adf2cd0a15f87251f7d6e730bacaab25e15",
+   "prototype/bank_pipeline/notebook_packaging/accepted_executions.json": "2460cf9614bbd21149fbc4b0deb12120a3a64c60"
+  },
+  "step5a_content_sha256": "1512f7b88145f1ec283ea76d514b7f9e195de18be6850236d64f1ad3eb71f6cf"
+ },
+ "authentication": {
+  "failed": 0,
+  "files": 157,
+  "manifest": "dd301008c30c64764796b4d6bfb788f050861e57c6d0519ebb5c5c4a54b55936",
+  "missing": 0,
+  "records_unchanged": true,
+  "status": "passed",
+  "verified": 157
+ },
+ "base": "d6c23ab4d687e641f317e14387259be7ab881359",
+ "content_sha256": "49e90b3ee064181e0cd0635a0a07c089250237851f317619fe7d7a930f04f221",
+ "correction": "The original outer route matrix discarded both lowercase pass names. It is excluded. Use the checked matrix in the passing closeout ZIP. Rule, fitting and final-call comparisons are independent of that display error.",
+ "evidence_sha256": {
+  "step5a_20261230_123811.zip": "895c240a70f37a879b2117de5893b77aecc8766fa65a1f8509fbeade95e4e808",
+  "step5a_20261230_142953.zip": "e0cc12542edc2453f6c719af3570aafeb133be02e802c9d3899f29cf0798e0c2",
+  "step5b_correction_20261231_232402.zip": "74c162cebe073c483d903e9e9a7ab89a29b94bf0bd1e4a10efa7a1edcbaf82a1",
+  "step5b_correction_20270101_093748.zip": "046402a9fa443bdf82a50160d0b461197477e7aa60c4952b6dd995d9e12a25b8",
+  "step5b_correction_20270101_093748_simulation.txt": "2136de7da5982a9d5f7f9c2df7b616810de75f0edb260f0304443bfbe387e60f",
+  "step5b_correction_20270101_094124.zip": "8d7f4f2ec2171b087b17276bb08c132b21ef29a807da13a8c6647113565c2cd7",
+  "step5b_refit_20270101_132738.zip": "68fa718fb7f8a02af6825254c81eebcfaa849d116f070d1ab0794ffe56cdb5e8",
+  "step5b_refit_20270101_133301.zip": "ee3f2cf4b4623f01cd47f74e14f61382aa85bf8ba8b0a4eca69898262b1bf119"
+ },
+ "format": "pr49.step5b_acceptance/1",
+ "gates": {
+  "glass": {
+   "binding": "bc4c3c565b6fa649d37b0773ad3be761d48875acf1c30b9a256693877f685d58",
+   "result": "36ca0c832ce64665fcbfb130e80ecbba8fe6401a8395cff5175778252279d26b",
+   "state": "passed within registered tolerances"
+  },
+  "opaque": {
+   "binding": "6e1e50b6ab3547050c95405ee772c5e2f4ec020b3d83742ef4b168d2ec2737cc",
+   "result": "c876eb9d9d134b49c227081b67d42d32ec8929c3336c3528c769c884a7d5c19b",
+   "state": "passed within registered tolerances"
+  }
+ },
+ "interaction": {
+  "fits": 0,
+  "proved_sets_recovered": 30,
+  "rows": [
+   {
+    "baseline": false,
+    "control": "max_union_leakage_rate_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     54.0,
+     2.0,
+     -5.0,
+     75.0,
+     7.0
+    ],
+    "value": 0.05
+   },
+   {
+    "baseline": false,
+    "control": "max_union_leakage_rate_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     4.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.075
+   },
+   {
+    "baseline": false,
+    "control": "max_union_leakage_rate_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.1
+   },
+   {
+    "baseline": false,
+    "control": "max_union_leakage_rate_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.125
+   },
+   {
+    "baseline": true,
+    "control": "max_union_leakage_rate_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.15
+   },
+   {
+    "baseline": true,
+    "control": "min_union_npv_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.95
+   },
+   {
+    "baseline": false,
+    "control": "min_union_npv_pass1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     -11.0,
+     7.0,
+     -109.0,
+     62.0,
+     40.0
+    ],
+    "value": 0.9525
+   },
+   {
+    "baseline": false,
+    "control": "min_union_npv_pass1",
+    "folds_with_result": 4,
+    "net_found_by_fold": [
+     -11.0,
+     null,
+     -101.0,
+     63.0,
+     -37.0
+    ],
+    "value": 0.955
+   },
+   {
+    "baseline": false,
+    "control": "min_union_npv_pass1",
+    "folds_with_result": 1,
+    "net_found_by_fold": [
+     -52.0,
+     null,
+     null,
+     null,
+     null
+    ],
+    "value": 0.957
+   },
+   {
+    "baseline": false,
+    "control": "min_union_precision_pass2",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     13.0,
+     101.0,
+     130.0,
+     114.0,
+     217.0
+    ],
+    "value": 0.25
+   },
+   {
+    "baseline": false,
+    "control": "min_union_precision_pass2",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     13.0,
+     30.0,
+     103.0,
+     63.0,
+     55.0
+    ],
+    "value": 0.275
+   },
+   {
+    "baseline": true,
+    "control": "min_union_precision_pass2",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "value": 0.3
+   },
+   {
+    "baseline": false,
+    "control": "min_union_precision_pass2",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     6.0,
+     -83.0,
+     -36.0,
+     -21.0,
+     -55.0
+    ],
+    "value": 0.325
+   },
+   {
+    "baseline": false,
+    "control": "min_union_precision_pass2",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     11.0,
+     -112.0,
+     -87.0,
+     -46.0,
+     -86.0
+    ],
+    "value": 0.33
+   },
+   {
+    "baseline": false,
+    "control": "without Pass 1",
+    "folds_with_result": 5,
+    "net_found_by_fold": [
+     -35.0,
+     16.0,
+     -68.0,
+     -34.0,
+     -16.0
+    ],
+    "value": null
+   }
+  ],
+  "scope": "Five overlapping fitting pools. A null means no Pass 2 result. Each change is relative to that fold. No combined settings.",
+  "solver_starts": 0
+ },
+ "notebooks": {
+  "glass": {
+   "cells": 89,
+   "differing": 0,
+   "executed": {
+    "first": "f7acc41806312aab03217f4d808969d56dff838ee5f796a0fe87a6eb0c3dab96",
+    "second": "b989fe558a70354a1273045adb420db750dd98f393f969f086865a9f85367260"
+   },
+   "figures": 29,
+   "outputs": 79,
+   "values": 4783158,
+   "values_sha256": "d75a9945827dff30577d7e90a3d9ce36a154e1fe5014d622468f7b8bc58adf96"
+  },
+  "opaque": {
+   "cells": 78,
+   "differing": 0,
+   "executed": {
+    "first": "4dc4a8567bc75b564b8f426cf59aac7c1b585386d698ac2c346e73595b070590",
+    "second": "238d06417ddab1cc33ac01c4e68cf950d79f377e57a1cc1dec161e335a913cdd"
+   },
+   "figures": 21,
+   "outputs": 68,
+   "values": 4007974,
+   "values_sha256": "7538c3c5d20987a2b1bdbbe3490beea3980d70e2843ba5ca49cf2b06b2f25612"
+  },
+  "workshop": {
+   "cells": 52,
+   "differing": 0,
+   "executed": {
+    "first": "b45c99569916e5180ca7543bf531bc4225a77b705a14ea738e6f9342ed894e13",
+    "second": "a3b48641c32afa37c90856ede0ab60aa4a616b328eb4d2a54e9e23dcc47a5fff"
+   },
+   "figures": 13,
+   "outputs": 45,
+   "values": 63877,
+   "values_sha256": "235072433cb227569e61d722e0c4b2def0aa54ec4d08d626a961ba5d29d60afa"
+  }
+ },
+ "r1": {
+  "counted": {
+   "began": "2027-01-01T07:26:17+00:00",
+   "calls": {
+    "calibration_maps": 0,
+    "cbc_phases": 0,
+    "cbc_solves": 0,
+    "ebm_fits": 0,
+    "forests": 0,
+    "glass_fits": 0,
+    "lr_fits": 0,
+    "mlp_fits": 0,
+    "rule_selections": 0,
+    "scalers": 0,
+    "solver_runs": 0,
+    "xgb_fits": 0
+   },
+   "complete": true,
+   "counted": 4,
+   "ended": "2027-01-01T07:37:00+00:00",
+   "fits": 0,
+   "format": "cascade_workbench.stage2.count/1",
+   "generations": 10,
+   "processes": 4,
+   "searches": 10,
+   "solver_runs": 0
+  },
+  "exit_code": 0,
+  "extraction": "29908908972590bd703e75bfc968235339915c8422ee287c2bf89cbace9f697a",
+  "fits_and_solver": "zero",
+  "parts": {
+   "PR 48's replay": {
+    "agree": 5,
+    "compared": 5,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "frontier": {
+    "agree": 20,
+    "compared": 20,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "gates": {
+    "agree": 10,
+    "compared": 10,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "lock": {
+    "agree": 5,
+    "compared": 5,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "outer": {
+    "agree": 24,
+    "compared": 24,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "outer, row by row": {
+    "agree": 21,
+    "compared": 21,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "points": {
+    "agree": 30,
+    "compared": 30,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "routes": {
+    "agree": 15,
+    "compared": 15,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "rows": {
+    "agree": 10,
+    "compared": 10,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "rules": {
+    "agree": 32,
+    "compared": 32,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "searches": {
+    "agree": 40,
+    "compared": 40,
+    "contradict": 0,
+    "may_differ": 0
+   },
+   "sets": {
+    "agree": 20,
+    "compared": 20,
+    "contradict": 0,
+    "may_differ": 0
+   }
+  },
+  "reproduced": true,
+  "run": "c4_20261223_213927",
+  "synthetic": false
+ },
+ "refit": {
+  "calls_differ": 0,
+  "fitting": [
+   {
+    "here": "pass1",
+    "rows": 5252,
+    "sealed": "pass1",
+    "subscribers": 260
+   },
+   {
+    "here": "pass2",
+    "rows": 0,
+    "sealed": "pass1",
+    "subscribers": 0
+   },
+   {
+    "here": "uncertain",
+    "rows": 0,
+    "sealed": "pass1",
+    "subscribers": 0
+   },
+   {
+    "here": "pass1",
+    "rows": 0,
+    "sealed": "pass2",
+    "subscribers": 0
+   },
+   {
+    "here": "pass2",
+    "rows": 5245,
+    "sealed": "pass2",
+    "subscribers": 1713
+   },
+   {
+    "here": "uncertain",
+    "rows": 0,
+    "sealed": "pass2",
+    "subscribers": 0
+   },
+   {
+    "here": "pass1",
+    "rows": 0,
+    "sealed": "uncertain",
+    "subscribers": 0
+   },
+   {
+    "here": "pass2",
+    "rows": 0,
+    "sealed": "uncertain",
+    "subscribers": 0
+   },
+   {
+    "here": "uncertain",
+    "rows": 15130,
+    "sealed": "uncertain",
+    "subscribers": 987
+   }
+  ],
+  "largest_margin_difference": 0.0,
+  "margins_differ": 0,
+  "outer_rows": 6406,
+  "population": {
+   "both": 20946,
+   "here": 20946,
+   "sealed": 20946
+  },
+  "rows": 25627,
+  "runtime": [
+   {
+    "memory": 606.814208,
+    "phases": 28,
+    "seconds": 2312.502,
+    "stopped": 4,
+    "which": "sealed"
+   },
+   {
+    "memory": 567.967744,
+    "phases": 28,
+    "seconds": 2235.187,
+    "stopped": 4,
+    "which": "here"
+   }
+  ],
+  "same_config": true,
+  "sets": [
+   {
+    "both": 5252,
+    "bound_here": 5252.0,
+    "bound_sealed": 5252.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 25627,
+    "of_sealed": 25627,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9504950495049505,
+    "right_sealed": 0.9504950495049505,
+    "rows_here": 5252,
+    "rows_sealed": 5252,
+    "rules_here": 3,
+    "rules_sealed": 3,
+    "same_rows_given": true,
+    "search": "Pass 1",
+    "shared": 3,
+    "state": "the same rules in the same order",
+    "subscribers_here": 260,
+    "subscribers_sealed": 260,
+    "why": ""
+   },
+   {
+    "both": 5696,
+    "bound_here": 6466.4778,
+    "bound_sealed": 6466.4778,
+    "gap1_here": 0.14592908027644863,
+    "gap1_sealed": 0.14592908027644863,
+    "gap2_here": 0.2808826980931686,
+    "gap2_sealed": 0.2808826980931686,
+    "of_here": 20946,
+    "of_sealed": 20946,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "feasible_unproven",
+    "phase1_sealed": "feasible_unproven",
+    "phase2_here": "feasible_unproven",
+    "phase2_sealed": "feasible_unproven",
+    "right_here": 0.305126404494382,
+    "right_sealed": 0.305126404494382,
+    "rows_here": 5696,
+    "rows_sealed": 5696,
+    "rules_here": 3,
+    "rules_sealed": 3,
+    "same_rows_given": true,
+    "search": "Pass 2",
+    "shared": 3,
+    "state": "the same rules in the same order",
+    "subscribers_here": 1738,
+    "subscribers_sealed": 1738,
+    "why": ""
+   },
+   {
+    "both": 4236,
+    "bound_here": 4236.0,
+    "bound_sealed": 4236.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 20501,
+    "of_sealed": 20501,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9501888574126535,
+    "right_sealed": 0.9501888574126535,
+    "rows_here": 4236,
+    "rows_sealed": 4236,
+    "rules_here": 3,
+    "rules_sealed": 3,
+    "same_rows_given": true,
+    "search": "Pass 1 without inner fold 0",
+    "shared": 3,
+    "state": "the same rules in the same order",
+    "subscribers_here": 211,
+    "subscribers_sealed": 211,
+    "why": ""
+   },
+   {
+    "both": 3373,
+    "bound_here": 3373.0,
+    "bound_sealed": 3373.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 20501,
+    "of_sealed": 20501,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9501927067892084,
+    "right_sealed": 0.9501927067892084,
+    "rows_here": 3373,
+    "rows_sealed": 3373,
+    "rules_here": 2,
+    "rules_sealed": 2,
+    "same_rows_given": true,
+    "search": "Pass 1 without inner fold 1",
+    "shared": 2,
+    "state": "the same rules in the same order",
+    "subscribers_here": 168,
+    "subscribers_sealed": 168,
+    "why": ""
+   },
+   {
+    "both": 3430,
+    "bound_here": 3430.0,
+    "bound_sealed": 3430.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 20502,
+    "of_sealed": 20502,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9518950437317785,
+    "right_sealed": 0.9518950437317785,
+    "rows_here": 3430,
+    "rows_sealed": 3430,
+    "rules_here": 2,
+    "rules_sealed": 2,
+    "same_rows_given": true,
+    "search": "Pass 1 without inner fold 2",
+    "shared": 2,
+    "state": "the same rules in the same order",
+    "subscribers_here": 165,
+    "subscribers_sealed": 165,
+    "why": ""
+   },
+   {
+    "both": 4223,
+    "bound_here": 4223.0,
+    "bound_sealed": 4223.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 20502,
+    "of_sealed": 20502,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9500355197726734,
+    "right_sealed": 0.9500355197726734,
+    "rows_here": 4223,
+    "rows_sealed": 4223,
+    "rules_here": 3,
+    "rules_sealed": 3,
+    "same_rows_given": true,
+    "search": "Pass 1 without inner fold 3",
+    "shared": 3,
+    "state": "the same rules in the same order",
+    "subscribers_here": 211,
+    "subscribers_sealed": 211,
+    "why": ""
+   },
+   {
+    "both": 3478,
+    "bound_here": 3478.0,
+    "bound_sealed": 3478.0,
+    "gap1_here": 0.0,
+    "gap1_sealed": 0.0,
+    "gap2_here": 0.0,
+    "gap2_sealed": 0.0,
+    "of_here": 20502,
+    "of_sealed": 20502,
+    "only_here": 0,
+    "only_sealed": 0,
+    "phase1_here": "proven_optimal",
+    "phase1_sealed": "proven_optimal",
+    "phase2_here": "proven_optimal",
+    "phase2_sealed": "proven_optimal",
+    "right_here": 0.9516963772282921,
+    "right_sealed": 0.9516963772282921,
+    "rows_here": 3478,
+    "rows_sealed": 3478,
+    "rules_here": 2,
+    "rules_sealed": 2,
+    "same_rows_given": true,
+    "search": "Pass 1 without inner fold 4",
+    "shared": 2,
+    "state": "the same rules in the same order",
+    "subscribers_here": 168,
+    "subscribers_sealed": 168,
+    "why": ""
+   }
+  ],
+  "step": "outer_0.glass_router",
+  "subscribers": 2960,
+  "verdict": "The same router: every search came back with the same rules in the same order"
+ },
+ "refit_configuration": "7231145172d63a7bdff0f8ca5369f20421f3a9a1bb72bf75c29051b243b325c2",
+ "registered_comparisons": {
+  "glass": 27,
+  "opaque": 22
+ },
+ "scope": "Windows development replay and one diagnostic refit. Closeout requires a passing route recheck on the stored models. No profile adopted.",
+ "simulation": {
+  "customer_values_in_archive": 0,
+  "error_types": 10,
+  "facts": 7
+ },
+ "tests_before_closeout": {
+  "additional_script_tests": 119,
+  "groups": 16,
+  "known_exception": "PR 50 notebook inventory, two items before tracking and five after",
+  "passed_including_script": 1269
+ },
+ "workshop": {
+  "accounted_sums": 110,
+  "extraction_checks": 34,
+  "matched_candidate_counts": 10,
+  "one_fold_replay_lines": 192,
+  "provenance": {
+   "extraction": "541d575f986a1c4c9e8172670ef0b9eae063ccf7153e5b9f9c0fe72d2ef355a9",
+   "note": "one remark ran before the first cell. It names the registered extraction, contents 541d575f986a",
+   "standing": "accepted"
+  },
+  "recorded_rules": 25,
+  "reused_executions": 2
+ }
+}

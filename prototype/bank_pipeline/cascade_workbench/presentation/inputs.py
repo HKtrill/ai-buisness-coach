@@ -3,6 +3,7 @@
 Each takes a run (``replay.Replay``) and shows the rows and features that this run has opened or built. Subscribers are counted among training rows only."""
 from __future__ import annotations
 
+from functools import partial
 from types import MappingProxyType
 from typing import Any, Dict, Mapping, NamedTuple, Optional
 
@@ -13,6 +14,7 @@ from ..views import listed
 from . import measures as D
 from . import panels, style
 from .exhibit import Exhibit, Table, need
+from .style import NAME
 
 #: What every feature says, in words, from ``shared.features`` and ``shared.stage2.feature_engineering``. True: it uses what earlier contacts led to.
 FEATURES = MappingProxyType({
@@ -68,7 +70,7 @@ def population(run) -> Exhibit:
     table["share"] = [f"{a / b:.1%}" if a == a and b else "-" for a, b in zip(table.subscribers, table.rows)]
     head = (("what", ""), ("rows", "Rows", "count"), ("subscribers", "Subscribers", "number"), ("share", "Subscribed"), ("why", ""))
     return Exhibit(
-        "population", "OPAQUE: from the source table to the rows that are scored", run.scope("counted from the raw rows and the stored models"),
+        "population", f"{NAME[run.arm]}: from the source table to the rows that are scored", run.scope("counted from the raw rows and the stored models"),
         dict(
             population=Table(table, head), folds=Table(
                 folds, (("fold", "Fold", "count"), ("block", "Rows of the block", "count"), ("refused", "Refused", "count"), ("rows", "Scored", "count"),
@@ -83,9 +85,10 @@ def population(run) -> Exhibit:
 # =========================================================================== history
 def history(run, fold: int) -> Exhibit:
     """How much the models of a fold knew on each contact day: the earlier rows behind every scored row, and one as-of feature that follows from them."""
-    X, first = run.rows(fold), run.frame(1, fold)
+    X, first, arm = run.rows(fold), run.frame(1, fold), run.arm
     parts = {i: run.known(i, fold) for i in (1, 2, 3)}
     need((parts[2] == parts[3]).all(), "Stages 2 and 3 share one history, and these differ")
+    same = bool((parts[1] == parts[2]).all())
     frame = pd.DataFrame(
         dict(contact_day=X.contact_day.to_numpy(), stage1=parts[1], others=parts[2], rate=first["subscribe_rate_by_euribor_bin_past"].to_numpy()))
     by = frame.groupby("contact_day")
@@ -102,25 +105,29 @@ def history(run, fold: int) -> Exhibit:
     ])
     need(not len(refused) or refused.max() < days.contact_day.min(), "a refused row is from a day that is scored")
     return Exhibit(
-        "history", f"OPAQUE: what was known on each contact day, fold {fold}", run.scope(fold=fold),
-        dict(days=Table(days), spans=Table(spans, (("what", ""), ("value", "", "count")))), draw=_history, shown=["spans"], notes=[
+        "history", f"{NAME[arm]}: what was known on each contact day, fold {fold}", run.scope(fold=fold),
+        dict(days=Table(days), spans=Table(spans, (("what", ""), ("value", "", "count")))), draw=partial(_history, arm=arm), shown=["spans"], notes=[
             "A row is described by contacts of earlier days alone, whether it is one to learn from or one to score. Contacts of the same day do not count, "
             "and no row of the scored block is ever part of the history.",
+            "All three stages learned on the same rows, so they know the same." if same else
             "The network of Stage 1 knows less, because the rows it stops its training with are kept out of its features."
         ])
 
 
-def _history(f: Mapping[str, pd.DataFrame]) -> Any:
+def _history(f: Mapping[str, pd.DataFrame], arm: str) -> Any:
     d = f["days"]
     fig, (left, right) = style.canvas(2.9, 1, 2)
-    left.plot(d.contact_day, d.others, color=style.STAGES["opaque"][1], linewidth=1.9, label="Stages 2 and 3")
-    left.plot(d.contact_day, d.stage1, color=style.STAGES["opaque"][2], linewidth=1.6, linestyle=(0, (5, 2)), label="Stage 1")
+    if (d.others == d.stage1).all():
+        left.plot(d.contact_day, d.others, color=style.STAGES[arm][1], linewidth=1.9, label="Stages 1 to 3")
+    else:
+        left.plot(d.contact_day, d.others, color=style.STAGES[arm][1], linewidth=1.9, label="Stages 2 and 3")
+        left.plot(d.contact_day, d.stage1, color=style.STAGES[arm][2], linewidth=1.6, linestyle=(0, (5, 2)), label="Stage 1")
     style.axis(left, "Contact day", "Earlier rows", "Rows that the features may use")
     style.counts(left.yaxis)
     left.set_ylim(0)
     panels._legend(left, "upper left")
-    right.vlines(d.contact_day, d.lowest_rate, d.highest_rate, color=style.STAGES["opaque"][0], linewidth=1)
-    right.plot(d.contact_day, d.highest_rate, color=style.STAGES["opaque"][1], linewidth=1.3)
+    right.vlines(d.contact_day, d.lowest_rate, d.highest_rate, color=style.STAGES[arm][0], linewidth=1)
+    right.plot(d.contact_day, d.highest_rate, color=style.STAGES[arm][1], linewidth=1.3)
     style.axis(right, "Contact day", "Share", "Earlier contacts at a similar interest rate that subscribed")
     style.percent(right.yaxis)
     right.set_ylim(0)
@@ -128,6 +135,12 @@ def _history(f: Mapping[str, pd.DataFrame]) -> Any:
 
 
 # =========================================================================== the forms of a row
+#: What Stage 4 reads, before it is there: this is shown when only the features were built.
+READ = MappingProxyType(dict(
+    opaque=MappingProxyType(dict(columns=6, values="numbers and yes or no", made="the outputs of Stages 1 to 3 (Section 8)")),
+    glass=MappingProxyType(dict(columns=5, values="numbers and a route", made="two probabilities, and the route with its score and base rate (Section 8)"))))
+
+
 def representations(run, fold: int) -> Exhibit:
     """How the raw columns become what each stage reads: the size of each form, what every feature says, and the bins of Stage 2."""
     from shared.features import schemas as F
@@ -145,7 +158,7 @@ def representations(run, fold: int) -> Exhibit:
             made=f"{len(F.STAGE2_SOURCES)} features, {past(F.STAGE2_SOURCES)} of them from earlier contacts. Each is cut into bins, of which one is on, or "
             "is yes or no by itself"),
         dict(form="Stage 3", columns=reads[3].shape[1], values="numbers", made=f"{past(F.STAGE3_FEATURES)} of them from what earlier contacts led to"),
-        dict(form="Stage 4", columns=6, values="numbers and yes or no", made="the outputs of Stages 1 to 3 (Section 8)")
+        dict(form="Stage 4", **READ[run.arm])
     ])
     order = list(dict.fromkeys([*F.STAGE1_FEATURES, *F.STAGE2_SOURCES, *F.STAGE3_FEATURES]))
     mark = lambda n, names: "yes" if n in names else ""
@@ -157,7 +170,7 @@ def representations(run, fold: int) -> Exhibit:
     lines = [dict(feature=b.feature, bin=name, above=limit(b.above), up_to=limit(b.up_to), on=float(reads[2][name].mean())) for name, b in bins().items()]
     need([v["bin"] for v in lines] == list(reads[2]), "the router reads other bins than the registered ones")
     return Exhibit(
-        "representations", "OPAQUE: the forms in which the stages read a row", run.scope(fold=fold),
+        "representations", f"{NAME[run.arm]}: the forms in which the stages read a row", run.scope(fold=fold),
         dict(
             stages=Table(stages, (("form", "Form"), ("columns", "Columns", "count"), ("values", "Values"), ("made", "Made from"))), features=Table(
                 features, (("feature", "Feature"), ("stage1", "Stage 1"), ("stage2", "Stage 2"), ("stage3", "Stage 3"),
@@ -173,6 +186,12 @@ class Bin(NamedTuple):
     feature: str
     above: Optional[float]
     up_to: Optional[float]
+
+    @property
+    def where(self) -> str:
+        """The values for which it is on, in words. The upper limit belongs to the bin, and the lower one to the bin before."""
+        limits = [f"{word} {limit:g}" for word, limit in (("above", self.above), ("up to", self.up_to)) if limit is not None]
+        return f"{self.feature} {' and '.join(limits) or 'is 1'}"
 
 
 def bins() -> Dict[str, Bin]:
@@ -201,20 +220,20 @@ def distributions(run) -> Exhibit:
             dict(stage=f"Stage {stage}", feature=name, distinct=len(few),
                  **dict(zip(("lowest", "quarter", "median", "three_quarters", "highest"), map(float, q)))))
     return Exhibit(
-        "distributions", "OPAQUE: how some features are distributed", run.scope(),
+        "distributions", f"{NAME[run.arm]}: how some features are distributed", run.scope(),
         dict(
             quantiles=Table(pd.DataFrame(lines), (("stage", "Read by"), ("feature", "Feature"), ("distinct", "Different values", "count"),
                                                   ("lowest", "Lowest", "value"), ("quarter", "A quarter below", "value"), ("median", "Median", "value"),
                                                   ("three_quarters", "Three quarters below", "value"), ("highest", "Highest", "value"))), bins=Table(
-                                                      pd.concat(out))), draw=_distributions, shown=[],
+                                                      pd.concat(out))), draw=partial(_distributions, arm=run.arm), shown=[],
         notes=["All scored rows together, whatever they led to. only(\"quantiles\") has the numbers."])
 
 
-def _distributions(f: Mapping[str, pd.DataFrame]) -> Any:
+def _distributions(f: Mapping[str, pd.DataFrame], arm: str) -> Any:
     fig, axes = style.canvas(3.7, 2, 3)
     for ax, (name, b) in zip(axes.flat, f["bins"].groupby("feature", sort=False)):
         whole = b.rows.sum()
-        ax.stairs(b.rows / whole, np.r_[b.low, b.high.iloc[-1:]], color=style.STAGES["opaque"][1], fill=True, alpha=.55)
+        ax.stairs(b.rows / whole, np.r_[b.low, b.high.iloc[-1:]], color=style.STAGES[arm][1], fill=True, alpha=.55)
         style.axis(ax, name, "", "", grid="y")
         style.percent(ax.yaxis)
         ax.locator_params(axis="x", nbins=5)

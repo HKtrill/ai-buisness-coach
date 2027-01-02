@@ -16,6 +16,9 @@
                                                          `config --help` lists the actions; nothing is executed
     python -m cascade_workbench experiment ACTION ...    experiments: review one, confirm and run it, look at its results, compare and list them.
                                                          `experiment --help` lists the actions; only `run` can fit models, with a code
+    python -m cascade_workbench stage2 ACTION ...        the router of GLASS: PR 48's R-1 made again without a fit, other requirements, and a
+                                                         refitted router beside the sealed one. `stage2 --help` lists the actions; none of them fits
+                                                         a model or starts a solver
 
 Exit codes: 0 everything holds; 1 a check failed, a request was refused or a gate result is stale; 2 nothing failed, but something is
 missing."""
@@ -216,8 +219,9 @@ EXPERIMENT = """Experiments on the corrected cascades, in a folder of your own o
     experiment list | show ATTEMPT | counts              earlier attempts, one of them, and what was tried and scored
 
 PART is --fold K for one fold, --context outer_0 for one diagnostic context, or nothing for all five folds. S is 1 to 4, features, scores or
-policy. --again WHAT computes again what a sealed result would save: scores, stage1 to stage4, or everything (once per part). --fresh does so
-for what an earlier attempt has done. --retry tries a step that failed once more and keeps everything that was finished.
+policy, or router for the one router of Stage 2 that scores new rows. --again WHAT computes again what a sealed result would save: scores,
+stage1 to stage4, or everything (once per part). --fresh does so for what an earlier attempt has done. --retry tries a step that failed once
+more and keeps everything that was finished.
 
 SPEC is an arm (opaque), an arm and a profile (opaque:balanced), a PR 48 design (pr48.R-1), an exported file (trial.json) or an earlier attempt
 (20270104-101500-3f9a1c), which goes on. Change it on the way with --set stage3.max_depth=4 (once per setting), --changes FILE or
@@ -370,7 +374,7 @@ def _experiment_parser(sub) -> None:
             _part_options(q)
             q.set_defaults(scope="development")
         if name in ("review", "run", "result"):
-            q.add_argument("--stage", help="one stage alone: 1 to 4, features, scores or policy")
+            q.add_argument("--stage", help="one stage alone: 1 to 4, features, scores or policy, or router for the one router of Stage 2")
         if name in ("review", "run", "evaluate"):
             q.add_argument("--fresh", action="store_true", help="do it again although an earlier attempt has done it")
             q.add_argument("--retry", action="store_true", help="try a step that failed once more")
@@ -380,6 +384,48 @@ def _experiment_parser(sub) -> None:
             q.add_argument("--with", dest="other", metavar="OTHER", help="another SPEC on the same part (default: the sealed reference)")
         q.add_argument("--folder", type=Path, help="the folder of the experiments (default: $CASCADE_WORKBENCH_EXPERIMENTS)")
         q.add_argument("--store", type=Path, help=f"the artifact store (default: ${R.STORE_ENV}, else the repository)")
+        q.add_argument("--json", action="store_true", help="print the content as JSON")
+        q.add_argument("--out", type=Path, help="also write the content to a new JSON file")
+
+
+STAGE2 = """The router of GLASS under development. None of these commands fits a model or starts a solver.
+
+    stage2 find [--extraction DIR] [--in DIR]            where the rows of PR 48's arbiter are, known by their digests and not by a name
+    stage2 replay [R-1] [--extraction DIR]               a recorded arbiter of PR 48 once more: rows, rules, routes, candidates and outer rows
+    stage2 interaction [--fold K] [--confirm CODE]       what other requirements for one pass do to the other. Without the code it says what it takes
+    stage2 agreement [--context outer_0]                 a router that was fitted again beside PR 47's sealed one
+
+The extraction is --extraction DIR or $CASCADE_WORKBENCH_PR48_EXTRACTION, else it is looked for below $HOME/projects/research_evidence.
+A fit of one router is an experiment: experiment review glass --context outer_0 --again stage2 --stage router shows what it takes."""
+
+
+def _stage2(a) -> int:
+    from .stage2 import command
+    return command.main(a)
+
+
+def _stage2_parser(sub) -> None:
+    q = sub.add_parser("stage2", help="the router of GLASS: replay R-1, try requirements, compare a refit", description=STAGE2,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    action = q.add_subparsers(dest="action", required=True, metavar="ACTION")
+    for name, what in (("find", "where the extraction of PR 48 is"), ("replay", "a recorded arbiter of PR 48 once more"),
+                       ("interaction", "what other requirements for one pass do to the other"),
+                       ("agreement", "a router that was fitted again beside the sealed one")):
+        q = action.add_parser(name, help=what, description=what + ". `stage2 --help` has more")
+        if name in ("find", "replay"):
+            q.add_argument("--extraction", type=Path, metavar="DIR", help="the folder of the extraction")
+        if name == "find":
+            q.add_argument("--in", dest="places", type=Path, action="append", default=[], metavar="DIR", help="look below this folder; repeat for more")
+        if name == "replay":
+            q.add_argument("name", nargs="?", default="R-1", choices=("R-1", "G-2", "GLASS-A0"), help="the configuration (default: R-1)")
+        if name == "interaction":
+            q.add_argument("--fold", type=int, help="one fold, 0 to 4 (default: all five)")
+            q.add_argument("--confirm", metavar="CODE", help="the code that the same command shows without it")
+        if name == "agreement":
+            q.add_argument("--context", default="outer_0", help="the context of the refit (default: outer_0)")
+            q.add_argument("--folder", type=Path, help="the folder of the experiments (default: $CASCADE_WORKBENCH_EXPERIMENTS)")
+        if name != "find":
+            q.add_argument("--store", type=Path, help=f"the artifact store (default: ${R.STORE_ENV}, else the repository)")
         q.add_argument("--json", action="store_true", help="print the content as JSON")
         q.add_argument("--out", type=Path, help="also write the content to a new JSON file")
 
@@ -447,14 +493,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     q.add_argument("--out", type=Path, help="the full result as JSON, a new file")
     _config_parser(sub)
     _experiment_parser(sub)
+    _stage2_parser(sub)
     a = ap.parse_args(argv)
     try:
         if getattr(a, "out", None) and a.out.exists():
             raise M.ManifestError(f"{a.out} exists already: a result is never overwritten")
         if getattr(a, "out", None) and not a.out.absolute().parent.is_dir():
             raise M.ManifestError(f"{a.out}: the folder does not exist, so nothing was run")
-        if a.command in ("gate", "environment", "phase1", "config", "experiment"):
-            return dict(gate=_gate, environment=_environment, phase1=_phase1, config=_config, experiment=_experiment)[a.command](a)
+        if a.command in ("gate", "environment", "phase1", "config", "experiment", "stage2"):
+            return dict(gate=_gate, environment=_environment, phase1=_phase1, config=_config, experiment=_experiment, stage2=_stage2)[a.command](a)
         if a.command == "manifest":
             body = M.write() if a.write else M.current()
             print(f"{'published' if a.write else 'up to date'}: {len(body['systems'])} systems, content {body['content_sha256']}")

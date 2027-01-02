@@ -21,9 +21,12 @@ The layer PR 49 builds on. It lists every system PR 49 compares or explains, ope
 | `history.py` | The folder of the experiments: what may be written where, attempts, receipts, history and counts |
 | `results.py`, `agreement.py` | What came out, what it is worth, and how close a refit came to the accepted models |
 | `presentation/` | [Diagrams, figures and tables](#presentation) of configurations, stages, results and single customers |
-| `notebooks/` | The [notebooks](#the-notebook-and-its-stages), without outputs, and beside each the inventory of what it has to give |
-| `replay.py`, `replay_steps.py`, `replay_checks.py` | `Replay`: the stages of OPAQUE one after another on stored models, what each of them computes, and how it is compared |
-| `attribution.py` | What each input adds to the raw margin of a boosted-tree model, checked for every row |
+| `notebooks/` | The [notebooks](#the-notebooks-and-their-stages) of both cascades, without outputs, and beside each the inventory of what it has to give |
+| `replay.py`, `replay_steps.py`, `replay_checks.py` | `Replay`: the stages of a cascade one after another on stored models, what each of them computes, and how it is compared |
+| `attribution.py` | What each input adds to the raw margin of a boosted-tree model of OPAQUE, checked for every row |
+| `exact.py` | The terms of GLASS, which are numbers of its models, checked for every row |
+| `rulebook.py` | The rules of the GLASS router as data: which rows they match, what the solver has proved about their choice, and what PR 47 had to recover |
+| `stage2/` | The [workshop](#the-workshop-of-the-glass-router) of the GLASS router: the rows it learns on, its candidates, what was possible, other settings, and PR 48's arbiter once more |
 | `outputs.py`, `kernels.py` | The outputs and pages of a notebook against its inventory, two clean runs of it, and their exact comparison |
 | `failures.py` | What a failure may say outside this computer: names from closed lists, counts and sizes, and never a message |
 | `curves.py` | The counted way to ranking and calibration curves of an experiment, once its evaluation has finished |
@@ -45,6 +48,7 @@ python -m cascade_workbench environment                this environment against 
 python -m cascade_workbench phase1                     identity of the accepted Phase 1 reproduction
 python -m cascade_workbench config --help              describe, change, check, compare, preview and export configurations
 python -m cascade_workbench experiment --help          review, confirm, run, compare and list experiments
+python -m cascade_workbench stage2 --help              the router of GLASS: repeat R-1, try requirements, compare a refitted router
 python -m cascade_workbench.kernels --help             run a notebook twice in clean kernels, and compare every value
 ```
 
@@ -260,7 +264,8 @@ The [guide](../documentation/developer_guide.md#15-see-it-as-diagrams-figures-an
 | `evidence.py` | Reads an experiment or the record of an arm. States how the numbers came about, what they are worth and whether labels may be used | `Experiment.table`, `load`, `stage`, `result`, and PR 47's `step5b_evaluation` |
 | `measures.py` | Turns rows or counts into frames, and checks that the counts add up | scikit-learn, `shared.metrics`, `shared.stage2.diagnostics`, `selective5b` |
 | `exhibits.py`, `stages.py`, `customers.py`, `diagrams.py` | One function for each exhibit | PR 47's graph, seal, `infer` and `trace`, and the planner |
-| `running.py`, `inputs.py`, `inside.py`, `explained.py`, `walkthrough.py` | The same for a run of the [stages](#the-notebook-and-its-stages): its steps, what goes in, the inside of a stage, contributions, and one customer in words | the stored models and rows of the run |
+| `running.py`, `inputs.py`, `inside.py`, `explained.py`, `walkthrough.py` | The same for a run of the [stages](#the-notebooks-and-their-stages): its steps, what goes in, the inside of a stage, contributions, and one customer in words | the stored models and rows of the run |
+| `rules.py`, `terms.py`, `formula.py` | The inside of GLASS: its rules with the state of the solver, the terms of its regression and EBM, and the votes of its formula | the stored models, the evidence that PR 47 stored with each router, and its seal |
 | `panels.py`, `style.py` | Draw frames, and nothing else | Colours, inks and grid of `selective5b.figures` |
 | `exhibit.py` | The returned object: tables, text, HTML, figure, and the comparison of two runs | |
 
@@ -269,37 +274,76 @@ The [guide](../documentation/developer_guide.md#15-see-it-as-diagrams-figures-an
 - **No side effects.** Figures are made without pyplot. No backend is chosen, no setting stays, no file is written unless `save` is called. This is why the sealed plotting modules are not called: they switch the backend and the settings of the whole process. Their calculations and conventions are used.
 - **What comes in is checked before it is converted**: labels, calls, routes, actions, folds and counts. A message says how many values are wrong and repeats none of them, because they can belong to a customer.
 - **A share names its denominator.** Where a setting decides about it, as `stage2.recall_denominator` does, the exhibit follows the setting and counts again.
+- **No router of rules is shown without the state of its solver**, also in summaries and for one customer (`rules.proofs`). The two objectives of a search are reported apart, each with the gap that the solver recorded, or with the words that there is none. The open share is about the first one alone. Where a model is not open, PR 47's seal says it, with one gap that it does not assign to an objective. Nothing calls a set of rules the best one without a proof.
+- **Fitting rows and outer rows never share a table.** What the rules reached where they were chosen comes from the evidence that PR 47 stored, and says so. What they reach on rows they have not seen is counted from the run.
 - **An undefined measure stays undefined**, and the exhibit says why. Calibration exists only for the two outputs that PR 47 registered as probabilities.
 - **No final action is not an abstention.** If no cut met a policy in a fold, its rows are counted apart.
 - **Two runs of a notebook** are compared with `collect` and `differences`: every scientific value, without a tolerance. Times of day, attempt names, durations, paths and memory are metadata, and that list is closed ([specification](../documentation/pr49_planning.md#9-notebooks)).
 - **Not part of the gate or of an experiment's code identity.** A change here makes no gate result stale and no stored result unusable.
 
-## The notebook and its stages
+## The notebooks and their stages
 
-[`notebooks/opaque_cascade.ipynb`](notebooks/opaque_cascade.ipynb) runs the corrected OPAQUE cascade from the raw rows to the final action. The [guide](../documentation/developer_guide.md#16-work-in-the-opaque-notebook) shows how to work with it. This is how it is built:
+[`notebooks/opaque_cascade.ipynb`](notebooks/opaque_cascade.ipynb) and [`notebooks/glass_cascade.ipynb`](notebooks/glass_cascade.ipynb) run the two corrected cascades from the raw rows to the final action, in the same twelve sections. The guide shows how to work with them ([OPAQUE](../documentation/developer_guide.md#16-work-in-the-opaque-notebook), [GLASS](../documentation/developer_guide.md#17-work-in-the-glass-notebook)). This is how they are built. Everything is shared unless a line says otherwise:
 
 | Part | What does it | Whose code |
 |---|---|---|
 | Rows and models of a fold | `replay_steps.accepted_fold`, for an experiment `experiment_fold` | `reference.load`, or the experiment's own store. Every file is hashed before it is opened |
-| One stage | One call of `Replay`, which hands its rows to `replay_steps` | What PR 47's `infer` itself calls: the serving builders, the network, the router, the boosted trees and their maps |
+| One stage | One call of `Replay`, which hands its rows to `replay_steps` | What PR 47's `infer` itself calls: the serving builders, the models, their maps, and the formula of GLASS |
 | The comparison of a step | `replay_checks.step`, right after the values are made | The gate's contract for an outer fold, field by field |
 | The comparison of the whole run | `Replay.verify` | PR 47's `infer` and `trace` in one call, bit by bit, then the gate's own comparisons for the outer folds, the policies and the operating points, and Step 5B's ranking measures |
-| Contributions | `attribution.explain` | XGBoost's own TreeSHAP values (`pred_contribs`) for the stored model |
-| Outputs | `outputs.Keeper` and `opaque_cascade.outputs.json` | the records of `presentation/exhibit.py` and its `differences`, extended by the arrays of every step |
+| Contributions, OPAQUE | `attribution.explain` | XGBoost's own TreeSHAP values (`pred_contribs`) for the stored model |
+| Terms, GLASS | `exact` | PR 48's registered trace of the regression and the EBM (`lr_trace`, `ebm_trace`), and the terms that the sealed formula gives |
+| Rules, GLASS | `rulebook` | the stored router, its bins, and the evidence of its fit |
+| Outputs | `outputs.Keeper`, and the inventory beside each notebook (`*.outputs.json`) | the records of `presentation/exhibit.py` and its `differences`, extended by the arrays of every step |
 | Two clean kernels | `kernels` | `nbclient`, and the worker settings of `environment` |
 
 - **Computed, and then compared.** The notebook shows the values of its own run. A stored value is only ever the other side of a comparison. If one breaks its contract, the step stops with the stage, the fold and the field, and nothing takes its place.
 - **No fit can hide.** Every step runs under the fit meter of PR 47 and PR 48, and a step that fits anything is refused. The as-of features standardise their history rows, as in every accepted replay ([zero fits](#the-reproduction-gate)).
 - **State has one owner.** A run belongs to one experiment. Every step keeps the digests of what it made and of what it read: earlier values, and of the opened folds the rows, the receipts and cuts of the models that it uses, and the stored values that it was compared with. All of it is checked again before anything reads the step. A step that is missing, changed or older than its inputs is refused with the call that puts it right. If one model is another one after `open()`, the steps that use it are refused, and the others stay.
 - **A step that fails has no result.** It loses its earlier one as soon as it starts, and what was made from it is refused with it. `Replay.failed` keeps the error, the values so far and the earlier result, for looking and for nothing else. After a failed `verify`, exhibits say *NOT VERIFIED*, and no label comes along.
-- **One boundary is the router's.** Pass 2 scores only what Pass 1 leaves, so both passes, the route and its confidence come from one call.
+- **One boundary is the router's.** Pass 2 looks only at what Pass 1 leaves, so both passes, the route and its confidence come from one call.
+- **One step differs.** Before Stage 4, OPAQUE puts together the six inputs of its arbiter (`meta_features`), and GLASS lets the three voters of its formula speak (`votes`). PR 47 did not store the single votes, so nothing can be compared there. The next step has to give each vote the same part, by the sealed formula.
 - **The training cells use the engine.** Their code is empty in the file, and `Experiment.run` refuses an empty one. No other cell calls `run`, `evaluate` or `enter`. Only cell 1.2 reads the configuration, the folds and the folder. The others ask the run.
-- **Contributions have a rule of their own.** They are shown if they meet the margin within trees × 2⁻²⁴ × the sum of their sizes. This is a criterion for accepting them that rests on trials with made-up rows. It is no proven bound of the error, and no comparison with the accepted cascade uses it.
+- **Contributions of OPAQUE have a rule of their own.** They are shown if they meet the margin within trees × 2⁻²⁴ × the sum of their sizes. This is a criterion for accepting them that rests on trials with made-up rows. It is no proven bound of the error, and no comparison with the accepted cascade uses it.
+- **Terms of GLASS keep PR 48's limit.** The terms and the intercept have to give the model's own sum, and that has to give the score of the stage, within 1e-9 each. A row beyond it is an error, and nothing is shown. `Replay.verify` rebuilds the terms of every row with PR 48's `request_trace` and settles them under the obligation of the gate.
+- **The conditions of a rule have no order.** PR 47 keeps a rule as a set, so the order in which its conditions are read changes with the hash seed of a process. They are sorted wherever a rule is shown, counted, digested or compared. The rules themselves keep their order, because the first match decides.
+- **On which rows Pass 2 was chosen is read in one place** (`rulebook.pass2_population`), from the records of the fit, and `run.open()` checks it for every fold. A record that contradicts itself, its configuration or its rows is an `EvidenceError`. A missing one is reported as missing and never replaced by all fitting rows.
+- **What the solver has not proved is said.** `rulebook.proof` reads both phases of every search from the stored evidence. The seal counts two fits where one was repeated, and the stored router has the evidence of the first.
+- **PR 47's recovery is explained before a code is given.** `planning` names the searches of a plan that had stopped in PR 47's run, why, and what will happen here. The workbench runs PR 47's registered runners. It does not install the two recovery rules, which are registered for named steps of that run.
 - **Two comparisons, two rules.** Against the accepted cascade the registered tolerances hold. Between two clean kernels nothing may differ, and the first thing checked is that no output of the inventory is missing. Times of day, attempt names, durations, paths and memory are kept apart, and that list is closed.
 - **Pages are compared too**, and strictly. An output that shows a time or a path is kept a second time with a word in its place. The comparison uses that, so everything around the time has to be the same. The inventory names the figures and texts of every cell in their order, and each run is checked against it. The bytes of a picture are only reported.
 - **No message of an error leaves the computer**, whatever kind of error it is. The code that fails hangs facts on the error, and `failures.safe` lets through what is on its lists.
 - **Curves are a counted use of labels.** `curves.evidence` puts one more scoring into the history, through the function that enters an evaluation, before a label is read. An entry alone allows nothing, because it is written before an evaluation starts. What counts is a finished evaluation of the present results, authenticated again, and only its rows get labels. K stays.
 - **Not part of the gate or of an experiment's code identity**, like the presentation.
+
+## The workshop of the GLASS router
+
+[`notebooks/glass_stage2.ipynb`](notebooks/glass_stage2.ipynb) is for work on the rules: where they come from, what was refused, what was possible, and what another setting would do ([guide](../documentation/developer_guide.md#18-work-on-the-rules-of-glass)). Its parts are in `stage2/`:
+
+| Part | What it does | Whose code |
+|---|---|---|
+| `populations` | A router with the rows of both passes, each read from the records and made again | `rulebook.pass2_population` of Step 5A, PR 47's `FittingPool` for the features of the inner folds |
+| `generation` | The candidates of a search, with the reason of every refusal | PR 37's generator, evaluator and gates. PR 48's `GateRecorder`, and its stand-in for the order of the bins |
+| `frontier` | Every rule of the language, every set of up to three candidates, and what a finished search proves about other requirements | PR 48's `Language` and `Population`. The count of all sets is new |
+| `trials`, `desk`, `work` | Another setting: what hangs on it, what is settled, and what comes out | PR 47's selector for the solver, in a process with the registered settings |
+| `interplay` | What a more careful Pass 1 leaves for Pass 2 | the parts above |
+| `archive`, `replays` | PR 48's records and rows, and R-1 made again line by line | PR 48's `prepare`, `decide`, `choose` and `load_extract` |
+| `agreement` | A router that was fitted again beside the sealed one | the parts above, and PR 47's sealed Stage 4 |
+
+- **Rows decide what may be compared.** A study is a router with its rows, and its digest covers ids, labels, bins and the rows of Pass 2. `same_rows` refuses anything else. The rows of Pass 2 are never taken from the final rules of Pass 1.
+- **A question that was not asked is no answer.** The search asks a rule with two conditions for less than one with three, and some gates have no threshold. The tables say it for every length. A record of PR 48 is shown as it was recorded, and no reason is added to it.
+- **Every sum has to come out.** Each rule that a search has looked at is without a row, refused, a copy, cut, or a candidate. The gates restated for the tables have to give the verdicts of the selector itself, or the list is refused. A verdict belongs to a rule by its conditions and its numbers, and not by its place, and a rule that the selector leaves out for its structure is counted apart from those that a gate refuses.
+- **A table has the columns of its search, and not those of its record.** A record of PR 48 counts only the refusals that happened. Which reasons there are, and at which length they are asked, follows from the code of the search. 0 is a question that refused nobody, and a dash is one that is not asked.
+- **A stream is compared as its store wrote it.** PR 47 and PR 48 have two digests for arrays, which differ by one character before the hash. The outer streams have that of `corrected_cascade.store`, and stand fold after fold, as the manifest registers it. Ids, order, type and shape are lines of their own beside the digests.
+- **Fits and starts of the solver are counted, and not declared.** `stage2 replay` and `stage2 interaction` use PR 47's meter in their own process and in every process of a search. A count that lacks a process is no zero.
+- **Two searches never share a process at the same time.** PR 48's recorders replace methods of the sealed classes while they are open. `work` gives every search its own process, and `generation.run` lets only one search in at a time.
+- **Five ways to a number**, and each table says which: recorded, made again, the best of up to three rules, the solver, a fit. The third is exact among the sets of that size and a lower bound for all others. It is tested against the solver and against the recorded proofs.
+- **A proof is used again only where logic allows it.** A set that is proved largest and meets a stricter requirement stays the largest. A bound holds under a stricter requirement. A set stays allowed under a looser one. All else is open.
+- **Nothing starts without a code**, and the code stands for the rows, the settings, the open searches and the code behind them. A search of the solver runs alone, because its limit is a clock. Its answer is kept in the folder of the experiments under the digest of everything it depends on. A damaged answer is named and never used.
+- **A failed run has no outcome**, and an earlier one does not stand in for it.
+- **A change of the rows is told from a change of the setting.** Pass 2 is counted three times: old rules on old rows, old rules on new rows, new rules on new rows.
+- **No outer label is read**, and no setting is adopted, combined or ranked. The search for settings is Step 6A.
+- **Not part of the gate or of an experiment's code identity.** One thing changed in the engine: `Experiment.run(stage="router")` fits the router of a context without its cross-fit.
 
 ## Tests
 
@@ -312,7 +356,7 @@ The first line takes about an hour. It authenticates the real records many times
 
 Tests that make a symbolic link are skipped on Windows unless the account may create one. Junctions need no privilege and are always tested there. Some tests need the accepted results and are skipped where the store does not have them, with the reason. On the machine that has them they are acceptance tests: they repeat PR 47's cuts, scores and final actions. `bench.py` says which parts of the synthetic runs are genuine. In short, everything is, except the GLASS rule search in tests that say *scripted*.
 
-**The notebook.** `test_replay`, `test_presentation_runs`, `test_kernels`, `test_opaque_notebook`, `test_attribution`, `test_outputs` and `test_curves` belong to it. Four of them stand on a small accepted run: all five folds and the full population, made by PR 47's own code from made-up rows (`accepted.py`). Making it takes about ten minutes, once for each session, or once for all sessions that name the same folder in `CASCADE_WORKBENCH_SMALL_RUNS`. `test_real_rows` builds the features of a real outer fold from the raw table and compares them with PR 47's digests. The tests show that the notebook works. Whether it repeats the accepted cascade is shown by running it where the accepted results are.
+**The notebooks.** `test_replay`, `test_presentation_runs`, `test_kernels`, `test_opaque_notebook`, `test_attribution`, `test_outputs` and `test_curves` belong to the notebook of OPAQUE and to what both share. `test_glass_replay`, `test_glass_presentation`, `test_rulebook` and `test_glass_notebook` belong to the one of GLASS, and the six files `test_stage2_*` to its workshop. These also need the small arbiter of `workshop.py`, which PR 48's own code makes in about four minutes, with its records and its extraction. Most of them stand on a small accepted run of their cascade: all five folds and the full population, made by PR 47's own code from made-up rows (`accepted.py`), for GLASS with a genuine search for rules on six of its bins. Making one takes about ten minutes, once for each session, or once for all sessions that name the same folder in `CASCADE_WORKBENCH_SMALL_RUNS`. `test_real_rows` builds the features of a real outer fold from the raw table and compares them with PR 47's digests. The tests show that the notebook works. Whether it repeats the accepted cascade is shown by running it where the accepted results are.
 
 The three `test_presentation` files of figures and measures are part of the first line. On the research machine they took 18 minutes, with the small runs that they make. Where the accepted results are, they also compare the figures' numbers, made from the stored rows, with what PR 47 recorded about these rows.
 
@@ -341,9 +385,11 @@ Nothing here scores, evaluates or returns a held-out row, and no held-out metric
 
 - **Loading proves identity, not reproduction.** Only a passed gate shows that the scores can be made again here.
 - **The gate has passed on one machine**, for the accepted artifacts of both arms ([acceptance](records/step2b_acceptance.json)). That record documents Step 2B and authorizes nothing: another machine or environment needs its own run.
-- **The stages can be replayed one by one for OPAQUE only.** GLASS follows with its notebook.
-- **Experiments were accepted on the same machine** ([acceptance](records/step3b_acceptance.json)). One real OPAQUE context was learned again there, and every compared value was the sealed one. It is a diagnostic of one context, and no refit of GLASS on real rows has been made here.
-- **The OPAQUE notebook was accepted on the same machine** ([acceptance](records/step4b_acceptance.json)). Its single stages repeated PR 47 from the raw rows within the registered tolerances, and two clean kernels agreed in every value. That says nothing about GLASS or about another machine. The figures and tables were accepted one step before ([acceptance](records/step4a_acceptance.json)).
+- **Experiments were accepted on the same machine** ([acceptance](records/step3b_acceptance.json)). One real OPAQUE context was learned again there, and every compared value was the sealed one. It is a diagnostic of one context. Step 5B repeated one GLASS router on the same machine.
+- **The OPAQUE notebook was accepted on the same machine** ([acceptance](records/step4b_acceptance.json)). Its single stages repeated PR 47 from the raw rows within the registered tolerances, and two clean kernels agreed in every value. That says nothing about another machine. The figures and tables were accepted one step before ([acceptance](records/step4a_acceptance.json)).
+- **The GLASS notebook was accepted on the same machine** ([acceptance](records/step5a_acceptance.json)). Its single stages repeated PR 47 within the registered tolerances, and two clean kernels agreed in every value. OPAQUE gave the accepted values again on the changed code. Both notebooks repeated their scientific outputs in Step 5B.
+- **The workshop reproduced R-1 on Windows.** All 232 comparisons agreed across five folds with zero fits and zero solver starts. The separate refit of the main GLASS router in `outer_0` recovered the same ordered rules in seven searches. See the [record](records/step5b_acceptance.json) and [limits of the counts](../documentation/pr49_planning.md#10-glass-stage-2-laboratory).
+- **Rules cannot always be made again.** No GLASS router of the accepted run is proved optimal, and a search that stops at its time limit reads a clock. Three cross-fits of the accepted run stop again with the registered settings, because it is proved that no allowed Pass 1 exists there.
 - **A gate result belongs to one machine and environment.** An operating system update makes it stale.
 - **Standalone comparators cannot be scored again.** PR 47 never stored their models.
 - **Held-out rows are recognised by their row id.** The same rows under new ids cannot be recognised.

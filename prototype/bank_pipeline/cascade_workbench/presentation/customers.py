@@ -16,11 +16,12 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 import numpy as np
 import pandas as pd
 
+from .. import rulebook as B
 from ..schema import frozen
 from ..views import listed, short
 from . import exhibits as X
 from . import measures as D
-from . import panels, style
+from . import panels, rules, style
 from .evidence import ACTIONS, LEFT_OUT, MODES, NO_ACTION, REPLAY, Evidence, read
 from .exhibit import Exhibit, Scope, Table, need
 
@@ -58,6 +59,8 @@ def customer(source: Any, row: int, *, outcome: bool = False) -> Exhibit:
     if inside:
         tables.update(inside["tables"])
         notes += inside["notes"]
+        if "proof" in inside:
+            notes.append(rules.said({k: inside["proof"]}))
     shown, about = ["path"] + ["contributions"] * ("contributions" in tables), e.about()
     if outcome:
         _, y = e.need_labels("The outcome of a customer")
@@ -113,7 +116,7 @@ def _inside(e: Evidence, k: int, row: int, stored: pd.Series, cut: float) -> Dic
     history = pd.DataFrame([dict(stage=names[i], earlier_rows=int(np.ravel(out[f"history{i + 1}"])[0])) for i in range(3)])
     tables = dict(features=Table(features, (("stage", "Read by"), ("feature", "Feature"), ("value", "Value", "value")), "Features as of the contact day"),
                   history=Table(history, (("stage", "Read by"), ("earlier_rows", "Rows of earlier days", "count")), "What was known before that day"))
-    return (_glass if e.arm == "glass" else _opaque)(out, info, tables)
+    return dict(_glass(out, info, tables), proof=B.proof(b["upstream"][1])) if e.arm == "glass" else _opaque(out, info, tables)
 
 
 def _opaque(out, info, tables) -> Dict[str, Any]:
@@ -130,7 +133,7 @@ def _opaque(out, info, tables) -> Dict[str, Any]:
 def _glass(out, info, tables) -> Dict[str, Any]:
     fired = int(out["rule"][0])
     rule = info["rules"][fired] if fired >= 0 else None
-    said = "" if rule is None else " and ".join(f"{c} = {int(v)}" for c, v in sorted(rule["segment"]))
+    said = "" if rule is None else " and ".join(f"{c} = {v}" for c, v in B.conditions(rule["segment"]))
     votes, terms = out["formula_terms"][0], out["ebm_terms"][0]
     parts = [dict(part="Stage 4 formula", term=n, value=float(v)) for n, v in zip(VOTERS, votes)]
     ebm = [dict(part="Stage 3 EBM", term="base value", value=float(info["intercept"]))] + sorted(

@@ -665,9 +665,10 @@ def _notes(p: Plan) -> List[str]:
         if own:
             notes.append(f"The development contract is the registered one with your {listed([x['setting'] for x in p.contract['changed']])}. The "
                          "registered contract itself is unchanged, and a router accepted here may miss its requirements.")
-        if p.recovered:
-            notes.append(f"PR 47 completed {listed(p.recovered)} only under its registered recovery rule. That rule covers its own run, not a "
-                         "changed router.")
+        notes += _recovery_notes(p)
+    again = [n.split(".")[0] for n, a in p.nodes.items() if a == KEEP and _stage_of(arm, n) == "stage2" and seal()["nodes"][n]["provenance"] == "recovered"]
+    if again:
+        notes.append(f"Stage 2 of {listed(dict.fromkeys(again))} is reused as PR 47's recovery run made it. show.recovery() has the account.")
     if p.fixed:
         reused = len(p.at(FIT, (G.REQUEST_PRODUCERS[arm][2],))) < len(p.contexts)
         notes.append(f"Stage 3 reads Stages 1 and 2 only to choose its {dict(glass='feature pairs', opaque='class weights')[arm]}. With the choice "
@@ -676,6 +677,42 @@ def _notes(p: Plan) -> List[str]:
     if p.folds and p.policy != KEEP:
         notes += _policy_notes(p)
     return notes
+
+
+def _recovery_notes(p: Plan) -> List[str]:
+    """What has to be known before a rule search is run again that had stopped in PR 47's own run: why it stopped, how PR 47 went on, and what happens here.
+    A review shows it before it gives a code. ``presentation.recovery`` has the whole account."""
+    if not p.recovered:
+        return []
+    from corrected_cascade import recovery as R
+    from . import rulebook as B
+    known = [B.recovered()[n] for n in p.recovered]
+    stuck, timed = ([d for d in known if d["impossible"] is v] for v in (True, False))
+    names = lambda some: listed([d["context"] for d in some])
+    why, how, now = [], [], []
+    if stuck:
+        best = sorted(d["best"] for d in stuck)
+        why.append(f"{names(stuck)}: in one fold of {'the' if len(stuck) == 1 else 'each'} cross-fit no allowed inner Pass 1 exists, and that is proved. "
+                   f"{stuck[0]['asked']:.0%} right are required, and the best rule has {best[0]:.2%}" + f" to {best[-1]:.2%}" * (len(stuck) > 1))
+        how.append("Rule R2: such a Pass 1 takes no row, and Pass 2 gets all of them")
+        if any(x.section == "stage2" for x in p.changed):
+            now.append(f"The proof is about the registered settings of Stage 2. Where yours leave Pass 1 as it is, {names(stuck)} will stop again")
+        else:
+            folds = [k for k in p.folds if any(str(k) in d["context"].split("_")[1:] for d in stuck)]
+            now.append(f"With the registered settings of Stage 2 {names(stuck)} will stop again, so " + (
+                f"fold {listed(folds)} would get no result" if folds else "no Stage 3 follows") +
+                f". A fixed stage3.{CHOICE[p.config.arm][2]} needs no cross-fit, and is another experiment")
+    if timed:
+        why.append(f"{names(timed)}: {timed[0]['why']}")
+        how.append("Rule R1 accepts a search that stopped near its bound. It was not needed, because the new fit repeated itself")
+        now.append(f"The router of {names(timed)} can go through or stop. Its search ends by the clock, and PR 38 refuses a fit that does not repeat itself")
+    said = lambda *parts: ". ".join(parts) + "."
+    return [
+        said(f"Recovery: {len(known)} of the rule searches in this plan had stopped in PR 47's own run", *why),
+        said(f"PR 47 completed them under a registered supplement ({R.PROCEDURE})", *how,
+             "The requirements, the solver, its time limit and the folds stayed as they were"),
+        said("That supplement covers PR 47's run alone, and this workbench does not use it", *now)
+    ]
 
 
 def _policy_notes(p: Plan) -> List[str]:

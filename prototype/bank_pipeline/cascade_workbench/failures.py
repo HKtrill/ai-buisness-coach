@@ -6,7 +6,8 @@ beside the run, in the executed notebook, and in ``Replay.failed``.
 
 What may leave it is put together from parts that cannot hold such a value, each checked against a closed list (``safe``):
 
-* names: the kind of the error, its category, the cell, the step, the registered field, the comparison, the output of the inventory;
+* names: the kind of the error, its category, the cell, the step, the registered field, the comparison, the output of the inventory, the check of the workshop
+  that does not hold (``stage2``), and the kind of the error in a helper process;
 * counts, how large the largest difference in a field is, and the limit that it has;
 * the name of the local file that has the whole text.
 
@@ -27,22 +28,26 @@ FILE, LOCAL = "failure.json", "problem.txt"
 UNKNOWN = "unknown"
 MOST = 12                                                            # so many fields and outputs of one failure are named, and the rest is counted
 #: What went wrong, in one word or two, by the kind of the error.
-CATEGORIES = MappingProxyType(dict(
-    Mismatch="does not repeat the stored result", OutOfOrder="a step is missing or outdated", ReplayError="refused by the replay",
-    AttributionError="the contributions do not explain the score", OutputError="the outputs are not complete", PresentationError="cannot be shown",
-    MissingArtifact="a stored file is missing", AuthenticationError="a stored file is not the registered one",
-    ManifestError="a record is not the registered one", Unauthorized="access was refused", ExperimentError="refused by the experiments",
-    Unconfirmed="fits were not confirmed",
-    ConfigurationError="the configuration was refused", MemoryError="not enough memory", CellTimeoutError="a cell took too long",
-    DeadKernelError="the kernel died", KeyboardInterrupt="stopped by the user"))
+CATEGORIES = MappingProxyType(
+    dict(Mismatch="does not repeat the stored result", OutOfOrder="a step is missing or outdated", ReplayError="refused by the replay",
+         AttributionError="the contributions do not explain the score", TermsError="the terms do not add up to the score",
+         EvidenceError="the stored record of a fit contradicts itself",
+         RecordError="a record of PR 48 is not as it should be", NotFound="the extraction of PR 48 was not found", OtherRows="results of different rows",
+         WorkFailed="a search ended with an error", Damaged="a kept result is not what it says", NotPossible="this cannot be tried here",
+         OutputError="the outputs are not complete", PresentationError="cannot be shown", MissingArtifact="a stored file is missing",
+         AuthenticationError="a stored file is not the registered one", ManifestError="a record is not the registered one",
+         Unauthorized="access was refused", ExperimentError="refused by the experiments", Unconfirmed="fits were not confirmed",
+         ConfigurationError="the configuration was refused", MemoryError="not enough memory", CellTimeoutError="a cell took too long",
+         DeadKernelError="the kernel died", KeyboardInterrupt="stopped by the user"))
 OTHER = "another error"
 #: The steps of a run, with the words of a reader.
 STEPS = MappingProxyType(dict(
     models="opening the models", features="the features", stage1="Stage 1", stage2="Stage 2", stage3="Stage 3", inputs="the inputs of Stage 4",
-    stage4="Stage 4", verify="the verification", contributions3="the contributions of Stage 3", contributions4="the contributions of Stage 4"))
+    stage4="Stage 4", verify="the verification", contributions1="the contributions of Stage 1", contributions3="the contributions of Stage 3",
+    contributions4="the contributions of Stage 4"))
 #: Kinds of errors of the packages below, which nobody defines here.
 PACKAGES = frozenset(("XGBoostError", "NotFittedError", "ParserError", "EmptyDataError", "LinAlgError", "UFuncTypeError", "BadZipFile", "JSONDecodeError",
-                      "IncompatibleFrequency", "StateError", "RecordError", "KernelError", "CellExecutionError", "CellTimeoutError", "DeadKernelError"))
+                      "IncompatibleFrequency", "StateError", "KernelError", "CellExecutionError", "CellTimeoutError", "DeadKernelError"))
 
 
 def attach(error: BaseException, **facts: Any) -> BaseException:
@@ -99,20 +104,26 @@ def kind(name: Any) -> str:
 
 
 def fields() -> FrozenSet[str]:
-    """Every field that a registered comparison of OPAQUE has, by its registered name."""
-    from . import contracts, reproduce
+    """Every field that a registered comparison of either cascade has, by its registered name, and those of the checks of GLASS's terms (``exact``)."""
+    from . import contracts, exact, reproduce
     channels = [f"policy.{p}.{c}" for p in ("primary", "control", "sensitivity") for c in ("q", "eta", "review")]
     ranking = [f"{part}: {what}" for part in (*(f"fold {k}" for k in range(5)), "all folds") for what in ("average precision", "ROC AUC")]
-    return frozenset([*contracts.described()["rules"]["outer"], *channels, *ranking, *reproduce.POINT, *reproduce.CELLS, "refused_rows", "conf.margin", "fold",
-                      "actions", "counts", "trace", "raw margin", "score"])
+    return frozenset([*contracts.described()["rules"]["outer"], *channels, *ranking, *reproduce.POINT, *reproduce.CELLS, *reproduce.RESIDUALS, *exact.CHECKS,
+                      "refused_rows", "conf.margin", "fold", "actions", "counts", "trace", "rule", "raw margin", "score"])
 
 
 def comparisons() -> FrozenSet[str]:
     """The comparisons of ``Replay.verify``, by the names that ``replay_checks.facts`` gives them."""
     from . import replay_checks as K
     from .presentation.evidence import CHANNELS
-    return frozenset([K.ONE_CALL, K.REQUEST, K.STEP4B, K.STEP4A, K.TRACE, *(f"ranking of the {c.name}" for c in CHANNELS.values()), "replayed rows",
+    return frozenset([K.ONE_CALL, K.REQUEST, K.STEP4B, K.STEP4A, K.TRACE, K.TERMS, *(f"ranking of the {c.name}" for c in CHANNELS.values()), "replayed rows",
                       "native calls and margins", "selective actions", "selective counts", "native: counts", "native: operating point", K.SELECTIVE])
+
+
+def checks() -> FrozenSet[str]:
+    """What the workshop looks at before it uses a router and its rows, by the names in ``stage2.populations``."""
+    from .stage2.populations import CHECKED
+    return CHECKED
 
 
 def _count(value: Any) -> Optional[int]:
@@ -139,9 +150,13 @@ def safe(error: Any, facts: Mapping[str, Any], outputs: Sequence[str] = (), cell
         found.append(dict(one, comparison=said(f["comparison"], known[1])) if f.get("comparison") else one)
     lacking = [dict(output=said(o.get("output"), known[2]), problems=_count(o.get("problems"))) for o in listed("outputs")[:MOST]]
     unlike = [dict(cell=said(c.get("cell"), frozenset(cells)), problems=_count(c.get("problems"))) for c in listed("cells")[:MOST]]
-    step, fold = facts.get("step"), _count(facts.get("fold"))
-    return dict(error=name, category=CATEGORIES.get(name, OTHER), step=step if isinstance(step, str) and step in STEPS else None, fold=fold if fold in range(
-        5) else None, fields=found, more_fields=max(0, len(listed("fields")) - MOST), outputs=lacking, more_outputs=max(
+    step, fold, more = facts.get("step"), _count(facts.get("fold")), {}
+    if facts.get("check"):
+        more["check"] = said(facts["check"], checks())
+    if facts.get("cause"):
+        more["cause"] = kind(facts["cause"])
+    return dict(more, error=name, category=CATEGORIES.get(name, OTHER), step=step if isinstance(step, str) and step in STEPS else None,
+                fold=fold if fold in range(5) else None, fields=found, more_fields=max(0, len(listed("fields")) - MOST), outputs=lacking, more_outputs=max(
             0, len(listed("outputs")) - MOST), cells=unlike, more_cells=max(0, len(listed("cells")) - MOST))
 
 
@@ -154,6 +169,7 @@ def words(problem: Mapping[str, Any]) -> str:
     where = " ".join(str(problem[k]) for k in ("number", "title") if problem.get(k))
     at = STEPS.get(problem.get("step") or "", "") + (f" of fold {problem['fold']}" if problem.get("fold") is not None else "")
     said = [f"{where}: {problem['error']}, {problem['category']}" + (f". It was {at}" if at else "")]
+    said += [f"{what}: {problem[k]}" for k, what in (("check", "What does not hold"), ("cause", "The error in the helper process")) if problem.get(k)]
     for f in problem.get("fields") or ():
         name = f["field"] + (f" ({f['comparison']})" if f.get("comparison") else "")
         size = f", by {_size(f['largest'])} at most" * (f["largest"] is not None) + f" where {_size(f['limit'])} is allowed" * (

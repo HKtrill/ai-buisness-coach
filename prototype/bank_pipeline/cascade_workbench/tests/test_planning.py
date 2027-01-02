@@ -550,7 +550,8 @@ def test_the_recovered_nodes_are_named_when_their_router_changes():
     p = PL.resolve(reference("glass").override(stage2=dict(max_pass2_rules=12)))
     assert set(p.recovered) == {"outer_1.glass_router", "pair_1_2.glass_crossfit", "pair_1_3.glass_crossfit", "pair_1_4.glass_crossfit"}
     text = " ".join(reference("glass").override(stage2=dict(max_pass2_rules=12, min_union_precision_pass2=.25)).preview().text.split())
-    assert "registered recovery rule" in text and "The development contract is the registered one with your stage2.min_union_precision_pass2" in text
+    assert "under a registered supplement (pr47-step3b-recovery 1.0.3)" in text and "this workbench does not use it" in text
+    assert "The development contract is the registered one with your stage2.min_union_precision_pass2" in text
     assert not PL.resolve(reference("glass").override(stage2=dict(max_pass2_rules=12)), fold=0).recovered
 
 

@@ -184,6 +184,13 @@ def stands_on(x: Experiment) -> Set[str]:
     return out
 
 
+def _solver(name: str, record: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
+    """The searches behind a router fit or a cross-fit: from its receipt, or for a sealed step from PR 47's seal, which has one largest gap for both phases."""
+    from . import rulebook as B
+    p = B.sealed_proof(*name.split(".")) if record is None else B.recorded(record["evidence"], record.get("status") or record.get("statuses"))
+    return dict(phases=p.phases, proven=p.proven, impossible=p.impossible, optimal=p.optimal, unproved=B.unproved(p), sealed=record is None)
+
+
 def sealed(x: Experiment, name: str) -> Dict[str, Any]:
     """What PR 47 keeps of a step: its parents and main results from the records in the repository, and what it holds if the store is here.
     ``load`` hashes a result before it hands it out."""
@@ -196,6 +203,8 @@ def sealed(x: Experiment, name: str) -> Dict[str, Any]:
             rows=stream.get("rows"), refused=stream.get("refused"), stage1_cut=stream["cuts"].get("stage1"), stage3_cut=stream["cuts"].get("stage3"),
             choice=lock.get("lock"), because=lock.get("reason") or lock.get("status"), cut=model.get("cut"), calibration=model.get("calibration"),
             status=node.get("statuses") or solver.get("statuses")))
+        if name.partition(".")[2] in ("glass_router", "glass_crossfit"):
+            out.update(solver=_solver(name))
         store = T.sealed_results([name], {name: node["receipt_sha256"]}, x.lab.stores)[name].store
         if store.receipt_path(name).is_file():
             from feature_research import research_records as records
@@ -244,6 +253,8 @@ def stage(x: Experiment, stage: Optional[str], context: Optional[str] = None) ->
                          holds=[*(k for k in r["outputs"] if k != "streams"), *r["streams"]], fits=r["record"]["fits"], seconds=r["record"]["seconds"],
                          receipt=r["content_sha256"], stage2_contract=r["record"].get("stage2_contract"),
                          folder=str(work.found[name].store.node_dir(name) / "outputs"))
+            if r["record"]["kind"] in ("glass_router", "glass_crossfit") and r["record"].get("evidence"):
+                entry.update(solver=_solver(name, r["record"]))
         elif name in b.actions:
             entry.update(action=b.actions[name], parents={q: None if q in b.actions else b.digests[q] for q in b.reads[name]})
             if name in work.failed:
@@ -269,10 +280,28 @@ def stage(x: Experiment, stage: Optional[str], context: Optional[str] = None) ->
         said.append(("Router fits", "accepted by " + PL.accepted_by(p.contract)))
         notes += ["\"meets registered\" says whether the same fits also meet the registered contract. It does not decide here."] * (
             p.contract["decides"] == "development")
+        notes += _proved(data) if x.config.arm == "glass" else []
+    chosen = [(e["step"], f"{s['proven']} of {s['phases']}" + f", {s['impossible']} proved impossible" * bool(s["impossible"]), s["unproved"]) for e, s in (
+        (e, e["solver"]) for e in data if e.get("solver"))]
     lines = [f"{NAMED[stage]} of {x.config.title}, {part(x.request)}", "", *([table(said), ""] if said else []),
-             table(rows, ("Step", "State", "Fits", "Time", "Result")), "", *bullets(notes)]
+             table(rows, ("Step", "State", "Fits", "Time", "Result")), "", *([table(chosen, ("Step", "Solver phases proved", "Without a proof")), ""] if
+                                                                             chosen else []), *bullets(notes)]
     return Report("\n".join(lines).rstrip(), dict(stage=stage, settings=x.config.values(section) if section else {}, contract=p.contract if
                                                   stage == "stage2" else None, steps=data))
+
+
+def _proved(steps: List[Dict[str, Any]]) -> List[str]:
+    """What the statuses of the rule searches mean that stand in this table, and what the gaps of its solver are about. A cross-fit has one status for each of
+    its folds."""
+    from .rulebook import STATUSES
+    met: Set[str] = set()
+    for status in (e["facts"].get("status") for e in steps):
+        met |= set(status.replace(",", " ").split() if isinstance(status, str) else status or ())
+    open_ = [e["solver"] for e in steps if e.get("solver") and not e["solver"]["optimal"]]
+    about = ["A search first takes the most rows, and then chooses among the sets that take as many. The solver states a gap to its bound for each of the "
+             "two. Without a proof a better set may exist."] * bool(open_)
+    about += ["PR 47's seal has one largest gap for each step and does not say which of the two it belongs to."] * any(e["sealed"] for e in open_)
+    return about + [f"{s}: {meaning}." for s, meaning in STATUSES.items() if s in met]
 
 
 # =========================================================================== stored rows and objects

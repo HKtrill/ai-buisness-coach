@@ -1,19 +1,25 @@
-"""What the inputs of the boosted trees add to their raw margin: for one customer, and on average over a fixed sample. The values are XGBoost's own TreeSHAP
-values for the models and inputs of a run (``attribution``), and every one was checked against the model's margin and score before it is shown."""
+"""What the inputs of a stage add to what it says: for one customer, and on average over a fixed sample. Every value was checked against the model's own score
+before it is shown.
+
+In GLASS, Stages 1, 3 and 4 are sums. Their terms are numbers of the model, so they are exact (``exact``). The boosted trees of OPAQUE have no such terms.
+Their raw margin is divided among the inputs by XGBoost's own TreeSHAP values (``attribution``)."""
 from __future__ import annotations
 
 from functools import partial
-from typing import Any, Mapping, Sequence
+from types import MappingProxyType
+from typing import Any, List, Mapping, Optional, Sequence
 
 import numpy as np
 import pandas as pd
 
 from .. import attribution as A
+from .. import exact as X
 from ..views import short
 from . import panels, style
-from .customers import INPUTS
+from .customers import INPUTS, VOTERS
 from .evidence import ACTIONS, MODES, REPLAY
 from .exhibit import Exhibit, Table, need
+from .rules import solved, solved_fold
 
 SAMPLE = 400                                                         # rows of each fold behind the mean size of the contributions
 ADDITIVE = ("The parts add up to the raw margin, on the log-odds scale. They do not add up to a score or a probability, and they are no cause: they say how "
@@ -23,8 +29,12 @@ SHARED = ("The four router inputs are one route in four forms. They cannot vary 
 
 
 def contributions(run, stage: int, row: int) -> Exhibit:
-    """What each input adds to the raw margin of Stage 3 or Stage 4 for one customer, by XGBoost's own TreeSHAP values (``attribution``). Below the inputs
-    stands the way from the margin to the score, the call and, for Stage 3, the probability."""
+    """What each input adds to what a stage says about one customer. Below the inputs stands the way from their sum to the score, the call and the probability.
+
+    GLASS: the exact terms of Stage 1, 3 or 4 (``exact``). OPAQUE: the raw margin of Stage 3 or 4, divided by XGBoost's own TreeSHAP values
+    (``attribution``)."""
+    if run.arm == "glass":
+        return _exact(run, stage, row)
     need(
         stage in (3, 4),
         f"stage = {stage!r}: Stages 3 and 4 are boosted trees and have these values. For the network and the forests the inputs, the scores and the cuts "
@@ -97,8 +107,10 @@ def _signed(ax, names: Sequence[str], values: Sequence[float], title: str, scale
 
 
 def mean_contributions(run, stage: int, rows: int = SAMPLE) -> Exhibit:
-    """How large the contributions of each input are over a fixed sample of every fold, and how well the sums meet the margins there. The sample is the first
+    """How large the contributions of each input are over a fixed sample of every fold, and how well the sums meet the scores there. The sample is the first
     ``rows`` rows of each fold in the order that ``choose`` uses."""
+    if run.arm == "glass":
+        return _mean_exact(run, stage, rows)
     need(stage in (3, 4), f"stage = {stage!r}: Stages 3 and 4 have these values")
     found = {k: run.explain(stage, k, ids) for k, ids in run.sample(rows).items()}
     first = found[run.folds[0]]
@@ -145,4 +157,156 @@ def _mean_contributions(f: Mapping[str, pd.DataFrame], stage: int) -> Any:
         ax.set_xlim(0, most * 1.16)
         panels._names(ax, names)
         ax.tick_params(axis="y", labelsize=7.8)
+    return fig
+
+
+# =========================================================================== GLASS: terms that are the model itself
+#: What the terms of each stage add up to, and what the stage makes of it.
+SUMS = MappingProxyType(
+    {1: ("linear predictor", "in log-odds"), 3: ("log-odds of the raw score", "in log-odds"), 4: ("weighted margin", "in units of the margin")})
+GOT = MappingProxyType({1: "a linear predictor of", 3: "log-odds of", 4: "a weighted margin of"})
+EXACT = MappingProxyType({
+    1: "Exact: these are the terms of the regression, and with the base value they add up to its linear predictor. They do not add up to a probability. The "
+       "map to a probability is a straight line in log-odds, so there they keep their proportions.",
+    3: "Exact: these are the terms of the EBM, and with the base value they add up to the log-odds of its raw score. They do not add up to a probability. The "
+       "map to one has steps, and no term can be followed through it.",
+    4: "Exact: these are the terms of the formula, and they add up to the margin. Each is the weight of the voter times its confidence, positive for a vote "
+       "of yes."
+})
+NO_CAUSE = "A term says how the model came to its number. It is no cause, and no proof that the input is useful."
+
+
+def _stage_of(stage: int) -> int:
+    need(stage in SUMS and not isinstance(stage, bool),
+         f"stage = {stage!r}: Stages 1, 3 and 4 of GLASS are sums and have terms. fired(run, row) shows the rules of "
+         "Stage 2")
+    return int(stage)
+
+
+def _exact(run, stage: int, row: int) -> Exhibit:
+    k, stage = run.fold_of(row), _stage_of(stage)
+    found, output, cuts = run.explain(stage, k, [row]), run.output(stage, k).loc[row], run.cuts(k)
+    parts = pd.DataFrame(dict(input=list(found.terms), adds=[float(v) for v in found.values[0]]))
+    parts["value"] = _read(found, stage)
+    if stage == 4:                                                   # three voters, always in the order of the formula
+        parts = _with_votes(parts, run.ballots(k, [row]), [cuts["vote_lr"], cuts["vote_ebm"], float(run.output(2, k).loc[row, "router_base_rate"])])
+    else:
+        parts["size"] = parts["adds"].abs()
+        parts = parts.sort_values(["size", "input"], ascending=[False, True], kind="stable").drop(columns="size").reset_index(drop=True)
+    total, score, flag = float(found.total[0]), float(found.score[0]), bool(output[{1: "stage1_flag", 3: "stage3_flag", 4: "R.decision"}[stage]])
+    where = "at or above" if flag else "below"
+    chain = [] if stage == 4 else [("Base value", found.base, "the intercept: what the model says before it reads anything")]
+    chain += [("All terms together", float(found.values.sum()), "the bars"),
+              (SUMS[stage][0][0].upper() + SUMS[stage][0][1:], total, f"their sum, {SUMS[stage][1]}")]
+    if stage == 1:
+        chain += [("Probability", score, f"its sigmoid map: 1 / (1 + exp({found.about['a']:.4f} x sum {found.about['b']:+.4f}))"),
+                  ("Cut", cuts["stage1"], f"{where} it: own call {ACTIONS[int(flag)]}")]
+    elif stage == 3:
+        mapped = run.models(k)[2].serving.calibrator is not None
+        chain += [("Raw score", score, "the logistic function of the sum"), ("Cut", cuts["stage3"], f"{where} it: own call {ACTIONS[int(flag)]}"),
+                  ("Probability", float(output["stage3_calibrated"]), "an isotonic map of the raw score" if mapped else
+                   "the raw score unchanged: its calibration error was within the limit in this fold")]
+    else:
+        chain.append(("Boundary", 0., f"{'above' if flag else 'not above'} it: native call {ACTIONS[int(flag)]}. A margin of exactly 0 is a negative call"))
+    head = [("name", "Voter"), ("value", "Its estimate", "value"), ("against", "Its cut or base rate", "value"), ("vote", "Votes"),
+            ("confidence", "Confidence", "value"), ("weight", "Weight here", "value")] if stage == 4 else [("input", "Term"),
+                                                                                                           ("value", "Value of the input")]
+    check = found.diagnosis()
+    tables = dict(
+        inputs=Table(parts, [*head, ("adds", f"Adds, {SUMS[stage][1]}", "signed")], "What each vote adds" if stage == 4 else "What each term adds"),
+        chain=Table(pd.DataFrame(
+            chain, columns=["what", "value", "how"]), (("what", ""), ("value", "Value", "score"), ("how", "")), "From the sum to the call"), check=Table(
+                check, (("what", "Checked for this row"), ("largest", "Difference", "value"), ("allowed", "Allowed", "value")), "Whether it adds up"))
+    return Exhibit(f"contributions_stage{stage}", f"GLASS, Stage {stage}: how customer {row} got {GOT[stage]} {total:+.3f}",
+                   run.scope(MODES[REPLAY], fold=k), tables, draw=partial(_waterfall, base=None if stage == 4 else found.base, total=total, stage=stage),
+                   shown=["inputs", "chain"] if stage == 4 else ["chain", "check"], notes=[EXACT[stage], NO_CAUSE, *solved_fold(run, k) * (stage == 4)])
+
+
+def _read(found: X.Exact, stage: int) -> List[Any]:
+    """What each term reads of the row: the value of its feature, or both values of a pair."""
+    if stage == 4:
+        return [float(v) for v in found.inputs.iloc[0]]
+    seen = found.inputs.iloc[0]
+    return [", ".join(f"{float(seen[n]):.4g}" for n in term.split(" & ")) for term in found.terms]
+
+
+def _with_votes(parts: pd.DataFrame, ballots: pd.DataFrame, against: Sequence[float]) -> pd.DataFrame:
+    """The votes behind the terms of the formula, with the point from which each voter counts."""
+    b = ballots.iloc[0]
+    says = {1: "yes", 0: "no", -1: "no vote"}
+    parts["name"], parts["against"] = list(VOTERS), list(against)
+    parts["vote"] = [says[int(b[v, "vote"])] for v in parts.input]
+    parts["confidence"], parts["weight"] = [float(b[v, "confidence"]) for v in parts.input], [float(b[v, "weight"]) for v in parts.input]
+    return parts
+
+
+def _waterfall(f: Mapping[str, pd.DataFrame], base: Optional[float], total: float, stage: int) -> Any:
+    """From the base value through every term to the sum. Each bar starts where the one above it ends."""
+    p = f["inputs"]
+    names = [f"{n} = {v}" for n, v in zip(p.input, p.value)] if stage != 4 else [n.replace(", ", ",\n") for n in p["name"]]
+    steps, at = ([(X.BASE, 0., base)] if base is not None else []), base or 0.
+    for n, v in zip(names, p["adds"]):
+        steps.append((n, at, v))
+        at += v
+    fig, ax = style.canvas(.8 + .3 * (len(steps) + 1) + .12 * (stage == 4))
+    ends = [0., total, *(s for _, s, _ in steps), *(s + v for _, s, v in steps)]
+    room = max(max(ends) - min(ends), 1e-6)
+    for i, (n, start, v) in enumerate(steps):
+        colour = style.REFERENCE if n == X.BASE else style.POSITIVE if v > 0 else style.NEGATIVE
+        ax.barh(i, v, left=start, height=.6, color=colour)
+        ax.plot([start + v] * 2, [i - .3, i + 1.3], color=style.MUTED, linewidth=.7, zorder=0)
+        ax.text(
+            max(start, start + v) + room * .012, i, f"{v:+.3f}" if v else "0", va="center", fontsize=7.6, zorder=5, bbox=dict(
+                facecolor=style.PAPER, edgecolor="none", pad=.8))
+    ax.barh(len(steps), total, height=.6, color=style.STAGES["glass"][2])
+    ax.text(max(total, 0) + room * .012, len(steps), f"{total:+.3f}", va="center", fontsize=8, fontweight="bold")
+    ax.axvline(0, color=style.INK, linewidth=1)
+    style.axis(ax, f"{SUMS[stage][0][0].upper()}{SUMS[stage][0][1:]}. Green raises it, red lowers it" + ". Above 0 the call is positive" * (stage == 4),
+               "", "", grid="x")
+    ax.set_xlim(min(ends) - room * .04, max(ends) + room * .13)
+    panels._names(ax, [*[n for n, *_ in steps], SUMS[stage][0][0].upper() + SUMS[stage][0][1:]])
+    ax.tick_params(axis="y", labelsize=7.8)
+    return fig
+
+
+def _mean_exact(run, stage: int, rows: int) -> Exhibit:
+    stage = _stage_of(stage)
+    found = {k: run.explain(stage, k, ids) for k, ids in run.sample(rows).items()}
+    terms = list(dict.fromkeys(t for f in found.values() for t in f.terms))
+    column = lambda f, t: f.values[:, f.terms.index(t)] if t in f.terms else np.zeros(len(f.rows))
+    joined = pd.DataFrame({t: np.concatenate([column(f, t) for f in found.values()]) for t in terms})
+    size = X.sizes(next(iter(found.values()))._replace(terms=tuple(terms), values=joined.to_numpy()))
+    size["fits"] = [sum(t in f.terms for f in found.values()) for t in size.term]
+    size["name"] = [dict(zip(X.VOTERS, VOTERS)).get(t, t) for t in size.term]
+    folds = pd.DataFrame([dict(fold=k, **d) for k, f in found.items() for d in f.diagnosis().to_dict("records")])
+    checks = folds.groupby("check", sort=False).agg(what=("what", "first"), rows=("rows", "sum"), largest=("largest", "max"), allowed=("allowed", "first"),
+                                                    differ=("differ", "sum")).reset_index()
+    said = (("what", "Checked in every row"), ("rows", "Rows", "count"), ("largest", "Largest difference", "value"), ("allowed", "Allowed", "value"), (
+        "differ", "Rows beyond it", "count"))
+    some = bool(size.fits.min() < len(found))
+    return Exhibit(
+        f"mean_contributions_stage{stage}", f"GLASS, Stage {stage}: how much each {'vote' if stage == 4 else 'term'} adds, on average", run.scope(),
+        dict(
+            inputs=Table(size, [("name", "Voter" if stage == 4 else "Term"), ("mean_size", "Mean size", "score"), ("share", "Share of all", "share"),
+                                ("raises", "Raises the sum", "share"), *[("fits", "Folds that have it", "count")] * some],
+                         "Mean size of what each term adds"), check=Table(checks, said, "Whether it adds up"), check_by_fold=Table(
+                             folds, (("fold", "Fold", "count"), *said), "Whether it adds up, by fold")), draw=partial(_mean_exact_drawn, stage=stage),
+        shown=["check"], notes=[
+            f"{len(joined):,} rows, {rows:,} at most from each fold, taken in an order that depends on nothing but their ids. Size: without the sign. This is "
+            "about these rows as a whole. What a term does for one customer is in contributions().", EXACT[stage],
+            "The limit is PR 48's registered one for these traces. A row beyond it, and nothing is shown.", *solved(run) * (stage == 4)
+        ])
+
+
+def _mean_exact_drawn(f: Mapping[str, pd.DataFrame], stage: int) -> Any:
+    p = f["inputs"]
+    fig, ax = style.canvas(.6 + .25 * max(len(p), 5))
+    ax.barh(range(len(p)), p.mean_size, height=.6, color=style.STAGES["glass"][{1: 0, 3: 1, 4: 2}[stage]])
+    most = max(1e-6, float(p.mean_size.max()))
+    for i, v in enumerate(p.mean_size):
+        ax.text(v + most * .01, i, f"{v:.3f}", va="center", fontsize=7.6)
+    style.axis(ax, f"Mean size, {SUMS[stage][1]}", "", "", grid="x")
+    ax.set_xlim(0, most * 1.12)
+    panels._names(ax, list(p["name"]))
+    ax.tick_params(axis="y", labelsize=7.8)
     return fig

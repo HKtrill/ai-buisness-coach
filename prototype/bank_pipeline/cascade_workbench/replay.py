@@ -5,13 +5,17 @@
     run.open()                                     # the raw rows and the stored models of every fold, each file hashed before it is opened
     run.features()                                 # the as-of features of Stages 1 to 3
     run.stage1(), run.stage2(), run.stage3()
-    run.meta_features(), run.stage4()
+    run.meta_features(), run.stage4()              # for GLASS: run.votes(), run.stage4()
     run.verify()                                   # PR 47's own path in one call, and the registered comparisons of the gate
     show.decisions(run.evidence())                 # the exhibits of the presentation layer, made of these fresh values
 
+**Both cascades.** The configuration says which one it is. The steps, their order, how they fail, are compared and count as valid are the same for OPAQUE and
+GLASS, and are written once. What differs is what a stage computes (``replay_steps``) and what the step before Stage 4 makes: the six inputs of OPAQUE's
+arbiter (``meta_features``), or the votes of GLASS's formula (``votes``).
+
 **One step, one call.** Each call computes one stage in every fold, from what the calls before it have made, and with the models of that fold
 (``replay_steps``). The values are new: they come from the raw rows and the models, and a stored value is never taken for one. The router gives both passes,
-the route and its confidence in one call, because Pass 2 scores only what Pass 1 has left. Every other step can be looked at by itself.
+the route and its confidence in one call, because Pass 2 looks only at what Pass 1 has left. Every other step can be looked at by itself.
 
 **What is compared.** Each step compares its values with the stored ones at once, by the contract that the gate registered for an outer fold
 (``replay_checks``). A value that breaks it stops the step with a ``Mismatch``, which names the stage, the fold and the field.
@@ -31,9 +35,7 @@ valid.
 they are the ones it has fitted and the sealed ones it reuses, as ``Experiment.load`` gives them. An experiment that is not complete has none, and is
 refused: the models of the reference never stand in for it.
 
-One thread and one job, as in every registered run. A forest that adds its trees in several threads can differ in the last digit from run to run.
-
-This covers OPAQUE. The stages of GLASS follow with their notebook."""
+One thread and one job, as in every registered run. A forest that adds its trees in several threads can differ in the last digit from run to run."""
 from __future__ import annotations
 
 import hashlib
@@ -47,17 +49,17 @@ import numpy as np
 import pandas as pd
 
 from . import attribution as A
+from . import exact as X
 from . import failures
 from . import manifest as M
 from . import reference as R
 from . import replay_checks as K
 from . import replay_steps as S
+from . import rulebook as B
 from .configuration import WorkbenchConfig
 from .presentation import evidence as E
 from .presentation.exhibit import Scope
 from .views import counted, listed
-
-ARM = S.ARM
 
 
 class Step(NamedTuple):
@@ -76,6 +78,10 @@ STEPS = MappingProxyType(dict(
     stage3=Step("Stage 3", "stage3()", 7, ("models", "features")),
     inputs=Step("the inputs of Stage 4", "meta_features()", 8, ("stage1", "stage2", "stage3")),
     stage4=Step("Stage 4", "stage4()", 8, ("models", "inputs"))))
+#: The same for each cascade. The formula of GLASS reads the outputs of the three stages itself, and has to agree with the votes that were made before it.
+STEPS_OF = MappingProxyType(dict(opaque=STEPS, glass=MappingProxyType(dict(
+    STEPS, inputs=Step("the votes of Stage 4", "votes()", 8, ("models", "stage1", "stage2", "stage3")),
+    stage4=Step("Stage 4", "stage4()", 8, ("models", "stage1", "stage2", "stage3", "inputs"))))))
 STAGES = ("stage1", "stage2", "stage3", "stage4")
 REPEATED = "sealed result, repeated here from the raw rows"
 DOUBTED = "NOT VERIFIED: the last check of the whole run failed on these values"
@@ -126,11 +132,11 @@ class Replay:
         x = experiment
         need(isinstance(x, Experiment), f"a replay needs an experiment and not a {type(x).__name__}. It names the configuration and the folds, as in "
              "lab.experiment(WorkbenchConfig.reference(\"opaque\"))")
-        need(x.config.arm == ARM, f"{x.config.title}: this replay covers the stages of OPAQUE")
         need(x.plan is not None, f"{x.config.title} is a design of PR 48. Its stored actions can be read, and its stages cannot be run here")
         need(x.plan.folds, "one context has no Stage 4. Take a fold, as in lab.experiment(configuration, fold=0), or all of them")
         need(x.config.values("stage2"), f"{x.config.title} leaves out Stage 2, so there is no router to run. result() shows such an experiment")
         self._x, self._folds, self._accepted = x, tuple(sorted(x.plan.folds)), _uses_accepted_models(x)
+        self.steps = STEPS_OF[x.config.arm]                          # what it does, in this order
         self._fold: Dict[int, S.Fold] = {}                           # the opened folds. Empty while they are opened anew, and after that failed
         self._parts: Dict[str, Part] = {}                            # the result of every step whose last run succeeded, and of no other
         self._failures: Dict[str, Dict[str, Any]] = {}               # the steps whose last run failed, the latest one last
@@ -139,8 +145,8 @@ class Replay:
         self._trust, self._stands, self._seen = None, {}, 0
 
     def __repr__(self) -> str:
-        have, lost = self._valid(), [STEPS[n].what if n in STEPS else "the verification" for n in self._failures]
-        return (f"<Replay of {self.config.title}, {self.where()}: {listed([STEPS[n].what for n in have]) or 'nothing computed yet'}" +
+        have, lost = self._valid(), [self.steps[n].what if n in self.steps else "the verification" for n in self._failures]
+        return (f"<Replay of {self.config.title}, {self.where()}: {listed([self.steps[n].what for n in have]) or 'nothing computed yet'}" +
                 f". Without a valid result: {listed(lost)}" * bool(lost) + ">")
 
     @property
@@ -161,6 +167,11 @@ class Replay:
     @property
     def config(self) -> WorkbenchConfig:
         return self.x.config
+
+    @property
+    def arm(self) -> str:
+        """Which of the two cascades this is, ``opaque`` or ``glass``."""
+        return self.x.config.arm
 
     def alone(self, fold: int):
         """This configuration on one fold of the run, as an experiment. Some exhibits show one fold at a time, such as ``show.router``."""
@@ -191,7 +202,7 @@ class Replay:
 
     def _sound(self, name: str, reader: str, seen: Set[str]) -> Part:
         """The same for one step and those before it. ``seen``: the steps that were looked at already for the same question."""
-        s, part = STEPS[name], self._parts.get(name)
+        s, part = self.steps[name], self._parts.get(name)
         if name in seen:
             return self._parts[name]
         again = f"Run {s.call} (Section {s.section})"
@@ -204,8 +215,8 @@ class Replay:
              OutOfOrder)
         for r in s.reads:
             self._sound(r, reader, seen)
-            need(self._given(r, name, part.arrays) == part.read[r], f"{reader} reads {s.what}, which was made from other values of {STEPS[r].what} than the "
-                 f"present ones. {again} and what follows it", OutOfOrder)
+            need(self._given(r, name, part.arrays) == part.read[r], f"{reader} reads {s.what}, which was made from other values of {self.steps[r].what} than "
+                 f"the present ones. {again} and what follows it", OutOfOrder)
         seen.add(name)
         return part
 
@@ -248,7 +259,7 @@ class Replay:
         return out, why
 
     def _valid(self) -> Dict[str, Part]:
-        return self._look(STEPS)[0]
+        return self._look(self.steps)[0]
 
     @contextmanager
     def _running(self, name: str) -> Iterator[Dict[str, Any]]:
@@ -273,10 +284,10 @@ class Replay:
 
     def _make(self, name: str, compute: Callable[[int], Tuple[S.Arrays, Dict[int, S.View]]]):
         """Do a step in every fold, count its fits, and compare it with the stored values before anything can read it."""
-        what, seen = STEPS[name].what, set()
+        what, seen = self.steps[name].what, set()
         reader = what[0].upper() + what[1:]
         self._same_results(reader)
-        for r in STEPS[name].reads:                                  # a step that may not start yet has not failed, so what there is stays
+        for r in self.steps[name].reads:                             # a step that may not start yet has not failed, so what there is stays
             self._sound(r, reader, seen)
         began = perf_counter()
         with self._running(name) as at:
@@ -294,9 +305,9 @@ class Replay:
                     at.update(fresh=fresh, block=blocks[k], broken=K.facts({"": [blocks[k]]}))
                     raise Mismatch(
                         f"{what} of fold {k} does not repeat the stored result: {K.broken(blocks[k])}. Nothing stored was taken instead. The computed values "
-                        "and the comparison are in run.failed. python -m cascade_workbench gate status opaque says whether the accepted models, the code and "
-                        "the packages are still those of the accepted run")
-            self._keep(name, arrays, {r: self._given(r, name, arrays) for r in STEPS[name].reads}, blocks, alone.fits, began, views)
+                        f"and the comparison are in run.failed. python -m cascade_workbench gate status {self.arm} says whether the accepted models, the "
+                        "code and the packages are still those of the accepted run")
+            self._keep(name, arrays, {r: self._given(r, name, arrays) for r in self.steps[name].reads}, blocks, alone.fits, began, views)
         return _exhibits().computed(self, name)
 
     def _keep(self, name: str, arrays: Dict[int, S.Arrays], read, blocks, fits: int, began: float, views=MappingProxyType({})) -> None:
@@ -315,7 +326,9 @@ class Replay:
                 self._trust = R._trust()
             for k in self.folds:
                 at["fold"] = k
-                folds[k] = S.accepted_fold(self._trust, self.x.lab.stores, k) if self.accepted else S.experiment_fold(self.x, k)
+                folds[k] = S.accepted_fold(self._trust, self.x.lab.stores, self.arm, k) if self.accepted else S.experiment_fold(self.x, k)
+                if self.arm == "glass":                              # a router whose record contradicts itself is not used by any later step
+                    B.pass2_population(folds[k].bundle["upstream"][1])
             at["fold"] = None
             stands = {} if self.accepted else S.results_of(self.x)
             arrays = {k: dict(rows=f.X.index.to_numpy(np.int64), refused=f.refused, raw=f.X.to_numpy(float)) for k, f in folds.items()}
@@ -328,28 +341,60 @@ class Replay:
         return self._make("features", lambda k: S.features(self._fold[k].bundle, self._fold[k].X))
 
     def stage1(self):
-        """Stage 1 in every fold: the network, its sigmoid map, and the call at the cut."""
+        """Stage 1 in every fold: the network or the regression, its sigmoid map, and the call at the cut."""
         return self._make("stage1", lambda k: (S.stage1(self._fold[k].bundle, self.frame(1, k)), {}))
 
     def stage2(self):
-        """Stage 2 in every fold: both forests, both cuts, the route, and what Stage 4 reads of it."""
+        """Stage 2 in every fold: both forests with their cuts, or the rules in the order in which they are tried, then the route, and what Stage 4 reads of
+        it."""
         return self._make("stage2", lambda k: (S.stage2(self._fold[k].bundle, self.frame(2, k)), {}))
 
     def stage3(self):
         """Stage 3 in every fold: the raw score, the calibrated probability, and the call at the cut."""
         return self._make("stage3", lambda k: (S.stage3(self._fold[k].bundle, self.frame(3, k)), {}))
 
+    def _before(self, k: int) -> S.Arrays:
+        """What Stages 1 to 3 gave for the rows of a fold."""
+        return {n: v for s in STAGES[:3] for n, v in self._parts[s].arrays[k].items()}
+
     def meta_features(self):
-        """The six inputs of Stage 4 for every row, put together from the fresh outputs of Stages 1 to 3."""
+        """The six inputs of OPAQUE's Stage 4 for every row, put together from the fresh outputs of Stages 1 to 3."""
+        need(self.arm == "opaque", f"{self.config.title}: the arbiter of OPAQUE reads these six numbers. In GLASS three voters speak: run.votes()")
+
         def compute(k: int) -> Tuple[S.Arrays, Dict[int, S.View]]:
-            before = {n: v for s in STEPS["inputs"].reads for n, v in self._parts[s].arrays[k].items()}
-            frame = S.meta_features(before, self._fold[k].X.index)
+            frame = S.meta_features(self._before(k), self._fold[k].X.index)
             return dict(meta=frame.to_numpy(float)), {4: S.View(list(frame), dict(frame.dtypes))}
         return self._make("inputs", compute)
 
+    def votes(self):
+        """The votes of GLASS's Stage 4 for every row, from the fresh outputs of Stages 1 to 3: what each voter estimates, how it votes, how sure it is and
+        what it weighs (``replay_steps.votes``)."""
+        need(self.arm == "glass", f"{self.config.title}: only the formula of GLASS lets the stages vote. The arbiter of OPAQUE reads six numbers: "
+             "run.meta_features()")
+        return self._make("inputs", lambda k: (S.votes(self._fold[k].bundle, S.formula_inputs(self._before(k), self._fold[k].X.index)), {}))
+
     def stage4(self):
-        """Stage 4 in every fold: the arbiter's score of the six inputs, and the native call at its cut."""
-        return self._make("stage4", lambda k: (S.stage4(self._fold[k].bundle, self.frame(4, k)), {}))
+        """Stage 4 in every fold. OPAQUE: the arbiter's score of the six inputs, and the native call at its cut. GLASS: the terms of the formula, the margin
+        that they add up to, and the native call, which is positive only above 0. Each term has to be the vote that ``votes`` has shown: its weight times
+        its confidence, within the registered tolerance."""
+        def compute(k: int) -> Tuple[S.Arrays, Dict[int, S.View]]:
+            if self.arm == "opaque":
+                return S.stage4(self._fold[k].bundle, self.frame(4, k)), {}
+            made = S.stage4(self._fold[k].bundle, S.formula_inputs(self._before(k), self._fold[k].X.index))
+            self._same_votes(k, made["formula_terms"])
+            return made, {}
+        return self._make("stage4", compute)
+
+    def _same_votes(self, k: int, terms: np.ndarray) -> None:
+        """Whether the sealed formula gives each vote the part that this run has shown for it."""
+        from corrected_cascade.streams import TOLERANCE
+        v = self._parts["inputs"].arrays[k]
+        off = np.abs(v["weight"] * v["confidence"] * np.where(v["vote"] == 1, 1., -1.) - terms)
+        far = int((~(off <= TOLERANCE)).sum())
+        if far:
+            raise failures.attach(Mismatch(f"Stage 4 of fold {k}: the formula gives {far:,} votes another part than votes() has shown, by up to "
+                                           f"{np.nanmax(off):.3g}, where {TOLERANCE:g} is allowed"), fields=[
+                dict(field="formula_terms", values=off.size, differing=far, largest=float(np.nanmax(off)), limit=TOLERANCE)])
 
     # ------------------------------------------------------------------------------------------------ looking at what there is
     def _known(self, fold: int) -> int:
@@ -374,28 +419,39 @@ class Replay:
         return dict(self._opened(fold).receipts)
 
     def models(self, fold: int) -> Tuple[Any, Any, Any, Any]:
-        """The four stored models of a fold: the Stage 1 network with its map, the router, the Stage 3 producer, and the Stage 4 classifier. They are the
-        objects that the steps use, so look and do not change them: a changed one no longer repeats the stored values, and the step says so."""
+        """The four stored models of a fold: the network or regression of Stage 1 with its map, the router, the Stage 3 producer, and the classifier or the
+        formula of Stage 4. They are the objects that the steps use, so look and do not change them: a changed one no longer repeats the stored values, and
+        the step says so."""
         bundle = self._opened(fold).bundle
         return (*bundle["upstream"], bundle["models"]["reference"]["model"])
 
     def forests(self, fold: int) -> Tuple[Any, Any]:
         """The two random forests of the router of a fold, for Pass 1 and Pass 2."""
         from corrected_stage4 import recovery4b as R4
+        need(self.arm == "opaque", f"{self.config.title}: this router has rules and no forests. run.rules({fold}) has them")
         return tuple(R4.forests(self._opened(fold).bundle))
 
+    def rules(self, fold: int) -> Tuple[B.Rule, ...]:
+        """The rules of the router of a fold, in the order in which they are tried: those of Pass 1, then those of Pass 2 (``rulebook``)."""
+        need(self.arm == "glass", f"{self.config.title}: this router has two forests and no rules. run.forests({fold}) has them")
+        return B.rules(self._opened(fold).bundle["upstream"][1].router)
+
     def cuts(self, fold: int) -> Dict[str, float]:
-        """The cuts of a fold: of Stage 1, of both passes, of Stage 3 on its raw score, and of Stage 4."""
+        """The cuts of a fold: of Stage 1, of both passes, of Stage 3 on its raw score, and of Stage 4 (``replay_steps.cuts``)."""
         return S.cuts(self._opened(fold).bundle)
 
     def fitting_rows(self, fold: int) -> int:
         """How many rows the models of a fold have learned on."""
-        return int(self.models(fold)[0].corrected_fit_record()["fitting_rows"])
+        first, _, producer, _ = self.models(fold)
+        return int(first.corrected_fit_record()["fitting_rows"] if self.arm == "opaque" else producer.identity["fitting_rows"])
 
     def frame(self, stage: int, fold: int, rows: Any = None) -> pd.DataFrame:
-        """What a stage reads in a fold: the features of Stage 1 or 3, the bins of Stage 2, or the six inputs of Stage 4. ``rows``: some rows of this fold."""
+        """What a stage reads in a fold: the features of Stage 1 or 3, the bins of Stage 2, or the inputs of Stage 4, which are six numbers in OPAQUE and the
+        five values behind the votes in GLASS. ``rows``: some rows of this fold."""
         k, name = self._known(fold), "inputs" if _stage(stage) == 4 else "features"
         part = self.part(name, f"Stage {stage}")
+        if stage == 4 and self.arm == "glass":
+            return self._some(S.formula_inputs(self._before(k), self._fold[k].X.index), k, rows)
         view = part.views[k, stage]
         values = part.arrays[k]["meta" if stage == 4 else f"features{stage}"]
         return self._some(pd.DataFrame(values, columns=view.columns, index=self._fold[k].X.index).astype(view.types), k, rows)
@@ -406,9 +462,29 @@ class Replay:
         return self.part("features").arrays[self._known(fold)][f"history{stage}"].copy()
 
     def output(self, stage: int, fold: int, rows: Any = None) -> pd.DataFrame:
-        """What a stage gave in a fold, one line for each row, with the values it made on the way. ``rows``: some rows of this fold."""
+        """What a stage gave in a fold, one line for each row, with the values it made on the way. ``rows``: some rows of this fold. What has several values
+        for a row, such as the terms of a model, is in ``terms``."""
         arrays = self.part(f"stage{_stage(stage)}").arrays[self._known(fold)]
-        return self._some(pd.DataFrame(arrays, index=self._fold[int(fold)].X.index), int(fold), rows)
+        return self._some(pd.DataFrame({c: v for c, v in arrays.items() if v.ndim == 1}, index=self._fold[int(fold)].X.index), int(fold), rows)
+
+    def terms(self, stage: int, fold: int, rows: Any = None) -> pd.DataFrame:
+        """What each part of a model of GLASS adds for the rows of a fold: the terms of the regression (Stage 1) and of the EBM (Stage 3), in log-odds, or
+        those of the formula (Stage 4), one column for each voter. ``explain`` has the same for some rows with the base value, the total and its checks."""
+        need(self.arm == "glass", f"{self.config.title}: its models have no terms of their own that add up to a score. run.explain(stage, fold, rows) divides "
+             "the margin of its boosted trees")
+        need(_stage(stage) != 2, "stage = 2: a router of rules adds nothing up. show.fired(run, row) goes through its rules for one customer")
+        k = self._known(fold)
+        values = self.part(f"stage{stage}").arrays[k][{1: "lr_terms", 3: "ebm_terms", 4: "formula_terms"}[stage]]
+        names = list(self.frame(1, k)) if stage == 1 else list(S.VOTERS) if stage == 4 else [str(n) for n in self.models(k)[2].serving.model.term_names_]
+        return self._some(pd.DataFrame(values, columns=names, index=self._fold[k].X.index), k, rows)
+
+    def ballots(self, fold: int, rows: Any = None) -> pd.DataFrame:
+        """The votes of a fold as one table: for each voter of GLASS's formula its estimate, its vote, its confidence and its weight in this row."""
+        need(self.arm == "glass", f"{self.config.title}: only the formula of GLASS lets the stages vote")
+        k = self._known(fold)
+        arrays = self.part("inputs").arrays[k]
+        found = {(voter, what): arrays[what][:, i] for i, voter in enumerate(S.VOTERS) for what in S.VOTES}
+        return self._some(pd.DataFrame(found, index=self._fold[k].X.index), k, rows)
 
     def _some(self, table: pd.DataFrame, fold: int, rows: Any) -> pd.DataFrame:
         """Some lines of a table by their row ids. Ids that were chosen in another fold, or in another run, are refused."""
@@ -430,7 +506,7 @@ class Replay:
     def work(self) -> pd.DataFrame:
         """Every step of this run that has a valid result now: its rows, the fits it made, which are none, and the seconds it took."""
         rows, named = sum(len(f.X) for f in self._fold.values()), lambda text: text[0].upper() + text[1:]
-        out = [dict(step=named(STEPS[n].what), rows=rows, fits=p.fits, seconds=p.seconds) for n, p in self._valid().items()]
+        out = [dict(step=named(self.steps[n].what), rows=rows, fits=p.fits, seconds=p.seconds) for n, p in self._valid().items()]
         proof = self._proof()
         if proof:
             out.append(dict(step="Verification", rows=rows, fits=0, seconds=proof.seconds))
@@ -439,7 +515,7 @@ class Replay:
     def outdated(self) -> List[str]:
         """The steps that were run and have no valid result now, because they failed or because something they were made from is another one."""
         have = self._valid()
-        return [s.what for n, s in STEPS.items() if n not in have and (n in self._parts or n in self._failures)]
+        return [s.what for n, s in self.steps.items() if n not in have and (n in self._parts or n in self._failures)]
 
     # ------------------------------------------------------------------------------------------------ the rows as evidence for the exhibits
     def table(self) -> pd.DataFrame:
@@ -473,8 +549,8 @@ class Replay:
             x = x if config.identity == self.config.identity else x.lab.experiment(config, x.request["scope"], fold=x.request["fold"])
         y, why = self._labels(frame, config, x)
         worth, because = self.standing()
-        return _Fresh(ARM, config.title, self.folds, x=x, frame=frame, y=y, why=why, worth=worth, because=because, result=result, modes=modes,
-                      population=self.where())
+        return _Fresh(self.arm, config.title, self.folds, x=x, frame=frame, y=y, why=why, worth=worth, because=because, result=result, modes=modes,
+                      population=self.where(), proofs={k: B.proof(f.bundle["upstream"][1]) for k, f in self._fold.items()} if self.arm == "glass" else None)
 
     def _labels(self, frame: pd.DataFrame, config: WorkbenchConfig, x) -> Tuple[Optional[np.ndarray], str]:
         """The labels of these rows, or None and the reason. ``x``: the experiment of this configuration, which can differ from the run in its policy."""
@@ -497,8 +573,10 @@ class Replay:
         from . import procedures as P
         config, four = config or self.config, self.part("stage4", "The final action")
         other = [s for s in ("stage1", "stage2", "stage3", "stage4") if config.values(s) != self.config.values(s)]
-        need(config.arm == ARM and not other, f"{config.title} differs from this run in {listed([STEPS[s].what for s in other]) or 'its arm'}, and not only "
-             "in its policy. Its calls would come from other models. Make a run of its own", OutOfOrder)
+        need(
+            config.arm == self.arm and not other,
+            f"{config.title} differs from this run in {listed([STEPS[s].what for s in other]) or 'its arm'}, and not only "
+            "in its policy. Its calls would come from other models. Make a run of its own", OutOfOrder)
         cuts, action = self._cuts(config), {}
         for k in self.folds:
             a = four.arrays[k]
@@ -518,7 +596,7 @@ class Replay:
             "a policy that orders calls by the reliability estimate needs an estimate that is no part of the four "
             "stages. An experiment makes it (Section 11), and its final actions are in table(fold)")
         if self.accepted:
-            known = P.registered_lock(ARM, policy)
+            known = P.registered_lock(self.arm, policy)
             need(
                 known,
                 f"{P.policy_words(policy)}: PR 47 has locked no cut for this policy. Its cuts have to be chosen on the fitting rows of each fold first. An "
@@ -546,9 +624,10 @@ class Replay:
 
     # ------------------------------------------------------------------------------------------------ single customers and samples
     def customers(self, *, fold: Optional[int] = None, route: Optional[str] = None, call: Optional[str] = None, action: Optional[str] = None,
-                  config: Optional[WorkbenchConfig] = None) -> np.ndarray:
+                  overruled: Optional[int] = None, config: Optional[WorkbenchConfig] = None) -> np.ndarray:
         """The ids of all rows that meet some conditions, in a fixed order that does not look at what happened: that of a digest of their ids. The conditions
-        are about what the cascade said: a ``route`` of Stage 2, a native ``call``, or a final ``action`` under the policy of ``config``."""
+        are about what the cascade said: a ``route`` of Stage 2, a native ``call``, or a final ``action`` under the policy of ``config``. ``overruled`` names a
+        stage, 1 to 3: the native call is another one than its own. The router's is what the route leans to, and an uncertain row has none."""
         frame = self.table()
         if action is not None:
             decided, _ = self.decided(config)
@@ -560,6 +639,10 @@ class Replay:
             if value is not None:
                 need(value in known, f"{value!r}: use {listed(known)}")
                 ok &= (frame[column] == known[value]).to_numpy()     # a column of a stage that is missing says so
+        if overruled is not None:
+            need(overruled in (1, 2, 3) and not isinstance(overruled, bool), f"overruled = {overruled!r}: name Stage 1, 2 or 3")
+            own = frame.stage2_decision.map({"pass1": 0, "pass2": 1}) if overruled == 2 else frame[f"stage{overruled}_flag"].astype(int)
+            ok &= (own.notna() & (own != frame.native_call)).to_numpy()
         return _ordered(frame.row[ok])
 
     def choose(self, number: int = 0, **conditions) -> int:
@@ -575,10 +658,15 @@ class Replay:
         need(isinstance(rows, int) and rows > 0, f"rows = {rows!r}: name a whole number above 0")
         return {k: _ordered(self._opened(k).X.index)[:rows] for k in self.folds}
 
-    def explain(self, stage: int, fold: int, rows) -> A.Explained:
-        """What each input adds to the raw margin of Stage 3 or Stage 4, for some rows of a fold (``attribution.explain``). The model and the inputs are those
-        of this run, and the score that is explained has to be the one that the stage gave."""
+    def explain(self, stage: int, fold: int, rows):
+        """What each input adds to what a stage says, for some rows of a fold. The model and the inputs are those of this run, and the score that is explained
+        has to be the one that the stage gave.
+
+        In GLASS, Stages 1, 3 and 4 are sums, so their own terms are the answer, and they are exact (``exact.Exact``). In OPAQUE, Stages 3 and 4 are boosted
+        trees. TreeSHAP divides their raw margin among the inputs (``attribution.Explained``)."""
         from corrected_cascade.streams import TOLERANCE
+        if self.arm == "glass":
+            return self._terms_of(_stage(stage), self._known(fold), rows)
         need(_stage(stage) > 2, f"stage = {stage!r}: only Stages 3 and 4 are boosted trees")
         frame, (_, _, producer, arbiter) = self.frame(stage, fold, rows), self.models(fold)
         given = self.output(stage, fold, rows)["stage3_raw" if stage == 3 else "R.score"].to_numpy(float)
@@ -594,6 +682,21 @@ class Replay:
                 step=f"contributions{stage}", fold=int(fold), fields=[
                     dict(field="score", values=len(off), differing=far, largest=float(off.max()), limit=TOLERANCE)])
         return found
+
+    def _terms_of(self, stage: int, k: int, rows) -> X.Exact:
+        """The exact terms of some rows, rebuilt from their raw lines by PR 48's registered functions, and checked against what this run gave for them. On one
+        thread, like the stages: the size of a rounding difference is shown, and it must not depend on how many threads a process has."""
+        need(stage != 2, "stage = 2: a router of rules adds nothing up. show.fired(run, row) goes through its rules for one customer")
+        given, (first, _, producer, _) = self.output(stage, k, rows), self.models(k)
+        ids = given.index
+        try:
+            with _Alone():
+                if stage == 4:
+                    return X.formula(ids, self.terms(4, k, ids), self.ballots(k, ids), given)
+                raw, terms = self._some(self._fold[k].X, k, ids), self.terms(stage, k, ids)
+                return X.regression(first, raw, given, terms) if stage == 1 else X.boosting(producer, raw, given, terms)
+        except X.TermsError as error:
+            raise failures.attach(error, step=f"contributions{stage}", fold=k)
 
     # ------------------------------------------------------------------------------------------------ the whole path at once
     def verify(self):
@@ -621,9 +724,9 @@ class Replay:
                 at["fold"] = None
                 if self.accepted:
                     if len(self.folds) == E.BLOCKS:
-                        checked["Policies"] = K.policies(self._trust, stores, lambda k: kept[k])
+                        checked["Policies"] = K.policies(self._trust, stores, self.arm, lambda k: kept[k])
                     rows = self.evidence()
-                    checked[K.MEASURES] = K.measures(self.folds, rows.frame, rows.y)
+                    checked[K.MEASURES] = K.measures(self.arm, self.folds, rows.frame, rows.y)
                 lost = K.failing(checked)
                 if lost:
                     at.update(blocks=checked, broken=K.facts(checked))
@@ -660,7 +763,7 @@ class Replay:
         """Everything that the single steps gave for a fold, by PR 47's names, without the values that PR 47 did not store."""
         k = self._known(fold)
         steps = [self.part(n) for n in ("features", "stage1", "stage2", "stage3", "inputs", "stage4")]
-        return dict({c: v for p in steps for c, v in p.arrays[k].items() if c not in S.BESIDE}, rows=self._fold[k].X.index.to_numpy(np.int64))
+        return dict({c: v for p in steps for c, v in p.arrays[k].items() if c not in S.BESIDE[self.arm]}, rows=self._fold[k].X.index.to_numpy(np.int64))
 
 
 #: What ``presentation.customer`` calls itself when it asks for the rows. It follows one of them through all four stages.
@@ -738,13 +841,17 @@ class _Alone:
 
 
 # =========================================================================== somebody new
+#: The two cascades that PR 47 froze on all training rows.
+FROZEN = ("corrected_opaque", "corrected_glass")
+
+
 def infer(frozen: R.Reference, rows: pd.DataFrame) -> S.Arrays:
-    """New raw rows through the cascade that was frozen on all training rows (``reference.load("corrected_opaque", "inference")``), by PR 47's ``infer``. It
-    refuses rows of the training population and of the held-out side: a replay scores the former with the models that did not see them. One thread and one
-    job, as in the gate, so that the same row gets the same answer to the last bit."""
+    """New raw rows through a cascade that was frozen on all training rows (``reference.load("corrected_opaque", "inference")``, or with
+    ``corrected_glass``), by PR 47's ``infer``. It refuses rows of the training population and of the held-out side: a replay scores the former with the models
+    that did not see them. One thread and one job, as in the gate, so that the same row gets the same answer to the last bit."""
     from .reproduce import one_job
-    need(isinstance(frozen, R.Reference) and (frozen.id, frozen.scope) == (f"corrected_{ARM}", "inference"), "new rows need the frozen cascade: "
-         "reference.load(\"corrected_opaque\", \"inference\")")
+    need(isinstance(frozen, R.Reference) and frozen.id in FROZEN and frozen.scope == "inference", "new rows need the frozen cascade: "
+         "reference.load(\"corrected_opaque\", \"inference\")" + ", or with \"corrected_glass\"")
     known = rows.index.intersection(R._population(R._trust()).X.index)
     need(
         not len(known),
@@ -805,12 +912,13 @@ def _ordered(rows) -> np.ndarray:
     return np.array(sorted(map(int, rows), key=lambda r: hashlib.sha256(f"customer {r}".encode()).hexdigest()), dtype=np.int64)
 
 
-def kept_policy() -> Dict[str, Any]:
-    """The selective policy that PR 47 kept for OPAQUE, as settings of a decision policy."""
-    asked = M.current()["systems"][f"pr47_selective_reference.{ARM}"]["policy"]["requested_retention"]
+def kept_policy(arm: str = "opaque") -> Dict[str, Any]:
+    """The selective policy that PR 47 kept for a cascade, as settings of a decision policy."""
+    need(arm in STEPS_OF, f"{arm!r}: name a cascade, {listed(STEPS_OF)}")
+    asked = M.current()["systems"][f"pr47_selective_reference.{arm}"]["policy"]["requested_retention"]
     return dict(family="class_retention", ordering="margin", positive_retention=float(asked["positive"]), negative_retention=float(asked["negative"]))
 
 
 def _is_kept(config: WorkbenchConfig) -> bool:
     from . import procedures as P
-    return P.policy_name(config.values("policy")) == M.current()["systems"][f"pr47_selective_reference.{ARM}"]["policy"]["name"]
+    return P.policy_name(config.values("policy")) == M.current()["systems"][f"pr47_selective_reference.{config.arm}"]["policy"]["name"]

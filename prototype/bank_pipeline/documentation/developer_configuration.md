@@ -6,7 +6,7 @@ This page has two parts. The first is the [PR 49 configuration layer](#pr-49-con
 
 ## PR 49 configuration layer
 
-**What it does:** describe, change, check, compare, save, plan and [run](#experiments) a configuration, in Python, in the terminal and in the [OPAQUE notebook](developer_guide.md#16-work-in-the-opaque-notebook).
+**What it does:** describe, change, check, compare, save, plan and [run](#experiments) a configuration, in Python, in the terminal and in the notebooks of [OPAQUE](developer_guide.md#16-work-in-the-opaque-notebook) and [GLASS](developer_guide.md#17-work-in-the-glass-notebook). A change of the GLASS rules can be tried first in their [workshop](developer_guide.md#18-work-on-the-rules-of-glass), without a fit.
 
 [Architectures](#architectures) · [Profiles](#profiles) · [Classes](#classes-of-settings) · [Consequences](#what-a-change-leads-to) · [No router](#leaving-out-the-router) · [Stage 2 contracts](#stage-2-contracts) · [Decision policy](#decision-policy) · [GLASS settings](#glass-settings) · [OPAQUE settings](#opaque-settings) · [Commands](#commands) · [Experiments](#experiments) · [Files and identity](#files-and-identity) · [Limits](#limits)
 
@@ -125,6 +125,7 @@ A router fit is accepted or refused by a contract with six requirements. In a co
 - PR 38's other rules for a fit hold in both cases: every selection is there, and each is proven optimal, or documented and repeated identically. A fit that is not accepted stops its context and is never scored.
 - **Meeting a development contract is not meeting the registered one.** A plan states both, with identity and requirements, so that the record of an experiment can keep both and report the registered requirements beside the experimental ones.
 - Every other Stage 2 setting, such as the number of rules, leaves the contract alone.
+- These are requirements for all rules of a pass together. Others hold for a single rule, or decide what the search looks at. The [workshop](developer_guide.md#18-work-on-the-rules-of-glass) of the GLASS router sorts all of them, shows which one holds a pass back, and says what a change makes necessary.
 
 ### Decision policy
 
@@ -772,6 +773,7 @@ Python: `from cascade_workbench.configuration import WorkbenchConfig`. Terminal:
 | Name an experiment | `x = lab.experiment(config, fold=0)`, `context="outer_0"`, `again="scores"` | `opaque --fold 0`, `--context outer_0`, `--again scores` |
 | See what a run would do | `x.review()`, `x.review(3)` | `review opaque PART --stage 3` |
 | Run it | `x.run(confirm=code)`, `x.run(3, confirm=code)` | `run opaque PART --confirm CODE` |
+| Fit only the router that scores new rows, without the cross-fit that Stage 4 learns from | `x.run("router", confirm=code)` | `run glass --context outer_0 --again stage2 --stage router --confirm CODE` |
 | Do it once more, as a repeated attempt | `x.run(fresh=True, confirm=code)` | `--fresh` |
 | Try a step that failed again, and keep the rest | `x.run(retry=True, confirm=code)` | `--retry` |
 | Look at it, also at the accepted results it uses | `x.result()`, `x.stage(3)`, `x.table(0)`, `x.load("outer_0.mlp")` | `result opaque PART --stage 3` |
